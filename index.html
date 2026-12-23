@@ -6,7 +6,7 @@
 <meta name="description" content="Los Seis del Roraima: demo de un RPG por turnos ambientado en Venezuela. Seis aprendices, petroglifos, criaturas del Roraima y una torre por explorar. Juego gratis en el navegador, sin registro.">
 <meta name="theme-color" content="#1c1728">
 <meta name="robots" content="noindex">
-<meta property="og:type" content="website"><meta property="og:title" content="Los Seis del Roraima · demo"><meta property="og:description" content="Los Seis del Roraima: demo de un RPG por turnos ambientado en Venezuela. Seis aprendices, petroglifos, criaturas del Roraima y una torre por explorar. Juego gratis en el navegador, sin registro."><meta property="og:image" content="assets/portada.png">
+<meta property="og:type" content="website"><meta property="og:title" content="Los Seis del Roraima · demo"><meta property="og:description" content="Los Seis del Roraima: demo de un RPG por turnos ambientado en Venezuela. Seis aprendices, petroglifos, criaturas del Roraima y una torre por explorar. Juego gratis en el navegador, sin registro."><meta property="og:image" content="https://iskmpe-png.github.io/los-seis-del-roraima/assets/portada-roraima.png">
 <link rel="icon" type="image/png" href="favicon.png">
 
 <style>
@@ -75,11 +75,11 @@ button:disabled{background:#362c43;color:#cbbacc;border-color:#705971;cursor:def
 #pad button:first-child,#pad button:last-child{grid-column:2}
 #pad button:nth-child(2){grid-column:1}
 #party{grid-template-columns:repeat(6,1fr);grid-column:1}
-.card{grid-column:span 2;display:grid;grid-template-columns:48px minmax(0,1fr);gap:6px 9px;align-items:center;min-width:0;padding:12px;font-size:13px;background:#322942}
+.card{grid-column:span 2;display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px 10px;align-items:center;min-width:0;padding:10px;font-size:13px;background:#322942}
 .card:nth-child(n+4){grid-column:span 3}
 .card.active,#turn{background:#493454}
 .card b,#turn b{display:block;color:var(--gold);font-size:15px;overflow-wrap:anywhere}
-.portrait{display:block;width:48px;height:48px;background:#211b30;outline:2px solid #93657c}
+.portrait{display:block;width:64px;height:64px;object-fit:none;background:#211b30;outline:2px solid #93657c}
 .icon{display:inline-block;vertical-align:-3px;margin-right:4px;width:16px;height:16px;background-image:url('assets/iconos.png')}
 .health{grid-column:1/-1;display:flex;align-items:center;gap:7px;white-space:nowrap;line-height:1}
 .bar{flex:1;height:12px;background:#161220;border:2px solid #160f22;outline:1px solid #aa8795}
@@ -102,6 +102,7 @@ article{padding:10px 0;border-top:1px solid #73546e}
  #msg{margin:8px 0 12px}#pad{margin:10px auto}footer{margin-top:12px}
 }
 @media(max-width:580px){
+ .card{grid-template-columns:48px minmax(0,1fr)}.portrait{width:48px;height:48px}
  #party{grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr))}
  .card,.card:nth-child(n+4){grid-column:auto}
 }
@@ -129,6 +130,7 @@ article{padding:10px 0;border-top:1px solid #73546e}
 </footer>
 
 <dialog id="catalog"><nav><b>Equipo</b><button onclick="this.closest('dialog').close()">Cerrar</button></nav><div id="roster"></div><b>Acompañantes</b><p>Elija a quién llevar. Hasta dos acompañantes. Cada elemento vence al siguiente y Monte vence a Sequía. Sequía → Lluvia → Neblina → Brisa → Relámpago → Monte.</p><div id="list"></div></dialog>
+<script src="datos.js"></script>
 <script src="game.js"></script>
 </html>
 

@@ -1,0 +1,110 @@
+'use strict';
+// Generado por arte/datos.mjs. No editar a mano.
+const DATOS={
+ mapa:{ancho:1440,alto:1200,paradas:[
+  {"id":"escuela","nombre":"La Escuela","tipo":"viaje","region":"gran sabana","x":1172,"y":788,"dato":"Escuela del juego, al pie del Roraima: aquí empiezan los seis aprendices."},
+  {"id":"saman","nombre":"El Samán","tipo":"viaje","region":"llanos","x":536,"y":456,"dato":"Pueblo inventado para el juego, bajo un samán, árbol llanero de copa enorme."},
+  {"id":"amazonas","nombre":"Puerto Ayacucho","tipo":"viaje","region":"amazonas","x":644,"y":682,"dato":"Capital del estado Amazonas, puerto a orillas del río Orinoco."},
+  {"id":"andes","nombre":"Mérida","tipo":"viaje","region":"andes","x":248,"y":440,"dato":"Ciudad andina: su teleférico sube hasta el Pico Espejo, a más de 4.700 metros."},
+  {"id":"costa","nombre":"Choroní","tipo":"viaje","region":"costa","x":632,"y":216,"dato":"Pueblo de la costa de Aragua, famoso por Playa Grande y sus tambores."},
+  {"id":"coro","nombre":"Coro","tipo":"viaje","region":"coro","x":428,"y":156,"dato":"Coro y su puerto de La Vela son Patrimonio de la Humanidad desde 1993."},
+  {"id":"maracaibo","nombre":"Maracaibo","tipo":"viaje","region":"maracaibo","x":184,"y":224,"dato":"La Tierra del Sol Amada: capital del Zulia, a orillas de su lago."},
+  {"id":"caracas","nombre":"Caracas","tipo":"ciudad","region":"costa","x":788,"y":270,"dato":"Capital de Venezuela; el cerro El Ávila la separa del mar Caribe."},
+  {"id":"valencia","nombre":"Valencia","tipo":"ciudad","region":"costa","x":544,"y":298,"dato":"Capital de Carabobo; cerca se libró la batalla de Carabobo en 1821."},
+  {"id":"maracay","nombre":"Maracay","tipo":"ciudad","region":"costa","x":632,"y":304,"dato":"Capital de Aragua, conocida como la Ciudad Jardín de Venezuela."},
+  {"id":"barquisimeto","nombre":"Barquisimeto","tipo":"ciudad","region":"llanos","x":464,"y":316,"dato":"La capital musical del país; su Obelisco celebró los 400 años de la ciudad."},
+  {"id":"sancristobal","nombre":"San Cristóbal","tipo":"ciudad","region":"andes","x":168,"y":528,"dato":"Capital del Táchira, famosa por su Feria de San Sebastián, cada enero."},
+  {"id":"barinas","nombre":"Barinas","tipo":"ciudad","region":"llanos","x":416,"y":450,"dato":"Capital del estado Barinas, donde los Andes bajan hasta el llano."},
+  {"id":"trujillo","nombre":"Trujillo","tipo":"ciudad","region":"andes","x":324,"y":348,"dato":"Cerca se alza el monumento a la Virgen de la Paz, mirador de los Andes."},
+  {"id":"sanfernando","nombre":"San Fernando","tipo":"ciudad","region":"llanos","x":660,"y":498,"dato":"San Fernando de Apure, capital llanera a orillas del río Apure."},
+  {"id":"barcelona","nombre":"Barcelona","tipo":"ciudad","region":"costa","x":892,"y":288,"dato":"Capital de Anzoátegui, unida a Puerto La Cruz, puerta del parque Mochima."},
+  {"id":"cumana","nombre":"Cumaná","tipo":"ciudad","region":"costa","x":968,"y":248,"dato":"Capital de Sucre, una de las ciudades más antiguas de América continental."},
+  {"id":"maturin","nombre":"Maturín","tipo":"ciudad","region":"llanos","x":1096,"y":326,"dato":"Capital de Monagas, estado de gran riqueza petrolera."},
+  {"id":"bolivar","nombre":"Ciudad Bolívar","tipo":"ciudad","region":"guayana","x":966,"y":468,"dato":"La antigua Angostura: aquí se reunió el Congreso de 1819."},
+  {"id":"guayana","nombre":"Ciudad Guayana","tipo":"ciudad","region":"guayana","x":1060,"y":470,"dato":"Une Puerto Ordaz y San Félix donde el Caroní se junta con el Orinoco."},
+  {"id":"tucupita","nombre":"Tucupita","tipo":"ciudad","region":"delta","x":1146,"y":438,"dato":"Capital de Delta Amacuro, en pleno delta del Orinoco."},
+  {"id":"porlamar","nombre":"Porlamar","tipo":"ciudad","region":"costa","x":976,"y":166,"dato":"En Margarita, la isla que venera a la Virgen del Valle."},
+  {"id":"adicora","nombre":"Adícora","tipo":"pueblo","region":"coro","x":444,"y":88,"dato":"Pueblo de Paraguaná muy buscado para volar cometas sobre el mar y el windsurf."},
+  {"id":"sinamaica","nombre":"Sinamaica","tipo":"pueblo","region":"maracaibo","x":196,"y":152,"dato":"En su laguna hay palafitos, casas sobre el agua del pueblo añú."},
+  {"id":"cabimas","nombre":"Cabimas","tipo":"pueblo","region":"maracaibo","x":304,"y":236,"dato":"El reventón del pozo Barroso II, en 1922, abrió la era petrolera del país."},
+  {"id":"carora","nombre":"Carora","tipo":"pueblo","region":"llanos","x":376,"y":274,"dato":"Ciudad colonial de Lara, conocida por sus viñedos y su ganado Carora."},
+  {"id":"quibor","nombre":"Quíbor","tipo":"pueblo","region":"llanos","x":408,"y":368,"dato":"Célebre por su alfarería y sus hallazgos arqueológicos."},
+  {"id":"tovar","nombre":"Colonia Tovar","tipo":"pueblo","region":"costa","x":714,"y":254,"dato":"Fundada en 1843 por inmigrantes alemanes: conserva casas de entramado."},
+  {"id":"yare","nombre":"Yare","tipo":"pueblo","region":"costa","x":782,"y":352,"dato":"Sus Diablos Danzantes salen en Corpus Christi y son patrimonio mundial."},
+  {"id":"bocono","nombre":"Boconó","tipo":"pueblo","region":"andes","x":376,"y":402,"dato":"Pueblo trujillano al que llaman el Jardín de Venezuela."},
+  {"id":"mucuchies","nombre":"Mucuchíes","tipo":"pueblo","region":"andes","x":292,"y":386,"dato":"De aquí es la raza del perro Nevado, el fiel compañero de Bolívar."},
+  {"id":"lagrita","nombre":"La Grita","tipo":"pueblo","region":"andes","x":192,"y":458,"dato":"Pueblo del Táchira, famoso por la devoción al Santo Cristo de La Grita."},
+  {"id":"guanare","nombre":"Guanare","tipo":"pueblo","region":"llanos","x":458,"y":412,"dato":"Capital de Portuguesa; cerca está el santuario de la Virgen de Coromoto."},
+  {"id":"calabozo","nombre":"Calabozo","tipo":"pueblo","region":"llanos","x":680,"y":388,"dato":"Ciudad llanera de Guárico, rodeada de arrozales regados por su embalse."},
+  {"id":"elorza","nombre":"Elorza","tipo":"pueblo","region":"llanos","x":422,"y":558,"dato":"Pueblo de Apure famoso por sus fiestas de marzo, con joropo y coleo."},
+  {"id":"araya","nombre":"Araya","tipo":"pueblo","region":"costa","x":898,"y":206,"dato":"Salinas rosadas y las ruinas de una fortaleza española del siglo XVII."},
+  {"id":"callao","nombre":"El Callao","tipo":"pueblo","region":"guayana","x":1180,"y":528,"dato":"Tierra de oro; su carnaval con calipso es patrimonio de la humanidad."},
+  {"id":"kavanayen","nombre":"Kavanayén","tipo":"pueblo","region":"gran sabana","x":1156,"y":692,"dato":"Misión pemón de casas de piedra en la Gran Sabana, rodeada de tepuyes."},
+  {"id":"santaelena","nombre":"Santa Elena","tipo":"pueblo","region":"gran sabana","x":1080,"y":818,"dato":"Santa Elena de Uairén, última ciudad venezolana antes de Brasil."},
+  {"id":"maroa","nombre":"Maroa","tipo":"pueblo","region":"amazonas","x":644,"y":940,"dato":"Pueblo a orillas del río Guainía, en la frontera con Colombia."},
+  {"id":"sancarlos","nombre":"San Carlos","tipo":"pueblo","region":"amazonas","x":700,"y":1024,"dato":"San Carlos de Río Negro, cerca de donde el Casiquiare llega al río Negro."},
+  {"id":"esmeralda","nombre":"La Esmeralda","tipo":"pueblo","region":"amazonas","x":840,"y":916,"dato":"Pueblo del Alto Orinoco, cerca de donde nace el brazo Casiquiare."},
+  {"id":"salto","nombre":"Salto Ángel","tipo":"sitio","region":"gran sabana","x":1092,"y":664,"dato":"La caída de agua más alta del mundo: cerca de un kilómetro."},
+  {"id":"roraima","nombre":"Roraima","tipo":"sitio","region":"gran sabana","x":1292,"y":672,"dato":"Tepuy de unos 2.800 m; en su cima se tocan Venezuela, Brasil y Guyana."},
+  {"id":"roques","nombre":"Los Roques","tipo":"sitio","region":"costa","x":720,"y":108,"dato":"Archipiélago de cayos y arrecifes, parque nacional desde 1972."},
+  {"id":"morrocoy","nombre":"Morrocoy","tipo":"sitio","region":"coro","x":524,"y":192,"dato":"Parque de cayos y manglares; al lado, el refugio de Cuare acoge flamencos."},
+  {"id":"caripe","nombre":"Cueva del Guácharo","tipo":"sitio","region":"costa","x":1060,"y":256,"dato":"En Caripe: hogar del guácharo, ave nocturna que Humboldt describió."},
+  {"id":"delta","nombre":"Delta warao","tipo":"sitio","region":"delta","x":1256,"y":386,"dato":"Tierra de los warao, que viven en palafitos y navegan en curiaras."},
+  {"id":"canaima","nombre":"Canaima","tipo":"sitio","region":"gran sabana","x":956,"y":624,"dato":"Parque nacional desde 1962 y Patrimonio de la Humanidad desde 1994."},
+  {"id":"autana","nombre":"Autana","tipo":"sitio","region":"amazonas","x":648,"y":804,"dato":"Tepuy sagrado para los piaroa: el tronco del árbol de la vida."},
+  {"id":"cocuy","nombre":"Piedra del Cocuy","tipo":"sitio","region":"amazonas","x":696,"y":1108,"dato":"Gran domo de granito junto al río Negro, cerca de la triple frontera."}
+ ]},
+ mundo:{
+ escuela:{
+  rejilla: [
+   "bbbbbbbbbbbbbbbbbbbb",
+   "bhhhhhhhhhhhhbbbbbbb",
+   "bhhhhhhhhhhhhhbbbbbb",
+   "bhhhhhhhhhhhthbbbbbb",
+   "b.h...+.h.h..bbbhbbb",
+   "b.....++.........bbb",
+   "b..hh+++++++++...bbb",
+   "bh.....+....h....bbb",
+   "bbbbbbeebbbbbbbbbbbb",
+   "bt....++...wtbbbbbbb",
+   "bbhhhh++.wwttbbbbbbb",
+   "bbhhhht..wwttbbbbbbb",
+   "bbbbbbbbbbbbbbbbbbbb"
+  ],
+  vida: [
+   {"id":"fogon","x":258,"y":128,"w":40,"h":30,"ms":130,"capa":"suelo"},
+   {"id":"humo-fogon","x":268,"y":68,"w":44,"h":62,"ms":280,"capa":"frente"},
+   {"id":"chinchorro","x":43,"y":82,"w":76,"h":46,"ms":440,"capa":"suelo"},
+   {"id":"bandera","x":85,"y":36,"w":48,"h":40,"ms":180,"capa":"frente"},
+   {"id":"mariposas","x":130,"y":318,"w":64,"h":44,"ms":150,"capa":"frente"},
+   {"id":"gallinas-patio","x":348,"y":114,"w":72,"h":30,"ms":300,"capa":"suelo"},
+   {"id":"brillos-charca","x":282,"y":334,"w":76,"h":36,"ms":360,"capa":"suelo"}
+  ]
+ },
+ saman:{
+  rejilla: [
+   "tttttttttttttttttttt",
+   "thhhhhhh......hhhh.t",
+   "thhhhhhh......hhhh.t",
+   "thhhhhhh.tt...hhhh.t",
+   "thhhh..+htt.h......t",
+   "thh+++++++++hhhh+hht",
+   "thhh..++.+...hhh+hht",
+   "thhh..++.+..hhhh+hht",
+   "tbbbbbbbbeebbhhhgggt",
+   "thhh....gg+gghhh+ggt",
+   "wwwwwwwwgg+++++.ggtt",
+   "wwwwwwwwwgggggggggtt",
+   "wwwwwwwwwttttttttttt"
+  ],
+  vida: [
+   {"id":"humo-casa","x":98,"y":0,"w":48,"h":44,"ms":260,"capa":"frente"},
+   {"id":"hamaca","x":326,"y":126,"w":78,"h":46,"ms":420,"capa":"suelo"},
+   {"id":"ropa","x":34,"y":282,"w":80,"h":40,"ms":300,"capa":"suelo"},
+   {"id":"gallinas","x":108,"y":130,"w":72,"h":30,"ms":280,"capa":"suelo"},
+   {"id":"garza","x":208,"y":334,"w":56,"h":50,"ms":620,"capa":"suelo"},
+   {"id":"brillos-rio","x":0,"y":330,"w":240,"h":80,"ms":340,"capa":"suelo"}
+  ]
+ }
+ }
+}
