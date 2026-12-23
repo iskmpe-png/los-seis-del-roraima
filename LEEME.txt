@@ -1,0 +1,8 @@
+Los Seis del Roraima · demo (fase 01)
+
+Paquete estático: subir el CONTENIDO de esta carpeta a cualquier hosting (Netlify, GitHub Pages, Cloudflare Pages, Vercel, un servidor web).
+Prueba local: python -m http.server 8000 en esta carpeta y abrir http://127.0.0.1:8000
+No funciona con file:// (el navegador bloquea la carga de recursos).
+
+Incluye <meta name="robots" content="noindex">: quitarla de index.html cuando se decida hacer la demo pública y encontrable.
+No usa servidor, cuentas ni rastreadores. Guarda en localStorage (partida y sonido).
