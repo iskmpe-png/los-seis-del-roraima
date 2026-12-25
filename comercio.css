@@ -1,0 +1,129 @@
+dialog.cuadro.comercio {
+ --oro:#ffcf74;
+ --tinta:#241529;
+ --borde:#261622;
+ --cuerda:repeating-linear-gradient(120deg,#a85c2c 0 2px,#ffda88 2px 6px,#de9849 6px 8px);
+ --madera:repeating-linear-gradient(176deg,#ffffff06 0 2px,transparent 2px 13px,#230d161c 13px 15px,transparent 15px 25px),
+  repeating-linear-gradient(#78402c 0,#592b23 50px,#341923 51px 54px,#915032 54px 56px);
+ box-sizing:border-box;
+ width:min(890px,96vw);
+ max-width:96vw;
+ max-height:94vh;
+ max-height:94dvh;
+ margin:auto;
+ padding:14px;
+ background:var(--madera);
+ color:#fff5da;
+ border:3px solid var(--borde);
+ clip-path:none;
+ border-radius:8px;
+ box-shadow:inset 0 0 0 2px #e09952,inset 0 0 0 6px #461f21,0 6px #150f19;
+ font:bold 15px/1.35 'Lucida Console','Courier New',monospace;
+ text-align:left;
+ overflow:auto;
+ overflow-wrap:anywhere;
+ overscroll-behavior:contain;
+}
+.comercio::backdrop {background:#10091ed9}
+.comercio * {box-sizing:border-box}
+.comercio :is(header,.categorias,.controles,.selector,small,.cambios) {display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.comercio header {position:relative;padding:0 2px 13px;margin-bottom:8px}
+.comercio header::after {
+ content:"";position:absolute;inset:auto 0 0;height:5px;border-radius:4px;
+ background:var(--cuerda);box-shadow:0 2px var(--borde)
+}
+.comercio :is(h2,h3,p) {margin:0 0 10px;font:inherit}
+.comercio :is(h2,h3) {font-size:1.2em;color:var(--oro);text-shadow:1px 2px var(--tinta)}
+.comercio h2 {margin:0 auto 0 0;letter-spacing:.025em}
+.comercio .saldo {
+ display:flex;align-items:center;gap:3px;background:#321c23;
+ padding:1px 9px 1px 3px;border:1px solid #bc7948;border-radius:18px;color:#ffe5a0
+}
+.comercio .saldo::before {
+ content:"";width:32px;height:32px;background:url(assets/moneda.png) 0 0/128px 32px;
+ image-rendering:pixelated;animation:cacaoGiro 1.4s steps(4) infinite
+}
+@keyframes cacaoGiro {to {background-position:-128px 0}}
+@media(prefers-reduced-motion:reduce){.comercio .saldo::before {animation:none}}
+.comercio :is(button,select) {
+ min-height:44px;min-width:44px;padding:6px 9px;border:2px solid #ad7150;
+ background:#462431;color:inherit;border-radius:4px;font:inherit;cursor:pointer;
+ overflow-wrap:anywhere;white-space:normal;box-shadow:inset 0 2px #ffffff10,0 2px #241322
+}
+.comercio button:hover {border-color:var(--oro)}
+.comercio button[aria-pressed=true]:not(#sound) {border-color:var(--oro);background:#205250;color:#fff4c4}
+.comercio :is(button,select):focus-visible {outline:3px solid #fff;outline-offset:-5px}
+.comercio .categorias {gap:4px;margin-bottom:9px}
+.comercio .categorias button {flex:1 0 auto;padding-inline:6px}
+.comercio .categorias button[aria-pressed=true]:not(#sound) {background:#ffcf74;color:var(--tinta);border-color:#ffe9ad}
+.comercio .controles:not(:empty) {margin:0 0 8px}
+.comercio .selector {width:100%;justify-content:flex-end;color:#ffe8b1}
+.comercio select {max-width:75%;min-width:10em;background:#251d2b}
+.comercio .panel {display:grid;grid-template-columns:48% minmax(0,1fr);gap:10px}
+.comercio :is(.lista,.ficha) {
+ min-width:0;max-height:54vh;max-height:54dvh;overflow:auto;background:#201827;
+ border:2px solid var(--borde);padding:5px;scrollbar-color:#d59554 #241825
+}
+.comercio .lista button {
+ display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;column-gap:8px;
+ width:100%;text-align:left;margin-bottom:5px;padding:4px;background-color:#382838;border-color:#675060
+}
+.comercio .lista button:hover {border-color:var(--oro)}
+.comercio .lista button[aria-pressed=true]:not(#sound) {background:#205250;border-color:var(--oro);box-shadow:inset 4px 0 #ffce75}
+.comercio .objeto {
+ display:block;width:64px;height:64px;grid-row:span 2;
+ background:url(assets/objetos.png) no-repeat;background-size:512px auto;image-rendering:pixelated
+}
+.comercio .objeto.provisional {
+ display:grid;place-items:center;background:#533237;border:5px double #de9f58;
+ color:#ffdf9a;font-size:26px;border-radius:50%;transform:scale(.8)
+}
+.comercio small {font-size:.87em;color:#ffe6af}
+.comercio .precio {
+ display:inline-block;color:#3f251d;background:#ffda8d;font-weight:bold;
+ padding:3px 9px 3px 14px;clip-path:polygon(0 50%,9px 0,100% 0,100% 100%,9px 100%)
+}
+.comercio .ficha {
+ display:block;padding:16px;border:2px solid #d49754;
+ background:linear-gradient(135deg,#402c3c,#241d30 70%);box-shadow:inset 0 0 0 4px #271928
+}
+.comercio .ficha .objeto {
+ float:left;zoom:1.5;margin:0 8px 6px 0;border-radius:6px;background-color:#231829;
+ box-shadow:0 0 0 1px #b57949,inset 0 0 0 3px #332232
+}
+.comercio .ficha h3 {font-size:1.32em}
+.comercio .dato {font-weight:normal;line-height:1.48}
+.comercio .ficha button {width:100%;margin-bottom:6px;border-color:#75c3a9;background:#194946}
+.comercio .ficha button:hover {background:#20605b;border-color:var(--oro)}
+.comercio .ficha small {justify-content:center}
+.comercio progress {display:block;width:100%;height:10px;accent-color:#88df97}
+.comercio :is(.efecto,.aviso) {color:var(--oro);clear:both}
+.comercio .efecto {padding:8px 0;border-block:1px dashed #997358}
+.comercio .aviso {margin-top:8px;padding:5px 8px;background:#281824;min-height:2em}
+.comercio .cambios:not(:empty) {margin-bottom:10px;gap:10px}
+.comercio .sube {color:#92efbe}
+.comercio .baja {color:#ffac9e}
+.comercio .ficha .puesto {font-size:1em;margin-block:8px}
+.comercio .hueco,.comercio .vacio {color:#dbc9b8;padding:4px}
+@media(max-width:700px){
+ dialog.cuadro.comercio {padding:10px;font-size:14px}
+ .comercio .categorias button {flex:1 1 23%}
+ .comercio .lista button {column-gap:4px}
+}
+@media(max-width:560px){
+ dialog.cuadro.comercio {font-size:13px;max-height:96dvh}
+ .comercio header {gap:4px;margin-bottom:6px}
+ .comercio .saldo {padding-right:6px}
+ .comercio .panel {grid-template-columns:minmax(0,1fr);gap:6px}
+ .comercio .lista {max-height:22vh;max-height:22dvh;padding:3px}
+ .comercio .lista .objeto {zoom:.75}
+ .comercio .lista button {min-height:54px;padding:2px 5px}
+ .comercio .ficha {padding:10px;max-height:38vh;max-height:38dvh}
+ .comercio .ficha .objeto {zoom:1.15}
+ .comercio .categorias button {flex:1 0 auto;padding:4px 6px}
+ .comercio :is(.categorias,.controles:not(:empty)) {margin-bottom:6px}
+ .comercio .aviso {margin-top:5px}
+}
+@media(max-height:500px){
+ .comercio :is(.lista,.ficha) {max-height:65dvh}
+}

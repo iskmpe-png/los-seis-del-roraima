@@ -1,137 +1,253 @@
 <!doctype html>
 <html lang="es">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#171322">
 <title>Los Seis del Roraima · demo</title>
-<meta name="description" content="Los Seis del Roraima: demo de un RPG por turnos ambientado en Venezuela. Seis aprendices, petroglifos, criaturas del Roraima y una torre por explorar. Juego gratis en el navegador, sin registro.">
-<meta name="theme-color" content="#1c1728">
+<meta name="description" content="Los Seis del Roraima: demo de un RPG por turnos ambientado en Venezuela. Dieciocho ciudades y pueblos para recorrer, cinco lugares míticos, criaturas del Roraima y combates con petroglifos. Juego gratis en el navegador, sin registro.">
 <meta name="robots" content="noindex">
-<meta property="og:type" content="website"><meta property="og:title" content="Los Seis del Roraima · demo"><meta property="og:description" content="Los Seis del Roraima: demo de un RPG por turnos ambientado en Venezuela. Seis aprendices, petroglifos, criaturas del Roraima y una torre por explorar. Juego gratis en el navegador, sin registro."><meta property="og:image" content="https://iskmpe-png.github.io/los-seis-del-roraima/assets/portada-roraima.png">
+<meta property="og:type" content="website"><meta property="og:title" content="Los Seis del Roraima · demo"><meta property="og:description" content="Los Seis del Roraima: demo de un RPG por turnos ambientado en Venezuela. Dieciocho ciudades y pueblos para recorrer, cinco lugares míticos, criaturas del Roraima y combates con petroglifos. Juego gratis en el navegador, sin registro."><meta property="og:image" content="https://iskmpe-png.github.io/los-seis-del-roraima/assets/portada-roraima.png">
 <link rel="icon" type="image/png" href="favicon.png">
 
+<link rel="stylesheet" href="comercio.css">
 <style>
 *{box-sizing:border-box}
-:root{color-scheme:dark;--ink:#171322;--gold:#ffda87;--cream:#fff2d6;--violet:#41344f;--line:#ac8293}
-body{margin:0;color:var(--cream);background:radial-gradient(ellipse at 50% 0,#392b48,transparent 72%),#1c1728;min-height:100vh;font:bold 16px/1.42 'Lucida Console','Courier New',monospace}
-main{max-width:1056px;margin:auto;padding:20px}
-header,nav,article{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-header{margin-bottom:16px;border-bottom:2px solid #73546e;padding:0 0 10px}
-h1{font-size:clamp(21px,4vw,32px);line-height:1.1;margin:0;color:var(--gold);text-shadow:2px 3px #100e19}
-h1:before{content:"";display:inline-block;width:12px;height:12px;margin:0 16px 3px 6px;background:#ffe396;box-shadow:0 -6px #bf7958,0 6px #bf7958,-6px 0 #bf7958,6px 0 #bf7958}
-small,#title,.kicker{color:var(--gold)}
-header small,.kicker{letter-spacing:1.5px;font-size:13px}
-section{display:grid;grid-template-columns:minmax(0,640px) minmax(304px,1fr);gap:16px 20px;align-items:start}
-canvas,.icon,.portrait{image-rendering:pixelated}
+:root{color-scheme:dark;--ink:#171322;--gold:#ffda87;--cream:#fff2d6;--line:#ac8293;
+ --ancho:min(100vw - 20px,1280px,(100dvh - 146px)*640/416)}
+html,body{height:100%}
+body{margin:0;color:var(--cream);background:radial-gradient(ellipse at 50% 0,#392b48,transparent 72%),#17131f;font:bold 16px/1.4 'Lucida Console','Courier New',monospace;overflow-wrap:anywhere}
+main{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:10px 10px max(10px,env(safe-area-inset-bottom))}
+h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+canvas,.icon,.portrait,.esquina button{image-rendering:pixelated}
 canvas{display:block;width:100%}
-#stage{min-width:0;width:100%;align-self:start}
-#stage:has(#strike:not([hidden])) #scene{cursor:pointer}
-#scene{aspect-ratio:640/416;height:auto;touch-action:manipulation}
-#strike{position:sticky;bottom:env(safe-area-inset-bottom,0);z-index:2;background:var(--ink);padding:10px 6px 6px}
-#meter{height:36px;background:#30243c;outline:2px solid #bc8e92}
-#hit{width:100%;margin-top:8px;min-height:50px;color:var(--ink);background:var(--gold);box-shadow:inset 0 -4px #bd7548;font-size:19px}
-#hit:hover{background:#ffebb4}
-#objective{color:#92efda;margin:10px 0 0;font-size:15px}
-#status{display:block;color:#ffdd91}
-#status:not(:empty){margin-top:8px}
-#audio{display:flex;align-items:center;gap:12px}
-#volume{width:100px;margin:0;padding:0;accent-color:var(--gold)}
-#roster{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:14px 0}
-#roster .card{grid-column:auto}
-.locked{color:#e1cde0;background:#292337}
-.locked .portrait{filter:saturate(.55)}
-@media(max-width:500px){
- #roster{grid-template-columns:minmax(0,1fr)}
- aside:has(.intro){display:flex;flex-direction:column}
- aside:has(.intro) #msg{order:1;font-size:14px;margin:14px 0 0}
- aside:has(.intro) #panel{margin-top:10px}
- #audio{width:100%;justify-content:space-between}
- #volume{width:42%}
- header small{display:none}
-}
-@media(max-width:820px){
- #stage:has(#strike:not([hidden])){position:sticky;top:0;z-index:3}
- #stage:has(#strike:not([hidden])) #scene{max-width:calc((100dvh - 122px)*640/416);margin:auto}
-}
-#scene{outline:2px solid #cf9a75;box-shadow:0 0 0 5px var(--ink),0 6px 0 3px #100d18;background:var(--ink);margin:2px 0}
-aside,.card,dialog{background:linear-gradient(#40324e,#2c243b);border:4px solid var(--line);border-image:url('assets/ui-panel.png') 16 / 16px stretch;padding:16px;clip-path:polygon(0 6px,3px 6px,3px 3px,6px 3px,6px 0,calc(100% - 6px) 0,calc(100% - 6px) 3px,calc(100% - 3px) 3px,calc(100% - 3px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 6px) calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 6px),0 calc(100% - 6px))}
-aside{grid-column:2;grid-row:1/3;min-width:0;overflow-wrap:anywhere}
-#title{display:block;font-size:18px;line-height:1.3}
-#msg{white-space:pre-line;margin:12px 0 16px}
-#panel canvas{touch-action:none;background:#1a1628;margin:8px auto 14px;max-width:300px;outline:2px solid #98738d}
-input,button{font:inherit;color:inherit;min-height:44px;padding:8px;border:2px solid #a87b92}
-input{width:100%;margin:4px 0 12px;background:var(--ink)}
+/* El juego: el lienzo ocupa todo lo que cabe y los iconos van dentro de él. */
+#stage{position:relative;width:var(--ancho);flex:none}
+#scene{aspect-ratio:640/416;height:auto;touch-action:manipulation;background:var(--ink);outline:2px solid #cf9a75;box-shadow:0 0 0 5px var(--ink),0 6px 0 3px #100d18;cursor:pointer}
+.esquina{position:absolute;top:10px;right:10px;display:flex;gap:6px;z-index:2}
+.esquina button{width:40px;height:40px;min-width:0;min-height:0;padding:0;border:2px solid #e8c06a99;background:#1f1830b8 url('assets/botones.png') 0 0/384px 32px no-repeat;background-origin:content-box;box-shadow:none;opacity:.86}
+.esquina button:hover:enabled,.esquina button:focus-visible{background-color:#3a2c50;border-color:var(--gold);opacity:1}
+#sound{background-position:2px 2px}
+#sound[aria-pressed=false]{background-position:-30px 2px}
+#mapita{background-position:-126px 2px}
+#bag{background-position:-62px 2px}
+#ajustes{background-position:-94px 2px}
+/* Segunda fila: solo al caminar. */
+#aparte{top:56px}
+#aparte[hidden]{display:none}
+#bici{background-position:-158px 2px}
+#montar{background-position:-350px 2px}
+#camara{background-position:-190px 2px}
+#cuaderno{background-position:-222px 2px}
+#carino{background-position:-254px 2px}
+#senda{background-position:-286px 2px}
+#bici[aria-pressed=true]:not(#sound),#montar[aria-pressed=true]:not(#sound){border-color:var(--gold);background-color:#5a4322}
+body:is([data-postal=si],[data-panel=si]) .esquina{display:none}
+/* Franja del golpe a tiempo y trazo de los petroglifos, sobre la escena. */
+/* Órdenes de pelea: fichas en diagonal con el color de quien manda. */
+#actions .orden{--tono:var(--gold);position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;flex:1 1 118px;min-height:54px;padding:6px 12px 6px 18px;text-align:left;color:var(--cream);background:linear-gradient(100deg,color-mix(in srgb,var(--tono) 34%,#1d1433),#1d1433 72%);border:0;border-radius:0;clip-path:polygon(9px 0,100% 0,calc(100% - 9px) 100%,0 100%);box-shadow:inset 0 2px color-mix(in srgb,var(--tono) 70%,#0000),inset 0 -3px #0006}
+#actions .orden::before{content:'';position:absolute;left:0;top:0;bottom:0;width:11px;background:var(--tono);clip-path:polygon(9px 0,100% 0,calc(100% - 9px) 100%,0 100%)}
+#actions .orden b{font-size:17px;line-height:1.05}
+#actions .orden small{font-size:12px;color:#d8c8e6;line-height:1.1}
+#actions .orden .icon{position:absolute;right:16px;top:8px;margin:0}
+.icono6{display:inline-block;width:24px;height:24px;background:url('assets/iconos-6.png') no-repeat;image-rendering:pixelated}#actions .orden .icono6{position:absolute;right:12px;top:6px}
+#actions button.orden:first-child:enabled{color:var(--cream);background:linear-gradient(100deg,color-mix(in srgb,var(--tono) 58%,#1d1433),#33244f 78%);box-shadow:inset 0 2px color-mix(in srgb,var(--tono) 90%,#0000),inset 0 -3px #0006}
+#actions .orden:hover:enabled,#actions .orden:focus-visible{background:linear-gradient(100deg,color-mix(in srgb,var(--tono) 62%,#1d1433),#2c2146 80%);box-shadow:inset 0 2px var(--cream),inset 0 -3px #0006}
+#actions .orden:disabled{filter:saturate(.25);opacity:.62}
+#actions .orden.golpe{--tono:#ff8468}#actions .orden.volver{--tono:#8d7f9c;flex:0 1 92px}#actions .orden.juntos{--tono:#fff0a0}
+#trazo{position:absolute;inset:0;z-index:3}
+#trazo canvas{height:100%;touch-action:none;cursor:crosshair;image-rendering:auto}
+body[data-modo=glyph] .esquina{z-index:4}
+body[data-modo=world][data-plano="2"] .esquina button:not(#mapita){display:none}
+body[data-modo=world][data-plano="1"] #aparte{display:none}
+/* Debajo: una franja delgada con lo justo. */
+#barra{width:var(--ancho);min-height:92px;display:grid;gap:6px;align-content:start}
+#cabeza{display:flex;gap:4px 16px;align-items:baseline;flex-wrap:wrap;font-size:14px}
+#title{color:var(--gold)}
+#objective{color:#92efda;margin:0}
+#status{color:#ffdd91;margin-left:auto}
+#msg{white-space:pre-line;margin:0;font-size:15px}
+#help{color:#bcaac6;font-size:12px}
+body[data-modo=intro] #title,body[data-modo=elegir] #title{display:none}
+body[data-modo=world] #msg{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+input,button{font:inherit;color:inherit;min-height:44px;padding:7px 10px;border:2px solid #a87b92;border-radius:0}
 button{min-width:44px;cursor:pointer;touch-action:manipulation;background:#694663;box-shadow:inset 0 -4px #412942;font-size:15px;line-height:1.25}
 button:hover:enabled{background:#825a7b;border-color:#ffe8b5}
 button:active:enabled{transform:translateY(2px)}
-button:disabled{background:#362c43;color:#cbbacc;border-color:#705971;cursor:default}
+button:disabled{background:#362c43;color:#a998ae;border-color:#5d4a62;cursor:default}
+button[aria-pressed=true]:not(#sound){border-color:var(--gold);color:var(--gold)}
 :focus-visible{outline:3px solid #80f5ea;outline-offset:2px}
-#actions,#pad,#party{display:grid;gap:8px}
-#actions{grid-template-columns:repeat(2,minmax(0,1fr))}
-#actions button:only-child,#actions button:last-child:nth-child(odd){grid-column:1/-1}
+#mando{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch}
+#panel:empty,#actions:empty{display:none}
+#panel label{display:flex;align-items:center;gap:10px;color:var(--gold)}
+/* Colores, peinado, accesorio y manera de viajar. */
+.colores.letras{flex-wrap:wrap}.colores.letras button{flex:0 1 auto;height:34px;padding:0 9px;font-size:13px;box-shadow:none;border-color:#6c5068}
+.colores{display:flex;align-items:center;gap:6px;margin-top:6px}
+.colores span{flex:none;width:5.2em;color:var(--gold);font-size:14px}
+.colores button{flex:0 1 38px;height:38px;min-width:0;min-height:0;padding:0;border:2px solid #21192b;box-shadow:inset 0 -6px #0003,inset 0 4px #fff4}
+.colores button:hover:enabled{background-image:linear-gradient(#fff3,#fff3)}
+.colores button[aria-pressed=true]:not(#sound){border-color:var(--cream);outline:3px solid var(--gold)}
+#panel input{width:12em;background:var(--ink);color:var(--cream);font-size:18px}
+#actions{display:flex;flex-wrap:wrap;gap:8px;flex:1}
+#actions button{flex:1 1 auto}
 #actions button:first-child:enabled,#pad button:nth-child(3){background:#ffd47d;color:#2c1930;border-color:#ffecb4;box-shadow:inset 0 -4px #bb734a}
-#actions button:first-child:enabled:hover,#pad button:nth-child(3):hover{background:#ffe5a7}
-#pad{grid-template-columns:repeat(3,49px);gap:5px;justify-content:center;margin:14px auto}
-#pad button{font-size:19px;padding:6px}
-#pad button:first-child,#pad button:last-child{grid-column:2}
-#pad button:nth-child(2){grid-column:1}
-#party{grid-template-columns:repeat(6,1fr);grid-column:1}
-.card{grid-column:span 2;display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px 10px;align-items:center;min-width:0;padding:10px;font-size:13px;background:#322942}
-.card:nth-child(n+4){grid-column:span 3}
-.card.active,#turn{background:#493454}
-.card b,#turn b{display:block;color:var(--gold);font-size:15px;overflow-wrap:anywhere}
+#actions button:first-child:enabled:hover{background:#ffe5a7}
+#turn{display:flex;align-items:center;gap:10px;min-width:150px;padding:3px 12px;background:#1d1433;border-left:5px solid var(--tono,var(--gold));font-size:13px}
+#turn b{display:block;color:var(--tono,var(--gold));font-size:18px}
+#turn .portrait{width:44px;height:44px}
 .portrait{display:block;width:64px;height:64px;object-fit:none;background:#211b30;outline:2px solid #93657c}
 .icon{display:inline-block;vertical-align:-3px;margin-right:4px;width:16px;height:16px;background-image:url('assets/iconos.png')}
+/* Cruceta: solo en pantallas táctiles. */
+#pad{display:none;grid-template-columns:repeat(3,56px);gap:5px;justify-content:center;touch-action:none;user-select:none;-webkit-user-select:none}
+#pad button{min-height:56px;font-size:20px;padding:6px}
+#pad button:first-child,#pad button:last-child{grid-column:2}
+#pad button:nth-child(2){grid-column:1;grid-row:2}
+#pad button:nth-child(3){grid-column:2;grid-row:2}
+#pad button:nth-child(4){grid-column:3;grid-row:2}
+#pad button:last-child{grid-row:3}
+/* Ventanas. */
+dialog:not(.cuadro){width:min(620px,95vw);max-height:94dvh;overflow:auto;color:inherit;background:linear-gradient(#40324e,#2c243b);border:4px solid var(--line);border-image:url('assets/ui-panel.png') 16/16px stretch;padding:16px}
+dialog::backdrop{background:#110d1dd9}
+nav,article{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+nav b{color:var(--gold);font-size:19px}
+article{padding:10px 0;border-top:1px solid #73546e}
+#opciones{width:min(420px,95vw)}
+#opciones p{margin:10px 0;font-size:14px;white-space:pre-line}
+#opciones .botones{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#opciones label{display:flex;align-items:center;gap:12px;margin:12px 0 4px}
+#opciones .casilla input{width:22px;height:22px;min-height:0;accent-color:var(--gold)}
+#volume{flex:1;min-height:32px;padding:0;border:0;accent-color:var(--gold)}
+#opciones small{color:#d5c3dc;font-weight:normal}
+.locked{color:#e1cde0;background:#292337}
+.locked .portrait{filter:saturate(.55)}
 .health{grid-column:1/-1;display:flex;align-items:center;gap:7px;white-space:nowrap;line-height:1}
 .bar{flex:1;height:12px;background:#161220;border:2px solid #160f22;outline:1px solid #aa8795}
 .bar span{display:block;height:100%;background-image:linear-gradient(#ffffff55,transparent 50%,#100e2533)}
-#turn{display:flex;align-items:center;gap:12px;padding:8px 10px;margin-bottom:12px;border-left:4px solid var(--gold)}
-footer{margin-top:16px;border-top:2px solid #73546e;padding-top:12px;text-align:center}
-footer nav{justify-content:center}footer button{flex:1}
-footer small{display:block;margin-top:8px}
-dialog{width:min(490px,95vw);color:inherit}dialog::backdrop{background:#110d1dd9}
-article{padding:10px 0;border-top:1px solid #73546e}
 [hidden]{display:none!important}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-@media(min-width:821px) and (max-width:950px){
- #party{grid-template-columns:repeat(2,minmax(0,1fr))}
- .card,.card:nth-child(n+4){grid-column:auto}
+@media(any-pointer:coarse){
+ #help{display:none}
+ body[data-modo=world] #pad{display:grid}
 }
-@media(max-width:820px){
- main{max-width:668px;padding:14px}section{display:flex;flex-direction:column;gap:14px}
- aside,#party{width:100%}header{gap:6px}header small{font-size:11px}
- #msg{margin:8px 0 12px}#pad{margin:10px auto}footer{margin-top:12px}
+/* Pantallas de portátil: en combate la barra se compacta y todo cabe sin encoger la escena. */
+@media(min-width:701px) and (min-height:521px) and (max-height:900px){
+ body:is([data-modo=fight],[data-modo=timing],[data-modo=glyph]) :is(#cabeza,#help){display:none}
+ body:is([data-modo=fight],[data-modo=timing],[data-modo=glyph]) #actions{gap:6px}
+ body:is([data-modo=fight],[data-modo=timing],[data-modo=glyph]) #msg{font-size:13px}
+ body:is([data-modo=fight],[data-modo=timing],[data-modo=glyph]) #actions button:not(.orden){min-height:40px;padding:4px 7px;font-size:13px}
+ body:is([data-modo=fight],[data-modo=timing],[data-modo=glyph]) #actions .orden{min-height:50px}
 }
-@media(max-width:580px){
- .card{grid-template-columns:48px minmax(0,1fr)}.portrait{width:48px;height:48px}
- #party{grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr))}
- .card,.card:nth-child(n+4){grid-column:auto}
+/* Elegir quién viaja, en pantallas anchas: los controles van al lado de la escena. */
+@media(min-width:1000px) and (min-height:521px){
+ body[data-modo=elegir]{--ancho:min(100vw - 500px,1100px,(100dvh - 40px)*640/416)}
+ body[data-modo=elegir] main{flex-direction:row;gap:26px}
+ body[data-modo=elegir] #barra{width:440px;max-height:calc(100dvh - 24px);overflow:auto;padding:2px 4px}
+ body[data-modo=elegir] :is(#cabeza,#help){display:none}
+ body[data-modo=elegir] #mando{flex-direction:column}
+ body[data-modo=elegir] #actions{display:grid;grid-template-columns:1fr 1fr;flex:none}
+ body[data-modo=elegir] #actions button:first-child{grid-column:1/-1}
+}
+/* Teléfono vertical: el juego arriba, los mandos al alcance del pulgar. */
+@media(max-width:700px) and (orientation:portrait){
+ :root{--ancho:min(100vw - 12px,(100dvh - 250px)*640/416)}
+ main{justify-content:flex-start;padding:8px 6px}
+ .esquina{top:5px;right:5px;gap:4px}
+ .esquina button{width:36px;height:36px;padding:0}
+ .esquina button#sound{background-position:0 0}.esquina button#sound[aria-pressed=false]{background-position:-32px 0}
+ .esquina button#mapita{background-position:-128px 0}.esquina button#bag{background-position:-64px 0}.esquina button#ajustes{background-position:-96px 0}
+ #aparte{top:45px}#aparte button:not(#bici):not(#montar){display:none}.esquina button#bici{background-position:-160px 0}.esquina button#montar{background-position:-352px 0}.esquina button#senda{background-position:-288px 0}
+ #cabeza{font-size:12px}
+ #msg{font-size:14px}
+ #actions{display:grid;grid-template-columns:1fr 1fr}
+ #turn{width:100%}
+ body[data-modo=elegir] #actions button:first-child{grid-column:1/-1}
+ #pad{margin-top:14px;grid-template-columns:repeat(3,64px)}
+ #pad button{min-height:64px}
+ #actions:has(.orden){grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#actions .orden{min-height:64px;padding:5px 6px 5px 15px}#actions .orden b{font-size:15px}#actions .orden small{font-size:11px}#actions .orden .icon,#actions .orden .icono6{display:none}
+ body[data-modo=glyph] :is(#cabeza,#turn){display:none}
+  #panel,#panel label{width:100%}#panel input{flex:1;width:auto}
+}
+/* Teléfono apaisado: al caminar los mandos flotan sobre el juego; en lo demás van a su derecha. */
+@media(max-height:520px) and (orientation:landscape){
+ #mando,#panel,#panel input{min-width:0}
+ .colores{gap:4px;margin-top:4px}
+ .colores span{width:5.4em;font-size:12px}
+ .colores button{height:32px}
+ :root{--ancho:min(100vw - 12px,(100dvh - 12px)*640/416)}
+ main{padding:6px}
+ body:not([data-modo=world]){--ancho:min(100vw - 272px - env(safe-area-inset-left) - env(safe-area-inset-right),(100dvh - 12px)*640/416)}
+ body:not([data-modo=world]) main{flex-direction:row;padding-left:max(6px,env(safe-area-inset-left));padding-right:max(6px,env(safe-area-inset-right))}
+ body:not([data-modo=world]) #barra{width:252px;max-height:calc(100dvh - 12px);overflow:auto}
+ #msg{font-size:13px}
+ #mando{flex-direction:column;gap:6px}
+ #actions{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+ #actions button{font-size:13px;padding:4px 5px}
+ #turn .portrait{width:36px;height:36px}
+ #panel input{flex:1;width:0}
+ body[data-modo=elegir] #actions button:first-child{grid-column:1/-1}
+ #actions .orden{min-height:44px;padding:3px 5px 3px 14px}#actions .orden small{font-size:11px}#actions .orden .icon,#actions .orden .icono6{display:none}
+ #barra{min-height:0}
+ body[data-modo=world] #barra{width:auto;min-height:0}
+ body[data-modo=world] :is(#cabeza,#help){display:none}
+ body[data-modo=world] #pad{position:fixed;left:max(10px,env(safe-area-inset-left));bottom:12px;z-index:4;opacity:.72}
+ body[data-modo=world] #pad button:nth-child(3){position:fixed;right:max(18px,env(safe-area-inset-right));bottom:36px;width:72px;height:72px}
+ #help{display:none}
+ #cabeza{display:none}
 }
 </style>
+<body data-modo="intro">
 <main>
-<header><h1>Los Seis del Roraima</h1><small>FASE 01 · VENEZUELA</small><div id="audio"><button id="sound" aria-pressed="true">Sonido · Sí</button><input id="volume" aria-label="Volumen" type="range" min="0" max="100" value="35"></div></header>
-<section>
-<div id="stage"><canvas id="scene" width="640" height="416" aria-label="Mapa y combate"></canvas>
-<div id="strike" hidden><canvas id="meter" width="300" height="38" aria-label="Acierto en la franja dorada"></canvas><button id="hit">Ataque ¡ahora!</button></div></div>
-<aside>
-<strong id="title"></strong><small id="status" role="status"></small><p id="objective" hidden></p><p id="msg" aria-live="polite"></p>
-<div id="turn" hidden></div><div id="panel"></div><div id="actions"></div>
-<div id="pad" aria-label="Movimiento"><button aria-label="Arriba">▲</button><button aria-label="Izquierda">◀</button><button aria-label="Interactuar">✓</button><button aria-label="Derecha">▶</button><button aria-label="Abajo">▼</button></div>
-<footer id="tools" hidden>
-<nav><button id="book">Equipo</button><button id="save">Guardar</button></nav>
-<small id="help">Flechas o WASD para caminar · E o ✓ para hablar</small>
-</footer>
-</aside>
-<div id="party" aria-label="Grupo"></div>
-</section>
+<h1>Los Seis del Roraima</h1>
+<div id="stage">
+<canvas id="scene" width="640" height="416" aria-label="Pantalla del juego"></canvas>
+<div class="esquina"><button id="sound" aria-pressed="true" aria-label="Sonido: sí" title="Sonido"></button><button id="senda" aria-label="La senda: grupo, oficios, misiones" title="La senda (G)" hidden></button><button id="mapita" aria-label="Plano de la ciudad" title="Plano (P)" hidden></button><button id="bag" aria-label="Mochila" title="Mochila (I)" hidden></button><button id="ajustes" aria-label="Menú" title="Menú (M)" hidden></button></div>
+<div class="esquina" id="aparte" hidden><button id="bici" aria-label="Bicicleta" title="Bicicleta (B)" aria-pressed="false" hidden></button><button id="montar" aria-label="Montar una criatura" title="Montar una criatura (V)" aria-pressed="false" hidden></button><button id="cuaderno" aria-label="Cuaderno de Aurora" title="Cuaderno de Aurora (C)"></button><button id="carino" aria-label="Mimar a las criaturas" title="Mimar a las criaturas (K)"></button><button id="camara" aria-label="Modo foto" title="Modo foto (F)"></button></div>
+<div id="trazo" hidden></div>
+</div>
+<div id="barra">
+<div id="cabeza"><strong id="title"></strong><p id="objective" hidden></p><small id="status" role="status"></small></div>
+<p id="msg" aria-live="polite"></p>
+<div id="mando"><div id="turn" hidden></div><div id="panel"></div><div id="actions"></div></div>
+<small id="help"></small>
+<div id="pad" aria-label="Movimiento"><button aria-label="Arriba">▲</button><button aria-label="Izquierda">◀</button><button aria-label="Hablar o tocar">✓</button><button aria-label="Derecha">▶</button><button aria-label="Abajo">▼</button></div>
+</div>
 </main>
 <footer style="max-width:1056px;margin:0 auto;padding:6px 20px 28px;font:12px/1.5 'Lucida Console','Courier New',monospace;color:#c9b5c4">
-<p>Demo jugable (fase 01). Código y arte originales; inspirado en el género de los RPG por turnos, sin material de terceros. Las criaturas y personajes son ficticios.</p>
+<p>Demo jugable (fase 05). Código y arte originales; inspirado en el género de los RPG por turnos, sin material de terceros. Las criaturas y personajes son ficticios.</p>
 <p>Privacidad: el juego no recoge datos ni usa cookies, ni cuentas ni rastreadores. Solo guarda su partida y su ajuste de sonido en este navegador (almacenamiento local) para que pueda continuar; se borra al limpiar los datos del sitio.</p>
 </footer>
 
-<dialog id="catalog"><nav><b>Equipo</b><button onclick="this.closest('dialog').close()">Cerrar</button></nav><div id="roster"></div><b>Acompañantes</b><p>Elija a quién llevar. Hasta dos acompañantes. Cada elemento vence al siguiente y Monte vence a Sequía. Sequía → Lluvia → Neblina → Brisa → Relámpago → Monte.</p><div id="list"></div></dialog>
+<dialog id="opciones" aria-label="Menú"><nav><b>Menú</b><button onclick="this.closest('dialog').close()">Volver</button></nav>
+<p id="resumen"></p>
+<div class="botones"><button id="mochila">Mochila</button><button id="book">La senda</button><button id="abrir-cuaderno">Cuaderno</button><button id="abrir-mimos">Mimar</button><button id="abrir-foto">Modo foto</button><button id="abrir-album">Álbum</button><button id="save">Guardar</button><button id="esperar">Esperar la noche</button><button id="portada">Ir a la portada</button></div>
+<label>Volumen <input id="volume" type="range" min="0" max="100" value="35"></label>
+<label class="casilla"><input id="a-tiempo" type="checkbox" checked> Golpes a tiempo (el aro que se cierra)</label>
+<label class="casilla"><input id="suave" type="checkbox"> Sustos suaves (sin sobresaltos en los sitios de miedo)</label>
+<small>Flechas o WASD para caminar, o toque el lugar al que quiere ir. E, Enter o Espacio para hablar, leer y abrir. I abre la mochila, P el plano de la ciudad, G la senda (grupo, oficios, armas y misiones), C el cuaderno de Aurora, L el álbum, K mima a las criaturas, F toma fotos, B saca la bicicleta y M abre este menú. En la hierba alta, el agua y las cuevas pueden salir criaturas.</small></dialog>
 <script src="datos.js"></script>
+<script src="comercio.js"></script>
+<script src="mundo.js"></script>
+<script src="vivo.js"></script>
+<script src="calendario.js"></script>
+<script src="paseos.js"></script>
+<script src="andar.js"></script>
+<script src="cine.js"></script>
+<script src="plano.js"></script>
+<script src="cuaderno.js"></script>
+<script src="oficios.js"></script>
+<script src="combate.js"></script>
+<script src="batalla.js"></script>
+<script src="construir.js"></script>
+<script src="album.js"></script>
+<script src="radio.js"></script>
+<script src="beisbol.js"></script>
+<script src="metro.js"></script>
+<script src="juegos.js"></script>
+<script src="aventuras.js"></script>
+<script src="ambiente.js"></script>
+<script src="terror.js"></script>
+<script src="musica.js"></script>
+<script src="andanzas.js"></script>
+<script src="senda.js"></script>
 <script src="game.js"></script>
+</body>
 </html>
-
-
