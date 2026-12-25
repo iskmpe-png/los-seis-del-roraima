@@ -4,7 +4,7 @@ const BEISBOL=(()=>{
  const equipos=['Turpiales del Turbio','Caimanes del Lago','Relámpagos de Valencia','Guacamayas del Ávila']
  const tipos=['Recta','Curva','Cambio','Tenedor'],momentos=['Temprano','A tiempo','Tarde']
  const voces={
-  Bola:['¡Ni con una escalera!','Esa iba para la tribuna.','Buen ojo, compadre.'],
+  Bola:['¡Ni con una escalera!','Esa iba para la tribuna.','Buen ojo, pues.'],
   Strike:['¡Pintó la esquina!','Le pasó como un rayo.','Se quedó con las ganas.'],
   Foul:['¡Cuidado con las cotufas!','La peinó de ladito.','Esa se llevó una gorra.'],
   Ponche:['¡Abanico y a sentarse!','Le bajaron la santamaría.','Tres y se acabó el cuento.'],

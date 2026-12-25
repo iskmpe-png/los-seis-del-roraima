@@ -4,9 +4,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#171322">
 <title>Los Seis del Roraima · demo</title>
-<meta name="description" content="Los Seis del Roraima: demo de un RPG por turnos ambientado en Venezuela. Dieciocho ciudades y pueblos para recorrer, cinco lugares míticos, criaturas del Roraima y combates con petroglifos. Juego gratis en el navegador, sin registro.">
+<meta name="description" content="Los Seis del Roraima: demo de un RPG por turnos ambientado en Venezuela. Rutas, relatos, historia, cocina y aventuras por Venezuela, con criaturas del Roraima y combates con petroglifos. Juego gratis en el navegador, sin registro.">
 <meta name="robots" content="noindex">
-<meta property="og:type" content="website"><meta property="og:title" content="Los Seis del Roraima · demo"><meta property="og:description" content="Los Seis del Roraima: demo de un RPG por turnos ambientado en Venezuela. Dieciocho ciudades y pueblos para recorrer, cinco lugares míticos, criaturas del Roraima y combates con petroglifos. Juego gratis en el navegador, sin registro."><meta property="og:image" content="https://iskmpe-png.github.io/los-seis-del-roraima/assets/portada-roraima.png">
+<meta property="og:type" content="website"><meta property="og:title" content="Los Seis del Roraima · demo"><meta property="og:description" content="Los Seis del Roraima: demo de un RPG por turnos ambientado en Venezuela. Rutas, relatos, historia, cocina y aventuras por Venezuela, con criaturas del Roraima y combates con petroglifos. Juego gratis en el navegador, sin registro."><meta property="og:image" content="https://iskmpe-png.github.io/los-seis-del-roraima/assets/portada-roraima.png">
 <link rel="icon" type="image/png" href="favicon.png">
 
 <link rel="stylesheet" href="comercio.css">
@@ -193,6 +193,40 @@ article{padding:10px 0;border-top:1px solid #73546e}
  #help{display:none}
  #cabeza{display:none}
 }
+#guia-viaje{position:absolute;bottom:8px;right:9px;min-height:36px;padding:5px 10px;color:#ffe1a3;background:#241b35ed;border:2px solid #cc996e;box-shadow:0 3px #20182e;font-size:14px}
+body:is([data-postal=si],[data-panel=si],[data-pausa=si],[data-aviso=si],[data-plano="2"]) #guia-viaje{display:none}
+#ronda{width:min(1040px,96vw);max-width:96vw;padding:0;max-height:94dvh;background:#211931;color:var(--cream);border:2px solid #d59c71;box-shadow:0 0 0 5px #160f21,0 16px 70px #100b19}
+#ronda[data-arte=no]{width:min(620px,96vw)}
+#ronda::backdrop{background:#10091edb}
+#ronda header{display:flex;align-items:center;gap:10px;padding:8px 12px;background:#352543;border-bottom:2px solid #754764}
+#ronda header button{box-shadow:none;background:#261b33;min-height:38px;flex-shrink:0}
+#ronda-titulo{font-size:clamp(16px,2vw,21px);margin:0;flex:1;outline:none;color:var(--gold);line-height:1.13}
+#ronda-cuerpo{display:flex;align-items:center}
+#ronda-arte{width:min(62%,(93dvh - 82px)*640/416);margin:auto;touch-action:manipulation;flex-shrink:0}
+#ronda-arte[hidden]{display:none}
+#ronda-contenido{padding:14px;max-height:calc(94dvh - 78px);overflow:auto;overscroll-behavior:contain;flex:1;min-width:0;scrollbar-color:#ad8078 #241930}
+#ronda-texto,#ronda-sub{white-space:pre-line;margin:0 0 12px;line-height:1.45}
+#ronda-sub{font-size:14px;color:#94ebd6}
+#ronda-texto:empty,#ronda-sub:empty{display:none}
+#ronda-lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:7px}
+#ronda-lista button{padding:9px;text-align:left;background:#443052;border-color:#90647b;box-shadow:inset 0 -3px #251831}
+#ronda-lista button:enabled:is(:hover,:focus-visible){background:#71425c;border-color:var(--gold)}
+#ronda-lista button:disabled{opacity:.6}
+#ronda-lista button:only-child,#ronda-lista button:last-child:nth-child(odd){grid-column:1/-1}
+@media(max-width:740px) and (orientation:portrait){
+ #ronda-cuerpo{display:block}
+ #ronda-arte{width:min(100%,calc(40dvh*640/416));max-height:40dvh}
+ #ronda[data-arte=si] #ronda-contenido{max-height:calc(94dvh - min(40dvh,62.4vw) - 78px)}
+ #ronda-lista{grid-template-columns:1fr 1fr}
+ #ronda-contenido{padding:10px}
+ #ronda-lista button{font-size:14px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ #guia-viaje{right:12px;bottom:124px;font-size:12px}
+ #ronda-contenido{padding:8px;font-size:14px}
+ #ronda-lista button{font-size:13px}
+ #ronda header{padding:4px 8px}
+}
 </style>
 <body data-modo="intro">
 <main>
@@ -202,27 +236,35 @@ article{padding:10px 0;border-top:1px solid #73546e}
 <div class="esquina"><button id="sound" aria-pressed="true" aria-label="Sonido: sí" title="Sonido"></button><button id="senda" aria-label="La senda: grupo, oficios, misiones" title="La senda (G)" hidden></button><button id="mapita" aria-label="Plano de la ciudad" title="Plano (P)" hidden></button><button id="bag" aria-label="Mochila" title="Mochila (I)" hidden></button><button id="ajustes" aria-label="Menú" title="Menú (M)" hidden></button></div>
 <div class="esquina" id="aparte" hidden><button id="bici" aria-label="Bicicleta" title="Bicicleta (B)" aria-pressed="false" hidden></button><button id="montar" aria-label="Montar una criatura" title="Montar una criatura (V)" aria-pressed="false" hidden></button><button id="cuaderno" aria-label="Cuaderno de Aurora" title="Cuaderno de Aurora (C)"></button><button id="carino" aria-label="Mimar a las criaturas" title="Mimar a las criaturas (K)"></button><button id="camara" aria-label="Modo foto" title="Modo foto (F)"></button></div>
 <div id="trazo" hidden></div>
+<button id="guia-viaje" hidden title="Venezuela por dentro (R)">Rutas y relatos</button>
 </div>
 <div id="barra">
 <div id="cabeza"><strong id="title"></strong><p id="objective" hidden></p><small id="status" role="status"></small></div>
 <p id="msg" aria-live="polite"></p>
 <div id="mando"><div id="turn" hidden></div><div id="panel"></div><div id="actions"></div></div>
+<button id="partidas-portada">Mis partidas · importar y exportar</button>
 <small id="help"></small>
 <div id="pad" aria-label="Movimiento"><button aria-label="Arriba">▲</button><button aria-label="Izquierda">◀</button><button aria-label="Hablar o tocar">✓</button><button aria-label="Derecha">▶</button><button aria-label="Abajo">▼</button></div>
 </div>
 </main>
 <footer style="max-width:1056px;margin:0 auto;padding:6px 20px 28px;font:12px/1.5 'Lucida Console','Courier New',monospace;color:#c9b5c4">
-<p>Demo jugable (fase 05). Código y arte originales; inspirado en el género de los RPG por turnos, sin material de terceros. Las criaturas y personajes son ficticios.</p>
-<p>Privacidad: el juego no recoge datos ni usa cookies, ni cuentas ni rastreadores. Solo guarda su partida y su ajuste de sonido en este navegador (almacenamiento local) para que pueda continuar; se borra al limpiar los datos del sitio.</p>
+<p>Demo jugable (fase 07). Código y arte originales; inspirado en el género de los RPG por turnos, sin material de terceros. Las criaturas y personajes son ficticios.</p>
+<p>Privacidad: el juego no recoge datos ni usa cookies, ni cuentas ni rastreadores. Guarda sus partidas, fotos del álbum y ajuste de sonido en este navegador (almacenamiento local) para que pueda continuar; se borra al limpiar los datos del sitio.</p>
 </footer>
 
 <dialog id="opciones" aria-label="Menú"><nav><b>Menú</b><button onclick="this.closest('dialog').close()">Volver</button></nav>
 <p id="resumen"></p>
-<div class="botones"><button id="mochila">Mochila</button><button id="book">La senda</button><button id="abrir-cuaderno">Cuaderno</button><button id="abrir-mimos">Mimar</button><button id="abrir-foto">Modo foto</button><button id="abrir-album">Álbum</button><button id="save">Guardar</button><button id="esperar">Esperar la noche</button><button id="portada">Ir a la portada</button></div>
+<div class="botones"><button id="rutas-menu">Rutas y relatos</button><button id="partidas-menu">Mis partidas</button><button id="mochila">Mochila</button><button id="book">La senda</button><button id="abrir-cuaderno">Cuaderno</button><button id="abrir-mimos">Mimar</button><button id="abrir-foto">Modo foto</button><button id="abrir-album">Álbum</button><button id="save">Guardar</button><button id="esperar">Esperar la noche</button><button id="portada">Ir a la portada</button></div>
 <label>Volumen <input id="volume" type="range" min="0" max="100" value="35"></label>
 <label class="casilla"><input id="a-tiempo" type="checkbox" checked> Golpes a tiempo (el aro que se cierra)</label>
 <label class="casilla"><input id="suave" type="checkbox"> Sustos suaves (sin sobresaltos en los sitios de miedo)</label>
 <small>Flechas o WASD para caminar, o toque el lugar al que quiere ir. E, Enter o Espacio para hablar, leer y abrir. I abre la mochila, P el plano de la ciudad, G la senda (grupo, oficios, armas y misiones), C el cuaderno de Aurora, L el álbum, K mima a las criaturas, F toma fotos, B saca la bicicleta y M abre este menú. En la hierba alta, el agua y las cuevas pueden salir criaturas.</small></dialog>
+<dialog id="ronda" aria-labelledby="ronda-titulo">
+<header><button id="ronda-atras" aria-label="Atrás">←</button><h2 id="ronda-titulo" tabindex="-1"></h2><button id="ronda-salir" aria-label="Cerrar">✕</button></header>
+<div id="ronda-cuerpo"><canvas id="ronda-arte" width="640" height="416" aria-label="Escena interactiva"></canvas>
+<div id="ronda-contenido"><p id="ronda-sub"></p><p id="ronda-texto" aria-live="polite"></p><div id="ronda-lista"></div></div></div>
+</dialog>
+<input type="file" id="importar-partida" accept=".json,application/json" hidden>
 <script src="datos.js"></script>
 <script src="comercio.js"></script>
 <script src="mundo.js"></script>
@@ -248,6 +290,16 @@ article{padding:10px 0;border-top:1px solid #73546e}
 <script src="musica.js"></script>
 <script src="andanzas.js"></script>
 <script src="senda.js"></script>
+<script src="ronda.js"></script>
+<script src="partidas.js"></script>
+<script src="viajes.js"></script>
+<script src="pandilla.js"></script>
+<script src="zamuros.js"></script>
+<script src="barrios.js"></script>
+<script src="cronicas.js"></script>
+<script src="barragan.js"></script>
+<script src="rosalia.js"></script>
+<script src="rosalia-despues.js"></script>
 <script src="game.js"></script>
 </body>
 </html>

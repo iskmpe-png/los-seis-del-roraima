@@ -21,7 +21,7 @@ const AVENTURAS=(()=>{
   {id:'hallacas',tipo:'encargo',n:'Hallacas en cadena',de:['saman','Doña Paula'],
    pide:'1:¡Llegaron en buen momento! Quiero hacer hallacas para media Venezuela.|0:Me faltan maíz, dos manos de palma para el fogón y fibra para amarrar.|1:Uno las amarra, otro las lleva y todos comen. Así es la cadena.',
    pasos:[{d:'Consiga maíz, 2 de palma y 1 de fibra',ok:()=>tiene('semilla-maiz')&&tiene('palma',2)&&tiene('fibra')},{d:'Vuelva con Doña Paula, en El Samán',en:['saman','Doña Paula'],al:()=>{COMERCIO.quitar(s,'semilla-maiz');COMERCIO.quitar(s,'palma',2);COMERCIO.quitar(s,'fibra');s.av.hallacas=3},dice:'1:¡Amarradas y calientes! Tres van de encargo.|0:Una para Don Eloy en Mérida, otra para Doña Elsa en Maracaibo y otra para el Señor Chucho en la costa.'},
-    {d:'Reparta las tres hallacas',reparte:[['andes','Don Eloy','1:¿De Paula? ¡Todavía le pone la aceituna entera! Dígale que la quiero mucho.'],['maracaibo','Doña Elsa','1:¡Qué molleja de hallaca! Paulita y yo estudiamos juntas, mijo.'],['costa','Señor Chucho','1:Treinta años sin probarla… Sabe al diciembre en que la conocí.']]},{d:'Cuéntele a Doña Paula cómo le fue',en:['saman','Doña Paula']}],
+    {d:'Reparta las tres hallacas',reparte:[['andes','Don Eloy','1:¿De Paula? ¡Todavía le pone la aceituna entera! Dígale que la quiero mucho.'],['maracaibo','Doña Elsa','1:¡Qué molleja de hallaca! Paulita y yo estudiamos juntas, {mijo|mija}.'],['costa','Señor Chucho','1:Treinta años sin probarla… Sabe al diciembre en que la conocí.']]},{d:'Cuéntele a Doña Paula cómo le fue',en:['saman','Doña Paula']}],
    fin:'1:¿Chucho dijo eso? ¡Ay, ese hombre!|0:Tenga: hallacas para el camino. Y si pasa por la costa… salúdelo otra vez.',premio:{cacao:90,da:[['hallaca',4]]}},
   {id:'cartas',tipo:'encargo',n:'Cartas que llegaron tarde',de:['caracas','Chofer Wilson'],
    pide:'3:Debajo de este asiento aparecieron tres cartas de hace veinte años.|0:Una dice Porlamar, otra Carora y otra Elorza. Yo no salgo de la capital.|1:¿Me hace la vuelta? Las cartas tarde también son cartas.',
@@ -79,7 +79,7 @@ const AVENTURAS=(()=>{
   {si:()=>s.won,en:['andes'],n:2,fase:1,dice:'4:¡Quietos ahí! Somos Los Zamuros: donde hay algo caído, llegamos nosotros.|1:Esa raíz que llevan vale una fortuna en la capital.|4:Brasa, enséñales cómo se recoge una reliquia.',luego:'3:Bueno… estaba resbaloso el piso.|4:¡Esto no se queda así! Brasa, recoge tu orgullo y vámonos.'},
   {si:()=>reliquias()>=2,en:['maracaibo','caripe','amazonas','caracas','valencia'],n:3,fase:1,dice:'1:¡Otra vez ustedes! Hoy vinimos los tres.|0:Morocho no habla mucho. Pega.|4:Las reliquias, por las buenas. O por las de Morocho.',luego:'0:Morocho dice que pelean bonito.|4:¡Morocho no dijo nada! ¿O sí? …Vámonos.'},
   {si:()=>reliquias()>=3,ruta:true,n:3,fase:1,dice:'3:Se nos accidentó la moto. ¡No se rían!|4:Mientras Morocho cambia el caucho, ustedes nos deben una revancha.',luego:'3:¿Y si en vez de quitarles las reliquias… les preguntamos para qué son?|4:¡Severo no pregunta! Severo… después pregunta.'},
-  {si:()=>reliquias()>=5,en:['gransabana'],n:3,fase:2,dice:'0:Nosotros crecimos vendiendo lo que otros dejaban botado.|3:Un hombre sin cara nos ofreció todo el oro del Dorado por ese farol.|4:Última vez. Y esta va en serio.',luego:'3:El hombre sin cara… no se acordaba ni de mi nombre. Ni yo del suyo.|0:Se llama El Olvido, y está arriba. Vayan. Nosotros cuidamos el camino.'},
+  {si:()=>reliquias()>=5,en:['gransabana'],n:3,fase:2,dice:'0:Nosotros crecimos vendiendo lo que otros dejaban botado.|3:Un hombre sin cara prometió devolverle la memoria a la abuela por ese farol.|4:Última vez. Y esta va en serio.',luego:'3:El hombre sin cara… no se acordaba ni de mi nombre. Ni yo del suyo.|0:Se llama El Olvido, y está arriba. Vayan. Nosotros cuidamos el camino.'},
   {si:()=>s.trio>=4,en:['roraima-1'],n:0,dice:'0:Llegamos primero, para variar.|1:Tomen: azabache y café. Morocho lo coló él solo.|1:Suban tranquilos. De aquí para abajo no pasa ni la niebla.',regalo:[['azabache'],['guayoyo',3]]}
  ]
  // ---- La vida sigue: a estos vecinos les cambia con los meses.
@@ -240,6 +240,10 @@ const AVENTURAS=(()=>{
  function encararTrio(){
   const e=trioAqui(plano())
   if(!e||dialogue)return
+  if(e.n&&['redencion','tregua'].includes(s.zamuros?.final)){
+   say('3:Hoy no hay pelea: lo prometido es lo prometido.|4:Pero no se acostumbren.','severo','Severo')
+   dialogue.luego=()=>{s.trio++;arrancar();poblar();save()};sync();return
+  }
   const n=s.trio
   say(e.dice,'severo','Severo')
   dialogue.luego=()=>{

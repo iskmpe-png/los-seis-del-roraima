@@ -15,7 +15,7 @@ const LUCES=[
 let relojVisto=null,relojAt=0,luzVista=null
 // El reloj del juego salta (combates, viajes, esperas); el que se ve lo alcanza sin brusquedad.
 function avanzarReloj(t){
- const meta=s.clock+(alAire()?s.steps%50/50:0),dt=Math.min(.1,Math.max(0,(t-relojAt)/1000));relojAt=t
+ const meta=s.clock+RELOJ.fraccion(),dt=Math.min(.1,Math.max(0,(t-relojAt)/1000));relojAt=t
  if(relojVisto===null||motion.matches||Math.abs(meta-relojVisto)>14)relojVisto=meta
  else{const d=meta-relojVisto,paso=Math.min(3.2,Math.max(.25,Math.abs(d)*1.5))*dt;relojVisto=Math.abs(d)<=paso?meta:relojVisto+Math.sign(d)*paso}
 }

@@ -465,8 +465,8 @@ function drawVictory(t){
   if(sube&&(motion.matches||tick(260)%3)){const w=66;box(x-w/2,y-196,w,18,'#1b3a30');box(x-w/2,y-180,w,2,'#92efda');pixelText('¡Sube!',x,y-181,{align:'center',color:'#92efda'})}
  })
  const bot=v.botin.map(([id,n])=>n+' de '+COMERCIO.OBJETOS[id].n.toLowerCase()).join(', '),k=narrow()?2.5:2
- pixelText(v.lost?'Los atienden en el hospital más cercano.':'+'+v.xp+' experiencia · +'+v.cacao+' cacaos',320,362,{align:'center',escala:k})
- pixelText(v.lost?'No se pierde nada de lo ganado.':v.caught.length?'Se une: '+v.caught.join(', '):v.alma?espantos[v.alma][0]+' descansa en paz.':v.jefe?'¡El guardián les abre paso!':bot?'Dejan '+bot+'.':'¡El camino sigue!',320,386,{align:'center',color:'#92efda',escala:k})
+ pixelText(v.practica?(v.lost?'El muñeco sigue de pie, y ustedes también.':'El muñeco pide un descanso.'):v.lost?'Los atienden en el hospital más cercano.':'+'+v.xp+' experiencia · +'+v.cacao+' cacaos',320,362,{align:'center',escala:k})
+ pixelText(v.practica?(v.lost?'En la escuela perder no cuesta nada.':'Practicar no suma ni resta nada.'):v.lost?'No se pierde nada de lo ganado.':v.caught.length?'Se une: '+v.caught.join(', '):v.alma?espantos[v.alma][0]+' descansa en paz.':v.jefe?'¡El guardián les abre paso!':bot?'Dejan '+bot+'.':'¡El camino sigue!',320,386,{align:'center',color:'#92efda',escala:k})
 }
 // ---- Órdenes. Botones de verdad sobre la escena: valen con ratón, dedo, teclado y lector de pantalla.
 function ordenBoton(texto,detalle,fn,apagado=false,{t,c,clase='',ico}={}){
@@ -495,7 +495,7 @@ function ordenes(){
  ordenBoton('Guardia',a.oficio?'+3 '+oficioDe(a).recurso:'mitad de daño',guardar,false,{ico:19})
  ordenBoton('Mochila','',mochila,false,{ico:20})
  if(s.union>=UNION)ordenBoton('¡Juntos!','todo el grupo',atacarJuntos,!listosJuntos(),{clase:'juntos',ico:23})
- else ordenBoton(soloSeis()?'Calmar':'Lazo',enlazable()?chance()+' %':'no se puede',()=>capture(),!enlazable(),{ico:soloSeis()?24:21})
+ ordenBoton(soloSeis()?'Calmar':'Lazo',enlazable()?chance()+' %':'no se puede',()=>capture(),!enlazable(),{ico:soloSeis()?24:21})
  const fija=f.reto||f.zamuros||foco?.boss;ordenBoton('Huir',fija?'no se puede':'',huir,!!fija,{ico:22})
 }
 // ---- Entrada a la pelea: cada región barre la pantalla con algo suyo.

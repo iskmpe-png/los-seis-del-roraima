@@ -30,13 +30,39 @@ function anegada(l,x,y){
  if(!aguas.has(l.id))aguas.set(l.id,new Set((ESTACIONES[l.id].agua||[]).map(c=>{const [a,b]=c.split(',').map(Number);return b*1000+a})))
  return aguas.get(l.id).has(y*1000+x)
 }
-// En el llano no llueve en verano ni hay sequía en invierno.
-const llanero=()=>['llanos'].includes(LUGARES[aqui()]?.paisaje)
-function cielo18(n){
- if(!llanero())return n
- const m=mes()
- return m<=3&&(n===1||n===4)?0:m>=6&&m<=9&&n===0?1:n
-}
+// Nueve horas de 80 s de luz y nueve de 40 s de noche. Sólo avanza mientras se juega.
+const RELOJ=(()=>{
+ let anterior=null,partida=null
+ const duracion=()=>night()?40000:80000
+ const fraccion=()=>Math.min(.99999,(s.restoHora||0)/duracion())
+ function avanzar(t){
+  const dt=anterior===null||partida!==s?0:Math.max(0,t-anterior)
+  anterior=t;partida=s
+  if(document.hidden===true||mode==='intro'||mode==='elegir'||hayDialogo()||panel()||PLANO.estado===2)return
+  s.jugado=(s.jugado||0)+dt
+  s.restoHora=(s.restoHora||0)+dt
+  while(s.restoHora>=duracion()){
+   s.restoHora-=duracion()
+   s.clock++
+   if(s.clock%18===0&&mode==='world'&&!s.fight)mudarFecha()
+   if(mode==='world')el('title').textContent=plano().nombre+' · '+hora()+' · '+weather[sky()]
+  }
+ }
+ function amanecer(){s.clock=(Math.floor(s.clock/18)+1)*18;s.restoHora=0;mudarFecha()}
+ function tiempo(){
+  const id=aqui(),zona=LUGARES[id]?.paisaje,dia=Math.floor(s.clock/18)
+  const humedad=['amazonas','gransabana'].includes(zona)?.67:zona==='coro'?.06:zona==='costa'?.19:zona==='andes'?.38:.28
+  const p=zona==='llanos'?(mes()<=3?0:mes()>=6&&mes()<=9?.52:.16):humedad
+  // La ventana de lluvia se comparte entre regiones: salir de una casa no relanza el sorteo.
+  const horaLocal=s.clock%18+fraccion(),fase=4+Math.floor(visualSeed(dia+451)*5)
+  if(horaLocal>=fase&&horaLocal<fase+.85&&visualSeed(732+dia)<p)
+   return zona==='maracaibo'||visualSeed(dia+67)<.2?4:1
+  if(zona==='andes'&&(horaLocal<1.6||horaLocal>=13))return 2
+  return (dia+Math.floor(horaLocal/5))%3===0&&!(zona==='llanos'&&mes()>=6&&mes()<=9)?0:3
+ }
+ document.addEventListener('visibilitychange',()=>{anterior=null})
+ return {avanzar,fraccion,amanecer,tiempo}
+})()
 // Nombre de cada capa del lugar, con la de su temporada si la tiene.
 const hojaDe=(n,id=s.lugar)=>{const t=(n==='suelo'||n==='frente')&&temporadaAqui(id);return 'lugar-'+id+'-'+n+(t?'-'+t:'')}
 // ---- Fiestas: capas sobre el mapa, comparsa que baila y gente de visita.
@@ -56,7 +82,7 @@ function comparsa(){
  })
 }
 // La primera vez que se vive cada fiesta alguien brinda algo de la tierra.
-const BRINDIS={barquisimeto:'chivo',andes:'pisca',elorza:'cachapa',caracas:'golfeado',saman:'papelon',valencia:'tequenos',costa:'pescado',bocono:'guayoyo',porlamar:'empanada',barinas:'cachapa',maracaibo:'patacon',cabimas:'hallaca'}
+const BRINDIS={barquisimeto:'chivo',andes:'pisca',elorza:'cachapa',caracas:'golfeado',saman:'papelon',valencia:'tequenos',costa:'pescado',bocono:'guayoyo',porlamar:'empanada',barinas:'cachapa',maracaibo:'patacon',cabimas:'hallaca',canaima:'besitos'}
 function llegarAFiesta(soloNueva){
  const f=fiestaAqui()
  if(!f||soloNueva&&s.fiestas.includes(f.lugar))return

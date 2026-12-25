@@ -99,7 +99,7 @@ function poblar(){
  // En los pisos altos de un edificio no se repite la gente de la planta baja. De noche aparece quien duerme en la casa.
  const casa=puerta&&(!l.ascensor||casaDe(puerta.a,LUGARES[v.lugar])===l.id)?[...(puerta.gente||[]),...enCasa(LUGARES[v.lugar],puerta)]:[],fiesta=fiestaAqui(),tapa=estorbos()
  const sitios=(l.puestos||[]).filter(([x,y])=>!l.gente.some(g=>g.x===x&&g.y===y)&&(s.x!==x||s.y!==y))
- const extra=[...AVENTURAS.gente(l),...ANDANZAS.gente(l)]
+ const extra=[...AVENTURAS.gente(l),...ANDANZAS.gente(l),...CRONICAS.gente(l)]
  vecinos=[...l.gente.filter(g=>!tapa.has(g.y*1000+g.x)),...extra,...(fiesta?.gente||[]).map(g=>({...g,deFiesta:true})),...casa.slice(0,sitios.length).map((g,i)=>({...g,x:sitios[i][0],y:sitios[i][1],visita:true,pasea:false}))].map(vecinoNuevo)
  for(const g of [...fiesta?.gente||[],...extra])pide('anda-'+g.id,'cara-'+g.id,'habla-'+g.id)
  globos=[];repartirNoche(l);poblarAnimales(l)
@@ -202,6 +202,7 @@ function cosas(){
  if(e){const [x,y]=apartado(l,'gr');if(s.x!==x||s.y!==y)lista.push({tipo:'espanto',x,y,n:espantos[e][0],e,lejos:1})}
  for(const q of AVENTURAS.secretos(l))lista.push({tipo:'secreto',x:q.x,y:q.y,n:'Mirar bien',q,lejos:1})
  lista.push(...ANDANZAS.cosas(l))
+ lista.push(...BARRIOS.cosas(l))
  // Los perros, al final: nunca le quitan el turno a nada más importante.
  for(const p of perros)if(p.estado!=='sigue')lista.push({tipo:'perro',x:p.x,y:p.y,n:'Acariciar',p,lejos:1})
  return lista
@@ -261,7 +262,6 @@ function posar(x,y,t=now()){
  if(s.hatch&&--s.hatch===0)avisar('¡Nació! ¡'+recibir(ANDANZAS.nace()))
  if(s.amparo&&--s.amparo===0)avisar('Se acabó el amparo: las criaturas vuelven a acercarse.')
  if(s.calma)s.calma--
- if(alAire()&&s.steps%50===0)s.clock++
  if(c==='d'){cruzar(puertaEn(x,y));return}
  ANDANZAS.pisar(x,y,c);TERROR.pisar(x,y)
  if(poblado()||l.tipo==='ruta')for(const p of l.puertas)if(p.camino&&dist(p,s)<12&&LUGARES[p.a]&&!pedidas.has('lugar-'+p.a+'-suelo'))pedirLugar(p.a,false)
@@ -369,7 +369,11 @@ let tiendaAbierta=false
 function tienda(v){
  const l=plano(),origen=s.vuelta?.lugar||s.lugar,tenia=s.cacao
  tiendaAbierta=true
- COMERCIO.abrirTienda({p:s,lugar:origen,clase:v.g.vende||v.g.clase||'bodega',nombre:v.g.vende?v.g.nombre:s.vuelta&&puertaEn(s.vuelta.x,s.vuelta.y,LUGARES[origen])?.rotulo||l.nombre,alSonar:sound,alCerrar(){tiendaAbierta=false;AVENTURAS.napa(tenia-s.cacao);AVENTURAS.revisar();save();sync()}})
+ COMERCIO.abrirTienda({p:s,lugar:origen,clase:v.g.vende||v.g.clase||'bodega',nombre:v.g.vende?v.g.nombre:s.vuelta&&puertaEn(s.vuelta.x,s.vuelta.y,LUGARES[origen])?.rotulo||l.nombre,alSonar:sound,alCerrar(){
+  tiendaAbierta=false
+  if(tenia>s.cacao&&typeof CRONICAS!=='undefined')CRONICAS.compra(v,tenia-s.cacao)
+  AVENTURAS.napa(tenia-s.cacao);AVENTURAS.revisar();save();sync()
+ }})
 }
 function mochila(){
  if(tiendaAbierta||dialogue||victory||!['world','fight'].includes(mode)||mode==='world'&&ocupado())return
@@ -400,7 +404,14 @@ const reliquias=()=>Object.values(guardianes).filter(g=>g.reliquia&&COMERCIO.ten
 function hablar(v){
  if(AVENTURAS.hablar(v))return
  const g=v.g,quien=[g.dice,g.id,g.nombre]
- if(g.vende&&!g.hace){tienda(v);return}
+ if(BARRIOS.hablar(v))return
+ if(!g.hace&&!g.reto&&!g.vende&&CRONICAS.hablar(v))return
+ if(g.vende&&!g.hace){
+  // Quien vende saluda solo cuando hay algo que decir: la primera vez, tras un mes o al cliente fijo.
+  const p=CRONICAS.pregon(v)
+  if(p){say(p,g.id,g.nombre,v);dialogue.luego=()=>tienda(v)}else tienda(v)
+  return
+ }
  switch(g.hace){
   case 'director':
    if(!s.briefed){s.briefed=true;break}
@@ -419,6 +430,7 @@ function hablar(v){
  }
  const reto=g.reto,k=claveDe(g.x,g.y)
  if(reto&&s.retos.includes(k))quien[0]=reto.luego
+ quien[0]=CRONICAS.acento(v,quien[0])
  say(...quien,v)
  if(g.hace==='director'&&!s.escenas.includes('camino'))dialogue.luego=()=>verEscena('camino')
  if(reto&&!s.retos.includes(k))dialogue.luego=()=>start({reto,k,nombre:g.nombre,quien:g.id})
@@ -439,6 +451,7 @@ function interact(){
  mirar(c)
  switch(c.tipo){
   case 'gente':hablar(c.v);break
+  case 'ambulante':BARRIOS.ambulante();return
   case 'cartel':if(encendido()&&c.c.x===FAROL.x&&c.c.y===FAROL.y)say(FAROL.dice,s.lider,'Farol de Aurora');else say('0:'+c.c.dice,null,'Letrero');break
   case 'cofre':abrir(c.c);break
   case 'vitrina':contarReliquia(c.r);break
@@ -497,7 +510,7 @@ function objective(){
   const ir=lejos(meta[0]);if(ir)return ir
   return afuera()?pto(meta[2](),meta[1]):[null,null,meta[1]]
  }
- if(s.vencidos.includes('roraima'))return s.av.fin?[null,null,'El país volvió a acordarse. Explore a gusto']:lejos('escuela')||(afuera()?pto(vecinos.find(v=>v.g.aurora),'Hable con doña Aurora'):[null,null,'Salga a la escuela'])
+ if(s.vencidos.includes('roraima'))return s.av.fin?[null,null,'Aurora sigue contando en «Rutas y relatos»']:lejos('escuela')||(afuera()?pto(vecinos.find(v=>v.g.aurora),'Hable con doña Aurora'):[null,null,'Salga a la escuela'])
  if(van>=5&&!s.escenas.includes('farol'))return lejos('escuela')||(afuera()?pto(l.puertas.find(p=>p.a==='int-reliquias'),'Lleve las reliquias a su sala'):[null,null,'Lleve las reliquias a su sala'])
  if(van>=5)return lejos('gransabana')||(afuera()?pto(l.puertas.find(p=>p.a==='roraima-1'),'Suba al Roraima'):[null,null,'Salga: el sendero al Roraima está afuera'])
  if(mito&&!s.vencidos.includes(LUGARES[mito.a].mito))return afuera()?pto(mito,'Explore: '+mito.rotulo):[null,null,'Explore: '+mito.rotulo]
@@ -688,6 +701,8 @@ function paintWorld(){
  if(l.fondo)lejanias(l)
  if(!capa('suelo'))casillas()
  AMBIENTE.pintarOrilla(l,now());ANDANZAS.suelo(l)
+ BARRIOS.pintar(ctx,now())
+ VIAJES.paisaje(ctx,now(),l)
  vida('suelo');capaFiesta('suelo');pintaHuellas();AMBIENTE.pintarSuelo(now());TERROR.pintarSuelo();if(embarcado()||montando())pintaOndas()
  if(!libre)AMBIENTE.pintarVentanas(l,now());else AMBIENTE.pintarNubes(l,now())
  if(tono){ctx.save();ctx.globalCompositeOperation='multiply';box(cam.x,cam.y,640,416,tono);ctx.restore()}
@@ -764,6 +779,7 @@ function letreroLugar(){
 // Aviso corto al pie de la pantalla, sin parar el juego.
 function toast(){
  if(!brindis&&porDecir.length&&!dialogue&&!postal)avisar(porDecir.shift())
+ if(document.body)document.body.dataset.aviso=brindis&&!dialogue?'si':'no'
  if(!brindis||dialogue)return
  const e=now()-brindis.at
  if(e>=brindis.dura){brindis=null;return}

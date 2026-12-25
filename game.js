@@ -238,7 +238,7 @@ function pages(text){
 function say(text,who,nombre='',v=null){
  // Cada tramo separado por | puede empezar con su gesto: 0 neutro, 1 alegre, 3 preocupado, 4 enojado.
  const lines=[],gestos=[]
- for(const tramo of text.split('|')){
+ for(const tramo of RONDA.concuerda(text).split('|')){
   const g=/^(\d):/.exec(tramo),frase=g?tramo.slice(2):tramo
   for(const linea of pages(frase)){lines.push(linea);gestos.push(g?+g[1]:/[¡!]/.test(linea)?1:0)}
  }
@@ -284,7 +284,7 @@ function charla(){
 }
 // Cuaderno de campo: 1 la vieron, 2 la conocen (la llevan o la vencieron).
 const fichar=(m,n)=>{const e=especie(m);if((s.fichas[e]||0)<n)s.fichas[e]=n}
-const sky=()=>cielo18(Math.floor(s.clock/3)%5), night=()=>Math.floor(s.clock/9)%2
+const sky=()=>RELOJ.tiempo(), night=()=>Math.floor(s.clock/9)%2
 const narrow=()=>el('scene').clientWidth>0&&el('scene').clientWidth<510
 function tagWidth(n,icon=false){
  const scale=narrow()?3:2
@@ -331,7 +331,7 @@ function viajar(p=viaje.sel){
 }
 function llegar(){
  const id=viaje.ida.a.id
- viaje=null;s.clock+=2;s.vuelta=null;colocar(id)
+ viaje=null;s.vuelta=null;colocar(id)
  if(!recibirPostal(id)){presentar(plano().nombre,plano().dato||'');llegarAFiesta()}
  menu('world')
 }
@@ -376,7 +376,7 @@ function aro(x,y,r,color){
  if(mode==='world'&&!victory){raya(p,5,ink,1);raya(p,3,color,1)}else{raya(p,6,ink);raya(p,4,color)}
 }
 // Pasar el rato hasta que cambie la luz: de noche salen los espantos.
-function esperar(){s.clock=(Math.floor(s.clock/9)+1)*9;avisar(night()?'Cae la noche. Se oye algo entre las sombras.':'Amanece. Huele a café recién colado.');mudarFecha();sync()}
+function esperar(){s.restoHora=0;s.clock=(Math.floor(s.clock/9)+1)*9;avisar(night()?'Cae la noche. Se oye algo entre las sombras.':'Amanece. Huele a café recién colado.');mudarFecha();sync()}
 const dirs=[[0,-1],[-1,0],[0,0],[1,0],[0,1]]
 const spells=['Espiral · Brisa','Zigzag · Relámpago','Círculo con punto · Sequía','Cruz · Neblina']
 const elements=[3,4,0,2]
@@ -498,7 +498,7 @@ function notice(text,ms=3200){
 }
 function save(){
  lastSave=now()
- try{localStorage.setItem(key,JSON.stringify(s));notice('Guardado',1900);return true}
+ try{PARTIDAS.guardar();notice('Guardado',1900);return true}
  catch{notice('No se pudo guardar en este navegador.',6000);return false}
 }
 // Las partidas de la primera versión usaban zonas numeradas: se llevan al lugar que les corresponde.
@@ -540,8 +540,9 @@ function subirASeis(data){
 function load(){
  pendiente=null
  try{
-  const data=JSON.parse(localStorage.getItem(key))
+  const data=JSON.parse(localStorage.getItem(PARTIDAS.clave()))
   if(data){
+   if(!Array.isArray(data.heroes)&&!('zone' in data))throw Error('Archivo incompleto')
    s=mudar(data);msg='¡De vuelta!';pendiente=s.fight?'fight':'world'
    fijarFecha();poblar()
    // El mapa pudo cambiar desde que se guardó: se busca la casilla libre más cercana.
@@ -776,7 +777,7 @@ function paint(){
 let sostenida=null,pulsadas=[],cruces=0
 const soltar=()=>{sostenida=palanca=null;pulsadas=[];cruces++}
 let pasoFoto={i:null,hasta:0}
-const hayDialogo=()=>!!(el('opciones').open||tiendaAbierta)
+const hayDialogo=()=>!!(RONDA.abierto()||el('opciones').open||tiendaAbierta)
 function caminar(i){
  if(mode==='viaje'){apuntar(...dirs[i]);return}
  if(mode==='elegir'){if(i===1||i===3)escoger(i===1?'ayari':'yaco');return}
@@ -806,12 +807,15 @@ function narrar(){
  return victory?null:msg
 }
 function update(){
+ RELOJ.avanzar(now())
+ if(RONDA.abierto())return
  if(mode==='world'){
   const text=narrar()
   if(text!==null&&el('msg').textContent!==text)el('msg').textContent=text
  }
  if(viaje?.ida){const e=now()-viaje.ida.at;if(e>=TRIP||e>=RUTA_MAPA&&e<RUTA_MAPA+400&&!hayVentana(viaje.ida.de.id,viaje.ida.a.id))llegar()}
  if(mode==='world')vivir()
+ if(mode==='world'&&s.practicar&&!ocupado()&&!hayDialogo()&&!dialogue&&!victory){delete s.practicar;PANDILLA.escuela();return}
  TERROR.mover()
  // Con el plano abierto solo queda su botón en la esquina: los demás taparían la lista.
  if(document.body&&document.body.dataset.plano!==String(PLANO.estado))document.body.dataset.plano=String(PLANO.estado)
@@ -828,6 +832,7 @@ function update(){
 }
 function frame(){
  requestAnimationFrame(frame);update() // primero se pide el siguiente: un fallo de dibujo no congela el juego
+ if(RONDA.abierto()){RONDA.pintar(now());return}
  // Las pantallas de leer se repintan diez veces por segundo; tocar algo las repinta al momento.
  if(mode==='world'&&(SENDA.abierto||ALBUM.abierto||CUADERNO.abierto)&&now()-pintado<95)return
  paint()
@@ -844,6 +849,7 @@ function sync(next=mode){
  wasFighting=!!s.fight
  if(mode!=='timing')timing=null
  for(const id of ['panel','actions','turn','trazo'])el(id).replaceChildren()
+ el('partidas-portada').hidden=mode!=='intro'
  el('trazo').hidden=mode!=='glyph'
  el('objective').hidden=!worldMode||!!victory
  el('objective').textContent=worldMode?'◆ '+objective()[2]:''
@@ -851,6 +857,7 @@ function sync(next=mode){
  el('scene').style.touchAction=enMapa||worldMode?'none':''
  el('bag').hidden=!(worldMode||mode==='fight')
  el('ajustes').hidden=inicio;el('mapita').hidden=!worldMode||!afuera();el('senda').hidden=!worldMode||!!dialogue||!!victory
+ el('guia-viaje').hidden=!worldMode||!!dialogue||!!victory
  el('aparte').hidden=!worldMode||!!dialogue||!!victory;el('bici').hidden=!worldMode||!tieneBici()||!sitioDeBici();el('bici').setAttribute('aria-pressed',String(enBici()));el('montar').hidden=!worldMode||!afuera()||!ANDANZAS.establo().length&&!montando();el('montar').setAttribute('aria-pressed',String(montando()))
  el('turn').hidden=inicio||!s.fight||!actor()||mode==='timing'
  el('help').textContent=enMapa?'Flechas o toque una parada · Arrastre para mirar · E para viajar':mode==='elegir'?'◀ ▶ para elegir · Enter para empezar':worldMode?victory?'E para continuar':'Flechas o toque el mapa para caminar · E hablar · G senda · I mochila · C cuaderno · L álbum · F foto · M menú':timing?'Toque la escena o pulse Espacio cuando los aros se junten':mode==='intro'?'':'Teclas 1 a 6 para elegir · Flechas cambian el blanco · I mochila'
@@ -866,12 +873,12 @@ function sync(next=mode){
  const info=el('msg')
  if(mode==='intro'){
   if(pendiente){
-   info.textContent='Partida guardada de '+s.heroes[0].n+' · '+lugarN+' · '+s.team.map(m=>m.n+' nv. '+m.lv).join(', ')+' · '+s.cacao+' cacaos'
+   info.textContent=PARTIDAS.resumen()
    button('Continuar',()=>{const modo=pendiente;pendiente=null;lastSave=now();llegada=now();if(modo==='fight'){sound('menu');reanudar()}else menu(modo);if(modo==='world')presentar(plano().nombre,'')})
-   button('Partida nueva',()=>{pendiente=null;eleccion={lider:'ayari',nombre:'Ayari',modo:'criaturas',traje:{...SIN_TRAJE}};menu('elegir');notice('La partida anterior se reemplaza al guardar la nueva.',7000)})
+   button('Partida nueva',PARTIDAS.nueva)
   }else{
    info.textContent='Doña Aurora desapareció al investigar por qué se apaga el Relámpago del Catatumbo. Sus aprendices salen a buscarla.'
-   button('Comenzar',()=>menu('elegir'))
+   button('Comenzar',PARTIDAS.nueva)
   }
   return
  }
@@ -894,6 +901,7 @@ function sync(next=mode){
   for(const [id,n,dice] of [['criaturas','Con criaturas','Las criaturas enlazadas pelean a su lado.'],['seis','Solo los Seis','Pelean solo las personas: a los animales se les calma y siguen libres.']]){const b=button(n,()=>{eleccion.modo=id;menu('elegir')},false,modos);b.title=dice;b.setAttribute('aria-pressed',String(eleccion.modo===id))}
   el('panel').append(modos)
   button('¡A la aventura!',comenzar)
+  button('Practicar en la escuela',()=>{comenzar();s.practicar=true})
   for(const [id,l] of Object.entries(lideres))button(l.t,()=>escoger(id)).setAttribute('aria-pressed',String(id===eleccion.lider))
   return
  }
@@ -902,6 +910,8 @@ function sync(next=mode){
   info.textContent=viaje.ida?'¡Agárrense! Rumbo '+aSitio(viaje.ida.a.nombre)+'...':p.nombre+'\n'+p.dato
   if(viaje.ida){button('Llegar ya',()=>{if(viaje?.ida)llegar()});return}
   button(ir?'Viajar '+aSitio(p.nombre):p.id===aqui()?'Están aquí':'El por puesto no llega',()=>viajar(),!ir)
+  button('Pasaje local',()=>{menu('world');VIAJES.terminal()})
+  button('Santa Rosalía',()=>{menu('world');BARRAGAN.abrir()})
   button('Bajarse',()=>{msg='';menu('world')})
   return
  }
@@ -934,6 +944,8 @@ function opciones(){
  panel()?.cerrar();sostenida=ruta=null;pulsadas=[]
  const libre=mode==='world'&&!dialogue&&!victory
  el('resumen').textContent=plano().nombre+' · '+{dia:'de día',tarde:'atardecer',noche:'de noche'}[hora()]+'\n'+fechaLarga()+'\n'+s.cacao+' cacaos · Reliquias '+reliquias()+' de 5 · Recuerdos '+cuantosRecuerdos()+(s.eggs?' · Huevos '+s.eggs:'')+(s.hatch?' · Nace en '+s.hatch+' pasos':'')
+ el('rutas-menu').disabled=!libre
+ el('partidas-menu').disabled=!libre
  el('mochila').disabled=!(libre||mode==='fight');for(const id of ['book','abrir-cuaderno','abrir-mimos','abrir-foto','abrir-album'])el(id).disabled=!libre
  el('a-tiempo').checked=!s.sinTiempo;el('suave').checked=!!s.suave
  el('esperar').disabled=!libre||!afuera();el('esperar').textContent=night()?'Esperar el día':'Esperar la noche'
@@ -941,6 +953,10 @@ function opciones(){
 }
 const cierra=f=>()=>{el('opciones').close?.();el('opciones').open=false;f()}
 el('ajustes').onclick=opciones
+el('guia-viaje').onclick=RONDA.guia
+el('rutas-menu').onclick=cierra(RONDA.guia)
+el('partidas-menu').onclick=cierra(()=>PARTIDAS.abrir())
+el('partidas-portada').onclick=()=>PARTIDAS.abrir()
 el('bag').onclick=mochila
 function verPlano(){
  if(mode!=='world'||dialogue||victory||cine||recuerdo||panel()||hayDialogo())return
@@ -1058,6 +1074,7 @@ document.addEventListener('keydown',e=>{
  if(mode==='elegir'){if(k==='arrowleft'||k==='arrowright'){e.preventDefault();escoger(k==='arrowleft'?'ayari':'yaco')}else if(k==='enter'&&!boton)comenzar();return}
  if(mode==='intro'){if(k==='enter'&&!boton)el('actions').firstChild.click();return}
  if(mode==='timing'){if(e.code==='Space'||k==='enter'||k==='e'){e.preventDefault();if(!e.repeat)pulsar()}return}
+ if(k==='r'&&!e.repeat){RONDA.guia();return}
  if(k==='m'&&!e.repeat){opciones();return}
  if(k==='i'&&!e.repeat){mochila();return}
  if(k==='p'&&!e.repeat){verPlano();return}

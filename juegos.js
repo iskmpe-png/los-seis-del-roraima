@@ -256,7 +256,7 @@ const JUEGOS=(()=>{
    }
    j.inicio=limite(j.inicio,0,28-j.mesa.length)
    j.pases=0
-   j.voz=nombre+' · '+p.join('-')+' · '+(j.mesa.length===1?'¡La cochina!':p[0]===p[1]?'¡Doble!':azar(['¡Va con cariño!','¡Ahí va!','¡Juegue, compadre!','¡Ojo al cierre!']))
+   j.voz=nombre+' · '+p.join('-')+' · '+(j.mesa.length===1?'¡La cochina!':p[0]===p[1]?'¡Doble!':azar(['¡Va con cariño!','¡Ahí va!','¡Juegue, pues!','¡Ojo al cierre!']))
    if(!t)racha(true)
    if(!m.length)return finDomino(false)
   }
@@ -315,7 +315,7 @@ const JUEGOS=(()=>{
     j.mano++
     mano(j.sale)
    }else if(j.fase==='reposo'){
-    if(!j.vidas||j.tiro===20)return final(j.vidas>0,j.vidas?'¡Qué pulso, compadre!':'Se acabaron las vidas')
+    if(!j.vidas||j.tiro===20)return final(j.vidas>0,j.vidas?'¡Qué pulso tan firme!':'Se acabaron las vidas')
     if(j.tiro%5===0)j.aciertos=0
     preparar()
    }

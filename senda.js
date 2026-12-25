@@ -213,7 +213,7 @@ const SENDA=(()=>{
  function ir(i){tab=(i+5)%5;foco='t'+tab;desde=pagina=0;aviso='';cuentas=null;if(tab===3){const l=filas(),q=l.findIndex(f=>f.m&&f.m.id===s.sigue);mis=Math.max(0,q)}sound('menu');pedir()}
  function pedir(){pide('objetos','iconos',...s.heroes.flatMap((m,i)=>['busto-'+heroe(i),'ficha-'+heroe(i)]),...s.team.map(m=>'aliado-'+especie(m)),...s.reserve.slice(0,18).map(m=>'mini-'+especie(m)));if(tab===2)pide(...s.heroes.map((m,i)=>'lucha-'+heroe(i)+'-'+m.rango))}
  function abrir(i=0){abierto=true;tab=i;foco='t'+i;desde=pagina=0;aviso='';cuentas=null;AVENTURAS.revisar();pedir()}
- function cerrar(){abierto=false;zonas=[];for(const m of s.heroes)ajustarTope(m);save()}
+ function cerrar(){if(!abierto)return;abierto=false;zonas=[];for(const m of s.heroes)ajustarTope(m);save()}
  // Las flechas saltan a la zona más cercana hacia ese lado.
  function mover(a,b){
   aviso='';const f=zonas.find(z=>z.id===foco)||zonas[0]

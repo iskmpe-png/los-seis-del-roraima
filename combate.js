@@ -103,7 +103,6 @@ const aguantaron=new Set(),UNION=12
 // ---- La ronda.
 function nuevaRonda(){
  const f=s.fight
- if(f.ronda)s.clock++
  f.ronda++
  f.cola=live([...allies(),...f.foes]).map(m=>[rapidezDe(m)+Math.random()*4,clave(m)]).sort((a,b)=>b[0]-a[0]).map(q=>q[1])
  for(const m of live(f.foes))m.plan=planear(m)
@@ -159,6 +158,8 @@ function calcular(a,b,h,nota=0){
  // Condiciones de cada oficio.
  if(a.oficio==='lider'&&b.rival&&!b.rid&&s.fichas[especie(b)]===2)x*=1.2
  if(a.oficio==='chelo'&&!night())x*=1.2
+ if(a.oficio&&s.pandilla?.vinculos?.[a.oficio]>=2)x*=1.1
+ if(b.oficio&&s.pandilla?.vueltas&&a.rival)x*=1.15
  if(a.oficio==='maru'&&sky()===4)x*=1.25
  if(a.oficio==='kaiy'&&a.hp<a.max/2)x*=1.3
  if(b.oficio==='kaiy'&&b.hp<b.max/2)x*=.8
@@ -372,6 +373,8 @@ function reward(m){
  if(especie(m)!==de){pide('bicho-'+de,'bicho-'+especie(m),'mini-'+especie(m));fichar(m,2);victory?.evoluciones.push({m,de,a:especie(m),antes})}
 }
 function hospital(){
+ // El muñeco de la escuela no manda a nadie al ambulatorio.
+ if(s.pandilla?.practica){s.vuelta=null;s.fight=null;colocar('escuela');return}
  const id=aqui(),cerca=l=>l.puertas.find(p=>/ambulatorio|hospital/.test(p.a)),va=cerca(LUGARES[id])?id:[...s.visitados].reverse().find(k=>cerca(LUGARES[k]))||'saman',p=cerca(LUGARES[va])
  s.vuelta=null;s.fight=null;colocar(va,p&&fuera({lugar:va,x:p.x,y:p.y}))
 }
@@ -379,7 +382,7 @@ const DESPOJOS=['madera','palma','piedra','barro','fibra','hierro']
 function terminar(){
  const f=s.fight,at=()=>Math.max(now()+espera,turno-200)
  if(!live(enGrupo()).length){
-  victory={at:at(),fight:f,xp:0,caught:[],lost:true,lugar:escena(),niveles:[],botin:[]}
+  victory={at:at(),fight:f,xp:0,caught:[],lost:true,practica:!!s.pandilla?.practica,lugar:escena(),niveles:[],botin:[]}
   arrival=null;cerrarEstados();hospital();restore();msg='';s.calma=8;sound('loss');sync('world');return true
  }
  if(live(f.foes).length)return false
@@ -389,17 +392,18 @@ function terminar(){
  if(alma&&!s.calmados.includes(alma))s.calmados.push(alma)
  if(jefe){if(!s.vencidos.includes(jefe))s.vencidos.push(jefe);if(jefe==='raices')s.won=true}
  if(f.reto)s.retos.push(f.reto.k)
- const n=f.foes[0].nivel||1,puntos=jefe?16:alma?12:f.zamuros?10:f.reto?6:f.foes.length*2+(plano().tipo==='mitico'?1:0)
+ const n=f.foes[0].nivel||1,puntos=s.pandilla?.practica?0:jefe?16:alma?12:f.zamuros?10:f.reto?6:f.foes.length*2+(plano().tipo==='mitico'?1:0)
  const cacao=f.reto?f.reto.cacao:jefe?150:alma?80:f.zamuros?90:f.foes.length*(5+pick(6))+n
- COMERCIO.ganar(s,cacao);s.calma=7;marcar('ganadas')
- victory={at:at(),fight:f,xp:puntos,cacao,caught:f.caught||[],alma,jefe,reto:f.reto,zamuros:f.zamuros,lugar:lugarDePelea,evoluciones:[],niveles:[],botin:[]}
+ if(f.leyenda)PANDILLA.victoria(f.leyenda)
+ COMERCIO.ganar(s,cacao);s.calma=7;if(!s.pandilla?.practica)marcar('ganadas')
+ victory={at:at(),fight:f,xp:puntos,cacao,practica:!!s.pandilla?.practica,caught:f.caught||[],alma,jefe,reto:f.reto,zamuros:f.zamuros,lugar:lugarDePelea,evoluciones:[],niveles:[],botin:[]}
  for(const m of f.foes)if(!m.rid)fichar(m,2)
  // Los vencidos dejan materiales para construir; quien los calma sin lastimarlos recibe más.
- for(const m of f.foes)if(!m.boss&&!m.rid&&(m.enlazado&&soloSeis()||pick(100)<45)){const id=DESPOJOS[pick(DESPOJOS.length)],c=1+(m.enlazado?2:pick(2));if(COMERCIO.OBJETOS[id]&&COMERCIO.dar(s,id,c))victory.botin.push([id,c])}
+ if(!s.pandilla?.practica)for(const m of f.foes)if(!m.boss&&!m.rid&&(m.enlazado&&soloSeis()||pick(100)<45)){const id=DESPOJOS[pick(DESPOJOS.length)],c=1+(m.enlazado?2:pick(2));if(COMERCIO.OBJETOS[id]&&COMERCIO.dar(s,id,c))victory.botin.push([id,c])}
  arrival=null
  s.heroes.forEach((m,i)=>{if(!m.unido)return;const dentro=s.activos.includes(i),q=aprender(m,dentro?puntos:Math.ceil(puntos/2));if(q)victory.niveles.push({n:guerra(m),lv:m.lv})})
- for(const m of s.team)reward(m)
- msg=f.log+(alma?' '+espantos[alma][0]+' descansa en paz.':'')+' ¡Victoria! +'+puntos+' de experiencia. +'+cacao+' cacaos.'+(victory.niveles.length?' '+victory.niveles.map(q=>q.n+' sube al nivel '+q.lv).join(', ')+'.':'')+(f.caught?' Captura: '+f.caught.join(', ')+'.':'')
+ if(!s.pandilla?.practica)for(const m of s.team)reward(m)
+ msg=f.log+(alma?' '+espantos[alma][0]+' descansa en paz.':'')+(s.pandilla?.practica?' ¡Bien practicado!':' ¡Victoria! +'+puntos+' de experiencia. +'+cacao+' cacaos.')+(victory.niveles.length?' '+victory.niveles.map(q=>q.n+' sube al nivel '+q.lv).join(', ')+'.':'')+(f.caught?' Captura: '+f.caught.join(', ')+'.':'')
  cerrarEstados()
  for(const m of allies())m.hp=Math.min(m.max,Math.max(m.hp,m.hp?0:Math.ceil(m.max*.25))+Math.ceil(m.max*.12))
  s.fight=null;sound('win');sync('world');return true
@@ -411,7 +415,8 @@ function cerrar(){
  for(const m of allies())poses.delete(m)
  for(const e of v?.evoluciones||[])proyectar({tipo:'evolucion',...e})
  if(v&&!v.lost)for(const m of s.heroes)if(m.unido&&puedeAscender(m)){const antes=m.rango;ascender(m);const id=heroe(s.heroes.indexOf(m));pide('lucha-'+id+'-'+antes,'lucha-'+id+'-'+m.rango);proyectar({tipo:'ascenso',m,id,antes,rango:m.rango})}
- if(v?.lost)say('4:¿Otra vez peleando sin desayunar?|1:Los trajeron cargados hasta aquí. Ya están como nuevos: ¡coman algo y vuelvan!','enfermera','Enfermera')
+ if(v?.lost&&!v.practica)say('4:¿Otra vez peleando sin desayunar?|1:Los trajeron cargados hasta aquí. Ya están como nuevos: ¡coman algo y vuelvan!','enfermera','Enfermera')
+ else if(v?.fight.leyenda)say(v.fight.leyenda==='laguna'?'1:La niebla levantó. Volvamos a la laguna, que Tomás dejó algo por decir.':String(v.fight.leyenda).startsWith('sede:')?'1:¡Qué copa tan bonita! Esa la colgamos en la escuela.':'1:El farol recuerda esta victoria. Vamos a buscar el siguiente eco.','aurora','Doña Aurora')
  else if(v?.jefe){if(v.jefe==='roraima')poblar();verEscena(v.jefe,()=>say(guardianes[v.jefe].fin,s.lider,s.heroes[0].n))}
  else if(v?.alma&&TERROR.aca())TERROR.despedir(v.alma)
  else if(v?.zamuros)v.zamuros.luego?.()

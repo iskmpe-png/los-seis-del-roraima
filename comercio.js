@@ -19,6 +19,22 @@ const COMERCIO=(()=>{
   ['pescado','Pescado frito de playa',48,26,'En la costa suele acompañarse con tostones.'],
   ['chivo','Chivo en coco',60,33,'La leche de coco forma la base de este guiso del occidente venezolano.']
  ]) registrar(id,n,'comida',precio,dato,{cura})
+ // Lo que da cada plato de viaje al cocinarlo: nombre, texto para la ficha y bonos del grupo.
+ const SAZON={
+  arepa:['Barriga llena','Fuerza y Defensa +2',{fuerza:2,defensa:2}],
+  cachapa:['Ojo de maíz tierno','Suerte +8 (más golpes críticos)',{suerte:8}],
+  pisca:['Calor de páramo','Defensa +5 contra golpes y frío',{defensa:5}],
+  patacon:['Empuje del lago','Fuerza +5',{fuerza:5}],
+  pescado:['Cabeza fresca','Brío +4',{brio:4}],
+  chivo:['Candela coriana','Fuerza +3 y Suerte +5',{fuerza:3,suerte:5}],
+  hallaca:['Mesa compartida','Fuerza y Defensa +3, Brío +2',{fuerza:3,defensa:3,brio:2}]
+ }
+ // Habilidades de pareja (fogata de los Seis): rigen mientras los dos vayan en el grupo.
+ const LAZOS={
+  'chelo+maru':[{brio:2},{fuerza:2}],'goyo+rosi':[{suerte:6},{defensa:3}],
+  'lider+kaiy':[{defensa:3},{suerte:6}],'maru+goyo':[{brio:2},{defensa:2}]
+ }
+ const OFICIO=['lider','chelo','maru','goyo','rosi','kaiy']
  registrar('guayoyo','Café guayoyo','reanima',45,'El guayoyo es un café negro ligero.')
  registrar('sancocho','Sancocho de leña','todos',95,'En el sancocho se cuecen juntas distintas verduras y carnes.',{cura:45})
  registrar('hallaca','Hallaca','todos',220,'En Navidad muchas familias se reúnen para envolverlas en hojas de plátano.',{cura:Infinity})
@@ -187,6 +203,7 @@ const COMERCIO=(()=>{
  const limite=Number.MAX_SAFE_INTEGER
  const entero=n=>Number.isSafeInteger(n)&&n>0
  const cantidad=n=>Number.isFinite(n)?Math.max(0,Math.min(limite,Math.floor(n))):0
+ for(const [id,v] of Object.entries(SAZON))OBJETOS[id].sazon=v
  const lista=()=>Object.keys(OBJETOS)
  const unico=o=>o.tipo==='plano'||o.tipo==='cinta'
  const tope=id=>unico(OBJETOS[id])?1:99
@@ -242,6 +259,7 @@ const COMERCIO=(()=>{
    if(tener(p,id))return error('Ya lo tiene.')
    if(n!==1)return error('Solo se compra una vez.')
   }
+  if(o.tipo==='recuerdo'&&tener(p,id)+n>5)return error('Con cinco iguales ya no caben en el morral.')
   const coste=o.precio*n
   if(cantidad(p.cacao)<coste)return error('Faltan cacaos.')
   if(!dar(p,id,n))return error('Solo caben 99 de cada objeto.')
@@ -282,7 +300,19 @@ const COMERCIO=(()=>{
   return b
  }
  function bonos(p,heroe){
-  return sumarBonos(esHeroe(heroe)?p.equipo?.[heroe]:null)
+  const b=sumarBonos(esHeroe(heroe)?p.equipo?.[heroe]:null)
+  if(!esHeroe(heroe))return b
+  const mas=extra=>{for(const [k,v] of Object.entries(extra||{}))b[k]+=v}
+  const plato=p.cocina?.efecto
+  if(plato&&p.clock<plato.hasta)mas(SAZON[plato.id]?.[2])
+  const g=p.pandilla,activos=(p.activos||[]).map(i=>OFICIO[i])
+  // Cómo se le respondió junto al fuego deja su huella en ese compañero.
+  if(g?.tonos?.[heroe]!==undefined)mas(g.tonos[heroe]?{defensa:2}:{brio:1})
+  for(const [par,i] of Object.entries(g?.lazos||{})){
+   const dos=par.split('+')
+   if(dos.includes(heroe)&&dos.every(q=>activos.includes(q)))mas(LAZOS[par]?.[i])
+  }
+  return b
  }
  function usar(p,id,miembro){
   if(!tener(p,id))return error('No queda en la mochila.')
@@ -399,8 +429,8 @@ const COMERCIO=(()=>{
  const pelea=['comida','remedio','combate','reanima','todos','lazo']
  function efecto(o){
   switch(o.tipo){
-   case 'comida':return (o.cura===Infinity?'Recupera todos los PV':'Recupera '+o.cura+' PV')+(o.brio?' y '+o.brio+' de brío':'')+'.'
-   case 'todos':return (o.cura===Infinity?'Todos los PV':o.cura+' PV')+' para cada miembro en pie.'
+   case 'comida':return (o.cura===Infinity?'Recupera todos los PV':'Recupera '+o.cura+' PV')+(o.brio?' y '+o.brio+' de brío':'')+'.'+(o.sazon?' Cocinado en el fogón: '+o.sazon[1]+' un rato.':'')
+   case 'todos':return (o.cura===Infinity?'Todos los PV':o.cura+' PV')+' para cada miembro en pie.'+(o.sazon?' Cocinada en el fogón: '+o.sazon[1]+' un rato.':'')
    case 'reanima':return 'Reanima con la mitad de los PV.'
    case 'remedio':return 'Quita '+o.limpia.join(' y ')+(o.cura?' y recupera '+o.cura+' PV':'')+'.'
    case 'lazo':return 'Captura +'+o.bono+' % en combate.'

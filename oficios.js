@@ -33,6 +33,7 @@ const ESTADOS={
 }
 const tieneEstado=(m,k)=>(m.estados?.[k]||0)>0
 function ponerEstado(m,k,n){
+ if((k==='miedo'||k==='aturdido')&&m.oficio&&s.equipo?.[m.oficio]?.pieza==='medalla-dignidad')return false
  if(!m.hp||ESTADOS[k].malo&&(m.oficio==='maru'&&k==='aturdido'||m.boss&&k==='aturdido'&&tieneEstado(m,'inmune')))return false
  m.estados??={};m.estados[k]=k==='escudo'?(m.estados[k]||0)+n:Math.max(m.estados[k]||0,n)
  return true

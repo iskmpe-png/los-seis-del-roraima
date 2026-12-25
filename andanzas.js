@@ -156,7 +156,7 @@ const ANDANZAS=(()=>{
    case 'metro':abordar();break
    case 'juego':batear();break
    case 'mirador':mirador(c.id);break
-   case 'cama':if(di(OBRA.descansar(s,c.p))){s.clock=(Math.floor(s.clock/18)+1)*18;cortinilla=now();poblar()}break
+   case 'cama':if(di(OBRA.descansar(s,c.p))){RELOJ.amanecer();cortinilla=now();poblar()}break
    case 'conuco':di(c.e===0?OBRA.sembrar(s,c.p,c.x,c.y,meses()):OBRA.cosechar(s,c.p,c.x,c.y,meses()));break
    case 'radio':encendida=!encendida;sound('menu');avisar(encendida?'La radio de la casa agarra señal.':'La radio se queda callada.');break
    case 'obra':soltar();ruta=null;if(OBRA.abrir(s.lugar,c.p)){sound('menu');if(!s.av.obra){s.av.obra=1;avisarLuego('Junten materiales por el camino y en las ferreterías. Una casa habitable pide piso, techo, puerta, luz y cama.')}}break
@@ -213,6 +213,6 @@ const ANDANZAS=(()=>{
   return true
  }
  AMBIENTE.visto(id=>{const k='fauna-'+id;if(s.av[k])return;s.av[k]=1;marcar('fauna');avisarLuego({tonina:'¡Toninas! Saltan para mirarlos a ustedes.',garza:'Una garza. Se deja ver, no se deja tocar.',guacamaya:'¡Guacamayas! Siempre de dos en dos.',corocoro:'Una bandada de corocoras pinta el cielo de rojo.',chiguiro:'Chigüires. Los más tranquilos de todo el llano.'}[id]||'')})
- const blandas=['cartel','perro','secreto','metro','conuco','mirador','juego','obra']
+ const blandas=['ambulante','cartel','perro','secreto','metro','conuco','mirador','juego','obra']
  return {MONTURAS,montado,nada,establo,montar,jinete,pisar,etapa,parches,moverMetro,bajarDelMetro,andando,cosas,aMano,usar,tapar,gente,actores,suelo,techo,luces,llegar,nace,radioCerca,mirador,blandas,meses,dia}
 })()

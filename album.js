@@ -1,6 +1,6 @@
 'use strict'
 const ALBUM=(()=>{
- const clave='roraima.v1.fotos',cache=new Map(),papel='#fff3d4',oro='#eec177'
+ const clave=()=>typeof PARTIDAS==='undefined'?'roraima.v1.fotos':PARTIDAS.fotos(),cache=new Map(),papel='#fff3d4',oro='#eec177'
  const lista=a=>Array.isArray(a)?a:[]
  const corta=(a,n=24)=>[...String(a??'').replace(/[\r\n]/g,' ')].slice(0,n).join('')
  const limite=(n,a,b)=>Math.max(a,Math.min(b,Math.round(Number.isFinite(n)?n:a)))
@@ -62,7 +62,7 @@ const ALBUM=(()=>{
   return g
  }
  function leer(){
-  const a=JSON.parse(localStorage.getItem(clave)||'[]')
+  const a=JSON.parse(localStorage.getItem(clave())||'[]')
   if(!Array.isArray(a))throw Error()
   return a.filter(f=>typeof f?.id==='string'&&/^data:image\/(png|webp);base64,/.test(f.src))
  }
@@ -84,7 +84,7 @@ const ALBUM=(()=>{
    if(!/^data:image\/(png|webp);base64,/.test(src))throw Error()
    const json=JSON.stringify([...a,{id,lugar:corta(lugar,60),fecha:corta(fecha,60),src}])
    if(json.length>2500000||typeof TextEncoder!=='undefined'&&new TextEncoder().encode(json).length>2500000)return {ok:false,msg:'Las fotos ocupan 2,5 MB. Libera espacio.'}
-   localStorage.setItem(clave,json)
+   localStorage.setItem(clave(),json)
    return {ok:true,id}
   }catch{return {ok:false,msg:'El navegador no pudo guardar la foto.'}}
  }
@@ -92,7 +92,7 @@ const ALBUM=(()=>{
   try{
    const a=leer()
    if(!a.some(f=>f.id===id))return false
-   localStorage.setItem(clave,JSON.stringify(a.filter(f=>f.id!==id)))
+   localStorage.setItem(clave(),JSON.stringify(a.filter(f=>f.id!==id)))
    cache.delete(id)
    if(typeof s!=='undefined'&&s?.album)for(const pagina of s.album.paginas)
     for(const p of [...pagina])if(p.tipo==='foto'&&p.id===id)pagina.splice(pagina.indexOf(p),1)
