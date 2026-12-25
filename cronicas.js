@@ -21,6 +21,8 @@ const CRONICAS = (() => {
     sound('win')
     save()
   }
+  // Orden de las filas en las hojas anda-*: frente, izquierda, derecha y espalda. Aquí se pide 0 frente, 1 izquierda, 2 espalda y 3 derecha.
+  const FILA = [0,1,3,2]
   // Seis horas de juego: lo justo para que en casa de un vecino haya pasado algo nuevo.
   const reposado = id => s.clock - (estado().cuando[id] ?? s.clock) >= 6
   const mira = (id, i) => !!(paso(id) & 1 << i)
@@ -334,26 +336,34 @@ const CRONICAS = (() => {
   }
   const medidas = lugar => { const k = Math.min(596/lugar.w,364/lugar.h); return {k,x:(640-lugar.w*k)/2,y:(416-lugar.h*k)/2} }
   function dibujarRuta(c,lugar,ruta,meta,opciones=[]) {
-    const {k,x,y} = medidas(lugar)
-    c.fillStyle='#241b32'; c.fillRect(0,0,640,416)
+    const {k,x,y} = medidas(lugar), P=v=>Math.round(v/2)*2
+    const caja=(a,b,w,h,color)=>{c.fillStyle=color;c.fillRect(P(a),P(b),Math.max(2,P(a+w)-P(a)),Math.max(2,P(b+h)-P(b)))}
+    c.imageSmoothingEnabled=false
+    caja(0,0,640,416,'#241b32')
+    const fondo=arte('estampa-cronica-mapa')
+    if(fondo)c.drawImage(fondo,0,0)
+    caja(x-4,y-4,lugar.w*k+8,lugar.h*k+8,'#6a4450')
     for (let fila=0; fila<lugar.h; fila++) {
       for (let col=0;col<lugar.w;col++) {
-        const tipo = lugar.rejilla[fila][col]
-        c.fillStyle = ({w:'#396581',r:'#6b9bbc',h:'#914e47',d:'#ffffb9',t:'#3b705e',b:'#62536c'})[tipo]||('#o'.includes(tipo)?'#423349':'#dfbb88')
-        c.fillRect(x+col*k,y+fila*k,k+.5,k+.5)
+        const tipo=lugar.rejilla[fila][col], a=x+col*k, b=y+fila*k, par=(col+fila)&1
+        const casa='#o'.includes(tipo), agua=tipo==='w'||tipo==='r'
+        caja(a,b,k,k,casa?'#a85848':({w:'#3c6c94',r:'#64a0bc',h:'#914e47',d:'#f8e8a8',t:'#8ca05c',b:'#8a6c78'})[tipo]||(par?'#dcb884':'#e4c290'))
+        if(casa){caja(a,b,k,k*.34,'#d8785c');caja(a,b+k-2,k,2,'#5a3040');if(par)caja(a+k*.4,b+k*.45,2,k*.3,'#f8d878')}
+        else if(tipo==='t'){caja(a+2,b,k-4,k,'#3c6c50');caja(a,b+2,k,k-4,'#3c6c50');caja(a+2,b+2,k*.45,k*.3,'#78a860')}
+        else if(agua){if((col*3+fila)%4===0)caja(a+2,b+k*.5,k*.6,2,'#a8d4e0')}
+        else if((col*7+fila*5)%9===0)caja(a+k*.4,b+k*.5,2,2,'#b48c68')
       }
     }
     for (const p of ruta) {
-      c.fillStyle='#452849'
-      c.fillRect(x+p.x*k,y+p.y*k,k,k)
-      c.fillStyle='#ffcb53'
-      c.fillRect(x+(p.x+.2)*k,y+(p.y+.2)*k,.6*k,.6*k)
+      caja(x+p.x*k,y+p.y*k,k,k,'#5a2c48')
+      caja(x+(p.x+.25)*k,y+(p.y+.25)*k,.5*k,.5*k,'#ffcb53')
     }
     const seña = (p,color,texto) => {
-      const u=x+(p.x+.5)*k, v=y+(p.y+.5)*k, r=texto?14:10
-      c.fillStyle='#231f35';c.fillRect(u-r,v-r,2*r,2*r)
-      c.fillStyle=color;c.fillRect(u-r+3,v-r+3,2*r-6,2*r-6)
-      if (texto) { c.font='bold 18px monospace'; c.textAlign='center'; c.fillStyle='#231f35'; c.fillText(texto,u,v+7) }
+      const u=P(x+(p.x+.5)*k), v=P(y+(p.y+.5)*k), r=texto?14:10
+      caja(u-r+2,v+r,2*r-2,4,'#2a184066')
+      caja(u-r,v-r+2,2*r,2*r-4,'#21192b');caja(u-r+2,v-r,2*r-4,2*r,'#21192b')
+      caja(u-r+2,v-r+2,2*r-4,2*r-4,color);caja(u-r+4,v-r+4,2*r-10,2,'#ffffffaa');caja(u-r+2,v+r-6,2*r-4,4,'#21192b44')
+      if (texto) { c.font='bold 18px monospace'; c.textAlign='center'; c.fillStyle='#231f35'; c.fillText(texto,u,v+6) }
     }
     seña(s,'#49ffd6')
     if (meta) seña(meta,'#ff4960')
@@ -362,12 +372,12 @@ const CRONICAS = (() => {
 
   // ---- Oficios y vidas de la gente que ya pasea por los mapas. Cada quien abre su casa, y un tiempo después le ha pasado algo más.
   const PERSONAS = [
-    {id:'tere',lugar:'caracas',nombre:'Señora Tere',cara:'abuela',titulo:'La ventana del sexto',lamina:'tere',sitio:[300,178],
+    {id:'tere',lugar:'caracas',nombre:'Señora Tere',cara:'abuela',titulo:'La ventana del sexto',lamina:'tere',sitio:[262,232],
       pregunta:'Los del cuarto piso creen que yo soy una metiche. ¿Será que les cuento lo de la bomba de agua? Sube, que tengo café.',
       tema:'Vi al portero llenando tobitos para las señoras del bloque. Él llega cansado y yo aquí con este teléfono sin hacer nada.',
-      cosas:[['El teléfono',343,135,'Tiene pegada una lista a mano: plomero, bomberos, la niña del quinto. Al final dice «Lucía, después de las siete».'],
-        ['Los retratos',105,42,'Tere joven en la avenida, un señor con sombrero y una niña sin dos dientes. «Esa es mi nieta. Los dientes ya le salieron».'],
-        ['La ventana',303,40,'Desde aquí se ven el tanque de agua, la cola del pan y quién saluda a quién. Metiche no: bien informada.']],
+      cosas:[['El teléfono',344,132,'Tiene pegada una lista a mano: plomero, bomberos, la niña del quinto. Al final dice «Lucía, después de las siete».'],
+        ['Los retratos',132,52,'Tere joven en la avenida, un señor con sombrero y una niña sin dos dientes. «Esa es mi nieta. Los dientes ya le salieron».'],
+        ['La ventana',303,50,'Desde aquí se ven el tanque de agua, la cola del pan y quién saluda a quién. Metiche no: bien informada.']],
       planes:[['Organizar turnos de vecinos','Me anoté de primera. Yo hago las llamadas, el del cuarto carga los tobos y la niña del quinto revisa la lista.'],
         ['Pedir ayuda al plomero','¡Era una goma! El plomero puso la pieza y yo puse el café. Le quedó bueno el arreglo. A mí, el café.']],
       vuelta:'Ya nadie me dice metiche. Ahora soy la coordinadora del edificio.',
@@ -376,12 +386,12 @@ const CRONICAS = (() => {
         planes:[['Votar por el huerto','Sembramos cilantro, ají dulce y una mata de lechosa que no cabe en el ascensor. El del cuarto riega y yo superviso.'],
           ['Votar por el dominó','Pusimos cuatro mesas. El portero le ganó al presidente de la junta y desde entonces hay agua a la hora que es.']],
         vuelta:'{Mijo|Mija}, el edificio era de gente que se cruzaba en el ascensor. Ahora es de vecinos. Tócame el timbre cuando quieras.'}},
-    {id:'aire',lugar:'cabimas',nombre:'Nolberto',cara:'petrolero',titulo:'El taller de Nolberto',lamina:'taller',sitio:[256,190],
+    {id:'aire',lugar:'cabimas',nombre:'Nolberto',cara:'petrolero',titulo:'El taller de Nolberto',lamina:'taller',sitio:[300,232],
       pregunta:'¿Vos oís ese golpeteo? Es el ventilador de la escuela. Le cambié hasta el color y sigue sonando. Vení al garaje.',
       tema:'En mi garaje hay tostadoras, planchas y un ventilador que se va caminando solo por la mesa. ¿Qué revisáis primero?',
       cosas:[['Las tostadoras',150,118,'Tres, y ninguna es suya. Cada una lleva un papelito con el nombre de la dueña y la fecha. La amarilla espera desde marzo.'],
-        ['El tablero',250,28,'Cada herramienta tiene su silueta pintada. Falta el alicate. «Ese lo tiene mi hermano desde el noventa y ocho».'],
-        ['El ventilador rojo',176,240,'Está de pie en el piso, amarrado con un mecate. «Pa’ que no se me vaya. Este camina, vos no me creéis».']],
+        ['El tablero',260,56,'Cada herramienta tiene su silueta pintada. Falta el alicate. «Ese lo tiene mi hermano desde el noventa y ocho».'],
+        ['El ventilador rojo',176,220,'Está de pie en el piso, amarrado con un mecate. «Pa’ que no se me vaya. Este camina, vos no me creéis».']],
       planes:[['La base coja','¡Una patica más corta que las otras! Le puse una gomita y ahora ni se mueve.'],
         ['Las aspas','Mirá este montón de polvo pegado de un solo lado. ¡Con razón se iba de parranda!']],
       vuelta:'La maestra me trajo un diploma de los muchachitos. Dice «Doctor de las cosas». Me lo van a enmarcar.',
@@ -390,12 +400,12 @@ const CRONICAS = (() => {
         planes:[['Desarmar una radio entre todos','La abrimos en la mesa y nos sobraron tres tornillos. ¡Y sonó! Los tornillos los guardamos en un frasco con la fecha.'],
           ['Que cada quien traiga algo de su casa','Llegaron con una licuadora, un reloj y una muñeca que decía «mamá» al revés. La muñeca la dejamos así, que daba risa.']],
         vuelta:'Los sábados esto parece un liceo. Yo pongo las herramientas, ellos ponen las preguntas. Hay preguntas que me las llevo pa’ la cama.'}},
-    {id:'beto',lugar:'valencia',nombre:'Mototaxi Beto',cara:'motorizado',titulo:'Dos cascos y un mandado',lamina:'beto',sitio:[360,205],
+    {id:'beto',lugar:'valencia',nombre:'Mototaxi Beto',cara:'motorizado',titulo:'Dos cascos y un mandado',lamina:'beto',sitio:[440,236],
       pregunta:'Un señor dejó este casco en la moto. Tiene un teléfono escrito adentro, pero le falta un número. ¿Me ayudas a pensar?',
       tema:'Me acuerdo del señor porque venía del mercado con las manos llenas de naranjas. En la hebilla dice «Tito».',
-      cosas:[['Los cascos',421,28,'El rojo es de Beto. El azul es para quien suba. Adentro huele a naranja y tiene un teléfono con seis números y una mancha.'],
-        ['La moto en la sala',306,205,'Duerme adentro, sobre una estera. «Afuera se me resfría». La mamá de Beto dice que la quiere más que a ella.'],
-        ['El retrato',276,43,'Beto a los diez años, en una bicicleta prestada. Detrás, con letra de niño: «Un día voy a llevar gente».']],
+      cosas:[['Los cascos',422,44,'El rojo es de Beto. El azul es para quien suba. Adentro huele a naranja y tiene un teléfono con seis números y una mancha.'],
+        ['La moto en la sala',312,240,'Duerme adentro, sobre una estera. «Afuera se me resfría». La mamá de Beto dice que la quiere más que a ella.'],
+        ['El retrato',278,60,'Beto a los diez años, en una bicicleta prestada. Detrás, con letra de niño: «Un día voy a llevar gente».']],
       planes:[['Buscar al vigilante Tito','¡Él mismo! Mira, nos dejó una bolsa de naranjas. Me guardo una pa’l camino.'],
         ['Preguntarle a Yubi','¡Qué ojo! Yubi me dijo hasta dónde trabajaba el cliente. Se llama Tito y es vigilante.']],
       vuelta:'Ahora le pregunto a todo el que se baja si lleva sus corotos. A ti también, por si acaso.',
@@ -404,12 +414,12 @@ const CRONICAS = (() => {
         planes:[['La más corta','¡Ocho minutos! Una señora llegó a la consulta antes que el doctor. Desde hoy, para ti también hay puesto.'],
           ['La de la sombra','Tarda un pelo más, pero la gente llega contenta y peinada. Desde hoy, para ti también hay puesto.']],
         vuelta:'Dime adónde vas y agárrate. En Valencia, a cualquier puerta, tres cacaos. Al hospital no se cobra.'}},
-    {id:'ana',lugar:'barinas',nombre:'Profesora Ana',cara:'ejecutiva',titulo:'La última clase de Ana',lamina:'ana',sitio:[296,215],
+    {id:'ana',lugar:'barinas',nombre:'Profesora Ana',cara:'ejecutiva',titulo:'La última clase de Ana',lamina:'ana',sitio:[400,230],
       pregunta:'Me jubilé en julio. Ayer me encontré corrigiendo la ortografía del menú de la arepera. Pase, que le cuento.',
       tema:'No me hallo en la casa. Los muchachos preguntan si vuelvo. Tengo una caja de tizas y dos tardes libres.',
-      cosas:[['El pizarrón',303,30,'La suma está bien y el sol tiene cara. Lo borra todas las noches y lo vuelve a escribir todas las mañanas.'],
-        ['El globo',208,115,'Tiene una curita pegada sobre el Atlántico. «Se cayó en tercer grado. Ese año aprendieron dónde queda el piso».'],
-        ['Los pupitres',240,190,'Son cuatro que la escuela iba a botar. En uno dice, tallado con mucha paciencia: «Aqui estubo Chelo». Le puso la nota al lado: 07.']],
+      cosas:[['El pizarrón',372,96,'La suma está bien y el sol tiene cara. Lo borra todas las noches y lo vuelve a escribir todas las mañanas.'],
+        ['El globo',208,114,'Tiene una curita pegada sobre el Atlántico. «Se cayó en tercer grado. Ese año aprendieron dónde queda el piso».'],
+        ['Los pupitres',240,200,'Son cuatro que la escuela iba a botar. En uno dice, tallado con mucha paciencia: «Aqui estubo Chelo». Le puso la nota al lado: 07.']],
       planes:[['Abrir un círculo de lectura','¡Se nos llenó el corredor! Ya leen ellos y yo escucho. Aprendí que hasta el más callado tiene un cuento.'],
         ['Hacer un periódico de aula','El primer titular lo puso Dieguito. «Se busca la pelota detrás del tinaco». La conseguimos al cierre de edición.']],
       vuelta:'¡Qué alegría! Mis alumnos ya me mandan los textos corregidos. Estoy perdiendo el oficio.',
@@ -418,12 +428,12 @@ const CRONICAS = (() => {
         planes:[['Empezar por la P','Llenó tres páginas de pes. La última parecía una flor. Al mes siguiente fue a sacarse la cédula nueva, y firmó.'],
           ['Empezar por el nombre del nieto','Escribió «Diego» antes que «Petra». El muchacho lo recortó y lo lleva en el morral. Después aprendió el suyo.']],
         vuelta:'Yo creía que me había jubilado de enseñar. Me jubilé fue de pasar lista.'}},
-    {id:'ligas',lugar:'maracaibo',nombre:'Junior',cara:'beisbolista',titulo:'La prueba de Junior',lamina:'junior',sitio:[330,215],
+    {id:'ligas',lugar:'maracaibo',nombre:'Junior',cara:'beisbolista',titulo:'La prueba de Junior',lamina:'junior',sitio:[360,232],
       pregunta:'Me llamaron pa’ la prueba. ¡Imaginate, vos! Casi que le digo al teléfono «gracias, mi amor». Vení a la casa, que estoy que me como las uñas.',
       tema:'Me ven batear esta tarde. Quiero sacar todas del estadio, pero en el último juego me ponché tres veces.',
-      cosas:[['Los trofeos',200,100,'Todos dicen «participación» menos uno, chiquitico: «Mejor compañero». Ese es el que le saca brillo la mamá.'],
-        ['La pelota remendada',255,252,'La cosió su papá con hilo de pescar. «Con esa aprendí. Bota raro, por eso ahora le pego a cualquier cosa».'],
-        ['La cartelera',448,30,'Hay un calendario con un círculo rojo y un papel que dice: «Dormir. Comer. No pensar». Las tres están tachadas y vueltas a escribir.']],
+      cosas:[['Los trofeos',202,124,'Todos dicen «participación» menos uno, chiquitico: «Mejor compañero». Ese es el que le saca brillo la mamá.'],
+        ['La pelota remendada',254,252,'La cosió su papá con hilo de pescar. «Con esa aprendí. Bota raro, por eso ahora le pego a cualquier cosa».'],
+        ['La cartelera',450,62,'Hay un calendario con un círculo rojo y un papel que dice: «Dormir. Comer. No pensar». Las tres están tachadas y vueltas a escribir.']],
       planes:[['Practicar la paciencia','Dejé pasar la primera, esperé mi lanzamiento y me salió una línea. ¡Me llamaron pa’ otra prueba!'],
         ['Practicar el toque de bola','Hice avanzar al corredor. Me preguntaron quién me enseñó a pensar en el equipo. ¡Les hablé de vos!']],
       vuelta:'Todavía me falta pa’ las Grandes Ligas. Vos guardame esa pelota, que algún día te la firmo.',
@@ -432,12 +442,12 @@ const CRONICAS = (() => {
         planes:[['Contarles la verdad','Se quedaron callados. Después el más chiquito me prestó su guante. «Pa’ que practiquéis», me dijo. Imaginate.'],
           ['Invitarlos a practicar','Ahora somos once. Les enseño a esperar la bola buena. Yo también la estoy esperando.']],
         vuelta:'Entreno a las cinco con los muchachos y a las siete solo. El año que viene vuelvo. Y si no, ya tengo equipo.'}},
-    {id:'silla',lugar:'coro',nombre:'Chofer Nando',cara:'chofer',titulo:'La silla de don Gumersindo',lamina:'barberia-cerrada',abierta:'barberia',sitio:[330,205],
+    {id:'silla',lugar:'coro',nombre:'Chofer Nando',cara:'chofer',titulo:'La silla de don Gumersindo',lamina:'barberia-cerrada',abierta:'barberia',sitio:[400,240],
       pregunta:'Mi papá dejó la barbería cerrada y la gente se sigue sentando afuera. Ahí se resuelve el país cada tarde. Venga, tengo la llave.',
       tema:'Voy a abrir al terminar la ruta. Aprendí a cortar viendo al viejo. ¿Por dónde empiezo?',
-      cosas:[['Las sillas rojas',224,150,'Giran, suben y suenan a carreta. En el brazo de la izquierda hay marcas de uñas: ahí se cortó el pelo medio Coro.'],
-        ['Los frascos',232,85,'Agua de colonia, alcohol y talco. En el último dice «no tocar» con la letra de don Gumersindo. Es caramelo.'],
-        ['La radio',592,105,'Está sintonizada en la misma emisora desde que cerraron. Nando la prende bajito para que no se sienta sola la pared.']],
+      cosas:[['Las sillas rojas',240,170,'Giran, suben y suenan a carreta. En el brazo de la izquierda hay marcas de uñas: ahí se cortó el pelo medio Coro.'],
+        ['Los frascos',232,100,'Agua de colonia, alcohol y talco. En el último dice «no tocar» con la letra de don Gumersindo. Es caramelo.'],
+        ['La radio',592,102,'Está sintonizada en la misma emisora desde que cerraron. Nando la prende bajito para que no se sienta sola la pared.']],
       planes:[['Pulir el espejo','¡El primer cliente fue mi papá! Me dejó hacerle la barba y me cobró las clases.'],
         ['Sacar dos sillas a la acera','El viejo se sentó a contar cuentos. Le trajeron hasta una radio. Resultó que el negocio era la conversa.']],
       vuelta:'Si va a pasar por la barbería llévese un tema, que del precio del queso ya se habló bastante.',
@@ -500,16 +510,16 @@ const CRONICAS = (() => {
   const FAMILIAS = {
     regreso:{titulo:'El cuarto de Lucía',premio:120,mes:12,
       pasos:[
-        {lugar:'caracas',nombre:'Señora Tere',cara:'abuela',lamina:'tere',sitio:[300,178],frase:'Mi nieta Lucía manda notas de voz desde Lima. Yo las pongo mientras riego las matas. Anda a Valencia y dile a su hermano que aquí sigue su cama.',boton:'Guardar el recado'},
+        {lugar:'caracas',nombre:'Señora Tere',cara:'abuela',lamina:'tere',sitio:[262,232],frase:'Mi nieta Lucía manda notas de voz desde Lima. Yo las pongo mientras riego las matas. Anda a Valencia y dile a su hermano que aquí sigue su cama.',boton:'Guardar el recado'},
         {lugar:'valencia',nombre:'Julián',cara:'estudiante',dice:'¿Vienes de parte de mi abuela? Ven, apártate un poquito, que esto es secreto.',frase:'No le digas nada a mi abuela todavía. Mi hermana logró cambiar el pasaje para diciembre. Pasa por Porlamar, que tía Mireya tiene lo único que nos falta.',boton:'Anotar el vuelo'},
         {lugar:'porlamar',nombre:'Tía Mireya',cara:'margarita',dice:'¡Te estaba esperando, mi cielo! Julián me avisó. Tengo la foto en la cartera.',frase:'Aquí está. Mírala, Lucía aprendiendo a nadar con un pote de mantequilla en cada mano. Vamos a ponerla en su cuarto.',boton:'Llevar la foto'},
-        {lugar:'caracas',nombre:'Julián',cara:'estudiante',lamina:'lucia',sitio:[300,190],boton:'Reunir a la familia',
+        {lugar:'caracas',nombre:'Julián',cara:'estudiante',lamina:'lucia',sitio:[350,240],boton:'Reunir a la familia',
           frase:'Abuela está en el balcón y no sospecha nada. Ayúdame a dejar el cuarto como si Lucía hubiera salido ayer.',
           listo:'Ya oí la maleta dando tumbos en la escalera. ¿Le avisamos, o que Lucía le tape los ojos como cuando era chiquita?',
           espera:'El cuarto está listo. El vuelo de Lucía llega en diciembre: volvamos entonces. El calendario se puede adelantar descansando.',
-          tareas:[['Tender la cama',138,165,'La colcha la tejió Tere el año en que Lucía se fue. Todavía tiene el precio de la lana prendido con un alfiler.'],
-            ['Colgar la foto',208,42,'Queda junto al otro retrato: la niña de los potes de mantequilla y la muchacha de la toga. La misma cara de susto.'],
-            ['Sentar la muñeca',219,160,'Se llama Pelusa y ha dormido sola cinco años. La sentamos mirando a la puerta.']]}],
+          tareas:[['Tender la cama',140,190,'La colcha la tejió Tere el año en que Lucía se fue. Todavía tiene el precio de la lana prendido con un alfiler.'],
+            ['Colgar la foto',208,52,'Queda junto al otro retrato: la niña de los potes de mantequilla y la muchacha de la toga. La misma cara de susto.'],
+            ['Sentar la muñeca',219,155,'Se llama Pelusa y ha dormido sola cinco años. La sentamos mirando a la puerta.']]}],
       cierre:['Diciembre en Caracas','«¿Quién es?» Tere guarda silencio un rato. «La mano izquierda todavía te huele a mandarina, Lucía». Esta vez están todos en la foto.']},
     gallos:{titulo:'Un paquete para Rubén',premio:60,
       pasos:[
@@ -544,13 +554,13 @@ const CRONICAS = (() => {
   }
   const vecinoFijo = p => LUGARES[p.lugar].gente.some(g=>g.nombre===p.nombre) || p.lamina
   function cuarto(aviso='') {
-    const cosas=[['La cartelera',90,42,'Una entrada de concierto, el horario de quinto año y un papel: «Lima: abrigo, papeles, número de Julián». Lo demás lo aprendió allá.'],
-      ['El cuatro',545,45,'Le falta la segunda cuerda. Tere no la cambió: «Eso lo arregla ella, que es quien lo desafinó».'],
-      ['El cofre',240,120,'Está cerrado, pero la llave cuelga al lado. Nadie lo ha abierto. En esta casa se pregunta primero.']]
+    const cosas=[['La cartelera',114,62,'Una entrada de concierto, el horario de quinto año y un papel: «Lima: abrigo, papeles, número de Julián». Lo demás lo aprendió allá.'],
+      ['El cuatro',544,60,'Le falta la segunda cuerda. Tere no la cambió: «Eso lo arregla ella, que es quien lo desafinó».'],
+      ['El cofre',280,190,'Está cerrado, pero la llave cuelga al lado. Nadie lo ha abierto. En esta casa se pregunta primero.']]
     RONDA.mostrar({titulo:'El cuarto de Lucía',subtitulo:'Sexto piso · Caracas',
       texto:aviso||'La cama está hecha y las matas, regadas. Tere abre la ventana todas las mañanas «para que el cuarto no se olvide de la calle».',
       acciones:[...cosas.map(([n,,,t])=>[n,()=>cuarto(t)]),['Volver con Tere',()=>familia('regreso')]],volver:()=>familia('regreso'),
-      pintar:hogar('lucia','abuela','Señora Tere',[420,190],cosas,''),
+      pintar:hogar('lucia','abuela','Señora Tere',[440,232],cosas,''),
       tocar:(x,y)=>{const i=cercano(cosas.map(q=>[q[1],q[2]]),x,y,46);if(i>=0)cuarto(cosas[i][3])}})
   }
   function familias() {
@@ -938,62 +948,22 @@ const CRONICAS = (() => {
       caja(8,183,304,1,'#815069')
       rotulo(texto,160,197,marfil,11)
     }
-    function figura(id,x,y,escala=1,dir=0,anda=false) {
+    // Siempre a escala 1 de este lienzo doblado: un píxel de figura es un píxel de 2×2.
+    function figura(id,x,y,dir=0,anda=false) {
       const im=arte('anda-'+id)
-      circulo(x,y-2,Math.round(10*escala),Math.ceil(3*escala),'#21153366')
+      circulo(x,y-1,10,2,'#21153355')
       const paso=anda?Math.floor(ms/170)%4:0
-      if(im)c.drawImage(im,paso*32,dir*40,32,40,Math.floor(x-16*escala),Math.floor(y-39*escala),32*escala,40*escala)
+      if(im)c.drawImage(im,paso*32,FILA[dir]*40,32,40,Math.round(x-16),Math.round(y-39),32,40)
     }
-    function cielo(claro=false) {
-      const tonos=claro?['#528bb0','#76b9ca','#f0d7ab','#ffb46f']:['#514472','#ad5f81','#f18b72','#ffc477']
-      tonos.forEach((v,i)=>caja(0,i*26,320,26,v))
-      circulo(248,44,21,21,'#ffd891')
-      circulo(248,44,15,15,'#fff6b8')
-      for(let i=0;i<5;i++){
-        const x=Math.floor((ms/300+i*89)%414)-72,y=15+(i*17)%42
-        caja(x,y,56,4,'#ffeabd92')
-        caja(x+11,y-5,27,6,'#ffeabd92')
-        caja(x+51,y+5,18,1,marfil)
-      }
-      for(let i=0;i<320;i++) {
-        const y=70+Math.floor(8*Math.cos(i/25)+4*Math.cos(i/11)+2*Math.cos(i/4))
-        caja(i,y,1,110-y,claro?'#6c8c83':'#8c6579')
-        const z=88+Math.floor(4*Math.sin(i/23)+3*Math.cos(i/5))
-        caja(i,z,1,110-z,claro?'#38645a':'#5e5263')
-      }
-      caja(0,104,320,104,'#bc8358')
+    function lamina(id) { caja(0,0,320,208,'#2b2036');const im=arte('estampa-cronica-'+id);if(im)c.drawImage(im,0,0,320,208);return im }
+    // Las vacas y la utilería van en hojas sueltas, al mismo píxel.
+    const VACA={madre:0,grande:96,vaca:192,becerro:288,colorada:384}
+    function vaca(cual,x,y) {
+      const im=arte('estampa-cronica-vacas'), cola=Math.round(Math.sin(ms/500+x))>0?1:0
+      circulo(x,y,cual==='madre'?36:cual==='grande'?24:18,2,'#21153344')
+      if(im)c.drawImage(im,VACA[cual]*2,0,192,160,Math.round(x-46),Math.round(y-75)-cola,96,80)
     }
-    function casa(x,y,w,h,fondo='#df8e54',tejado='#a74339') {
-      caja(x+3,y+1,w,h+2,'#43283d')
-      caja(x,y,w,h,tinta)
-      caja(x+2,y+2,w-4,h-4,fondo)
-      caja(x+2,y+6,w-4,4,'#51254455')
-      caja(x+1,y+h-10,w-2,7,'#65344c')
-      caja(x-4,y-2,w+8,8,'#492639')
-      caja(x-3,y-3,w+6,6,tejado)
-      for(let i=0;i<w+4;i+=5) {
-        caja(x-2+i,y-4,3,7,'#f5a061')
-        caja(x-1+i,y+2,3,2,'#833039')
-      }
-      for(let i=x+7;i<=x+w-15;i+=18) {
-        const puerta=i===x+7
-        const alto=puerta?h-14:Math.min(18,h-20)
-        caja(i,y+12,12,alto+2,marfil)
-        caja(i+1,y+13,10,alto,tinta)
-        caja(i+3,y+15,7,alto-4,puerta?'#347170':'#844453')
-        if(!puerta)for(let k=0;k<3;k++) caja(i+2+k*3,y+13,1,alto,'#e1ae76')
-        else caja(i+8,y+13+Math.floor(alto/2),1,2,miel)
-      }
-    }
-    function arbol(x,y) {
-      raya(x,y-40,x+2,y,4,'#653844')
-      raya(x+2,y-20,x-8,y-32,3,'#653844')
-      for(const [a,b,r] of [[-11,-32,10],[8,-35,12],[-3,-41,12]]){
-        circulo(x+a,y+b,r,r,'#1c4547')
-        circulo(x+a-1,y+b-3,r-1,r-3,'#418260')
-        circulo(x+a-3,y+b-6,r-5,r-6,'#85a759')
-      }
-    }
+    function pieza(cuadro,x,y,w=32) { const im=arte('estampa-cronica-piezas');if(im)c.drawImage(im,cuadro*2,0,w*2,80,Math.round(x),Math.round(y),w,40) }
     function mesas() {
       caja(0,0,320,208,'#412738')
       for(let i=0;i<11;i++) {
@@ -1002,7 +972,7 @@ const CRONICAS = (() => {
         for(let j=0;j<14;j++)caja((47*j+17*i)%320,i*20+(j*7)%17,10+j,1,'#501f3540')
       }
     }
-    return {caja,raya,circulo,rotulo,pie,figura,cielo,casa,arbol,mesas,ms}
+    return {c,caja,raya,circulo,rotulo,pie,figura,lamina,vaca,pieza,mesas,ms}
   }
 
   function postal(lugar,personaje,nombre) {
@@ -1024,189 +994,69 @@ const CRONICAS = (() => {
   }
 
   function retratoFamilia(c,t) {
-    const {caja,rotulo,figura,circulo,pie,ms}=taller(c,t)
-    caja(0,0,320,208,'#cf7966')
-    caja(0,20,320,5,'#893a52')
-    caja(0,120,320,88,'#78404a')
-    for(let i=0;i<16;i++) caja(i*22,121,2,60,'#502f44')
-    caja(78,28,158,88,'#673649')
-    caja(82,34,150,76,'#232849')
-    for(let i=0;i<30;i++) {
-      const y=65+Math.round(Math.sin(i/4)*9)
-      caja(82+i*5,y,5,110-y,'#534364')
-      if(i%3)caja(83+i*5,y+5,2,3,miel)
-    }
-    for(let i=0;i<5;i++)caja(80+i*38,30,3,82,'#e9b579')
-    for(let i=0;i<20;i++) {
-      const y=9+Math.round(Math.abs(Math.sin(i/3))*8)
-      caja(i*17,y,18,1,tinta)
-      circulo(i*17,y+2,2,3,Math.floor(ms/700+i)%2?miel:'#ef6c67')
-    }
-    caja(26,41,37,44,'#704153');caja(30,45,29,36,marfil)
-    rotulo('DIC',44,56,'#bc4544',9)
-    rotulo('24',44,74,tinta,15)
-    for(const [i,id] of ['margarita','abuela','estudiante','motorizado'].entries())figura(id,74+i*55,151,1.8)
-    caja(21,145,278,34,'#863e47');caja(21,144,278,12,'#fff1c8')
-    for(let i=0;i<5;i++){
-      circulo(51+i*55,146,18,4,marfil)
-      caja(40+i*55,140,21,6,'#567849')
-      caja(49+i*55,140,2,6,'#ebc578')
-    }
+    const {caja,figura,lamina,pie,ms}=taller(c,t)
+    lamina('familia')
+    for(let i=0;i<10;i++)if((Math.floor(ms/600)+i)%3===0)caja(44+i*25+(i>4?4:0),i%5===2?17:12,2,2,'#fff8d0')
+    for(const [i,id] of ['margarita','abuela','estudiante','motorizado'].entries())figura(id,88+i*46,166,0,false)
     pie('La foto que faltaba · Caracas')
   }
 
   function teatro(l,fase) {
-    const {caja,circulo,rotulo,figura,raya,pie,ms}=l
-    caja(0,0,320,208,'#261930')
-    for(const x of [1,247])for(let i=0;i<9;i++){
-      caja(x+i*8,0,8,148,i%2?'#771d3a':'#ab3344')
-      caja(x+i*8,0,2,148,i%2?'#67213a':'#c64948')
+    const {caja,rotulo,figura,raya,pieza,lamina,pie,ms}=l
+    lamina('teatro')
+    if(!fase)caja(68,28,184,96,'#3a20408c')
+    else {
+      for(let y=88;y<122;y+=4)for(let x=(y%8)*2;x<176;x+=16)caja(72+x,y,8,2,'#c2af8b')
+      const x=104+(fase===5?Math.floor(ms/35)%85:0)
+      if(fase!==3&&fase!==5){l.c.globalAlpha=.55;pieza(144,x+Math.abs(fase-3)*10,58,48);l.c.globalAlpha=1}
+      pieza(96,x,58,48)
+      for(let i=0;i<22;i++)caja(72+((i*37+Math.floor(ms/90))%169),92+(i*7)%29,6,1,'#fff8e0')
     }
-    for(let i=0;i<5;i++) {
-      circulo(i*72+16,4,45,20,'#cc854c')
-      circulo(i*72+16,0,45,20,'#8e2341')
+    for(const x of [53,84]) for(let j=0;j<5;j++){
+      const a=j*(Math.PI*2/5)+(fase===5?ms/350:0)
+      caja(x+Math.round(7*Math.cos(a))-1,139+Math.round(7*Math.sin(a))-1,3,3,'#2c2040')
     }
-    caja(63,23,194,106,'#483246')
-    caja(68,28,184,96,fase?'#f8e9ba':'#a88369')
-    if(fase){
-      for(let y=65;y<122;y+=4)caja(73,y,171,2,'#c2af8b')
-      const x=120+(fase===5?Math.floor(ms/35)%85:0)
-      function bote(u,color){
-        caja(u,82,36,5,color)
-        raya(u+13,64,u+13,82,1,color)
-        for(let i=0;i<13;i++)caja(u+14,66+i,i,1,color)
-      }
-      if(fase!==3&&fase!==5)bote(x+Math.abs(fase-3)*10,'#b09878')
-      bote(x,'#433844')
-      for(let i=0;i<22;i++)caja(72+((i*37+Math.floor(ms/90))%169),76+(i*7)%41,6,1,marfil)
-      caja(69+Math.floor(ms/500)%170,30,1,91,'#b2997155')
-    }
-    caja(0,137,320,7,'#8d4246')
-    caja(0,144,320,6,'#51233d')
-    for(let i=0;i<=10;i++)circulo(i*32,140,2,2,miel)
-    figura('nino',249,180,1.5)
-    figura('artesana',281,180,1.6)
-    caja(39,148,65,21,'#80605a')
-    caja(91,150,24,16,'#956051')
-    for(const x of [53,84]){
-      circulo(x,139,14,14,'#332535')
-      circulo(x,139,11,11,'#aa8d71')
-      for(let j=0;j<5;j++){
-        const a=j*(Math.PI*2/5)+(fase===5?ms/350:0)
-        circulo(x+Math.round(6*Math.cos(a)),139+Math.round(6*Math.sin(a)),2,2,'#35263b')
-      }
-    }
-    circulo(163,153,23,23,'#925548')
-    circulo(163,153,19,19,'#412636')
     const angulo = (fase-3)*Math.PI/2
-    if(fase)raya(162,152,162+Math.sin(angulo)*15,152-Math.cos(angulo)*15,3,miel)
+    if(fase)raya(162,152,162+Math.sin(angulo)*13,152-Math.cos(angulo)*13,2,miel)
     rotulo('▼',163,132,miel)
+    figura('nino',258,180)
+    figura('artesana',292,180)
     pie(fase===5?'Función de barrio':fase===0?'Teatro Baralt · Cabina de proyección':fase===3?'¡Nítida! Falta encender la lámpara':'La imagen sale doble')
   }
   function mesaVoto(l,i) {
-    const {caja,rotulo,circulo,figura,pie}=l
-    caja(0,0,320,208,'#c38365')
-    caja(0,90,320,35,'#825349')
-    caja(0,125,320,83,'#d7ad79')
-    for(let j=0;j<20;j++){
-      caja(j*17,126,1,80,'#b38d65')
-      caja(0,125+j*17,320,1,'#b38d65')
-    }
-    caja(23,10,140,68,'#784438')
-    caja(26,13,134,60,'#2c5353')
+    const {rotulo,figura,lamina,pie}=l
+    const im=lamina('mesa-voto')
     rotulo('1946',93,32,marfil,16)
     rotulo('Constituyente',93,48,marfil,11)
     rotulo('Desde los 18 años',93,64,miel,10)
-    caja(185,19,106,82,'#754035')
-    for(let j=0;j<3;j++){
-      const x=189+j*34
-      caja(x,23,30,74,'#b4d2be');caja(x,63,30,34,'#60805a')
-      circulo(x+11,59,11,13,'#83a25a')
-      caja(x,50,30,4,'#653841')
-    }
     const ids=['margarita','cestero','ejecutiva','tendero']
-    const orden=ids.slice(Math.min(i,ids.length))
-    orden.forEach((id,j)=>figura(id,151-j*40,151,j?1.12:1.75,2))
-    figura('locero',269,140,1.5)
-    caja(180,116,132,58,'#673440')
-    caja(185,121,123,48,'#99584a')
-    caja(178,113,135,6,'#efac74')
-    caja(196,87,54,27,'#412739')
-    caja(198,89,50,24,'#c79652')
-    caja(205,94,34,2,tinta)
-    for(let j=0;j<5;j++)caja(255+j*2,100+j*2,28,5,j%2?'#845041':marfil)
+    ids.slice(Math.min(i,ids.length)).forEach((id,j)=>figura(id,154-j*38,162,3))
+    // El de la mesa queda detrás del escritorio.
+    figura('locero',292,128)
+    if(im)l.c.drawImage(im,360,238,260,110,180,119,130,55)
     pie(i===4?'El derecho a elegir':'Barinas · Mesa de inscripción')
   }
 
-  function pintaVaca(l,x,y,k,manchas) {
-    const {caja,circulo,raya,ms}=l
-    const color = manchas?'#f8dca4':'#c47641'
-    const b=(u,v,a,h,c)=>caja(x+Math.round(k*u),y+Math.round(k*v),k*a,k*h,c)
-    circulo(x,y,Math.round(k*20),Math.round(k*3),'#27473680')
-    for(const u of [-15,-10,5,10])b(u,-10,3,11,'#673342')
-    b(-17,-20,31,14,tinta);b(-16,-19,30,12,color)
-    b(-17,-18,2,10,color)
-    if(manchas){b(-12,-19,6,9,'#663341');b(-7,-17,4,4,'#663341');b(2,-13,5,6,'#663341')}
-    b(10,-22,13,11,'#603746')
-    b(11,-21,11,10,color)
-    b(9,-24,2,5,marfil);b(21,-24,2,5,marfil)
-    b(8,-21,3,3,'#42263d');b(22,-21,3,3,'#42263d')
-    b(12,-18,2,2,tinta);b(19,-18,2,2,tinta)
-    b(13,-14,8,4,'#e99e86');b(14,-13,1,1,tinta);b(19,-13,1,1,tinta)
-    raya(x-17*k,y-18*k,x-20*k,y-10*k+Math.round(3*Math.sin(ms/320)),2,'#633342')
-  }
   function campo(l,fase) {
-    const {caja,circulo,raya,rotulo,casa,figura,arbol,cielo,pie,ms}=l
-    cielo()
-    caja(0,91,320,118,'#8da556')
-    for(let j=0;j<260;j++)caja((j*79)%320,91+(j*27)%110,3,1,j%2?'#c3ba64':'#637843')
-    arbol(23,93)
-    casa(40,56,60,37,'#f6d692')
-    if(fase!==6) {
-      for(let x=0;x<320;x++){
-        caja(x,95+Math.round(Math.sin(x/46)*8),1,18,'#51828b')
-        if(x%6<3)caja(x,99+Math.round(Math.sin(x/46)*8),1,1,'#b8caaa')
-      }
-      for(let j=0;j<11;j++) {
-        const x=7+j*31
-        if(fase===4&&j===5)continue
-        caja(x,105,5,28,'#61393c')
-        caja(x,105,2,27,'#b8714b')
-        if(fase===4&&j===4)continue
-        caja(x,110,31,3,'#945844')
-        caja(x,119,31,3,'#945844')
-      }
-    }
-    const vaca=(...a)=>pintaVaca(l,...a)
+    const {caja,rotulo,figura,vaca,pieza,lamina,pie}=l
     if(fase===6) {
+      lamina('potrero')
       for(let j=0;j<15;j++){
         const x=35+(j%5)*50,y=53+Math.floor(j/5)*42
-        caja(x,y,50,42,'#514942');caja(x+1,y+1,48,40,j%2?'#a4b45c':'#afbd6b')
-        if([1,8,11].includes(j)) {
-          for(let u=0;u<3;u++)caja(x+8+u*15,y+8,5,28,'#673744')
-          for(let u=0;u<2;u++)caja(x+4,y+12+u*11,42,5,'#bc7452')
-        }
-        if(j===14)vaca(x+24,y+31,1,true)
-        if(j===paso('becerro'))vaca(x+22,y+29,.77,false)
+        if(j===14)vaca('vaca',x+24,y+34)
+        if(j===paso('becerro'))vaca('becerro',x+22,y+32)
       }
       pie('Lleve al becerro hasta su mamá')
       return
     }
-    vaca(214,163,2,true)
-    if(fase!==5)vaca(111,161,fase>5?.88:1.3,false)
-    else for(let j=0;j<6;j++){
-      const x=90+4*(j%2)-3*j, y=147-7*j
-      caja(x,y,2,3,'#6d473d');caja(x+3,y,2,3,'#6d473d')
-    }
-    figura('chelo',46,176,1.4)
+    lamina(fase===4||fase===5?'hato-roto':'hato')
     // La madre de Chelo, que fue quien le enseñó los cantos.
-    if(fase<4||fase===7)figura('criandera',282,178,1.4,1)
-    if(fase>=1&&fase<=3){
-      caja(145,139,23,30,'#314450');caja(147,142,19,25,'#718996')
-      const alto=8*(fase-1)
-      if(alto)caja(147,166-alto,19,alto,marfil)
-    }
-    if(fase===4)rotulo('↓',164,107,miel,21)
+    if(fase<4||fase===7)figura('criandera',282,176,1)
+    vaca('madre',214,171)
+    if(fase!==5)vaca(fase>5?'becerro':'grande',111,168)
+    figura('chelo',46,176,3)
+    if(fase>=1&&fase<=3)pieza((fase-1)*32,143,139)
+    if(fase===4)rotulo('↓',164,104,miel,21)
     pie(['Madrugada en el llano','El ordeño','El ordeño','El ordeño','La cerca rota','Las huellas en el caño','El potrero','Madre e hijo'][fase])
   }
 
@@ -1217,26 +1067,30 @@ const CRONICAS = (() => {
     const caja=(x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),Math.ceil(w),Math.ceil(h))}
     const rotulo=(texto,x,y,color=marfil,tam=18,ancho=600,donde='center')=>{c.font='bold '+tam+'px monospace';c.textAlign=donde;c.fillStyle=color;c.fillText(texto,x,y,ancho)}
     const lamina=(id,x=0,y=0)=>{const im=arte('estampa-cronica-'+id);caja(0,0,640,416,'#2b2036');if(im)c.drawImage(im,x,y);return im}
-    const sombra=(x,y,r)=>{for(let i=-3;i<=3;i++){const d=Math.round(r*Math.sqrt(1-(i/3.6)**2));caja(x-d,y+i,2*d,1,'#24182e5e')}}
-    function figura(id,x,y,k=1,dir=0,anda=false) {
+    const P=v=>Math.round(v/2)*2
+    const sombra=(x,y,r)=>{for(let i=-2;i<=2;i++){const d=P(r*Math.sqrt(1-(i/2.6)**2));caja(P(x)-d,P(y)+i*2,2*d,2,'#24182e55')}}
+    // Las figuras van siempre a escala 2: el mismo píxel que las láminas.
+    function figura(id,x,y,dir=0,anda=false) {
       const im=arte('anda-'+id)
-      sombra(x,y-1,9*k)
-      if(im)c.drawImage(im,(anda?Math.floor(ms/170)%4:0)*32,dir*40,32,40,Math.round(x-16*k),Math.round(y-39*k),32*k,40*k)
+      sombra(x,y-2,20)
+      if(im)c.drawImage(im,(anda?Math.floor(ms/170)%4:0)*32,FILA[dir]*40,32,40,P(x)-32,P(y)-78,64,80)
     }
-    function baila(clave,x,y,k=1,desfase=0) {
+    function baila(clave,x,y,desfase=0) {
       const im=arte(clave)
-      sombra(x,y-1,13*k)
-      if(im)c.drawImage(im,(Math.floor(ms/150)+desfase)%8*48,0,48,56,Math.round(x-24*k),Math.round(y-54*k),48*k,56*k)
+      sombra(x,y-2,26)
+      if(im)c.drawImage(im,(Math.floor(ms/150)+desfase)%8*48,0,48,56,P(x)-48,P(y)-108,96,112)
     }
     // Va y viene por una calle, mirando hacia donde camina.
-    function pasea(id,a,b,y,ritmo,k=1) {
+    function pasea(id,a,b,y,ritmo) {
       const largo=b-a, u=(ms/ritmo)%(2*largo), ida=u<largo
-      figura(id,a+(ida?u:2*largo-u),y,k,ida?3:1,ms>0)
+      figura(id,a+(ida?u:2*largo-u),y,ida?3:1,ms>0)
     }
     function seña(x,y,vista) {
-      const d=vista?0:Math.round(2*Math.sin(ms/260))
-      for(let i=0;i<8;i++){caja(x-i,y-16+i+d,2*i+1,1,tinta);caja(x-i,y-i+d,2*i+1,1,tinta)}
-      for(let i=0;i<6;i++){caja(x-i,y-14+i+d,2*i+1,1,vista?'#8fb8a0':miel);caja(x-i,y-2-i+d,2*i+1,1,vista?'#5f8f78':'#f0a040')}
+      const d=vista?0:2*Math.round(Math.sin(ms/260)), a=P(x), b=P(y)+d
+      const rombo=(r,cy,color)=>{for(let i=-r;i<=r;i+=2)caja(a-(r-Math.abs(i)),cy+i,2*(r-Math.abs(i))+2,2,color)}
+      rombo(12,b-8,tinta);rombo(10,b-8,vista?'#8fb8a0':miel)
+      for(let i=2;i<=8;i+=2)caja(a-(8-i),b-8+i,2*(8-i)+2,2,vista?'#5f8f78':'#f0a040')
+      caja(a-4,b-14,2,2,'#fff8e0');caja(a-6,b-12,2,2,'#fff8e0')
     }
     function cursor() {
       const u=motion.matches?1:Math.min(1,Math.max(0,(t-luz.at)/650))
@@ -1251,10 +1105,12 @@ const CRONICAS = (() => {
         c.fillRect(0,y,Math.max(0,x0),4);c.fillRect(x1,y,Math.max(0,640-x1),4)
         if(medio){c.fillStyle='rgba(255,196,92,.16)';c.fillRect(x0,y,x1-x0,4)}
       }
-      const x=p.x,y=p.y+(p.anda?0:Math.round(2*Math.sin(ms/300)))
-      caja(x-9,y-20,18,24,tinta);caja(x-7,y-16,14,17,'#ffcf6a');caja(x-3,y-13,6,11,'#fff6c8');caja(x-9,y-22,18,4,'#8a4a34');caja(x-9,y+2,18,4,'#8a4a34');caja(x-4,y-28,8,2,tinta);caja(x-5,y-28,2,7,tinta);caja(x+3,y-28,2,7,tinta)
+      const x=P(p.x),y=P(p.y+(p.anda?0:2*Math.sin(ms/300)))
+      caja(x-10,y-20,20,24,tinta);caja(x-8,y-16,16,18,'#ffb84a');caja(x-6,y-14,12,14,'#ffcf6a');caja(x-4,y-12,6,10,'#fff6c8')
+      caja(x-10,y-24,20,6,tinta);caja(x-8,y-22,16,2,'#c87a48');caja(x-10,y+2,20,6,tinta);caja(x-8,y+2,16,2,'#c87a48')
+      caja(x-6,y-30,12,2,tinta);caja(x-6,y-28,2,6,tinta);caja(x+4,y-28,2,6,tinta)
     }
-    function pie(texto) { caja(12,384,616,30,tinta);caja(16,387,608,2,'#815069');rotulo(texto,320,406,marfil,18) }
+    function pie(texto) { caja(12,384,616,30,tinta);caja(16,386,608,2,'#815069');caja(14,384,2,2,'#815069');caja(624,384,2,2,'#815069');rotulo(texto,320,406,marfil,18) }
     return {c,caja,rotulo,lamina,figura,baila,pasea,seña,cursor,farol,pie,ms}
   }
 
@@ -1264,12 +1120,13 @@ const CRONICAS = (() => {
       const {caja,rotulo,lamina,figura,seña,ms}=plancha(c,t)
       lamina(id)
       const u=(ms/2600)%4|0
-      if(sitio)figura(cara,sitio[0],sitio[1],1,[0,0,1,3][u])
+      if(sitio)figura(cara,sitio[0],sitio[1],[0,0,1,3][u])
       cosas.forEach(([,x,y],i)=>seña(x,Math.max(26,y-14),!!clave&&mira(clave,i)))
-      caja(0,320,640,96,tinta);caja(0,320,640,3,'#815069');caja(8,328,84,80,'#e59865')
+      const tabla=arte('estampa-cronica-pie')
+      caja(0,320,640,96,tinta)
+      if(tabla)c.drawImage(tabla,0,320,640,96,0,320,640,96)
       const im=arte('cara-'+cara)
-      if(im)c.drawImage(im,0,8,96,80,2,328,96,80)
-      caja(92,328,3,80,'#815069')
+      if(im)c.drawImage(im,0,8,96,80,4,330,96,80)
       rotulo(nombre,112,362,miel,22,500,'left')
       rotulo(cosas.length?'Toque lo que brilla':LUGARES[aqui()].nombre,112,390,marfil,16,500,'left')
     }
@@ -1278,28 +1135,26 @@ const CRONICAS = (() => {
   function plazaMayor(l,i) {
     const {lamina,pasea,figura,farol,caja,rotulo,pie}=l, buscando=!hecho('actas')&&!paso('plaza')
     lamina('plaza1810')
-    pasea('criandera',210,420,186,34);pasea('llanero',430,600,318,28);pasea('abuela',30,250,342,46);pasea('cestero',250,420,356,30)
-    figura('locero',470,262);figura('tendero',532,300);figura('nina',330,300,1,2)
+    pasea('criandera',200,420,202,34);figura('nina',356,276,2);pasea('llanero',430,600,344,28)
+    figura('locero',466,262);figura('tendero',560,262);pasea('cestero',300,460,370,30);pasea('abuela',30,250,376,46)
     farol(buscando?.3:.55)
     if(buscando)return pie('Plaza Mayor de Caracas · Papel '+(i+1)+' de 3')
     // La hoja encontrada y las dos carpetas.
-    caja(178,76,292,216,'#24142e88');caja(170,66,292,216,'#8a6a4a');caja(173,69,286,210,'#fbe8bc')
+    const hallazgo=arte('estampa-cronica-archivo')
+    caja(0,0,640,416,'#24142e55')
+    if(hallazgo)l.c.drawImage(hallazgo,0,0)
     rotulo(['CABILDO','CONGRESO','JUNTA'][i]||'ARCHIVO',316,104,'#6a343c',24)
-    for(let j=0;j<9;j++)caja(196,124+j*13,[240,228,236,214,240,222,236,190,120][j],3,'#a8805a')
-    caja(384,232,44,30,'#a83848');caja(390,238,32,18,'#d8606a');caja(398,242,16,10,'#fbe8bc')
     for(const [n,fecha] of ['19 ABR 1810','5 JUL 1811'].entries()){
-      const x=16+n*314
-      caja(x+4,326,298,82,tinta);caja(x,336,294,72,n?'#7a4650':'#1f5054');caja(x,322,120,16,n?'#925059':'#285d61');caja(x,334,294,70,n?'#a45a64':'#317075')
-      caja(x+8,342,278,3,miel);rotulo(fecha,x+147,382,marfil,24)
+      rotulo(fecha,163+n*314,386,marfil,24)
     }
   }
   function serrania(l,visitados) {
     const {lamina,pasea,figura,farol,seña,pie,cursor}=l
     lamina('sierra1795')
-    pasea('criandera',60,190,268,44);figura('cestero',250,262,1,3);figura('locero',404,350);pasea('abuela',470,610,372,60)
+    pasea('criandera',60,190,268,44);figura('cestero',250,300,3);figura('locero',404,362);pasea('abuela',310,420,372,60)
     farol(.3)
     const p=cursor()
-    figura('artesana',Math.min(610,p.x+34),p.y+18,1,p.anda?p.dir:1,p.anda)
+    figura('artesana',Math.min(606,p.x+44),p.y+30,p.anda?p.dir:1,p.anda)
     SIERRA.forEach(([,x,y],i)=>{if(!(luz.id==='sierra'&&luz.x===x))seña(x,y-10,!!(visitados&1<<i))})
     pie('Sierra de Coro, 1795 · Digna, investigadora')
   }
@@ -1311,19 +1166,20 @@ const CRONICAS = (() => {
       const n=k%2?-1:1,u=((ms/15+k*19)%120)/120,a=.35+(k*7%11)/11,x=460+n*(3+k%7+u*92*a),y=34-(70+52*a)*u+(190+70*a)*u*u+k%9,g=5+k%4
       if(y<222)caja(x-g/2,y-g/2,g,g,k%5?'#2c1f30':'#54384a')
     }
-    pasea('locero',20,250,214,40);pasea('llanero',330,620,250,30);figura('criandera',112,362);figura('pescador',150,112);figura('nina',206,358)
+    pasea('locero',20,250,214,40);pasea('llanero',330,620,250,30);figura('criandera',140,366);figura('pescador',196,122);figura('nina',226,358)
     farol(.24)
     const puntos=i<3&&!hecho('pozo')?CAMPAMENTO:RECORRIDO, p=cursor()
     if(!hecho('pozo'))puntos.forEach(([,x,y],k)=>{if(!(luz.id==='pozo'&&luz.x===x&&luz.y===y))seña(x,y-10,puntos===RECORRIDO&&mira('campamento',k))})
-    figura('estudiante',Math.min(610,p.x+30),p.y+16,1,1)
+    figura('estudiante',Math.min(606,p.x+44),p.y+30,1)
     pie(puntos===CAMPAMENTO?'La costa oriental del lago, 1922':'Dentro del álbum de Yenifer')
   }
   function recorte(zona,nombre) {
     return (c,t)=>{
       const l=plancha(c,t), im=l.lamina('recortes')
       if(!zona){RECORTES.forEach(([,x,y],i)=>l.seña(x,y,mira('recortes',i)));return}
+      const P=v=>Math.round(v/2)*2
       l.caja(0,0,640,416,'#24142eb0')
-      const [x,y,w,h]=zona,k=Math.min(2,360/h,600/w),a=Math.round(320-w*k/2),b=Math.round(190-h*k/2)
+      const [x,y,w,h]=zona,k=2,a=320-w,b=Math.max(2,192-h)
       l.caja(a+8,b+10,w*k,h*k,'#150c1c')
       if(im)c.drawImage(im,x,y,w,h,a,b,Math.round(w*k),Math.round(h*k))
       l.rotulo(nombre,320,408,miel,18)
@@ -1332,74 +1188,51 @@ const CRONICAS = (() => {
   function comparsas(l,fase) {
     const {lamina,figura,baila,pasea,seña,cursor,pie,ms,caja}=l, lugar=hecho('callao')?2:paso('calle')
     lamina('callao')
-    baila('comparsa-tambor',304,152);baila('comparsa-cumaco',336,152,1,3)
-    figura('artesana',178,182);figura('abuela',530,182);for(const [i,id] of ['nino','musico','margarita','llanero','cocinera','tendero'].entries())figura(id,30+i*28+(i>2?390:0),206,1,0)
+    baila('comparsa-tambor',286,166);baila('comparsa-cumaco',356,166,3)
+    figura('artesana',148,184);figura('abuela',502,184)
+    for(const [id,x] of [['nino',34],['musico',90],['margarita',224],['llanero',420],['cocinera',556],['tendero',608]])figura(id,x,224,0)
     if(lugar===2){
       const paseo=Math.round(18*Math.sin(ms/620))
-      baila('estampa-cronica-diablo',96+paseo,330,2);baila('estampa-cronica-diablo',548-paseo,330,2,4)
+      baila('estampa-cronica-diablo',96+paseo,330);baila('estampa-cronica-diablo',548-paseo,330,4)
       pasea('morocho',200,440,262,24)
-      baila('comparsa-sanjuanera2',320+paseo,356,2,2)
-      if(fase>=4||hecho('callao'))figura('nina',236+paseo,356,2,0,ms>0)
+      baila('comparsa-sanjuanera2',320+paseo,356,2)
+      if(fase>=4||hecho('callao'))figura('nina',236+paseo,356,0,ms>0)
     } else {
-      baila('comparsa-sanjuanera2',lugar===3?462:380,lugar===3?192:300,lugar===3?1:2)
-      pasea('nina',120,520,250,22);baila('estampa-cronica-diablo',90,330,1);baila('estampa-cronica-diablo',560,300,1,4)
+      baila('comparsa-sanjuanera2',lugar===3?462:380,lugar===3?216:300)
+      pasea('nina',180,470,256,22);baila('estampa-cronica-diablo',100,336);baila('estampa-cronica-diablo',560,310,4)
     }
     const p=cursor(), anda=luz.id==='callao'
-    figura(s.lider,lugar===2?414:anda?p.x-30:290,lugar===2?356:anda?p.y+44:290,lugar===2?2:1,anda&&p.anda?p.dir:lugar===2?1:2,anda&&p.anda||lugar===2&&fase>=4&&ms>0)
+    figura(s.lider,lugar===2?414:anda?p.x-44:290,lugar===2?356:anda?p.y+56:312,anda&&p.anda?p.dir:lugar===2?1:2,anda&&p.anda||lugar===2&&fase>=4&&ms>0)
     if(!hecho('callao'))CALLAO.forEach(([,x,y],i)=>{if(i!==lugar)seña(x,y-(i===2?0:70),false)})
-    for(let i=0;i<46;i++)caja((i*83+ms/40)%640,(i*61+ms/18)%360,4,5,['#ff5a6a','#ffd23e','#5ad0c0','#fff6e4','#c08aff'][i%5])
+    for(let i=0;i<46;i++)caja(2*Math.floor((i*83+ms/40)%640/2),2*Math.floor((i*61+ms/18)%360/2),4,4,['#ff5a6a','#ffd23e','#5ad0c0','#fff6e4','#c08aff'][i%5])
     pie(CALLAO[lugar][0]+(lugar?' · El Callao':''))
   }
   // La falda de la madama extendida en la mesa de la costurera.
   function costura(l,fase) {
-    const {caja,mesas,rotulo,circulo,figura,raya,pie}=l, hilos=['#7bdde1','#e65d42','#a2d45a']
-    mesas()
-    caja(64,12,196,160,'#2a1830');caja(60,8,196,160,'#e8d0a0');caja(63,11,190,154,'#f4e4c0')
-    for(let h=0;h<140;h++){
-      const r=Math.round(24+h*.44), color=h>128?'#fff5b9':h>106&&fase>2?hilos[1]:h>84&&fase>1?hilos[0]:h>62&&fase>0?hilos[2]:'#cc355d'
-      caja(158-r,16+h,2*r,1,color)
-      for(let k=-3;k<=3;k++)caja(158+Math.round(k*.27*r),16+h,2,1,'#7c254455')
-    }
-    caja(132,12,52,8,'#7f1946');for(let k=0;k<7;k++)caja(135+7*k,14,3,3,miel)
-    if(fase<3)for(let x=0;x<20;x++)caja(158-(24+(62+fase*22)*.44)+x*(24+(62+fase*22)*.44)/10,78+fase*22,4,1,marfil)
-    hilos.forEach((color,i)=>{const y=30+i*44;caja(270,y,34,30,tinta);caja(272,y+2,30,4,'#c89060');caja(272,y+24,30,4,'#c89060');caja(275,y+6,24,18,color);for(let k=0;k<4;k++)caja(275,y+8+k*4,24,1,'#24192e44')})
-    // tijera, alfiletero y radio
-    raya(20,150,46,122,2,'#c8ccd8');raya(46,150,20,122,2,'#c8ccd8');circulo(18,154,5,5,'#b8485a');circulo(48,154,5,5,'#b8485a');circulo(33,96,11,9,'#d8505a');for(const [a,b] of [[-6,-9],[0,-12],[6,-8]]){raya(33+a,96,33+a,96+b,1,'#d8d4dc');caja(32+a,94+b,3,3,miel)}
-    figura('artesana',30,78,1.5)
+    const {figura,lamina,pie}=l
+    lamina('costura-'+Math.min(2,fase))
+    figura('artesana',32,82)
     pie('Taller de vestidos · Franja '+Math.min(3,fase+1)+' de 3')
   }
   function arreo(c,t) {
-    const l=taller(c,t),{caja,figura,cielo,arbol,pie,ms}=l,tramo=paso('arreo'),regado=paso('estampida')
-    cielo()
-    caja(0,91,320,118,'#a8a552')
-    for(let j=0;j<260;j++)caja((j*79)%320,91+(j*27)%110,3,1,j%2?'#d0c46c':'#7a8648')
-    arbol(26,96);arbol(288,99)
-    if(tramo===0)for(let x=0;x<320;x++){caja(x,99+Math.round(Math.sin(x/46)*4),1,12,'#51828b');if(x%7<3)caja(x,103+Math.round(Math.sin(x/46)*4),1,1,'#b8caaa')}
-    if(tramo===2){for(let x=214;x<320;x+=14){caja(x,102,4,26,'#61393c');caja(x,102,2,25,'#b8714b')}caja(214,107,106,3,'#945844');caja(214,117,106,3,'#945844')}
+    const {figura,vaca,lamina,pie,ms}=taller(c,t),tramo=paso('arreo'),regado=paso('estampida')
+    lamina('arreo-'+Math.min(2,tramo))
     const vaiven=Math.round(4*Math.sin(ms/700))
     for(let i=0;i<7;i++){
-      const atras=tramo===1&&i<3?-34:0, x=70+(i%4)*48+(i>3?24:0)+atras+vaiven+(regado?Math.round(26*Math.sin(i*2.4)):0), y=(i>3?168:138)+(regado?Math.round(14*Math.cos(i*3.1)):0)
-      pintaVaca(l,x,y,i%3===1?.8:1.05,i%2===0)
+      const atras=tramo===1&&i<3?-34:0, x=70+(i%4)*48+(i>3?24:0)+atras+vaiven+(regado?Math.round(26*Math.sin(i*2.4)):0), y=(i>3?170:136)+(regado?Math.round(14*Math.cos(i*3.1)):0)
+      vaca(i%3===1?'becerro':i%2===0?'vaca':'colorada',x,y)
     }
-    figura('chelo',298,172,1.4,1);figura('criandera',18,176,1.3,3)
+    figura('chelo',298,174,1);figura('criandera',20,178,3)
     pie(regado?'¡Se regó el ganado!':'Arreo · Tramo '+(tramo+1)+' de 3')
   }
   // La videollamada de Benilde: el paquete abierto a este lado, el autobús esperando al otro.
   function llamada(c,t) {
-    const {caja,mesas,circulo,rotulo,pie,ms}=taller(c,t)
-    mesas()
-    caja(92,8,138,166,tinta);caja(96,12,130,158,'#7ab0d8')
-    for(let i=0;i<9;i++)caja(96+i*15,60-(i*37)%22,13,60,'#6a7898');caja(96,96,130,40,'#c8443c');caja(96,100,130,16,'#d8ecf4');for(let i=0;i<5;i++)caja(96+i*27,100,3,16,tinta);caja(96,130,130,40,'#5a5464')
+    const {caja,lamina,pie,ms}=taller(c,t)
+    lamina(estado().regalo?.startsWith('La ruana')?'llamada-ruana':'llamada')
     const hijo=arte('cara-chofer'),madre=arte('cara-andina')
-    if(hijo)c.drawImage(hijo,0,0,96,96,113,74,96,96)
-    caja(182,16,40,40,tinta);caja(184,18,36,36,'#e59865');if(madre)c.drawImage(madre,0,0,96,96,184,18,36,36)
-    caja(14,104,68,56,'#5a3a30');caja(12,100,68,54,'#c89060');caja(12,100,68,8,'#e0b080');caja(42,100,8,54,'#e8d8b0')
-    if(estado().regalo?.startsWith('La ruana')){caja(18,82,56,20,'#a8383c');for(let i=0;i<4;i++)caja(18,85+i*5,56,2,i%2?miel:marfil)}
-    else{caja(28,74,36,28,'#8a5a3a');caja(30,76,32,24,'#c8a070');circulo(46,88,8,6,'#4a2a24');rotulo('CAFÉ',46,84,'#4a2a24',8)}
-    // Cristóbal, el gallo de la grabación
-    const k=Math.floor(ms/400)%2
-    circulo(272,132,16,13,'#c8643c');caja(280,108+k,11,20,'#e8a040');circulo(286,106+k,8,7,'#e8a040');caja(281,96+k,10,5,'#d8343c');caja(293,105+k,6,3,miel);caja(286,104+k,2,2,tinta);for(let i=0;i<5;i++)caja(250-i*2,112+i*4,12,5,i%2?'#2c5a4a':'#3a3a6a');caja(268,144,2,12,miel);caja(276,144,2,12,miel)
-    for(let i=0;i<3;i++)if((ms/300|0)%4>i)caja(304+i*5,98-i*4,2,10+i*6,marfil)
+    if(hijo)c.drawImage(hijo,0,0,96,96,136,52,48,48)
+    caja(167,16,52,52,tinta);caja(169,18,48,48,'#e59865');if(madre)c.drawImage(madre,0,0,96,96,169,18,48,48)
+    for(let i=0;i<3;i++)if((ms/300|0)%4>i)caja(300+i*6,96-i*4,2,10+i*6,marfil)
     pie('Mérida y Madrid · la misma cocina')
   }
 

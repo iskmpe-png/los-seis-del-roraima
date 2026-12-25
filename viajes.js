@@ -151,7 +151,7 @@ const VIAJES=(()=>{
    lam(c,carro,112,416,104,96,x-52,324+v)
   }
   if(carro==='expreso'){c.fillStyle='#0c0a2440';c.fillRect(0,0,640,416)}
-  if(carro==='jeep'&&!quieto()){c.fillStyle='#f4e8c830';for(let n=0;n<9;n++)c.fillRect((n*83+Math.floor(t/4))%660-20,200+n*7%30,14,2)}
+  if(carro==='jeep'&&!quieto()){c.fillStyle='#f4e8c830';for(let n=0;n<9;n++)c.fillRect(par((n*83+Math.floor(t/4))%660-20),200+par(n*7%30),14,2)}
  }
  const charlas=[
   ['«{Mijo|Mija}, si la caja de dulces se cae, no me digan nada: recójanla».','«Yo me bajo dos paradas antes, pero el chofer nunca me oye».'],
@@ -240,35 +240,75 @@ const VIAJES=(()=>{
   return noche?['Bagre',2]:lluvias?['Cachama',1]:['Pavón',0]
  }
  const fondoAgua=tipo=>tipo==='mar'?'costa':tipo==='lago'?'maracaibo':tipo==='paramo'?'andes':zonaDe(aqui())==='amazonas'?'amazonas':'llanos'
- function ondas(c,t,y0,colores){
-  const alto=416-y0
-  c.fillStyle=colores[night()?1:0];c.fillRect(0,y0,640,alto)
-  c.fillStyle=colores[1];c.fillRect(0,y0+Math.round(alto*.55),640,alto-Math.round(alto*.55))
-  c.fillStyle='#d8f4ec';c.fillRect(0,y0,640,2)
-  for(let i=0;i<60;i++){
-   c.fillStyle=i%3?'#9fdcd4':'#e4f6ee'
-   c.fillRect(Math.floor((visualSeed(i)*640+(quieto()?0:t/(40+i%5*14)))%670)-30,y0+6+Math.round(visualSeed(i+91)*(alto-12)),6+i%19,2)
+ // Agua en píxeles de 2×2: refleja el paisaje en franjas que ondean, se oscurece hacia delante y destella bajo el astro.
+ const par=v=>Math.round(v/2)*2
+ function ondas(c,t,y0,colores,zona){
+  const im=arte('paisaje-'+zona+'-'+hora()),alto=416-y0,fase=quieto()?0:t/520
+  c.fillStyle=colores[0];c.fillRect(0,y0,640,alto)
+  if(im){
+   c.imageSmoothingEnabled=false
+   for(let j=0;j<alto/2;j++){
+    const dx=par(Math.sin(j*.7+fase)*(2+j/11)+Math.sin(j*.23-fase*.6)*3),sy=Math.max(0,y0/2-2-Math.round(j*1.25))
+    for(const d of [dx,dx+(dx>0?-640:640)])c.drawImage(im,0,sy,320,1,d,y0+j*2,640,2)
+   }
   }
+  // tinte del agua, cada vez más hondo
+  for(let n=0;n<6;n++){
+   const y=y0+par(alto*n/6),h=y0+par(alto*(n+1)/6)-y
+   c.globalAlpha=.34+n*.1;c.fillStyle=colores[n<3?0:1];c.fillRect(0,y,640,h)
+  }
+  // orillita de espuma, rayas de corriente y destellos
+  c.globalAlpha=1
+  for(let x=0;x<640;x+=8){c.fillStyle='#e4f6ee77';c.fillRect(x,y0+(Math.floor(x/8+(quieto()?0:t/400))%3?0:2),6,2)}
+  for(let i=0;i<70;i++){
+   const lejos=visualSeed(i+91),y=y0+6+par(lejos*lejos*(alto-12)),largo=par(6+lejos*26+i%7)
+   const x=par((visualSeed(i)*660+(quieto()?0:t/(50+i%5*14)))%690)-40
+   c.fillStyle=i%3?'#bfe8e088':'#ffffffcc';c.fillRect(x,y,largo,2)
+   c.fillStyle='#0c183a55';c.fillRect(x+4,y+2,largo,2)
+  }
+  for(let i=0;i<26;i++){
+   if(!quieto()&&(Math.floor(t/260)+i*5)%7>2)continue
+   const y=y0+4+i*6,x=par((night()?520:400)+Math.sin(i*2.3)*(8+i*2))
+   if(y>414)break
+   c.fillStyle=night()?'#cfe0ff':'#fff6c0';c.fillRect(x,y,4+i%3*4,2)
+  }
+ }
+ // Línea en bloques de 2×2 (caña, hilo, red).
+ function trazo(c,x0,y0,x1,y1,color,g=2){
+  const n=Math.ceil(Math.max(Math.abs(x1-x0),Math.abs(y1-y0))/2)||1
+  c.fillStyle=color
+  for(let i=0;i<=n;i++)c.fillRect(par(x0+(x1-x0)*i/n),par(y0+(y1-y0)*i/n),g,g)
+ }
+ // Sombra de contacto, en bloques de 2×2.
+ function pie(c,x,y,r=20){
+  c.fillStyle='#1c0c3c55'
+  for(const [dy,m] of [[-4,.6],[-2,.9],[0,1],[2,.7]])c.fillRect(par(x-r*m),par(y+dy),par(r*m*2),2)
+ }
+ // Una pieza de la hoja del mapa, al doble.
+ function doble(c,[sx,sy,w,h],x,y){
+  const im=ART['estampa-viaje-mapa']
+  if(im)spr(c,im,sx,sy,w,h,par(x),par(y),2)
  }
  // El pescador es quien encabeza; al lado acompaña otro del grupo. Devuelve dónde sujeta la caña.
  function escenaAgua(c,t,tipo){
   const [yo,otro]=unidos(),a=AGUAS[tipo],bamb=quieto()?0:Math.round(Math.sin(t/420)*3)
   paisajeDe(c,fondoAgua(tipo))
-  ondas(c,t,244,a.color)
+  ondas(c,t,244,a.color,fondoAgua(tipo))
   lam(c,a.base,0,0,640,416,0,0)
   if(tipo==='rio'){
    if(otro)persona(c,otro,92,376+bamb,{alto:32})
    persona(c,yo,236,378+bamb,{fila:2})
-   lam(c,a.base,0,416,360,96,6,322+bamb)
+   lam(c,a.base,0,416,360,96,6,par(322+bamb))
    return [252,322+bamb]
   }
-  if(otro)sentado(c,otro,104,358)
-  persona(c,yo,216,354,{fila:2})
+  if(otro){pie(c,104,358,24);sentado(c,otro,104,358)}
+  pie(c,216,354,22);persona(c,yo,216,354,{fila:2})
   return [232,310]
  }
  function cana(c,[x,y],bx,by){
-  c.beginPath();c.moveTo(x,y);c.lineTo(x+78,y-92);c.strokeStyle='#4a2a2c';c.lineWidth=5;c.stroke();c.strokeStyle='#c8964a';c.lineWidth=2;c.stroke()
-  c.strokeStyle='#f4f4ec';c.lineWidth=1;c.beginPath();c.moveTo(x+78,y-92);c.lineTo(bx,by);c.stroke()
+  trazo(c,x,y+2,x+78,y-90,'#21192b',6);trazo(c,x,y,x+78,y-92,'#c8964a',4);trazo(c,x,y,x+78,y-92,'#f0c878')
+  for(let i=1;i<4;i++){c.fillStyle='#6a3c2a';c.fillRect(par(x+19.5*i),par(y-23*i),4,4)}
+  trazo(c,x+78,y-92,bx,by,'#f4f4ec')
  }
  function pescar(){
   const inicio=now(),tipo=aguaDe(),[pez,icono]=pezDe(tipo)
@@ -288,18 +328,21 @@ const VIAJES=(()=>{
    RONDA.mostrar({titulo:pez+' · '+peso+' kg',texto:'Anotado en la bitácora. Hay pescado fresco en la despensa.',acciones:[['Volver a pescar',pescar],['Ver bitácora',bitacora]],volver:abrir,
     pintar(c,t){
      escenaAgua(c,t,tipo)
-     const salto=quieto()?0:Math.round(Math.abs(Math.sin(t/260))*14),im=ART['estampa-viaje-mapa']
-     if(im)c.drawImage(im,icono*48,192,48,24,304,150-salto,192,96)
+     const salto=quieto()?0:Math.round(Math.abs(Math.sin(t/260))*14)
+     doble(c,[icono%3*96,256+Math.floor(icono/3)*48,96,48],276,132-salto)
     }})
   }
   RONDA.mostrar({titulo:'Pesca en el '+AGUAS[tipo].n,subtitulo:plano().nombre,texto:'Recoja la línea cuando la boya entre en la marca dorada. Con una red hay más margen.',
    pintar(c,t){
     const mano=escenaAgua(c,t,tipo),x=s.sinTiempo||motion.matches?320:boya(t),y=392+(quieto()?0:Math.round(Math.sin(t/150)*2))
-    c.fillStyle='#ffe39055';c.fillRect(320-margen,y-14,margen*2,30)
-    c.fillStyle='#ffe390';for(const l of [320-margen,316+margen])c.fillRect(l,y-18,4,38)
+    const arriba=par(y)-18
+    c.fillStyle='#ffe39044';c.fillRect(320-margen,arriba+4,margen*2,32)
+    for(const [l,d] of [[320-margen,1],[316+margen,-1]]){
+     c.fillStyle='#21192b';c.fillRect(l-2,arriba-2,8,44);c.fillStyle='#ffe390';c.fillRect(l,arriba,4,40);c.fillRect(d>0?l:l-8,arriba,12,4);c.fillRect(d>0?l:l-8,arriba+36,12,4)
+    }
     cana(c,mano,x,y-12)
-    c.fillStyle='#221d38';c.fillRect(x-8,y-14,16,28)
-    c.fillStyle='#ed573d';c.fillRect(x-5,y-11,10,11);c.fillStyle='#fffbda';c.fillRect(x-5,y,10,11)
+    c.fillStyle='#e4f6ee';for(const d of [-22,14])c.fillRect(par(x+d),par(y)+10,10,2)
+    doble(c,[272,352,16,24],x-16,y-26)
    },acciones:[['¡Recoger!',recoger]],tocar:recoger,volver:bitacora})
  }
  // La orilla: toldos abiertos de día; al atardecer se cierran y quedan los pescadores.
@@ -310,20 +353,21 @@ const VIAJES=(()=>{
   lam(c,'playa',0,0,640,416,0,0)
   for(const x of [96,330,552])lam(c,'playa',tarde?200:0,416,tarde?60:180,144,tarde?x-30:x-90,244)
   if(tarde){
-   sentado(c,'pescador',210,352);persona(c,'curiarera',300+(quieto()?0:Math.round(Math.sin(t/900)*30)),342,{fila:1+(Math.floor(t/2800)%2),paso:quieto()?0:Math.floor(t/220)%4})
-   for(const [i,q] of unidos().slice(0,3).entries())sentado(c,q,420+i*64,396,3)
+   pie(c,210,352,24);sentado(c,'pescador',210,352);persona(c,'curiarera',300+(quieto()?0:Math.round(Math.sin(t/900)*30)),342,{fila:1+(Math.floor(t/2800)%2),paso:quieto()?0:Math.floor(t/220)%4})
+   for(const [i,q] of unidos().slice(0,3).entries()){pie(c,420+i*64,396,24);sentado(c,q,420+i*64,396,3)}
    return
   }
   const [yo,a,b,d,e,f]=unidos()
-  for(const [q,x,y] of [['cocinera',70,394],[yo,126,400],[a,354,396],[b,528,396],[d,590,400]])if(q)sentado(c,q,x,y+vaiven(t,x,600))
+  for(const [q,x,y] of [['cocinera',70,394],[yo,126,400],[a,354,396],[b,528,396],[d,590,400]])if(q){pie(c,x,y,24);sentado(c,q,x,y+vaiven(t,x,600))}
+  pie(c,228,400);pie(c,318,402)
   // Los chamos entierran a su papá; el vendedor va y viene; la pelota vuela.
   persona(c,'nino',228,400+vaiven(t,1,200));persona(c,'nina',318,402+vaiven(t,4,200),{fila:1})
   const ida=quieto()?0:(t/28)%900,x=ida<450?ida+60:960-ida
-  persona(c,'tendero',x,322,{fila:ida<450?2:1,paso:quieto()?0:Math.floor(t/180)%4,k:1.5})
+  pie(c,x,322,18);persona(c,'tendero',x,322,{fila:ida<450?2:1,paso:quieto()?0:Math.floor(t/180)%4})
   const fase=quieto()?.5:(t/900)%2,u=fase<1?fase:2-fase,by=Math.round(300-Math.sin(u*Math.PI)*46)
+  pie(c,408,372);pie(c,516,368)
   persona(c,e||'turista',408,372);persona(c,f||'margarita',516,368,{fila:1})
-  c.fillStyle='#fff6e4';c.beginPath();c.arc(422+u*84,by,8,0,7);c.fill()
-  c.fillStyle='#e8553f';c.fillRect(Math.round(419+u*84),by-6,6,6)
+  doble(c,[256,352,16,16],406+u*84,by-16)
  }
  function costa(){
   const tarde=hora()!=='dia'
@@ -344,10 +388,15 @@ const VIAJES=(()=>{
   RONDA.mostrar({titulo:'Pelota de playa · '+(ronda+1)+'/5',texto:'La pelota va '+['a su izquierda','por el centro','a su derecha'][lado]+'.',acciones:opciones.map((n,i)=>[n,()=>partido(puntos+Number(i===lado),ronda+1)]),volver:costa,
    pintar(c,t){
     paisajeDe(c,'costa');const [yo]=unidos(),x=[150,320,490][lado],u=quieto()?.6:(t/700)%1
-    persona(c,'turista',320,290,{k:1.5})
-    c.fillStyle='#f4e6c8';c.fillRect(0,300,640,4);c.fillStyle='#fff6e488';for(let i=20;i<640;i+=24)c.fillRect(i,304,2,24)
-    persona(c,yo,320,410,{fila:3,k:3})
-    c.fillStyle='#fff6e4';c.beginPath();c.arc(Math.round(320+(x-320)*u),Math.round(230+u*140-Math.sin(u*Math.PI)*90),Math.round(5+u*12),0,7);c.fill()
+    pie(c,320,290);persona(c,'turista',320,290)
+    // Malla de vóley: dos postes de madera, cinta blanca y cuadrícula.
+    for(let i=60;i<=580;i+=20)trazo(c,i,262,i,322,'#f4ecd888')
+    for(let j=276;j<=318;j+=14)trazo(c,60,j,580,j,'#f4ecd888')
+    c.fillStyle='#21192b';c.fillRect(58,258,524,8);c.fillStyle='#fff6e4';c.fillRect(60,260,520,4)
+    for(const px of [48,580]){pie(c,px+6,360,18);c.fillStyle='#21192b';c.fillRect(px-2,244,16,116);c.fillStyle='#a8743c';c.fillRect(px,246,12,112);c.fillStyle='#e8b878';c.fillRect(px+2,246,4,112)}
+    pie(c,320,410,26);persona(c,yo,320,410,{fila:3})
+    pie(c,320+(x-320)*u,392,14)
+    doble(c,[256,352,16,16],304+(x-320)*u,214+u*140-Math.sin(u*Math.PI)*90)
    }})
  }
  const diciembre=[
@@ -361,14 +410,14 @@ const VIAJES=(()=>{
   for(let n=0;n<5;n++){
    const u=quieto()?.6:(t/1500+n*.21)%1,x=70+n*128+(n%2)*20,y=60+(n*47)%70
    c.fillStyle=['#ffe08b','#f25951','#92ebae','#89cbff','#ff8ab8'][n]
-   if(u<.3){c.fillRect(x,y+Math.round((.3-u)*500),3,9);continue}
+   if(u<.3){c.fillRect(par(x),par(y+(.3-u)*500),2,10);continue}
    const g=u>.8?2:4
-   for(let i=0;i<20;i++){const a=i*Math.PI/10,r=(u-.3)*(i%2?110:70);c.fillRect(Math.round(x+Math.cos(a)*r),Math.round(y+Math.sin(a)*r+(u-.3)*(u-.3)*60),g,g)}
+   for(let i=0;i<20;i++){const a=i*Math.PI/10,r=(u-.3)*(i%2?110:70);c.fillRect(par(x+Math.cos(a)*r),par(y+Math.sin(a)*r+(u-.3)*(u-.3)*60),g,g)}
   }
  }
  function vapor(c,t,x,y){
   c.fillStyle='#fff8ee66'
-  for(let i=0;i<3;i++){const u=quieto()?i/3:(t/1400+i/3)%1;c.fillRect(Math.round(x+Math.sin(u*9+i)*5),Math.round(y-u*30),4,6)}
+  for(let i=0;i<3;i++){const u=quieto()?i/3:(t/1400+i/3)%1;c.fillRect(par(x+Math.sin(u*9+i)*5),par(y-u*30),4,6)}
  }
  // Cada paso tiene su lámina y están todos los que ya se unieron.
  function fiesta(c,t,n){
@@ -379,14 +428,14 @@ const VIAJES=(()=>{
   if(n===0){
    for(const [i,q] of [...todos,'nino','nina'].entries()){
     const u=quieto()?i*170%1400:(t/(9+i%3*3)+i*170)%1400,x=u<700?u-30:1370-u,y=322+(i%4)*24
-    persona(c,q,x,y+vaiven(t,i,90),{fila:u<700?2:1,paso:quieto()?0:Math.floor(t/260+i)%2})
-    c.fillStyle='#d8e0f0';c.fillRect(Math.round(x)-12,y,10,4);c.fillRect(Math.round(x)+3,y,10,4)
+    pie(c,x,y+4);persona(c,q,x,y+vaiven(t,i,90),{fila:u<700?2:1,paso:quieto()?0:Math.floor(t/260+i)%2})
+    for(const d of [-22,-2])doble(c,[288,384,12,8],x+d,y-8)
    }
-   persona(c,'abuela',320,262)
+   pie(c,320,270);persona(c,'abuela',320,270)
   }else if(n===1){
    const xs=[56,128,512,584,200,440]
-   for(const [i,q] of todos.entries())persona(c,q,xs[i],414+vaiven(t,i,500),{fila:xs[i]<320?2:1})
-   if(!quieto()){c.fillStyle='#fff6c8';for(let i=0;i<8;i++)if((Math.floor(t/300)+i)%5===0)c.fillRect(300+i*7,116+i*29%46,3,3)}
+   for(const [i,q] of todos.entries()){pie(c,xs[i],412);persona(c,q,xs[i],412+vaiven(t,i,500),{fila:xs[i]<320?2:1})}
+   if(!quieto()){c.fillStyle='#fff6c8';for(let i=0;i<8;i++)if((Math.floor(t/300)+i)%5===0){const x=par(300+i*7),y=par(116+i*29%46);c.fillRect(x-2,y,6,2);c.fillRect(x,y-2,2,6)}}
   }else if(n===2){
    const gente=['abuela',...todos],paso=Math.min(100,520/gente.length)
    for(const [i,q] of gente.entries())persona(c,q,Math.round(320-(gente.length-1)*paso/2+i*paso),318+vaiven(t,i,420))
@@ -395,13 +444,15 @@ const VIAJES=(()=>{
   }else if(n===3){
    const pos=[[150,330],[476,330],[96,392],[540,392],[220,404],[414,404]]
    for(const [i,q] of todos.entries()){
-    const [x,y]=pos[i],rx=x<320?x+14:x-32;persona(c,q,x,y+vaiven(t,i,380),{fila:x<320?2:1})
-    c.fillStyle=['#e8484c','#4a8ad8','#f4b83c','#4aa86a','#a86ac8','#ee8840'][i];c.fillRect(rx,y-34,18,16);c.fillStyle='#fff2c0';c.fillRect(rx+7,y-34,4,16)
+    const [x,y]=pos[i],rx=x<320?x+8:x-40;pie(c,x,y);persona(c,q,x,y+vaiven(t,i,380),{fila:x<320?2:1})
+    doble(c,[288+i%3*16,352+Math.floor(i/3)*16,16,16],rx,y-46+vaiven(t,i,380))
    }
   }else{
    fuegos(c,t)
-   for(const [i,q] of todos.entries())persona(c,q,100+i*88,372-(quieto()?0:Math.round(Math.abs(Math.sin(t/240+i))*8)),{k:2.5})
-   for(let i=0;i<12;i++){const x=216+i*18;c.fillStyle='#24183a';c.fillRect(x,386,14,16);c.fillStyle=quieto()||i>Math.floor(t/600)%13-1?'#a8e05a':'#3c2c54';c.fillRect(x+2,388,10,12);c.fillStyle='#e8ffc0';c.fillRect(x+4,390,3,3)}
+   for(const [i,q] of todos.entries()){pie(c,100+i*88,372,24);persona(c,q,100+i*88,372-(quieto()?0:par(Math.abs(Math.sin(t/240+i))*8)))}
+   // Las doce uvas: se van apagando con las campanadas.
+   c.fillStyle='#1c1030cc';c.fillRect(194,380,252,30);c.fillStyle='#f7be46';c.fillRect(194,380,252,2);c.fillRect(194,408,252,2)
+   for(let i=0;i<12;i++)doble(c,[quieto()||i>Math.floor(t/600)%13-1?330:320,384,10,12],200+i*20,382)
   }
  }
  function navidad(){
@@ -449,9 +500,8 @@ const VIAJES=(()=>{
   for(const [x,y] of puntos.filter(([x,y],i)=>!puntos.slice(0,i).some(([a,b])=>Math.abs(a-x)+Math.abs(b-y)<8))){
    if(id==='ruta-ayacucho'){
     const charcos=[0,1,2,3,4,5,6].map(i=>[(x+[-2,-1,0,1,2,-1,1][i])*T+16,(y+[0,1,0,1,0,-1,-1][i])*T+20])
-    c.fillStyle='#2f7f9ecc';c.beginPath()
-    for(const [ax,ay] of charcos){c.moveTo(ax+34,ay);c.ellipse(ax,ay,34,19,0,0,7)}
-    c.fill();c.fillStyle='#d4f2ee'
+    for(const [ax,ay] of charcos)if(seVe(ax-36,ay-20,96)&&ART['estampa-viaje-mapa'])spr(c,ART['estampa-viaje-mapa'],128,128,72,40,Math.round(ax-36),Math.round(ay-20),1)
+    c.fillStyle='#d4f2ee'
     for(const [i,[ax,ay]] of charcos.entries())c.fillRect(Math.round(ax-14+(quieto()?0:Math.floor(t/90+i*7)%24)),ay-3+i%3*3,9,2)
     pieza(c,P.tronco,x+(quieto()?0:Math.sin(t/1400)*.6),y)
    }else if(id==='ruta-paramo'){

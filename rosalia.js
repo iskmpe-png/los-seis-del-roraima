@@ -18,18 +18,11 @@ const ROSALIA=(()=>{
  const GENTE=[CLARA,WILMER,EVARISTO,TOBIAS,NESTOR,YELITZA,YOLANDA,CHAYO,DULCE,ALTA,NINOSKA,LUZ]
  const pedir=()=>{
   pide(...GENTE.flatMap(([id])=>['cara-'+id,'anda-'+id]),'anda-nina','anda-artesana','anda-abuela',
-   ...['patio','azoteas','jardin','corral','cosas'].map(n=>'barragan-rosalia-'+n),'paisaje-llanos-dia','paisaje-llanos-tarde','paisaje-llanos-noche','paisaje-andes-dia')
+   ...['patio','azoteas','azoteas-tarde','jardin','corral','balcon','cosas'].map(n=>'barragan-rosalia-'+n))
  }
 
  // ---- Pintura común.
  const sala=id=>g=>K.fondo(g,id)
- const aire=(hora,lamina,llano='llanos')=>g=>{
-  const lejos=ART['paisaje-'+llano+'-'+hora], cerca=ART['barragan-rosalia-'+lamina]
-  if(lejos)g.drawImage(lejos,0,0,320,208,0,0,640,416)
-  else{g.fillStyle=hora==='noche'?'#1c2448':'#8cc4d8';g.fillRect(0,0,640,416)}
-  if(cerca)g.drawImage(cerca,0,0)
-  if(hora==='noche'){g.fillStyle='#0c0e3c33';g.fillRect(0,0,640,416)}
- }
  // Una cosa de la hoja suelta: 0 gallo, 1 gallo cantando, 2 cuatro, 3 arpa.
  function cosa(g,n,x,y,k=2){
   const im=ART['barragan-rosalia-cosas']
@@ -37,12 +30,44 @@ const ROSALIA=(()=>{
   if(im)g.drawImage(im,sx,0,w,48,Math.round(x-w*k/2),Math.round(y-46*k),w*k,48*k)
  }
  const tarde=t=>motion.matches?0:t
- const bulto=(g,x,y,w,h,color)=>K.bloque(g,Math.round(x),Math.round(y),w,h,color,tinta)
- // Figura, mochila de la líder y Maru, en el sitio que toque.
- const reparto=(quien,y=206)=>(g,t)=>{
-  if(quien)K.caminante(g,quien,318,y,t,1.5)
-  K.caminante(g,s.lider,quien?261:290,y+59,0,1.5)
-  K.caminante(g,'maru',quien?377:350,y+63,0,1.5)
+ // Todo lo que se pinta por código va en el mismo píxel de 2×2 que las láminas.
+ const par=v=>Math.round(v/2)*2
+ const punto=(g,x,y,w,h,color)=>{g.fillStyle=color;g.fillRect(par(x),par(y),par(w),par(h))}
+ const BAYER=[[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]]
+ // Placa con volumen: contorno, canto claro arriba y a la izquierda, sombra abajo y a la derecha.
+ function bulto(g,x,y,w,h,color){
+  x=par(x);y=par(y);w=par(w);h=par(h)
+  punto(g,x-2,y,w+4,h,tinta);punto(g,x,y-2,w,h+4,tinta);punto(g,x,y,w,h,color)
+  punto(g,x,y,w,2,'#fff2d070');punto(g,x,y,2,h,'#fff2d040');punto(g,x,y+h-4,w,4,'#1c0c3060');punto(g,x+w-2,y,2,h,'#1c0c3048')
+ }
+ // Tablero de madera con vetas y clavos, para los juegos de mesa.
+ function tablero(g,x,y,w,h,color){
+  bulto(g,x,y,w,h,color)
+  for(let j=y+10;j<y+h-6;j+=16)for(let i=x+6+(j*7)%40;i<x+w-30;i+=74){punto(g,i,j,22,2,'#1c0c3048');punto(g,i+10,j+2,26,2,'#fff2d026')}
+  for(const a of [x+6,x+w-10])for(const b of [y+6,y+h-10]){punto(g,a,b,4,4,tinta);punto(g,a,b,2,2,'#c4c0d0')}
+ }
+ // Dibujito hecho a letras (una letra = un píxel de 2×2), con su contorno.
+ function dibujo(g,x,y,filas,paleta){
+  x=par(x);y=par(y)
+  filas.forEach((f,j)=>[...f].forEach((c,i)=>{if(c!=='.')punto(g,x+i*2-2,y+j*2,6,2,tinta),punto(g,x+i*2,y+j*2-2,2,6,tinta)}))
+  filas.forEach((f,j)=>[...f].forEach((c,i)=>{if(c!=='.')punto(g,x+i*2,y+j*2,2,2,paleta[c])}))
+ }
+ const nota=(g,x,y)=>dibujo(g,x,y,['...oooo.','...oCCoo','...o..oo','...o....','...o....','.ooo....','oCooo...','oooo....','.oo.....'],{o:oro,C:'#fff2c0'})
+ // Haz de luz tramado, de (x0,y0) con ancho a0 a (x1,y1) con ancho a1.
+ function haz(g,x0,y0,a0,x1,y1,a1,color){
+  for(let y=par(Math.min(y0,y1));y<Math.max(y0,y1);y+=2){
+   const k=(y-y0)/(y1-y0),c=x0+(x1-x0)*k,a=a0+(a1-a0)*k
+   for(let x=par(c-a/2);x<c+a/2;x+=2){
+    const borde=1-Math.abs(x-c)/(a/2+1),lleno=Math.min(1,borde*2)*(1-k*.55)*13
+    if(BAYER[(y>>1)&3][(x>>1)&3]<lleno)punto(g,x,y,2,2,color)
+   }
+  }
+ }
+// Figura, mochila de la líder y Maru, en el sitio que toque.
+ const reparto=quien=>(g,t)=>{
+  if(quien)K.caminante(g,quien,320,284,t,2)
+  K.caminante(g,s.lider,224,314,0,2,2)
+  K.caminante(g,'maru',416,314,0,2,1)
  }
  const alado=quien=>(g,t)=>{
   if(quien)K.caminante(g,quien,344,316,t,2)
@@ -98,15 +123,15 @@ const ROSALIA=(()=>{
  const VOCES=['baja','media','alta']
  const TARIMAS=[[180,276,'nino'],[320,250,'nina'],[460,224,'nina']]
  const VERSOS=[[2,0,1],[1,2,0,2],[0,2,1,1,0,2]]
- const patio=aire('tarde','patio')
+ const patio=sala('rosalia-patio')
  function coro(g,t,luz=-1){
   TARIMAS.forEach(([x,y,id],i)=>{
    const viva=luz===i, salto=viva&&!motion.matches?8:0
-   if(viva){g.fillStyle='#ffe27a66';g.fillRect(x-42,y-96,84,96)}
+   if(viva){haz(g,x,y-136,26,x,y+6,104,'#fff0a0b0')}
    K.caminante(g,id,x,y-salto,viva?t:0,2)
    bulto(g,x-34,y+14,68,20,viva?oro:'#34253e')
    K.letras(g,VOCES[i].toUpperCase(),x,y+29,66,viva?tinta:marfil,14,'center')
-   if(viva){const u=x+30,v=y-92;g.fillStyle=tinta;g.fillRect(u,v,4,22);g.fillRect(u-7,v+18,11,9);g.fillRect(u+4,v,9,4)}
+   if(viva)nota(g,x+26,y-96)
   })
  }
  function ensayo(aviso=''){
@@ -150,7 +175,7 @@ const ROSALIA=(()=>{
    [WILMER,'Yo soy Wilmer, el bajo. Tengo nueve años. Me quedé ronco con la gripe de agosto, no se me quitó y me ascendieron.'],
    [WILMER,'Rosmary va en el medio y se come la letra. Yuleisi es la alta. Alta de voz, no se confunda, que es la más chiquita. Cada quien tiene su tarima pa’ que se note.'],
    [WILMER,'El problema es que nadie se acuerda de quién entra cuándo. La maestra lo marcaba con la mano: abajo, en el medio, arriba. Nosotros cantamos, usted mira y después nos lo marca. Si se equivoca, Yuleisi se ríe. Pero ella se ríe de todo.']
-  ],[['Levantar la mano',()=>ensayo()]],{fondo:patio,figuras:(g,t)=>{coro(g,t);K.caminante(g,s.lider,70,318,0,2,2)}})
+  ],[['Levantar la mano',()=>ensayo()]],{fondo:patio,figuras:(g,t)=>{coro(g,t);K.caminante(g,s.lider,92,318,0,2,2)}})
  }
  const coralDecide=()=>charla('Encargo · La coral del turpial',[
   [WILMER,'Así mismito lo hacía la maestra, pero ella además ponía cara. Ya la canción está entera, desde el turpial hasta las moras.'],
@@ -158,30 +183,22 @@ const ROSALIA=(()=>{
   [WILMER,'Yuleisi dice que en la cola del mercado, que las señoras llevan dos horas paradas y no tienen ni quién les converse. Yo soy bajo: yo canto donde me digan. Usted es el público de prueba. Decida.']
  ],[['Debajo del balcón',()=>seguir('coral',{d:'balcon'},'Catorce muchachos en fila india hasta la plaza. Que la ronda no los desarme antes de empezar.')],
    ['En la cola del mercado',()=>seguir('coral',{d:'cola'},'Catorce muchachos en fila india hasta el mercado, con las camisas de gala al revés pa’ no llamar la atención.')]],
-  {fondo:patio,figuras:(g,t)=>{coro(g,t);K.caminante(g,s.lider,70,318,0,2,2)}})
- // El balcón de la alcaldía, con su dueño asomado.
+  {fondo:patio,figuras:(g,t)=>{coro(g,t);K.caminante(g,s.lider,92,318,0,2,2)}})
+ // El balcón del Palacio Municipal: la lámina, el comandante asomado y la balaustrada otra vez por delante.
  function balconada(g){
-  bulto(g,170,14,300,182,'#f0dcb4')
-  bulto(g,160,2,320,22,'#a84c38')
-  for(let x=166;x<476;x+=14){g.fillStyle='#843a2c';g.fillRect(x,6,4,16)}
-  for(const x of [184,426]){bulto(g,x,54,30,54,'#8a5434');g.fillStyle='#8cc4d8';g.fillRect(x+4,58,9,46);g.fillRect(x+17,58,9,46)}
-  bulto(g,296,172,48,24,'#6a4030')
-  bulto(g,226,28,188,134,'#fff2d9')
-  bulto(g,262,40,116,110,'#4a2c38')
-  K.cuerpo(g,3,320,176,2)
-  bulto(g,238,118,164,8,oro)
-  for(let x=242;x<400;x+=18)bulto(g,x,128,6,30,'#38303c')
-  bulto(g,232,158,176,12,'#884033')
+  K.cuerpo(g,3,320,180,2)
+  const im=ART['barragan-rosalia-balcon']
+  if(im)g.drawImage(im,240,130,160,66,240,130,160,66)
  }
  const coralCanta=()=>{
   const balcon=suyo('coral').d==='balcon'
   const figuras=(g,t)=>{
-   for(let i=0;i<7;i++){const x=188+i*44,y=262+i%2*14;K.caminante(g,i%2?'nina':'nino',x,y,tarde(t+i*130),1.5,balcon?3:0)}
-   K.caminante(g,s.lider,90,300,0,1.5);K.caminante(g,'maru',542,300,0,1.5)
-   if(balcon)balconada(g);else{K.caminante(g,'tendero',120,196,t,1.5);K.caminante(g,'abuela',520,196,t,1.5)}
+   if(balcon)balconada(g);else{K.caminante(g,'tendero',92,270,t,2);K.caminante(g,'abuela',548,270,t,2)}
+   for(let i=0;i<7;i++){const x=176+i*48,y=(balcon?288:278)+i%2*16;K.caminante(g,i%2?'nina':'nino',x,y,tarde(t+i*130),2,balcon?3:0)}
+   K.caminante(g,s.lider,76,316,0,2,balcon?2:0);K.caminante(g,'maru',564,316,0,2,balcon?1:0)
   }
   charla('Encargo · La coral del turpial',balcon?[
-   [PUEBLO,'Se paran los catorce debajo del balcón. Barragán sale con la boina torcida y los brazos abiertos, listo para los aplausos.'],
+   [PUEBLO,'Se paran los catorce debajo del balcón. Barragán sale con la boina torcida y los brazos abiertos. «¡Epa! ¿Eso es pa’ mí? ¡Canten, pues, canten, que hoy estoy de buenas!»'],
    [PUEBLO,'Empiezan. Es una canción sobre un turpial que le guarda las moras más maduras a quien llega tarde. A la mitad, el comandante ya no sonríe: está moviendo los labios.'],
    [PUEBLO,'Se da cuenta de que se la sabe, se tapa la boca y ordena cerrar el balcón. Nadie obedece. El encargado de las puertas está ocupado sonándose la nariz.'],
    [WILMER,'¿Vio? Se la sabe. Y quien se sabe esa canción no puede ser malo del todo. Bueno, sí puede. Pero le cuesta más. Cuando usted nos necesite, avise, que la coral ya no se vuelve a guardar.']
@@ -190,8 +207,8 @@ const ROSALIA=(()=>{
    [PUEBLO,'Don Néstor sale con el delantal y baja media santamaría para que rebote el sonido. Un señor que iba de mal humor desde el año pasado pide la parte del turpial otra vez.'],
    [PUEBLO,'La de la punta dice que ya lleva dos horas en la cola y que, por ella, se demoren otro tanto.'],
    [WILMER,'Nos pagaron con un cambur. Uno. Lo partimos en catorce y a mí me tocó la punta negra, por bajo. Cuando usted nos necesite, avise, que la coral ya no se vuelve a guardar.']
-  ],[['Aplaudir a la coral',()=>{cerrar('coral');cuadro('Encargo · La coral del turpial',WILMER,'Aplauso voluntario. El primero en meses. Lo vamos a anotar.',final('coral',balcon?4:7),{fondo:sala(balcon?'plaza':'mercado'),figuras})}]],
-  {fondo:sala(balcon?'plaza':'mercado'),figuras})
+  ],[['Aplaudir a la coral',()=>{cerrar('coral');cuadro('Encargo · La coral del turpial',WILMER,'Aplauso voluntario. El primero en meses. Lo vamos a anotar.',final('coral',balcon?4:7),{fondo:sala(balcon?'rosalia-balcon':'mercado'),figuras})}]],
+  {fondo:sala(balcon?'rosalia-balcon':'mercado'),figuras})
  }
 
  // ================= El recado en papagayos (Alcaldía) =================
@@ -199,18 +216,24 @@ const ROSALIA=(()=>{
  const CLAVE=[['QUÉ PASA',{Rojo:'requisan',Amarillo:'regalan',Verde:'prestan'}],['QUÉ COSA',{Azul:'instrumentos',Blanco:'libros',Morado:'gallinas'}],['CUÁNDO',{Naranja:'el jueves',Rosado:'el domingo',Negro:'hoy'}]]
  const VUELTA=[['DÓNDE',{Verde:'en los sacos',Azul:'en el pozo',Rojo:'bajo la cama'}],['QUIÉN',{Amarillo:'las señoras',Blanco:'los muchachos',Morado:'usted'}],['PREGUNTA',{Naranja:'¿y al jefe?',Rosado:'¿quién paga?',Negro:'¿hay café?'}]]
  function papagayo(g,x,y,color,t,i){
-  const u=motion.matches?0:Math.round(Math.sin(t/500+i*2)*6), v=motion.matches?0:Math.round(Math.cos(t/420+i)*4)
-  x+=u;y+=v
-  g.fillStyle=marfil
-  for(let k=0;k<22;k++)g.fillRect(x+Math.round(Math.sin(k/3+i)*4)-Math.round(k*.6),y+26+k*4,2,4)
-  for(let k=-26;k<=26;k+=2){const w=Math.round(k<0?(26+k)*.85:(26-k)*.85);g.fillStyle=tinta;g.fillRect(x-w-2,y+k,w*2+4,2);g.fillStyle=color;g.fillRect(x-w,y+k,w*2,2)}
-  g.fillStyle=tinta;g.fillRect(x-1,y-26,2,52);g.fillRect(x-20,y-1,40,2)
-  for(let k=1;k<4;k++){g.fillStyle=COLORIN.Amarillo;g.fillRect(x+Math.round(Math.sin((26+k*26)/12+i)*3)-k*9,y+30+k*19,9,5)}
+  x=par(x+(motion.matches?0:Math.sin(t/500+i*2)*6));y=par(y+(motion.matches?0:Math.cos(t/420+i)*4))
+  // La cola de pabilo con sus lazos.
+  for(let k=0;k<46;k++)punto(g,x+Math.sin(k/6+i)*7-k*1.3,y+28+k*2,2,2,marfil)
+  for(let k=1;k<4;k++){const q=k*14;dibujo(g,x+Math.sin(q/6+i)*7-q*1.3-6,y+28+q*2-4,['A...B','AA.BB','AAoBB','AA.BB','A...B'],{A:'#f7be46',B:'#e05048',o:'#fff2c0'})}
+  // El rombo en cuatro paños: dos con luz y dos en sombra.
+  for(let k=-28;k<=28;k+=2){
+   const w=par(k<-4?(28+k)*1.05:(28-k)*.78)
+   punto(g,x-w-2,y+k,w*2+4,2,tinta);punto(g,x-w,y+k,w*2,2,color)
+   if(k<-4){punto(g,x-w,y+k,w,2,'#fff2d060');punto(g,x,y+k,w,2,'#1c0c3030')}
+   else{punto(g,x-w,y+k,w,2,'#1c0c3038');punto(g,x,y+k,w,2,'#1c0c3068')}
+  }
+  punto(g,x-2,y-30,4,2,tinta);punto(g,x-2,y+30,4,2,tinta)
+  punto(g,x,y-28,2,56,'#6a4030');punto(g,x-22,y-4,44,2,'#6a4030')
  }
  function carrete(g,tabla){
   tabla.forEach(([n,m],c)=>{
    const x=14+c*206
-   bulto(g,x,222,200,88,'#f4e4c0')
+   tablero(g,x,222,200,88,'#f4e4c0')
    K.letras(g,n,x+100,239,190,'#7a2c3c',15,'center')
    Object.entries(m).forEach(([color,q],i)=>{
     bulto(g,x+9,249+i*20,14,13,COLORIN[color])
@@ -219,7 +242,7 @@ const ROSALIA=(()=>{
   })
  }
  const textoClave=tabla=>tabla.map(([n,m])=>n+' — '+Object.entries(m).map(([c,q])=>c+': '+q).join(', ')).join('. ')+'.'
- const cielo=aire('dia','azoteas','andes'), cieloTarde=aire('tarde','azoteas')
+ const cielo=sala('rosalia-azoteas'), cieloTarde=sala('rosalia-azoteas-tarde')
  function volar(puestos=[],aviso=''){
   const n=puestos.length
   const elegir=c=>{
@@ -231,14 +254,14 @@ const ROSALIA=(()=>{
   }
   cuadro('Encargo · Recado en papagayos',TOBIAS,(aviso?aviso+' ':'')+'El recado es: «El jueves requisan los instrumentos». Van en este orden: qué pasa, con qué cosa y cuándo. Papagayo '+(n+1)+' de 3. La clave del carrete: '+textoClave(CLAVE),
    [...Object.keys(CLAVE[n][1]).map(c=>[c,()=>elegir(c)]),...n?[['Bajar los papagayos',()=>volar()]]:[]],
-   {fondo:cielo,figuras:(g,t)=>{K.caminante(g,'abuelo',84,218,t,1.5);K.caminante(g,s.lider,148,218,0,1.5,2)},pie:'Papagayos en el aire: '+n+' de 3',
+   {fondo:cielo,figuras:(g,t)=>{K.caminante(g,'abuelo',80,222,t,2);K.caminante(g,s.lider,148,222,0,2,2)},pie:'Papagayos en el aire: '+n+' de 3',
     pintar(g,t){puestos.forEach((c,i)=>papagayo(g,236+i*104,66+i%2*26,COLORIN[c],t,i));carrete(g,CLAVE)}})
  }
  function leer(aviso=''){
   const opciones=['En el pozo, los muchachos. ¿Hay café?','En los sacos, las señoras. ¿Y al jefe?','Bajo la cama, usted. ¿Quién paga?']
   cuadro('Encargo · Recado en papagayos',NESTOR,(aviso?aviso+' ':'')+'Tobías ya contestó que sí llegó. Ahora me toca leer a mí, pero dejé los lentes en la bodega. Allá arriba van tres: verde, amarillo y naranja. La clave de vuelta es otra: '+textoClave(VUELTA)+' ¿Qué dicen?',
    opciones.map((o,i)=>[o,()=>{if(i===1)decidirCuatros();else leer('«No, {mijo|mija}, eso no puede ser. A '+(i?'mí debajo de la cama no me cabe nada':'ese pozo le cae agua')+'». Mire otra vez, color por color.')}]),
-   {fondo:cieloTarde,figuras:(g,t)=>{K.caminante(g,'tendero',520,218,t,1.5);K.caminante(g,s.lider,456,218,0,1.5,1)},
+   {fondo:cieloTarde,figuras:(g,t)=>{K.caminante(g,'tendero',528,222,t,2);K.caminante(g,s.lider,460,222,0,2,1)},
     pintar(g,t){['Verde','Amarillo','Naranja'].forEach((c,i)=>papagayo(g,130+i*104,66+i%2*26,COLORIN[c],t,i));carrete(g,VUELTA)}})
  }
  const decidirCuatros=()=>charla('Encargo · Recado en papagayos',[
@@ -247,7 +270,7 @@ const ROSALIA=(()=>{
   [NESTOR,'¿Qué le decimos al jefe? ¿Le entregamos los de cartón, muy serios, o le decimos que aquí no queda ninguno?']
  ],[['Entregarle los de cartón',()=>seguir('papagayo',{d:'carton'},'Lleven la respuesta a la alcaldía, donde Evaristo está esperando con el acta en blanco.',{guardias:[3]})],
    ['Decirle que no queda ninguno',()=>seguir('papagayo',{d:'nada'},'Lleven la respuesta a la alcaldía. Evaristo espera con la máquina puesta.',{guardias:[3]})]],
-  {fondo:cieloTarde,figuras:(g,t)=>{K.caminante(g,'tendero',350,318,t,2);K.caminante(g,s.lider,260,318,0,2);for(let i=0;i<3;i++)cosa(g,2,440+i*62,316,1)}})
+  {fondo:cieloTarde,figuras:(g,t)=>{K.caminante(g,'tendero',350,318,t,2);K.caminante(g,s.lider,260,318,0,2);for(let i=0;i<3;i++)cosa(g,2,432+i*56,318)}})
  const evaristo=()=>charla('Encargo · Recado en papagayos',[
   [EVARISTO,'Buenas. Tome asiento y no se siente. Soy Evaristo Paredes, mecanógrafo de esta alcaldía desde que la cinta se mojaba con saliva. He pasado a máquina cinco alcaldes, tres puentes y ningún puente terminado.'],
   [EVARISTO,'Esta mañana me dictaron esto. Léalo de reojo: «Decreto Ochenta y Siete. Se requisa todo cuatro, tambora, maraca y furruco. El único instrumento autorizado es el aplauso».'],
@@ -261,13 +284,13 @@ const ROSALIA=(()=>{
  ],[['Armar los papagayos',()=>volar()]],{fondo:cielo,figuras:(g,t)=>{K.caminante(g,'abuelo',360,318,t,2);K.caminante(g,s.lider,270,318,0,2)}})
  const acta=()=>{
   const carton=suyo('papagayo').d==='carton'
-  const figuras=(g,t)=>{K.cuerpo(g,carton?4:3,318,262);if(carton)cosa(g,2,372,240,1.5);K.caminante(g,'director',470,262,t,1.5);K.caminante(g,s.lider,160,265,0,1.5,2);K.caminante(g,'maru',200,285,0,1.5,2)}
+  const figuras=(g,t)=>{K.cuerpo(g,carton?4:3,318,286);if(carton)cosa(g,2,386,290);K.caminante(g,'director',478,290,t,2);K.caminante(g,s.lider,168,312,0,2,2);K.caminante(g,'maru',96,314,0,2,2)}
   charla('Encargo · Recado en papagayos',carton?[
-   [PUEBLO,'Pasan los días. El jueves la ronda entra a la alcaldía con la caja. Barragán saca un cuatro, lo rasguea y suena a galleta. Dice que es un sonido muy patriótico y manda que le afinen otro.'],
+   [PUEBLO,'Pasan los días. El jueves la ronda entra a la alcaldía con la caja. Barragán saca un cuatro, lo rasguea y suena a galleta. «Ajá… Ese es un sonido muy patriótico, compatriotas. ¡Muy patriótico! Tráiganme otro».'],
    [EVARISTO,'Redacté el acta así: «Recibidos treinta instrumentos de cartón en perfecto estado». No mentí en una sola palabra. Cuarenta años de oficio.'],
    [EVARISTO,'Y los de verdad andan por ahí, durmiendo en los sacos. El día que haga falta música, va a sobrar. Dígale a Tobías que me debe un carrete.']
   ]:[
-   [PUEBLO,'Pasan los días. El jueves la ronda no consigue ni una cuerda. Barragán pregunta cómo puede un pueblo entero no tener un cuatro. Le contestan que por la situación. Se queda callado: es la frase de él.'],
+   [PUEBLO,'Pasan los días. El jueves la ronda no consigue ni una cuerda. «¿Cómo es la cosa? ¿Un pueblo entero y ni un cuatro? ¿Por qué?». Le contestan que por la situación. Barragán se queda callado: esa frase es de él.'],
    [EVARISTO,'Me pidió un informe. Le entregué veintidós páginas. Va por la tercera y se ha dormido dos veces.'],
    [EVARISTO,'Y los de verdad andan por ahí, durmiendo en los sacos. El día que haga falta música, va a sobrar. Dígale a Tobías que me debe un carrete.']
   ],[['Guardar el acta',()=>{cerrar('papagayo');cuadro('Encargo · Recado en papagayos',EVARISTO,'Archivado. En la letra C, de «cosas que no pasaron».',final('papagayo',1),{fondo:sala('alcaldia')})}]],{fondo:sala('alcaldia'),figuras})
@@ -309,7 +332,7 @@ const ROSALIA=(()=>{
     if(y>=196&&y<290){const i=Math.floor((x-(320-tipos.length*32))/64);if(i>=0&&i<tipos.length)poner1(i)}
    },
    pintar(g){
-    bulto(g,24,22,592,150,'#6a4434')
+    tablero(g,24,22,592,150,'#6a4434')
     K.letras(g,prueba?'PRUEBA EN PAPEL':'COMPONEDOR',320,45,560,oro,16,'center')
     if(prueba){
      bulto(g,x0-14,60,paso*n+28,94,'#fbf4dc')
@@ -318,21 +341,22 @@ const ROSALIA=(()=>{
      bulto(g,x0-10,142,paso*n+20,12,'#c8a060')
      for(let i=0;i<n;i++){
       const x=Math.round(x0+i*paso),q=puesto[i]
-      bulto(g,x+3,72,paso-6,68,q?'#a8a4b4':'#52343c')
+      bulto(g,x+4,72,paso-8,68,q?'#a8a4b4':'#52343c')
       if(q)glifo(g,q.l,x+Math.round(paso/2),120,q.esp,tinta,Math.min(36,paso-10))
      }
     }
     if(prueba)return
     tipos.forEach((q,i)=>{
      const x=320-tipos.length*32+i*64
-     bulto(g,x+5,198,54,80,'#8d8898')
-     bulto(g,x+10,203,44,52,'#c4c0d0')
+     bulto(g,x+6,198,52,80,'#8d8898')
+     bulto(g,x+10,204,44,50,'#c4c0d0')
+     punto(g,x+6,260,52,2,'#1c0c3060')
      glifo(g,q.l,x+32,242,q.esp,tinta,34)
      K.letras(g,String(i+1),x+32,273,50,marfil,15,'center')
     })
    }})
  }
- const novia=(g,t)=>{K.caminante(g,'llanera',318,206,t,1.5);K.caminante(g,s.lider,261,265,0,1.5,2);K.caminante(g,'maru',377,269,0,1.5)}
+ const novia=reparto('llanera')
  const tarjetas=()=>charla('Encargo · Tarjetas sin padrino',[
   [TOBIAS,'Siéntese en esa caja, que la silla la tiene ocupada el plomo. Yelitza y Argenis se casan el sábado y me pidieron las tarjetas antes que la bendición, como debe ser.'],
   [TOBIAS,'El caso es que hay una ordenanza: toda invitación del municipio empieza con «El Comandante tiene el honor de invitarle», con la cara de él arriba. Y el que invita, habla. Cuatro horas de discurso con el sancocho montado.'],
@@ -383,7 +407,7 @@ const ROSALIA=(()=>{
    orden.map(i=>[HECHOS[i][0],()=>poner1(i),van.includes(i)]),{fondo:sala('oficiales'),figuras:null,pie:'La noche del Mariscal: '+van.length+' de 5 hechos',
     tocar(x,y){const c=orden.findIndex((_,c)=>Math.abs(x-(70+c*125))<58&&y>190&&y<300);if(c>=0)poner1(orden[c])},
     pintar(g){
-     bulto(g,14,18,612,126,'#f4e4c0')
+     tablero(g,14,18,612,126,'#f4e4c0')
      K.letras(g,'LA NOCHE, DE PRINCIPIO A FIN',320,40,580,'#7a2c3c',16,'center')
      for(let c=0;c<5;c++){
       const x=26+c*119
@@ -398,7 +422,7 @@ const ROSALIA=(()=>{
      })
     }})
  }
- const corral=aire('dia','corral')
+ const corral=sala('rosalia-corral')
  const enCorral=(g,t)=>{K.caminante(g,'maru',292,318,0,2,2);K.caminante(g,s.lider,348,318,0,2,2);K.caminante(g,'bodeguera',420,314,t,2);gallo(g,t,486)}
  const gallo=(g,t,x=330,y=312)=>cosa(g,!motion.matches&&t%2200<500?1:0,x,y,2)
  const yolanda=()=>charla('Encargo · El gallo del capitán',[
@@ -441,12 +465,15 @@ const ROSALIA=(()=>{
  // ================= Las tres lámparas (La quinta) =================
  const DESTINOS=['RADIO DEL JEFE','REFLECTORES','NEVERA DE DULCE','LICUADORA']
  const ENREDOS=[[2,3,1,0],[1,2,0,3]]
- const jardin=aire('noche','jardin')
+ const jardin=sala('rosalia-jardin')
  // Entre lámpara y lámpara, sin taparlas.
  const enJardin=(g,t)=>{K.caminante(g,'maru',98,318,0,2,2);K.caminante(g,s.lider,255,318,0,2,2);K.caminante(g,'cocinera',386,318,t,2)}
+ // Los reflectores encendidos: haz tramado hacia el retrato y el lente en blanco.
  const rayos=(g,cuales)=>{
-  g.fillStyle='#fff2a02a'
-  cuales.forEach(x=>{for(let y=60;y<268;y+=4){const k=(268-y)/208,c=x+(320-x)*k;g.fillRect(Math.round(c-12-44*k),y,Math.round(24+88*k),4)}})
+  cuales.forEach(x=>{
+   haz(g,x+(320-x)*.96,70,84,x,264,20,'#fff2a040')
+   for(const [w,y,c] of [[28,262,'#e8b84890'],[36,264,'#fff2a0'],[36,266,'#ffffff'],[28,268,'#fff2a0']])punto(g,x-w/2,y,w,2,c)
+  })
  }
  function cables(vuelta=0,aviso=''){
   const perm=ENREDOS[vuelta],objetivo=vuelta?2:1,Y=i=>70+i*66
@@ -459,16 +486,15 @@ const ROSALIA=(()=>{
    ['A','B','C','D'].map((l,i)=>['Enchufe '+l,()=>tirar(i)]),{fondo:jardin,figuras:null,pie:'Enredo '+(vuelta+1)+' de 2',
     tocar(x,y){const i=Math.floor((y-Y(0)+30)/66);if(x<170&&i>=0&&i<4)tirar(i)},
     pintar(g){
-     bulto(g,30,34,580,268,'#cdbfa4')
-     const trazo=(i,ancho,color)=>{
-      g.fillStyle=color
+     tablero(g,30,34,580,268,'#cdbfa4')
+     const trazo=(i,ancho,color,dy=0)=>{
       const a=Y(i),b=Y(perm[i])
       for(let u=0;u<=1;u+=1/260){
        const q=u*u*(3-2*u), y=a+(b-a)*q+Math.sin(u*Math.PI*(2+i%3))*(i%2?20:-22)*Math.sin(u*Math.PI)
-       g.fillRect(Math.round(112+u*330)-ancho/2,Math.round(y)-ancho/2,ancho,ancho)
+       punto(g,112+u*330-ancho/2,y-ancho/2+dy,ancho,ancho,color)
       }
      }
-     for(let i=0;i<4;i++){trazo(i,10,'#cdbfa4');trazo(i,6,'#2c2838')}
+     for(let i=0;i<4;i++){trazo(i,6,'#1c0c3030',6);trazo(i,10,'#cdbfa4');trazo(i,6,'#2c2838');trazo(i,2,'#77708a',-2)}
      for(let i=0;i<4;i++){
       bulto(g,48,Y(i)-19,62,38,oro);K.letras(g,'ABCD'[i],79,Y(i)+8,40,tinta,22,'center')
       bulto(g,444,Y(i)-19,156,38,i===objetivo?'#fff2c0':'#8d8898')
@@ -504,7 +530,7 @@ const ROSALIA=(()=>{
   poner('luces',{d})
   const figuras=(g,t)=>{if(d==='una')rayos(g,[190]);enJardin(g,t)}
   charla('Encargo · Las tres lámparas',d==='tres'?[
-   [PUEBLO,'Por primera vez en un año la quinta queda a oscuras. Se ven las estrellas, que no las habían requisado. Barragán sale en pijama a preguntar dónde está su cara.'],
+   [PUEBLO,'Por primera vez en un año la quinta queda a oscuras. Se ven las estrellas, que no las habían requisado. Barragán sale en pijama y con botas. «¡Epa! ¿Y mi cara? ¿Quién me apagó la cara? ¡Me la prenden!»'],
    [ALTA,'Le dije que fue la luna, que está brillando muy duro y le hace competencia. Se quedó mirándola con un rencor...'],
    [ALTA,'Y guardo el secreto del tablero. Si algún día hay que alumbrarlo a él de frente, yo sé cuál es el cable.']
   ]:[
@@ -536,10 +562,10 @@ const ROSALIA=(()=>{
      const tira=(x,y,w,i,apagada)=>{
       const [a,b]=TROZOS[i],m=Math.round(w/2)
       bulto(g,x,y,w,56,apagada?'#6a5c70':'#4a2c28')
-      for(let k=4;k<w-6;k+=10){g.fillStyle='#e8d8c0';g.fillRect(x+k,y+3,5,4);g.fillRect(x+k,y+49,5,4)}
+      for(let k=4;k<w-6;k+=10){punto(g,x+k,y+4,6,4,'#e8d8c0');punto(g,x+k,y+48,6,4,'#e8d8c0')}
       ;[a,b].forEach((n,j)=>{bulto(g,x+6+j*(m-4),y+13,m-8,28,apagada?'#8d8494':NOTA[n]);K.letras(g,n,x+6+j*(m-4)+(m-8)/2,y+34,m-8,tinta,19,'center')})
      }
-     bulto(g,12,28,616,112,'#f4e4c0')
+     tablero(g,12,28,616,112,'#f4e4c0')
      K.letras(g,'LA CINTA, DE CORRIDO',320,50,580,'#7a2c3c',16,'center')
      for(let c=0;c<5;c++){const x=22+c*120;if(c<van.length)tira(x,66,116,van[c]);else bulto(g,x,66,116,56,'#d8c49c')}
      TROZOS.forEach((_,i)=>{const x=30+i%4*147,y=176+Math.floor(i/4)*68;tira(x,y,138,i,van.includes(i));bulto(g,x-4,y-2,20,18,oro);K.letras(g,String(i+1),x+6,y+12,18,tinta,14,'center')})
@@ -611,14 +637,20 @@ const ROSALIA=(()=>{
    gano:'Las cuentas regresan completas, con todas sus deudas. Néstor dice que nunca algo lo había alegrado tanto y tan poquito.'}
  ]
  const sombrasHoy=()=>SOMBRAS.filter(q=>s.barragan.paso>=q.desde&&!datos().som[q.id])
+ // La sombra del Olvido: un bulto que humea, con el borde tramado y dos ojos.
  const oscura=(g,t)=>{
-  const u=motion.matches?0:Math.round(Math.sin(t/400)*6)
-  for(const [x,y,r] of [[320,150,62],[264,184,34],[382,178,40]])for(let k=-r;k<r;k+=4){g.fillStyle='#191029cc';const w=Math.round(Math.sqrt(r*r-k*k)+Math.sin(k/7+t/(motion.matches?1e9:260))*5);g.fillRect(x-w,y+k+u,w*2,4)}
-  g.fillStyle=jade;g.fillRect(296,134+u,12,8);g.fillRect(332,134+u,12,8)
+  const u=motion.matches?0:par(Math.sin(t/400)*6)
+  for(const [x,y,r] of [[320,150,62],[264,184,34],[382,178,40]])for(let k=-r;k<r;k+=2){
+   const j=y+par(k)+u,w=par(Math.sqrt(r*r-k*k)+Math.sin(k/7+t/(motion.matches?1e9:260))*5)
+   punto(g,x-w,j,w*2,2,'#191029d8')
+   punto(g,x-w,j,4,2,'#6c4c98')
+   for(let i=2;i<=8;i+=2){if((i+j/2)&2)punto(g,x-w-i,j,2,2,'#191029c0'),punto(g,x+w+i-2,j,2,2,'#191029c0')}
+  }
+  for(const x of [294,332]){dibujo(g,x,134+u,['.ooooo.','ooCCooo','.ooooo.'],{o:jade,C:'#ffffff'})}
  }
  function sombra(q){
   cuadro('Sombra del Olvido',PUEBLO,q.antes,[['Enfrentar la sombra',()=>pelear(q)]],
-   {fondo:sala(q.id===1?'plaza':'mercado'),figuras:(g,t)=>{oscura(g,t);for(const [i,id] of [s.lider,'maru','chelo'].entries())K.caminante(g,id,250+i*70,306,0,1.5,3)},pie:'Si no sale bien, se puede volver cuando quiera.'})
+   {fondo:sala(q.id===1?'plaza':'mercado'),figuras:(g,t)=>{oscura(g,t);for(const [i,id] of [s.lider,'maru','chelo'].entries())K.caminante(g,id,244+i*76,308,0,2,3)},pie:'Si no sale bien, se puede volver cuando quiera.'})
  }
  function pelear(q){
   datos().antes={lugar:s.lugar,x:s.x,y:s.y,vuelta:s.vuelta}
@@ -643,7 +675,7 @@ const ROSALIA=(()=>{
   s.barragan.sitio=q.sitio
   save()
   cuadro('Sombra del Olvido',PUEBLO,v.lost?'La sombra se queda un rato con lo suyo. Nadie salió lastimado y no se perdió nada: descansen y vuelvan cuando quieran.':q.gano,
-   v.lost?[['Intentarlo otra vez',()=>sombra(q)]]:[['Seguir por el pueblo',()=>K.visitar(q.sitio)]],{fondo:sala(q.id===1?'plaza':'mercado'),figuras:(g,t)=>{if(v.lost)oscura(g,t);for(const [i,id] of [s.lider,'maru','chelo'].entries())K.caminante(g,id,250+i*70,306,0,1.5)}})
+   v.lost?[['Intentarlo otra vez',()=>sombra(q)]]:[['Seguir por el pueblo',()=>K.visitar(q.sitio)]],{fondo:sala(q.id===1?'plaza':'mercado'),figuras:(g,t)=>{if(v.lost)oscura(g,t);for(const [i,id] of [s.lider,'maru','chelo'].entries())K.caminante(g,id,244+i*76,308,0,2)}})
  }
 
  // ---- Lo que usa barragan.js.
@@ -660,8 +692,8 @@ const ROSALIA=(()=>{
  const DICHOS={
   coral:{balcon:[4,'Desde que cantaron debajo del balcón, el comandante duerme con las ventanas cerradas. Con este calor. Ahí lo tiene.','Los domingos la coral canta debajo del balcón, ya sin nadie arriba. Por costumbre, dicen. Por gusto, digo yo.'],
     cola:[7,'¡Lo que fue esa cantadera en la cola! Todavía me preguntan a qué hora repiten. Pa’ mí que vienen por el cambur.','La coral canta los sábados en el mercado. Ahora la paga son catorce cambures. Uno cada quien, sin partir nada.']},
-  papagayo:{carton:[1,'Ese secretario mío me entregó treinta cuatros y ni uno afina. ¡Los instrumentos de este pueblo son de una calidad vergonzosa!','El concejo conserva un cuatro de cartón en una vitrina. Abajo dice «Entregado en perfecto estado». Firma: Evaristo Paredes.'],
-    nada:[1,'¿Un pueblo sin un solo cuatro? ¿Y entonces qué es lo que suena de noche? ¡Que alguien me averigüe qué es lo que suena de noche!','Desde el primer miércoles libre, el concejo abre la sesión con un cuatro. Evaristo lleva el acta y el compás.']},
+  papagayo:{carton:[1,'¡Epa! ¿Ustedes tocan cuatro? El secretario me entregó treinta cuatros y no afina ni uno, compatriotas. ¡Ni uno! Fíjense ustedes la calidad. ¿Quién los hizo? ¡Que me lo busquen! Y que me traiga uno que sí suene, que yo quiero cantar.','El concejo conserva un cuatro de cartón en una vitrina. Abajo dice «Entregado en perfecto estado». Firma: Evaristo Paredes.'],
+    nada:[1,'A ver, compatriotas, explíquenme ustedes una cosa: ¿un pueblo entero sin un solo cuatro? ¿Ah? ¿Y entonces qué es lo que suena de noche? ¡Que me averigüen qué es lo que suena de noche! Y si es bonito, ¡exprópiese!','Desde el primer miércoles libre, el concejo abre la sesión con un cuatro. Evaristo lleva el acta y el compás.']},
   tipos:{domingo:[6,'El Comandante mandó a decir que la próxima boda se la avisen con un mes, pa’ que no se le escape otra vez el perro.','Yelitza mandó a enmarcar la tarjeta del domingo. La tiene en la sala, al lado de la del sábado.'],
     boca:[6,'Desde la boda, aquí todo se avisa calladito. Hasta el cumpleaños de Néstor. Néstor no se ha enterado.','Yelitza y Argenis esperan muchacho. Se enteró todo el pueblo de boca en boca, en veinte minutos.']},
   gallo:{todo:[2,'¿Ya supo? Desde lo de Peñita el capitán deja el teléfono libre los domingos. Yo me anoté de primero.','El teléfono de la bodega ahora tiene un banco al lado y una lista pa’ los domingos. La letra de arriba es la del capitán.'],
@@ -681,7 +713,7 @@ const ROSALIA=(()=>{
  }
  // Cada vecino ayudado aparece una vez en el duelo.
  const AYUDAS={
-  luces:{quien:'cocinera',si:(o,d)=>d.fase>=1,golpe:14,dice:'¡Altagracia le voltea las tres lámparas a la cara! Barragán no ve ni su propio bigote. −14.'},
+  luces:{quien:'cocinera',si:(o,d)=>d.fase>=1,golpe:14,dice:'¡Altagracia le voltea las tres lámparas a la cara! Barragán no se ve ni la verruga. «¡Epa! ¿Quién apagó? ¡Prendan eso!» −14.'},
   arpa:{quien:'estudiante',si:(o,d)=>d.fase===2,golpe:14,anula:true,dice:'Por todos los radios suena un arpa de nueve años. Barragán se queda con la boca abierta y se le va el turno. −14.'},
   coral:{quien:'nino',si:o=>o==='orden'||o==='discurso',mitad:true,dice:'La coral se planta adelante y canta lo del turpial: los escoltas se quedan oyendo y el golpe llega a medias.'},
   gallo:{quien:'bodeguera',si:o=>o==='cadena',anula:true,dice:'¡Kikirikí! El Mariscal canta encima de la cadena y Barragán pierde el hilo completo.'},
@@ -702,15 +734,15 @@ const ROSALIA=(()=>{
   if(!a)return
   pedir()
   const u=motion.matches?0:Math.round(Math.sin(t/240)*3)
-  if(k==='luces'){g.fillStyle='#fff6b055';for(const x of [40,110,180])for(let j=0;j<60;j++){const q=j/60;g.fillRect(Math.round(x+(471-x)*q-6-26*q),Math.round(316-150*q),Math.round(12+52*q),3)}}
+  if(k==='luces')for(const x of [40,110,180])haz(g,471,166,64,x,316,12,'#fff6b070')
   K.caminante(g,a.quien,344,314,t,2)
   if(k==='coral'){
-   K.caminante(g,'nina',298,318,t+200,1.5);K.caminante(g,'nina',392,318,t+400,1.5)
-   for(let i=0;i<4;i++){const x=300+i*30,y=214+(i%2)*14+u;g.fillStyle=oro;g.fillRect(x,y,3,18);g.fillRect(x-6,y+15,9,7);g.fillRect(x+3,y,8,3)}
+   K.caminante(g,'nina',294,318,t+200,2);K.caminante(g,'nina',396,318,t+400,2)
+   for(let i=0;i<4;i++)nota(g,296+i*32,206+(i%2)*14+u)
   }
   if(k==='gallo')cosa(g,motion.matches||t%900<600?1:0,404,314+u,2)
-  if(k==='papagayo'){cosa(g,2,300,316+u,1.5);cosa(g,2,392,316-u,1.5)}
-  if(k==='tipos'){bulto(g,362,238+u,62,44,'#fbf4dc');K.letras(g,'ACTA',393,258+u,56,tinta,15,'center');g.fillStyle='#c0303c';g.fillRect(384,264+u,18,12)}
+  if(k==='papagayo'){cosa(g,2,296,316+u);cosa(g,2,396,316-u)}
+  if(k==='tipos'){bulto(g,362,238+u,62,44,'#fbf4dc');for(let j=264;j<276;j+=4)punto(g,370,j+u,j===272?20:46,2,'#8a7a8c');K.letras(g,'ACTA',393,256+u,56,tinta,15,'center');dibujo(g,408,270+u,['.ooo.','ooCoo','oCCCo','ooCoo','.ooo.'],{o:'#c0303c',C:'#ff8a7a'})}
   if(k==='arpa')cosa(g,3,400,316,2)
  }
  const faltan=()=>pendientes().length+sombrasHoy().length

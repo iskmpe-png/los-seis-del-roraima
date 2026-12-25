@@ -4,7 +4,7 @@
 const BARRAGAN = (() => {
   const lugares = [
     ['Escuela','Grupo Escolar Amada Gil','escuela','abuela','Maestra Clara'],
-    ['Alcaldía','Palacio Municipal','alcaldia','comandante','Eulogio Barragán'],
+    ['Alcaldía','Palacio Municipal','alcaldia','barragan','Eulogio Barragán'],
     ['Las Acacias','Residencias de oficiales','oficiales','julian','Soldado Julián'],
     ['El barrio','Barrio La Enramada','barrio','artesana','Yuraima'],
     ['Plaza','Plaza Bolívar','plaza','nina','Luz Marina'],
@@ -32,7 +32,7 @@ const BARRAGAN = (() => {
     [4,4,'Reúna a los vecinos en la plaza y escuche a Julián.'],
     [5,1,'Encare a Barragán. Cada favor en el pueblo le quita apoyo.']
   ]
-  const nombres = [...lugares.map(l=>l[2]),'comandante','pueblo','libre','concejo','clase','refugio','mural','julian','guardia']
+  const nombres = [...lugares.map(l=>l[2]),'comandante','pueblo','libre','concejo','clase','refugio','mural']
   const pobladores = ['nino','abuela','andina','llanero','nina','artesana','tendero','estudiante']
   const oro = '#ffdb81', marfil = '#fff4da', jade = '#80efd4', tinta = '#20192f'
   const medalla = () => s.barragan?.paso === camino.length
@@ -61,8 +61,8 @@ const BARRAGAN = (() => {
     if (!Number.isInteger(s.barragan?.paso) || s.barragan.paso<0 || s.barragan.paso>camino.length) {
       s.barragan = {paso:0,favores:{},sitio:4,prensa:'',voz:'',apuntes:[]}
     }
-    const amigos = [...new Set([...pobladores,'maru','chelo','ayari','yaco','cocinera','abuelo',...s.heroes.map((_,i)=>equipos[i]==='lider'?s.lider:equipos[i])])].filter(Boolean)
-    pide(...[...nombres,'jefe','mercado-libre'].map(id=>'barragan-'+id),...amigos.flatMap(id=>['cara-'+id,'anda-'+id]))
+    const amigos = [...new Set(['barragan','julian','escolta',...pobladores,'maru','chelo','ayari','yaco','cocinera','abuelo',...s.heroes.map((_,i)=>equipos[i]==='lider'?s.lider:equipos[i])])].filter(Boolean)
+    pide(...[...nombres,'jefe','mercado-libre'].map(id=>'barragan-'+id),'lucha-barragan','enfado-barragan',...amigos.flatMap(id=>['cara-'+id,'habla-'+id,'anda-'+id]),...hojasDuelo().map(h=>h[0]))
     if(medalla()){entregar();save()}
     mapa()
   }
@@ -96,24 +96,52 @@ const BARRAGAN = (() => {
     g.fillStyle=fondo
     g.fillRect(x,y,w,h)
   }
+  // Sombra apoyada en el suelo, en píxeles del tamaño de la figura.
+  function sombra(g,x,y,ancho,k=2){
+    g.fillStyle='#160c2c70'
+    for(let j=-2;j<=2;j++){const w=Math.round(ancho*Math.sqrt(1-(j/2.6)**2)/k)*k;g.fillRect(Math.round(x)-w+k,Math.round(y)+(j-1)*k,w*2,k)}
+  }
   function caminante(g,id,x,y,t=0,k=1,fila=0){
-    const im=ART[id==='julian'?'barragan-guardia':'anda-'+id]
+    const im=ART['anda-'+id]
     if(!im)return
-    const f=motion.matches||id==='julian'?0:Math.floor(t/210)%4
-    g.drawImage(im,32*f,40*(id==='julian'?0:fila),32,40,Math.round(x-16*k),Math.round(y-40*k),32*k,40*k)
+    const f=motion.matches||!t?0:Math.floor(t/210)%4
+    if(k>1)sombra(g,x,y,10*k,k)
+    g.drawImage(im,32*f,40*fila,32,40,Math.round(x-16*k),Math.round(y-40*k),32*k,40*k)
   }
   // El comandante de cuerpo entero: 0 quieto, 1 y 2 discurso, 3 enfado, 4 brazos abiertos, 5 vencido.
+  // Dos cuadros por gesto: en reposo parpadea; hablando, abre y cierra la boca.
   function cuerpo(g,gesto,x,y,k=2){
     const im=ART['barragan-jefe']
-    if(im)g.drawImage(im,48*gesto,0,48,64,Math.round(x-24*k),Math.round(y-64*k),48*k,64*k)
+    if(!im)return
+    const t=motion.matches?0:ahora(), alterno=gesto===0||gesto===5?t%3700<140:Math.floor(t/170)%5%2
+    if(k>1)sombra(g,x,y,15*k,k)
+    g.drawImage(im,64*gesto,alterno&&t?64:0,64,64,Math.round(x-32*k),Math.round(y-63*k),64*k,64*k)
+  }
+  const ahora=()=>typeof performance==='undefined'?0:performance.now()
+  // El luchador grande, en espejo: 0 firme, 1 discurso, 2 promesa, 3 sin voz, 4 ¡exprópiese!
+  function luchador(g,hoja,fila,cuadro,x,y,espejo=false){
+    const im=ART[hoja]
+    if(!im)return false
+    sombra(g,x,y,44)
+    g.save();g.translate(Math.round(x),0);if(espejo)g.scale(-1,1)
+    g.drawImage(im,112*cuadro,112*fila,112,112,-92,Math.round(y)-212,224,224)
+    g.restore()
+    return true
+  }
+  // Quienes pelean, con su figura de combate: hasta tres del grupo.
+  function hojasDuelo(){
+    const tres=s.heroes.flatMap((m,i)=>m.unido?[['lucha-'+(equipos[i]==='lider'?s.lider:equipos[i])+'-'+(m.rango||1),m]]:[])
+    return tres.slice(0,3)
   }
   const discursea=t=>motion.matches?1:1+Math.floor(t/520)%2
-  function rostro(g,id,x,y,t){
-    const local=id==='comandante'||id==='julian'
-    const im=ART[(local?'barragan-':'cara-')+id]
+  // El retrato parpadea y mueve la boca a ratos. El comandante, además, se enfurece.
+  function rostro(g,id,x,y,t=0){
+    const quien=id==='comandante'?'barragan':id, furia=quien==='barragan'&&s.barragan?.humor===1&&ART['enfado-barragan']
+    const im=furia||ART['cara-'+quien], hoja=ART['habla-'+quien]
     if(!im)return
-    const parpadeo=!motion.matches && !local && t%3600<130
-    g.drawImage(im,parpadeo?96:0,0,96,96,x,y,96,96)
+    const boca=motion.matches||!hoja||furia?0:t%3600<130?-1:t%5200<2600?[1,2,1,0][Math.floor(t/130)%4]:0
+    if(boca)g.drawImage(hoja,0,96*Math.max(0,boca),96,96,x,y,96,96)
+    else g.drawImage(im,0,0,96,96,x,y,96,96)
   }
   // ---- El pueblo se recorre: el grupo anda por las calles de verdad, con flechas o tocando.
   const PUERTAS=[[80,142],[320,142],[528,142],[96,270],[268,192],[528,270],[80,398],[320,398],[560,398]]
@@ -298,17 +326,21 @@ const BARRAGAN = (() => {
         // Banderas, agua de la pila y humo de las cocinas.
         if(!motion.matches){
           g.fillStyle='#fff8ee88'
-          for(const [hx,hy] of libre?[[138,174],[134,302],[330,302]]:[[138,174]])for(let i=0;i<3;i++){const u=(t/2400+i/3)%1;g.fillRect(Math.round(hx+Math.sin(u*7+i)*5),Math.round(hy-u*30),4+i,4)}
+          for(const [hx,hy] of [[137,288]])for(let i=0;i<3;i++){const u=(t/2400+i/3)%1;g.fillRect(Math.round(hx+Math.sin(u*7+i)*5),Math.round(hy-u*30),4+i,4)}
         }
         // En el balcón, el comandante no para de hablarle a la calle.
-        if(!libre&&!juego?.noche)cuerpo(g,Math.hypot(x-320,y-142)<70?3:[1,2,4][motion.matches?0:Math.floor(t/900)%3],320,131,1)
+        if(!libre&&!juego?.noche){
+          cuerpo(g,Math.hypot(x-320,y-142)<70?3:[1,2,4][motion.matches?0:Math.floor(t/900)%3],320,101,1)
+          const plano=ART['barragan-pueblo']
+          if(plano)g.drawImage(plano,284,68,74,36,284,68,74,36)
+        }
         const figuras=[]
         if(!juego)for(const q of gente){const a=andante(q,reloj);figuras.push([a.y,()=>caminante(g,a.id,a.x,a.y,t,1,a.fila)])}
         seguir().forEach((id,i)=>{const p=rastro[i*4+3]||{x:x-18-i*16,y,fila};figuras.push([p.y-1,()=>caminante(g,id,p.x,p.y,camino.length?t:0,1,p.fila)])})
         figuras.push([y,()=>caminante(g,s.lider,x,y,camino.length?t:0,1,fila)])
         const guardias=activos()?juego.guardias.map(n=>guardiaEn(RONDAS[n],reloj)):[]
         if(!juego&&!libre)guardias.push({x:262,y:158,dx:0,dy:1,fijo:1},{x:384,y:158,dx:0,dy:1,fijo:1})
-        for(const q of guardias)figuras.push([q.y,()=>caminante(g,'julian',q.x,q.y,t)])
+        for(const q of guardias)figuras.push([q.y,()=>caminante(g,'escolta',q.x,q.y,q.fijo?0:t,1,q.dx?(q.dx<0?1:2):q.dy<0?3:0)])
         figuras.sort((a,c)=>a[0]-c[0]).forEach(f=>f[1]())
         if(juego?.noche){
           g.fillStyle='#0c0e3c99';g.fillRect(0,0,640,416)
@@ -361,32 +393,26 @@ const BARRAGAN = (() => {
     RONDA.mostrar({titulo:'Cuaderno de Santa Rosalía',subtitulo:ayudados()+' de '+TOTAL+' vecinos · '+etapa(),
       texto:diario.join('\n'),acciones:[['Abrir plano',volver],['Nueve paradas',indice]],volver})
   }
-  const gestoHumor=t=>[4,3,discursea(t)][(s.barragan.humor||0)%3]
+  const gestoHumor=t=>[4,3,discursea(t),1,4][(s.barragan.humor||0)%5]
   function visita(g,t,i,id){
     const liberadas={0:'clase',1:'concejo',4:'mural',7:'mercado-libre',8:'refugio'}
     const lamina=medalla()&&liberadas[i]||lugares[i][2]
     fondo(g,lamina)
     if(i===4){
-      if(medalla())pobladores.forEach((id,j)=>caminante(g,id,145+48*j,117+(j%2)*52,t+j*95))
-      else for(const x of [70,506]){
-        bloque(g,x,67,62,70,'#7f3941',oro)
-        const cara=ART['barragan-comandante']
-        if(cara)g.drawImage(cara,x,74,62,62)
-        bloque(g,x+27,140,8,36,'#653830')
-        caminante(g,'julian',x+32,221,t,1.5)
-      }
+      if(medalla())pobladores.forEach((id,j)=>caminante(g,id,[52,116,180,244,396,460,524,588][j],246+j%2*12,t+j*95,2))
+      else for(const x of [66,574])caminante(g,'escolta',x,262,0,2)
     }
-    if(i===0&&medalla())for(const x of [3,6,13,16])caminante(g,x%2?'nina':'nino',x*32+12,197)
-    if(i===7&&medalla())['andina','llanero','nina'].forEach((q,j)=>caminante(g,q,150+j*180,250+(j%2)*14,t+j*130,1.5))
-    if(id==='comandante')cuerpo(g,gestoHumor(t),320,246)
-    else caminante(g,id,318,206,t,1.5)
-    caminante(g,s.lider,281,265,0,1.5)
-    caminante(g,'maru',353,269,0,1.5)
+    if(i===0&&medalla())[134,226,414,506].forEach((x,j)=>caminante(g,j%2?'nina':'nino',x,250,0,2))
+    if(i===7&&medalla())[['andina',122,262],['llanero',500,264],['nina',566,272]].forEach(([q,x,y],j)=>caminante(g,q,x,y,t+j*130,2))
+    if(id==='barragan')cuerpo(g,gestoHumor(t),320,286)
+    else caminante(g,id,320,284,0,2)
+    caminante(g,s.lider,226,312,0,2,2)
+    caminante(g,'maru',414,312,0,2,1)
   }
   // Recuerdos que se descubren examinando el mobiliario.
   const objetos=[
     [205,76,'Globo terráqueo','Una aguja con hilo rojo une Santa Rosalía y una ciudad al otro lado del mar. «Mi hermana», escribió Luz con letra de molde.'],
-    [413,94,'Banda de gala','En el dobladillo asoma un turpial de hilo. Yuraima bordó detrás los nombres de las veintitrés costureras del barrio.'],
+    [434,112,'Banda de gala','En el dobladillo asoma un turpial de hilo. Yuraima bordó detrás los nombres de las veintitrés costureras del barrio.'],
     [364,87,'Radio de pilas','Julián pegó al radio un papelito. «La Candelita, 94.7. Los domingos a las cinco transmiten el juego de mamá».'],
     [179,189,'Máquina de coser','El cajoncito de las agujas guarda un botón de nácar por cada uniforme regalado. Hace años que no cierra.'],
     [318,104,'Pedestal','Detrás del caballo hay una marca diminuta. «Hasta aquí llegó el agua». Fue el año en que todo el pueblo se mudó al segundo piso de la escuela.'],
@@ -436,7 +462,7 @@ const BARRAGAN = (() => {
   }
   const vecinos = [
     '{Mijito|Mijita}, hace un mes yo enseñaba fracciones con una arepa. Ahora me dicen que el salón hace más falta para guardar sacos.',
-    '¡Ajá! ¿Y estos quiénes son? Aquí todo el mundo es libre de pensar lo que quiera, siempre y cuando piense como yo.',
+    '¡Epa! ¿Y estos quiénes son, compatriotas? Aquí cada quien piensa lo que le da la gana, ¡faltaba más! Siempre y cuando piense como yo.',
     'Me mandaron pa’cá de Guanare. El jueves llamé a mi mamá y le conté que por fin tengo cama. Que no duermo fue lo que no le dije.',
     'Aquí el que tiene dos cambures cuelga uno en la reja. Ahorita también cambiamos uniformes de la escuela y zapatos de pelotero.',
     'Antes me regañaban por cantar a la hora de la siesta. Ahora echo de menos que me regañen.',
@@ -555,7 +581,7 @@ const BARRAGAN = (() => {
         break
       case 11:
         const sueltos=typeof ROSALIA!=='undefined'?ROSALIA.faltan():0
-        escena(i,'¿Que quieren entrar en mi despacho? ¡Pero si el pueblo entero es mi despacho! ¡A mí la historia me va a recordar! ¡Aunque tenga que escribirla yo mismo!\nContraataquen en la pausa, cúbranse ante el gran discurso y junten voces para el golpe del pueblo.'+(sueltos?'\nOjo: en el cuaderno '+(sueltos===1?'queda un asunto':'quedan '+sueltos+' asuntos')+' de vecinos sin atender. Cuando caiga Barragán ya no se podrán hacer.':''),[
+        escena(i,'¿Entrar en mi despacho? ¡Pero si el pueblo entero es mi despacho, camarita! Pasen, pasen, y vayan avisando en su casa que no los esperen ni hoy ni mañana. ¡Que enciendan todas las radios! Voy a decir unas palabritas… y esta cadena no la apaga nadie, ¿oyeron? ¡Nadie!\nContraataquen en la pausa, cúbranse ante el gran discurso y junten voces para el golpe del pueblo.'+(sueltos?'\nOjo: en el cuaderno '+(sueltos===1?'queda un asunto':'quedan '+sueltos+' asuntos')+' de vecinos sin atender. Cuando caiga Barragán ya no se podrán hacer.':''),[
           ['Enfrentar a Barragán',comenzarDuelo],['Revisar los favores',notas],...acciones])
         break
     }
@@ -567,17 +593,19 @@ const BARRAGAN = (() => {
     save()
     mapa(undefined,{titulo,texto,metas,guardias,noche,hechas:[],alTerminar})
   }
-  // El humor del comandante da vueltas: de la sonrisa al puñetazo en un suspiro.
+  // El humor del comandante da vueltas: de la risa al regaño en un suspiro, y siempre en cadena.
   function despacho(n,acciones){
     const b=s.barragan
-    b.humor=n%3
     const dichos=[
-      dicho(1)||'¡Ajá! ¿Y ustedes son los famosos muchachitos que andan recorriendo el país? ¡Vengan, vengan, que aquí hay abrazo para todos!',
-      'Aquí todo el mundo es libre de pensar lo que quiera, siempre y cuando piense como yo. ¡¿Quién dejó entrar ese sombrero?!',
-      'Siéntense, que voy a ser breve. Punto primero de cuarenta y ocho: yo. Punto segundo: también yo.']
+      dicho(1)||'¡Epa, epa, epa! ¿Y estos muchachitos? ¡Vengan acá! ¿Usted cómo se llama, camarita? ¿Y de dónde viene? Fíjense ustedes, compatriotas, qué cosa tan bonita: se vinieron caminando desde la frontera nada más que pa’ conocerme a mí.',
+      'Aquí cada quien piensa lo que le da la gana, ¡faltaba más! Siempre y cuando piense como yo. ¡Secretario! ¿Y ese sombrero? ¿De quién es ese sombrero tan bonito? ¿Suyo? Era suyo, camarita. ¡Exprópiese!',
+      'Voy a ser breve, ¿oyó? Punto número uno, de cuarenta y ocho. Estaba yo muchachito, allá en la quebrada, sin zapatos, y mi abuela me dice: «Eulogio…». ¿Ya se los conté? Bueno, no importa, se los cuento otra vez. ¿Por dónde iba? Ah, sí: punto número uno.',
+      '«Yo soy como el gavilaaaán, que no pide permiso pa’ volaaar…». ¡Ja! ¿Verdad que canto sabroso? ¡Digan que sí, pues! A ver, jefe de aguas, párese. ¿Usted por qué no se está riendo? ¿Y el agua de la calle Miranda? ¡Eso era pa’ ayer! Siéntese. No, mejor quédese parado.',
+      'El puente va, compatriotas. ¡Anótenlo! El puente va, y va con mi estatua en la punta. Que me critican el puente… ¡Que me lo critiquen! ¿Que no hay puente? Por ahora no hay puente. ¡Pero hay placa!']
+    b.humor=n%dichos.length
     const otra=k=>()=>despacho(b.humor+k,acciones)
-    escena(1,dichos[b.humor],[['Aplaudirle',()=>{b.humor=0;escena(1,'¡Eso! ¡Más fuerte! ¡Que se oiga hasta en la capital del estado! Mañana los nombro Aplaudidores de Primera.',acciones)}],
-      ['No aplaudir',()=>{b.humor=1;escena(1,'¿Y ese silencio? ¡Ese silencio me lo apuntan! ¡A mí la historia me va a recordar, aunque tenga que escribirla yo mismo!',acciones)}],
+    escena(1,dichos[b.humor],[['Aplaudirle',()=>{b.humor=0;escena(1,'¡Eso es! ¡Más duro, que no oigo! ¡Que se oiga hasta en la capital del estado! Así me gusta la juventud, compatriotas. Secretario, anote: estos muchachitos quedan nombrados Aplaudidores de Primera… con sueldo de Segunda.',acciones)}],
+      ['No aplaudir',()=>{b.humor=1;escena(1,'¿Y ese silencio? Ajá… ¿Ustedes oyeron ese silencio, compatriotas? ¡Ese silencio viene de afuera! ¡Ese silencio está pago! Me lo anotan con nombre y apellido. A mí la historia me va a recordar, ¿oyó? ¡Aunque tenga que escribirla yo mismo!',acciones)}],
       ['Seguir oyendo',otra(1)],...acciones])
   }
   // Seis estatuas y un recibo: hay que mirar los gestos.
@@ -594,6 +622,14 @@ const BARRAGAN = (() => {
       })
   }
   // Los cables del transmisor, antes de buscar la frecuencia.
+  // Consola de metal gastado, en píxeles de 2×2: marco, bisel, tornillos y rejilla.
+  function consola(g,x,y,w,h){
+    const c=(k,a,b,m,n)=>{g.fillStyle=k;g.fillRect(a,b,m,n)}
+    c('#160c2c70',x+6,y+h,w,6)
+    c(tinta,x-2,y-2,w+4,h+4);c('#5c5470',x,y,w,h);c('#a8a0b4',x,y,w,2);c('#a8a0b4',x,y,2,h);c('#3a3048',x,y+h-4,w,4);c('#3a3048',x+w-4,y,4,h)
+    for(let j=6;j<h-8;j+=4)for(let i=6+j%8;i<w-8;i+=8)if((i*7+j*13)%11<4)c((i+j)%3?'#524a66':'#6a6280',x+i,y+j,2,2)
+    for(const [a,b] of [[6,6],[w-12,6],[6,h-14],[w-12,h-14]]){c(tinta,x+a,y+b,6,6);c('#d8d0dc',x+a,y+b,4,4);c('#77708a',x+a+2,y+b+2,2,2)}
+  }
   function cables(puestos=[],extra=[]){
     const b=s.barragan, colores=[['Rojo','#e05048'],['Amarillo','#f7be46'],['Azul','#4c8cd8']]
     const poner=nombre=>{
@@ -605,11 +641,12 @@ const BARRAGAN = (() => {
     escena(5,'La ronda nos arrancó los cables. Mi abuelo decía: por la izquierda entra la corriente, colorada como brasa; en el medio va la voz, amarillita como canario; y la tierra a la derecha, que es azul cuando llueve.',
       [...colores.map(([n])=>[n,()=>poner(n),puestos.includes(n)]),...extra],{pie:'Bornes conectados: '+puestos.length+' de 3',
         pintar(g,t){
-          bloque(g,96,190,448,96,tinta,oro)
+          consola(g,96,190,448,96)
           ;['IZQUIERDA','MEDIO','DERECHA'].forEach((n,i)=>{
             const x=176+i*144
-            bloque(g,x-16,206,32,32,'#8d8494',marfil)
-            if(puestos[i]){bloque(g,x-6,216,12,70,colores[i][1])}
+            // Borne: tuerca de bronce con su hueco; el cable baja en curva y brilla por la izquierda.
+            for(const [k,a] of [[tinta,18],['#8a5a2c',16],['#e8b850',14],['#a86a24',10],[tinta,8]])for(let q=-a;q<a;q+=2){const m=Math.abs(q)>a-5?a-4:a;g.fillStyle=k;g.fillRect(x-m,222+q,m*2,2)}
+            if(puestos[i])for(let q=0;q<66;q+=2){const m=x-6+Math.round(Math.sin(q/20)*4)*2;for(const [k,a,w] of [[tinta,-2,16],[colores[i][1],0,12],['#fff2c0',2,2],['#21192b55',8,4]]){g.fillStyle=k;g.fillRect(m+a,218+q,w,2)}}
             else if(!motion.matches&&t%700<350&&i===puestos.length)bloque(g,x-5,217,10,10,jade)
             letras(g,n,x,262,120,marfil,15,'center')
           })
@@ -664,14 +701,17 @@ const BARRAGAN = (() => {
       ['− 0,1',()=>ajustar(dial-1),dial<=940],['+ 0,1',()=>ajustar(dial+1),dial>=950],['Transmitir',emitir],...extra],{
         pie:frecuencia,
         pintar(g,t){
-          bloque(g,86,199,468,94,tinta,oro)
+          consola(g,86,199,468,94)
+          // Vidrio del dial, encendido por dentro.
+          bloque(g,104,206,432,84,'#2c1c34',tinta)
+          for(let j=0;j<78;j+=2){g.fillStyle=j<20?'#5a3440':j<48?'#4a2c40':'#3a2438';g.fillRect(107,209+j,426,2)}
           for(let i=0;i<11;i++){
             const x=120+40*i
             bloque(g,x,253,2,i%5?11:22,marfil)
             if(i%5===0)letras(g,(94+i/10).toFixed(1),x,286,54,marfil,16,'center')
           }
           letras(g,frecuencia,320,237,240,jade,30,'center')
-          bloque(g,119+40*(dial-940),245,5,26,oro)
+          for(const [k,a,w] of [[tinta,-4,8],['#e05048',-2,4],['#ffb49c',-2,2]]){g.fillStyle=k;g.fillRect(120+40*(dial-940)+a,244,w,30)}
           if(!motion.matches && dial===947)bloque(g,474,214,10,10,t%700<350?oro:jade)
         },
         tocar(x,y){if(y>=215&&y<305)ajustar(940+Math.round((x-120)/40))}
@@ -681,13 +721,23 @@ const BARRAGAN = (() => {
   // Los golpes de Barragán son contra el ánimo del pueblo. La fase y los
   // recursos se conservan al cerrar, sin consumir vida ni objetos del viaje.
   const mandatos = {
-    cadena:['Cadena interminable','Confunde y debilita el próximo golpe.',13],
-    quitar:['¡Expropiado!','Se lleva una merienda si queda alguna.',12],
-    orden:['Orden superior','Convoca escoltas que cortan el ataque.',17],
-    aplauso:['Aplauso obligatorio','Levanta un escudo durante un turno.',12],
-    promesa:['Promesas de abundancia','Recupera 14 de fuerza.',11],
+    cadena:['Cadena de seis horas','Confunde y debilita el próximo golpe.',13],
+    quitar:['¡Exprópiese!','Se lleva una merienda si queda alguna.',12],
+    orden:['¡Escoltas, a mí!','Convoca escoltas que cortan el ataque.',17],
+    aplauso:['¡De pie y aplaudiendo!','Levanta un escudo durante un turno.',12],
+    promesa:['Promesas a montón','Recupera 14 de fuerza.',11],
     discurso:['El último discurso','Cúbrase. El comandante se agota después.',51],
-    pausa:['Le falla la voz','¡Los ataques hacen el doble!',0]
+    pausa:['Se quedó sin voz','¡Los ataques hacen el doble!',0]
+  }
+  // Lo que suelta con cada orden. Va rotando con los turnos.
+  const arengas = {
+    cadena:['«Compatriotas, muy buenas noches. Voy a ser breve». Tres horas después va por el saludo.','«A ver, jefe de abastos, párese. ¿Cuántas arepas se comió usted hoy? ¡Diga la verdad, que estamos en cadena!»','«Eso me recuerda un caballo que yo tenía… ¿Ya se los conté? No importa: se los cuento otra vez».'],
+    quitar:['«¿Y eso tan bonito de quién es? ¿Suyo? Era suyo, camarita. ¡Exprópiese!»','«Fíjense ustedes: eso ahora es del pueblo. Y el pueblo, esta noche, soy yo».','«¡Exprópiese! ¿Que qué es? No sé. ¡Pero exprópiese!»'],
+    orden:['«¡Epa! ¿Quién dejó entrar a esta gente? ¡Me buscan al responsable! Y si no hay, me nombran uno».','«¡Escoltas, firmes! Más firmes. ¡Más! Ahora sí, pues: procedan».','«Aquí mando yo hasta que se me canse la voz. Y a mí la voz no se me cansa».'],
+    aplauso:['«¿Y ese aplausito? ¡Eso es un aplauso de flojos! Otra vez, y con cariño».','«Al primero que deje de aplaudir me le toman el nombre. Con cariño también».','«¡Qué bonito! Siento un calorcito aquí, compatriotas. ¡No me paren!»'],
+    promesa:['«El puente va. ¡Anótenlo! Por ahora va en la maqueta».','«A cada familia, una vaca. Y a cada vaca, un retrato mío».','«Eso se los arreglo yo en tres meses. ¿Cuáles meses? Ya les avisará el almanaque».'],
+    discurso:['«¡Y ahora sí empiezo, compatriotas, que lo de antes era la introducción!»','«¡Ni me callo, ni me canso, ni me siento! ¿Oyeron allá atrás?»'],
+    pausa:['Se lleva la mano a la garganta. «Un cafecito… ¿Quién me trae un cafecito? Negrito y en taza grande».','«Por ahora… se me fue la voz. Por ahora, ¿oyeron?»']
   }
   const ruedas = [
     ['cadena','quitar','aplauso','orden'],
@@ -704,13 +754,17 @@ const BARRAGAN = (() => {
     const ayuda=unidos.reduce((n,h)=>n+Math.min(5,h.lv),0)
     const maximo=96+ayuda+apoyo()*9+encargos()*2
     b.duelo={animo:maximo,maximo,fuerza:300,fase:0,turno:0,voces:Math.min(5,apoyo()+Math.floor(encargos()/6)),confuso:false,escudo:0,
-      comida:b.favores[7]?2:1,relato:'Su retrato se mueve. Una sombra quiere tragarse la plaza.'+(encargos()?' Detrás de usted vienen vecinos que no se olvidan de un favor.':'')}
+      comida:b.favores[7]?2:1,relato:'«¡Buenas noches, compatriotas! ¿Se oye? ¿Se oye allá atrás?» Su retrato se mueve. Una sombra quiere tragarse la plaza.'+(encargos()?' Detrás de usted vienen vecinos que no se olvidan de un favor.':'')}
     save()
     batalla()
   }
   const proxima=d=>ruedas[d.fase][d.turno%ruedas[d.fase].length]
+  // El último golpe del grupo, para animarlo. No se guarda.
+  const golpe={en:0,todos:false}
   function jugar(accion){
     const b=s.barragan,d=b.duelo
+    golpe.en=accion==='golpe'||accion==='voces'?ahora():0
+    golpe.todos=accion==='voces'
     const orden=proxima(d)
     const contar=accion==='voces', cubierto=accion==='cubrir'
     if((contar&&d.voces<3)||(accion==='curar'&&!d.comida))return
@@ -773,12 +827,13 @@ const BARRAGAN = (() => {
     const fuerte=vecino.anula?0:(cubierto?Math.floor(potencia/8):potencia)/(vecino.mitad?2:1)
     const dano=Math.max(0,Math.floor(fuerte)-apoyo()-Math.min(4,vivos(d).length))
     d.animo=Math.max(0,d.animo-dano)
-    noticias.push(nombre+(dano?' · −'+dano+' de ánimo.':'.'))
+    noticias.push(nombre.replace(/[.!]$/,m=>m==='!'?'!':'')+(dano?' · −'+dano+' de ánimo.':/!$/.test(nombre)?'':'.'))
+    if(!d.freno&&!vecino.anula)noticias.push(arengas[orden][(d.turno+d.fase)%arengas[orden].length])
     const fase=d.fuerza<=100?2:d.fuerza<=200?1:0
     if(fase>d.fase){
       d.fase=fase
       d.turno=0
-      noticias.push(fase===1?'«¡Que me traigan la banda de gala!»':'«¿Y si mañana nadie se acuerda de mí?»')
+      noticias.push(fase===1?'«¡Ah, no! ¿Conque así es la cosa? ¡Que me traigan la banda de gala y me pongan la cadena otra vez!»':'«Epa… ¿y esas sillas vacías? ¿Y si mañana nadie se acuerda de mí, camarita?»')
     }else d.turno++
     d.relato=noticias.join(' ')
     save()
@@ -812,13 +867,18 @@ const BARRAGAN = (() => {
         letras(g,'Barragán '+d.fuerza+'/300',622,33,290,oro,23,'right')
         barra(g,18,49,266,d.animo,d.maximo,jade)
         barra(g,356,49,266,d.fuerza,300,'#ed795e')
-        for(let i=0;i<3;i++)caminante(g,[s.lider,'chelo','maru'][i],125+i*57,183+i*48,t+i*98,2)
-        const orden=proxima(d)
-        const gesto={cadena:discursea(t),quitar:3,orden:3,aplauso:4,promesa:4,discurso:discursea(t),pausa:5}[orden]
-        const salto=!motion.matches&&orden==='discurso'?Math.round(Math.sin(t/90)*3):0
-        cuerpo(g,gesto,471+salto,286,d.fase===2?3:2)
-        if(d.escudo===12)for(const x of [360,582])caminante(g,'julian',x,290,t,1.8)
-        if(d.freno){const x=d.aparece?252:300;caminante(g,d.freno,x,300,t,2);bloque(g,x-32,200,64,22,tinta,jade);letras(g,'¡No!',x,217,58,jade,18,'center')}
+        const orden=proxima(d), viva=motion.matches?0:t
+        // Los escoltas tapan el paso; delante, el comandante; a la izquierda, el grupo en guardia.
+        if(d.escudo===12)for(const x of [388,600])caminante(g,'escolta',x,300,0,2)
+        const [fila,ritmo]={cadena:[1,190],quitar:[4,170],orden:[4,170],aplauso:[2,210],promesa:[2,210],discurso:[1,120],pausa:[3,320]}[orden]
+        const salto=viva&&orden==='discurso'?Math.round(Math.sin(t/90)*2)*2:0
+        if(!luchador(g,'lucha-barragan',fila,viva?Math.floor(t/ritmo)%6:orden==='quitar'||orden==='orden'?2:0,496+salto,312,true))cuerpo(g,{cadena:1,quitar:3,orden:3,aplauso:4,promesa:4,discurso:2,pausa:5}[orden],496,300)
+        const grupo=hojasDuelo(), dado=viva&&golpe.en?t-golpe.en:9e9
+        grupo.forEach(([hoja],n)=>{
+          const i=grupo.length-1-n, x=[196,120,50][i], y=[314,300,308][i], pega=dado<620&&(golpe.todos||i===0)
+          luchador(g,hoja,pega?1:0,pega?Math.min(5,Math.floor(dado/104)):viva?Math.floor((t+i*130)/170)%6:0,x+(pega?Math.round(18*Math.sin(dado/620*Math.PI)/2)*2:0),y)
+        })
+        if(d.freno){const x=d.aparece?300:330;caminante(g,d.freno,x,314,0,2,2);bloque(g,x-32,206,64,22,tinta,jade);letras(g,'¡No!',x,223,58,jade,18,'center')}
         if(d.aparece&&typeof ROSALIA!=='undefined')ROSALIA.pintarDuelo(g,t,d)
         bloque(g,2,322,636,92,tinta,oro)
         letras(g,nombre,320,355,602,oro,25,'center')
@@ -835,7 +895,7 @@ const BARRAGAN = (() => {
     COMERCIO.ganar(s,180)
     entregar()
     save()
-    escena(1,'La sombra se desprende de la boina. «Eulogio, yo sí me acuerdo de usted. Era el único de la clase que sabía dibujar caballos. Ahora entregue las llaves». Barragán se sienta y obedece.',[
+    escena(1,'La sombra se desprende de la boina. «Eulogio, yo sí me acuerdo de usted. Era el único de la clase que sabía dibujar caballos. Ahora entregue las llaves». Barragán abre la boca para contestar y, por primera vez en la vida, no le sale ni un «compatriotas». Se sienta y obedece.',[
       ['Volver a la plaza',()=>{
         const voz=b.voz==='Clara'?'Clara pasa lista frente al mural. Esta vez están todos.':'Don Néstor cuenta siete sacos. Ahora sí le cuadran las cuentas.'
         escena(4,voz+' Julián acompaña a Barragán a declarar. Luz le prende una estrella de ocho puntas en la camisa. «Ahora es de todos». Ganó 180 cacaos y la Medalla de la Dignidad: póngasela a alguien desde la mochila y no le entrarán el miedo ni el aturdimiento.\nY esto no se acabó: la maestra ya está llamando a asamblea, que hay que repartir el agua.',[

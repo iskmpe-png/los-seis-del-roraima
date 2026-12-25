@@ -81,52 +81,70 @@ const BARRIOS=(()=>{
   c.fillText(texto,x,y,ancho)
  }
  const quieto=t=>motion.matches?0:t
+ const par=v=>Math.round(v/2)*2
  function alguien(c,id,x,y,t=0,{k=1.5,fila=0,anda=false,mitad=false}={}){
   const hoja='anda-'+id
   pide(hoja)
-  if(!mitad)bloque(c,x-9*k,y-3,18*k,5,'#24143a55')
+  x=par(x);y=par(y)
+  if(!mitad){
+   const a=par(8*k)
+   bloque(c,x-a+4,y-4,2*a-8,2,'#24143a55');bloque(c,x-a,y-2,2*a,4,'#24143a55');bloque(c,x-a+4,y+2,2*a-8,2,'#24143a55')
+  }
   const im=ART[hoja]
   if(!im)return
   const f=anda?Math.floor(quieto(t)/180)%4:0
-  const sube=anda?0:Math.floor((quieto(t)+x*7)/520)%2
+  const sube=anda?0:Math.floor((quieto(t)+x*7)/520)%2*2
   const alto=mitad?24:40
   c.drawImage(im,32*f,40*fila,32,alto,Math.round(x-16*k),Math.round(y-40*k)-sube,32*k,alto*k)
  }
+ // Las figuras de casas y salas van todas a 2x: el mismo píxel que las láminas.
+ const vecino=(c,id,x,y,t,o)=>alguien(c,id,x,y,t,{k:2,...o})
+ // Busto de «cara-» al doble: el mismo píxel de 2 × 2 que la lámina.
+ const busto=(c,id,x,y,t,gesto=0)=>sprite(c,'cara-'+id,96*gesto,0,96,96,x,y+Math.floor(quieto(t)/700)%2*2,192,192)
+ // Recorte de estampa-local-piezas (medidas de la hoja en píxeles de lámina, de 2 × 2).
+ const suelta=(c,sx,sy,w,h,x,y)=>sprite(c,'estampa-local-piezas',sx*2,sy*2,w*2,h*2,x,y)
  function vapor(c,x,y,t){
   for(let i=0;i<5;i++){
-   const v=(quieto(t)/1400+i/5)%1
-   bloque(c,x+Math.sin(v*7+i)*5,y-v*34,4+Math.round(v*5),4,'rgba(255,248,240,'+(.6*(1-v)).toFixed(2)+')')
+   const v=(quieto(t)/1400+i/5)%1,g=v>.5?6:4
+   bloque(c,par(x+Math.sin(v*7+i)*5),par(y-v*34),g,4,'rgba(255,248,240,'+(.6*(1-v)).toFixed(2)+')')
   }
  }
  const llama=(c,x,y,t)=>{
-  const a=Math.floor(quieto(t)/120+x)%3
-  bloque(c,x-1,y-3-a,3,4+a,'#ffd23e')
-  bloque(c,x,y-4-a,1,2,'#fff8d0')
+  const a=Math.floor(quieto(t)/120+x)%3*2
+  x=par(x);y=par(y)
+  bloque(c,x-2,y-4-a,6,6+a,'#ff9a30');bloque(c,x,y-6-a,2,6+a,'#ffd23e');bloque(c,x,y-2,2,4,'#fff8d0')
  }
  function aspas(c,x,y,r,t){
   for(let i=0;i<3;i++){
    const a=quieto(t)/90+i*2.094
-   for(let d=3;d<=r;d+=2)bloque(c,x+Math.cos(a)*d,y+Math.sin(a)*d,3,3,'#eef8ff')
+   for(let d=4;d<=r;d+=2)bloque(c,par(x+Math.cos(a)*d),par(y+Math.sin(a)*d),4,4,d>r-6?'#a8bcd8':'#eef8ff')
   }
+  bloque(c,x-2,y-2,6,6,tinta)
  }
+ // El televisor: el juego de pelota, con su pasto, su tierra y la bola en el aire.
  function pantalla(c,x,y,w,h,t){
   bloque(c,x,y,w,h,'#3d825a')
-  bloque(c,x,y+h-8,w,8,'#c08050')
-  bloque(c,x+w/2,y+h-12,4,8,marfil)
+  for(let a=0;a<w;a+=12)bloque(c,x+a,y,Math.min(6,w-a),h-8,'#4a9466')
+  bloque(c,x,y+h-8,w,8,'#c08050');bloque(c,x,y+h-8,w,2,'#e0a870')
+  const m=par(x+w/2)
+  bloque(c,m-2,y+h-14,4,8,marfil);bloque(c,m-2,y+h-18,4,4,'#c88a62')
   const u=(quieto(t)/900)%1
-  bloque(c,x+3+u*(w-9),y+h-9-Math.sin(u*Math.PI)*(h-12),3,3,'#ffffff')
+  bloque(c,par(x+2+u*(w-8)),par(y+h-10-Math.sin(u*Math.PI)*(h-14)),4,4,'#ffffff')
+  bloque(c,x,y,w,2,'#ffffff44')
  }
+ // Gallina en píxeles de 2x2; mira=1 a la derecha.
+ const GALLINA=[['..........rr....','.........rrrk...','.........kkkk...','.kk.....knnknk..','knnk....knnnnyy.','knnnk..knnnnnky.','knnnnkknnnnnrk..','.knnnnnnnnnnk...','.knnoooonnnnk...','..knnoooonnk....','...kknnnnkk.....','.....ykkyk......','.....y...y......','....yyy.yyy.....'],
+  ['................','................','................','.kk.............','knnk............','knnnk..kkkk.....','knnnnkknnnnkkk..','.knnnnnnnnnnnrr.','.knnoooonnnnnnk.','..knnoooonnknknk','...kknnnnkk..kyy','.....ykkyk....y.','.....y...y......','....yyy.yyy.....']]
  function gallina(c,px,py,mira,pica){
-  c.save();c.translate(Math.round(px),Math.round(py));c.scale(1.6,1.6)
-  const x=0,y=0
-  bloque(c,x-8,y-10,16,9,tinta)
-  bloque(c,x-7,y-9,14,7,'#e9924a')
-  const h=x+mira*8,v=y-(pica?4:14)
-  bloque(c,h-4,v-3,8,8,tinta);bloque(c,h-3,v-2,6,6,'#f0a860')
-  bloque(c,h-2,v-5,3,3,'#d8363a');bloque(c,h+mira*4-1,v,3,2,'#ffd23e')
-  bloque(c,h+mira-1,v-1,2,2,tinta)
-  for(const a of [-4,2])bloque(c,x+a,y-2,2,4,'#d98a2c')
-  c.restore()
+  const color={k:tinta,r:'#d8363a',n:'#e9924a',o:'#b8603c',y:'#ffd23e'},x=par(px),y=par(py)
+  bloque(c,x-14,y-2,28,4,'#24143a55')
+  GALLINA[pica?1:0].forEach((f,j)=>{for(let i=0;i<16;i++)if(color[f[i]])bloque(c,x+mira*(i*2-14)-(mira<0?2:0),y-28+j*2,2,2,color[f[i]])})
+ }
+ // Flecha dorada con contorno que señala lo que toca.
+ function flecha(c,x,y){
+  x=par(x);y=par(y)
+  bloque(c,x-6,y-2,12,10,tinta);bloque(c,x-10,y+6,20,4,tinta);bloque(c,x-6,y+10,12,4,tinta);bloque(c,x-2,y+14,4,4,tinta)
+  bloque(c,x-4,y,8,8,oro);bloque(c,x-8,y+8,16,2,oro);bloque(c,x-4,y+10,8,2,oro);bloque(c,x-2,y+12,4,2,oro);bloque(c,x-4,y,2,8,marfil)
  }
  const oscurece=c=>{if(night())bloque(c,0,0,640,416,'rgba(28,20,78,.38)')}
  // Las zonas [x,y,ancho,alto,acción] se tocan en la lámina; el número también vale en el teclado.
@@ -212,16 +230,16 @@ const BARRIOS=(()=>{
   const [foto,cosa,secreto,fondo]=historias[n%historias.length]
   return {apellido:apellidos[n%apellidos.length],quienes,nombre,figuras,foto,cosa,secreto,fondo,n}
  }
- // Cada sala: lámina, recorte, retratos y tres sitios donde mirar (nombre, zona y «dónde»).
- const repisa=x=>['La repisa',[x,18,48,36],'Detrás de la estampa de la repisa']
+ // Cada sala: lámina, recorte, tres sitios donde mirar (nombre, zona y «dónde»), el retrato y la puerta del patio.
+ const repisa=zona=>['La repisa',zona,'Detrás de la estampa de la repisa']
  const salas={
-  ciudad:['salas-1',0,[repisa(336),['La nevera',[512,68,32,58],'Debajo de un imán de la nevera'],['La mecedora',[416,210,34,44],'Bajo el cojín de la mecedora']]],
-  zulia:['salas-1',1,[repisa(444),['La nevera',[546,68,30,58],'Debajo de un imán de la nevera'],['La mecedora',[226,212,34,44],'Entre las patas de la mecedora']]],
-  andes:['salas-2',0,[repisa(390),['El cofre',[34,130,62,28],'En el fondo del cofre'],['La mecedora',[130,180,32,42],'Bajo la ruana de la mecedora']]],
-  llano:['salas-2',1,[repisa(388),['El tinajero',[576,96,34,62],'Detrás del tinajero'],['El chinchorro',[66,212,186,40],'Amarrado en una punta del chinchorro']]],
-  colonial:['salas-3',0,[repisa(424),['El baúl',[34,130,62,28],'Dentro del baúl'],['El piano',[66,264,62,52],'Debajo de la tapa del piano']]],
-  agua:['salas-3',1,[repisa(436),['La red',[354,16,62,32],'Enredado en la red de la pared'],['El radio',[226,150,32,40],'Junto a las pilas del radio']]],
-  caney:['salas-4',0,[repisa(388),['La cesta',[34,130,62,28],'En el fondo de la cesta'],['El chinchorro',[66,244,156,40],'Tejido entre los hilos del chinchorro']]]
+  ciudad:['salas-1',0,[repisa([360,76,60,56]),['La nevera',[494,124,52,112],'Debajo de un imán de la nevera'],['La mecedora',[432,228,56,76],'Bajo el cojín de la mecedora']],[92,60,64,52],[168,84,44,132]],
+  zulia:['salas-1',1,[repisa([468,56,60,56]),['La nevera',[496,124,52,112],'Debajo de un imán de la nevera'],['La mecedora',[144,252,56,76],'Entre las patas de la mecedora']],[88,56,60,52],[284,80,60,136]],
+  andes:['salas-2',0,[repisa([390,76,60,56]),['El cofre',[32,232,68,48],'En el fondo del cofre'],['La mecedora',[124,232,56,76],'Bajo la ruana de la mecedora']],[96,64,64,52],[328,84,48,132]],
+  llano:['salas-2',1,[repisa([372,76,60,56]),['El tinajero',[512,160,62,120],'Detrás del tinajero'],['El chinchorro',[20,236,192,68],'Amarrado en una punta del chinchorro']],[92,64,64,52],[452,80,56,136]],
+  colonial:['salas-3',0,[repisa([380,80,60,56]),['El baúl',[80,198,76,46],'Dentro del baúl'],['El piano',[8,236,108,104],'Debajo de la tapa del piano']],[92,68,60,56],[236,64,80,152]],
+  agua:['salas-3',1,[repisa([436,92,60,56]),['La red',[352,40,112,56],'Enredado en la red de la pared'],['El radio',[228,176,56,40],'Junto a las pilas del radio']],[84,56,52,48],[508,76,52,140]],
+  caney:['salas-4',0,[repisa([228,80,60,56]),['La cesta',[96,208,48,36],'En el fondo de la cesta'],['El chinchorro',[16,252,188,72],'Tejido entre los hilos del chinchorro']],[92,68,60,52],[288,72,92,144]]
  }
  function salaDe(){
   const l=vivienda()?s.lugar:''
@@ -233,36 +251,35 @@ const BARRIOS=(()=>{
   return {Zulia:'zulia',Andes:'andes',Oriente:'andes',Llano:'llano',Falcón:'colonial',Lara:'colonial',Margarita:'agua',Costa:'agua',Delta:'agua',Amazonas:'agua',Bolívar:'caney'}[region()]||'ciudad'
  }
  function vidaDeSala(c,tipo,t){
-  if(tipo==='ciudad'){pantalla(c,139,269,38,23,t);aspas(c,592,185,10,t);vapor(c,457,66,t);llama(c,341,35,t);llama(c,376,35,t)}
-  if(tipo==='zulia'){pantalla(c,74,173,40,23,t);aspas(c,176,155,10,t);llama(c,449,35,t);llama(c,484,35,t)}
-  if(tipo==='andes'){vapor(c,502,68,t);llama(c,502,124,t);llama(c,508,122,t)}
-  if(tipo==='llano')vapor(c,566,326,t)
-  if(tipo==='caney')vapor(c,502,148,t)
+  if(tipo==='ciudad'){pantalla(c,536,272,40,28,t);aspas(c,500,176,20,t);vapor(c,472,140,t);llama(c,368,106,t);llama(c,410,106,t)}
+  if(tipo==='zulia'){pantalla(c,56,172,40,28,t);aspas(c,176,176,20,t);llama(c,476,86,t);llama(c,518,86,t)}
+  if(tipo==='andes'){vapor(c,532,160,t);llama(c,492,234,t);llama(c,506,230,t);llama(c,398,106,t);llama(c,440,106,t)}
+  if(tipo==='llano'){vapor(c,592,300,t);llama(c,558,372,t);llama(c,380,106,t);llama(c,422,106,t)}
+  if(tipo==='caney'){vapor(c,532,286,t);llama(c,522,340,t);llama(c,542,342,t);llama(c,108,342,t);llama(c,236,110,t);llama(c,278,110,t)}
   if(tipo==='agua'){
-   vapor(c,496,106,t)
-   for(let i=0;i<5;i++)bloque(c,234+(i*29+quieto(t)/90)%130,26+i*4,9,1,'#e8ffff')
+   vapor(c,472,280,t);llama(c,444,122,t);llama(c,486,122,t)
+   for(let i=0;i<5;i++)bloque(c,par(164+(i*29+quieto(t)/90)%118),120+i*8,8,2,'#e8ffff')
   }
-  if(tipo==='colonial'){llama(c,429,35,t);llama(c,464,35,t)}
+  if(tipo==='colonial'){vapor(c,530,284,t);llama(c,388,110,t);llama(c,430,110,t)}
  }
  // La foto se mira de cerca: las caras de la casa sobre el fondo de aquel día.
  function retrato(f,t,c){
-  bloque(c,0,0,640,416,'#5a3440')
-  for(let x=0;x<640;x+=28)bloque(c,x,0,9,416,'#6a3e48')
-  bloque(c,66,26,508,364,tinta);bloque(c,72,32,496,352,'#d8a848');bloque(c,82,42,476,332,'#fff0c1')
-  const [cielo,suelo]={fiesta:['#b88a9c','#8a5a58'],casa:['#c8a878','#8a6a50'],campo:['#a8bca0','#7a8a5a'],mar:['#9cb8bc','#c8ac80']}[f.fondo]
-  bloque(c,96,56,448,250,cielo);bloque(c,96,240,448,66,suelo)
-  if(f.fondo==='fiesta')for(let i=0;i<14;i++)bloque(c,104+i*31,66+(i%2)*10,20,14,tono[i%6])
-  if(f.fondo==='mar')for(let i=0;i<30;i++)bloque(c,100+i*47%430,214+i%4*7,16,3,'#e8fcff')
-  if(f.fondo==='campo'){bloque(c,116,130,14,112,'#6a4a3a');for(const [x,y] of [[88,110],[126,90],[140,128]])bloque(c,x+16,y,42,36,'#5a7a4a')}
-  if(f.fondo==='casa'){bloque(c,450,110,64,82,'#7a4a40');bloque(c,460,120,44,62,'#d8e8e0')}
-  const n=f.figuras.length
-  f.figuras.forEach((id,i)=>alguien(c,id,320+(i-(n-1)/2)*118,300-(i%2)*12,0,{k:4}))
-  bloque(c,96,56,448,250,'rgba(150,100,40,.2)')
-  rotulo(c,'Los '+f.apellido,320,352,24,'#7a4a34',440)
+  lamina(c,'retrato',['fiesta','casa','campo','mar'].indexOf(f.fondo))
+  const n=f.figuras.length,paso=n>2?136:160
+  c.save()
+  c.beginPath();c.rect(96,56,448,250);c.clip()
+  f.figuras.forEach((id,i)=>{
+   const k='cara-'+id
+   pide(k)
+   if(ART[k])c.drawImage(ART[k],0,0,96,96,par(320+(i-(n-1)/2)*paso-96),114+(n>2&&i===1?0:6),192,192)
+  })
+  bloque(c,96,56,448,250,'rgba(150,100,40,.16)')
+  c.restore()
+  rotulo(c,'Los '+f.apellido,320,352,24,'#7a4a34',300)
  }
  function casa(){
   const b=estado(),relatos=b.retratos??={},visitas=b.visitas??={}
-  const id=clave(),f=familia(),tipo=salaDe(),[hojaSala,parte,sitios]=salas[tipo]
+  const id=clave(),f=familia(),tipo=salaDe(),[hojaSala,parte,sitios,zonaFoto,zonaPatio]=salas[tipo]
   const v=visitas[id]??={n:0,d:-1}
   if(v.d!==dia()){v.n++;v.d=dia();save()}
   const deCasa=v.n>=3||b.segunda===id
@@ -314,8 +331,8 @@ const BARRIOS=(()=>{
     (c,t)=>{
      lamina(c,hojaSala,parte)
      vidaDeSala(c,tipo,t)
-     f.figuras.forEach((g,i)=>alguien(c,g,[292,366,234][i],[268,292,334][i],t))
-    },botones,{zonas:[[40,10,tipo==='caney'?60:96,42,0],...sitios.map(([,z],i)=>[...z,i+1]),[268,208,48,60,4]]})
+     f.figuras.forEach((g,i)=>vecino(c,g,[292,366,234][i],[268,292,334][i],t))
+    },botones,{zonas:[[...zonaFoto,0],...sitios.map(([,z],i)=>[...z,i+1]),[...zonaPatio,4]]})
   }
   sala()
  }
@@ -333,17 +350,17 @@ const BARRIOS=(()=>{
     }])
    estampa('El patio',texto||'Sábila, mango, lechosa, la ropa tendida y las gallinas. ¿Nos da una mano con la regadera?',(c,t)=>{
     lamina(c,'patio')
-    ;[[486,338],[82,196],[546,196]].forEach(([x,y],i)=>{
+    ;[[488,344],[80,202],[542,198]].forEach(([x,y],i)=>{
      if(!(b.riegos?.[clave()]&(1<<i)))return
-     bloque(c,x-32,y-4,64,9,'#34768f99')
-     for(let j=0;j<5;j++)bloque(c,x-24+j*11,y-8-(j+Math.floor(quieto(t)/200))%4*3,3,4,'#a8e4f4')
+     bloque(c,x-24,y-4,48,2,'#34768f99');bloque(c,x-34,y-2,68,6,'#34768f99');bloque(c,x-24,y+4,48,2,'#34768f99')
+     for(let j=0;j<5;j++)bloque(c,x-24+j*12,y-10-(j+Math.floor(quieto(t)/200))%4*4,4,4,'#a8e4f4')
     })
     for(let i=0;i<3;i++){
      const u=quieto(t)/2600+i*2.1+n
      gallina(c,220+i*90+Math.sin(u)*42,338+i%2*34,Math.cos(u)>0?1:-1,Math.floor(quieto(t)/400+i)%3===0)
     }
     oscurece(c)
-   },botones,{volver,zonas:[[440,268,92,64,0],[36,100,96,92,1],[508,56,86,132,2]]})
+   },botones,{volver,zonas:[[428,296,120,48,0],[16,40,128,150,1],[500,40,90,150,2]]})
   }
   visitar()
  }
@@ -371,10 +388,11 @@ const BARRIOS=(()=>{
   const suma=m=>m.reduce((a,p)=>a+p[0]+p[1],0)
   function ficha(c,[a,d],x,y,w=40){
    const h=w/2
-   bloque(c,x-1,y-1,w+2,h+2,tinta);bloque(c,x,y,w,h,'#fff8e8');bloque(c,x+h,y+2,1,h-4,'#8a7a80')
+   x=par(x);y=par(y)
+   bloque(c,x-2,y-2,w+4,h+4,tinta);bloque(c,x,y,w,h,'#fff8e8');bloque(c,x,y,w,2,'#ffffff');bloque(c,x,y+h-4,w,4,'#c8b49c');bloque(c,x+par(h)-2,y+4,2,h-8,'#8a7a80')
    ;[a,d].forEach((n,k)=>{
     const puntos=[[],[[1,1]],[[0,0],[2,2]],[[0,0],[1,1],[2,2]],[[0,0],[2,0],[0,2],[2,2]],[[0,0],[2,0],[1,1],[0,2],[2,2]],[[0,0],[1,0],[2,0],[0,2],[1,2],[2,2]]][n]
-    for(const [u,v] of puntos)bloque(c,x+k*h+h*(.2+u*.25),y+h*(.2+v*.25),3,3,tinta)
+    for(const [u,v] of puntos)bloque(c,x+k*h+par(h*(.15+u*.27)),y+par(h*(.12+v*.27)),4,4,tinta)
    })
   }
   function turno(aviso){
@@ -393,16 +411,14 @@ const BARRIOS=(()=>{
    }]):[['Pasar',()=>{pases++;responde('Usted pasa.')}]]
    const texto=fin?(gano?'«¡Me ganaron en mi propia mesa! Esta se anota en la nevera».':'«¡Capicúa de viejo zorro! La revancha, el domingo que viene».')+(gano?premio('domino-'+aqui()+'-'+Math.floor(dia()/7),10):''):(aviso||'«Las puntas están en '+puntas()[0]+' y '+puntas()[1]+'. Juegue, que la olla no espera».')
    estampa('La mesa de dominó',texto,(c,t)=>{
-    lamina(c,'patio')
+    lamina(c,'domino')
     oscurece(c)
-    alguien(c,'abuelo',320,108,t,{k:2})
-    bloque(c,24,104,592,214,tinta);bloque(c,28,108,584,206,'#8a5a3a');bloque(c,38,118,564,186,'#2f7a5a')
-    for(let i=0;i<abuelo.length;i++)bloque(c,370+i*24,62,20,36,'#e8dcc4')
+    vecino(c,'abuelo',320,108,t)
+    for(let i=0;i<abuelo.length;i++){const x=372+i*24;bloque(c,x-2,60,24,40,tinta);bloque(c,x,62,20,36,'#e8dcc4');bloque(c,x,62,20,4,'#fff8e8');bloque(c,x+8,78,4,4,'#a8987c')}
     fila.forEach((p,i)=>ficha(c,p,50+(i%11)*50,150+Math.floor(i/11)*34,44))
-    bloque(c,130,322,380,58,'#24143aaa')
-    mano.forEach((p,i)=>ficha(c,p,142+i*74,330,64))
-    rotulo(c,'Sus fichas · el abuelo tiene '+abuelo.length,320,402,16)
-   },botones,{zonas:fin?[]:jugables.map((p,i)=>[142+mano.indexOf(p)*74,330,64,32,i])})
+    mano.forEach((p,i)=>ficha(c,p,142+i*74,334,64))
+    rotulo(c,'Sus fichas · el abuelo tiene '+abuelo.length,320,404,16)
+   },botones,{zonas:fin?[]:jugables.map((p,i)=>[142+mano.indexOf(p)*74,334,64,32,i])})
   }
   turno()
  }
@@ -440,24 +456,24 @@ const BARRIOS=(()=>{
     aviso||historias[pasos]+(pasos===3?' El grupo recuperó toda la vida.':''),
     (c,t)=>{
      lamina(c,'patio')
-     alguien(c,'abuela',486,390,t)
+     vecino(c,'abuela',486,390,t)
      pieza(c,0,96,356,300)
      if(pasos>0){vapor(c,390,328,t);vapor(c,408,330,t+500);llama(c,384,382,t);llama(c,402,384,t)}
      if(pasos===3){
-      ;['abuelo','maru','chelo','artesana'].forEach((g,i)=>alguien(c,g,148+i*56,296,t))
+      ;['abuelo','maru','chelo','artesana'].forEach((g,i)=>vecino(c,g,148+i*56,296,t))
       pieza(c,320,220,128,266)
-      alguien(c,s.lider,240,398,t,{fila:0})
+      vecino(c,s.lider,240,398,t,{fila:0})
       vapor(c,190,300,t);vapor(c,270,300,t+300);vapor(c,330,300,t+700)
       return
      }
-     alguien(c,'abuelo',260,278,t)
+     vecino(c,'abuelo',260,278,t)
      pieza(c,192,128,196,248)
      // Los muchachos se corretean con el agua.
      ;['nino','nina'].forEach((g,i)=>{
       const u=quieto(t)/1100+i*3.1
       const x=190+Math.sin(u)*130,y=378+i*26
-      alguien(c,g,x,y,t,{anda:true,fila:Math.cos(u)>0?3:2})
-      for(let j=0;j<7;j++)bloque(c,x+(Math.cos(u)>0?-1:1)*(18+j*6),y-34+((j*5+Math.floor(quieto(t)/90))%14),3,4,'#a8e4f4')
+      vecino(c,g,x,y,t,{anda:true,fila:Math.cos(u)>0?2:1})
+      for(let j=0;j<7;j++)bloque(c,par(x+(Math.cos(u)>0?-1:1)*(24+j*6)),par(y-42+((j*5+Math.floor(quieto(t)/90))%14)),4,4,'#a8e4f4')
      })
      pieza(c,96,64,pasos===1?258:40,pasos===1?316:300)
     },botones)
@@ -489,13 +505,16 @@ const BARRIOS=(()=>{
    lamina(c,'cerro')
    oscurece(c)
    if(i===0){
-    ;['nino','patineta'].forEach((g,j)=>alguien(c,g,120+Math.sin(quieto(t)/900+j*3)*70,366+j*30,t,{anda:true,fila:Math.cos(quieto(t)/900+j*3)>0?3:2}))
-    bloque(c,108+Math.sin(quieto(t)/300)*30,370-Math.abs(Math.sin(quieto(t)/210))*30,9,9,'#ff7a24')
-    alguien(c,'chofer',420,404,t)
-    alguien(c,s.lider,322,404,t,{fila:1})
+    ;['nino','patineta'].forEach((g,j)=>vecino(c,g,120+Math.sin(quieto(t)/900+j*3)*70,366+j*30,t,{anda:true,fila:Math.cos(quieto(t)/900+j*3)>0?2:1}))
+    const bx=par(108+Math.sin(quieto(t)/300)*30),by=par(370-Math.abs(Math.sin(quieto(t)/210))*30)
+    ;[[6,2],[10,4],[12,6],[14,8],[14,10],[12,12],[10,14],[6,16]].forEach(([a,v])=>bloque(c,bx+2-a/2*1-(a%4?1:0),by-10+v,a+(a%4?2:0),2,tinta))
+    ;[[4,4],[8,6],[12,8],[12,10],[8,12],[4,14]].forEach(([a,v])=>bloque(c,bx+2-a/2,by-10+v,a,2,'#ff7a24'))
+    bloque(c,bx-2,by-4,4,2,'#ffc060');bloque(c,bx+2,by-6,2,8,'#a83c18')
+    vecino(c,'chofer',420,404,t)
+    vecino(c,s.lider,322,404,t,{fila:3})
    }else{
-    alguien(c,'artesana',392,306,t)
-    alguien(c,s.lider,320,262,t,{fila:1})
+    vecino(c,'artesana',392,306,t)
+    vecino(c,s.lider,320,262,t,{fila:3})
    }
   },rutas[i],{volver:i?()=>cerro(0):abrir,zonas:i?[[304,150,36,90,0]]:[[298,250,48,110,0],[396,344,48,60,1]]})
  }
@@ -539,16 +558,17 @@ const BARRIOS=(()=>{
      const [x,y]=techos[p[0]],[X,Y]=techos[p[1]],n=Math.round(Math.hypot(X-x,Y-y)/11)
      for(let j=4;j<n-3;j++){
       const u=x+(X-x)*j/n,v=y+(Y-y)*j/n
-      if(!abierto(p)){if(j%2===0)bloque(c,u-2,v-2,5,5,'#ffffff55');continue}
-      bloque(c,u-8,v-5,17,11,tinta);bloque(c,u-7,v-4,15,8,p[2]?'#e8b03c':'#a8784c')
+      if(!abierto(p)){if(j%2===0)bloque(c,par(u)-2,par(v)-2,4,4,'#ffffff77');continue}
+      const a=par(u),b=par(v)
+      bloque(c,a-8,b-6,16,12,tinta);bloque(c,a-6,b-4,12,8,p[2]?'#e8b03c':'#a8784c');bloque(c,a-6,b-4,12,2,p[2]?'#ffe090':'#d0a470');bloque(c,a-6,b+2,12,2,p[2]?'#a87024':'#6c4430')
      }
     }
     azotea.forEach(([,, g],i)=>alguien(c,g,techos[i][0]+28,techos[i][1]+28,t,{k:1}))
     const k=motion.matches?1:Math.max(0,Math.min(1,(t-hora)/600))
     const [x,y]=techos[desde],[X,Y]=techos[a.en]
     const u=x+(X-x)*k-16,v=y+(Y-y)*k+24-Math.sin(k*Math.PI)*30
-    alguien(c,s.lider,u,v,t,{anda:k<1,fila:X<x?2:3})
-    bloque(c,u-5,v-70,11,8,oro);bloque(c,u-2,v-62,5,4,oro)
+    alguien(c,s.lider,u,v,t,{anda:k<1,fila:X<x?1:2})
+    flecha(c,u,v-68)
     oscurece(c)
    },botones,{volver:()=>cerro(1),zonas})
   }
@@ -567,14 +587,14 @@ const BARRIOS=(()=>{
   estampa('Santa Lucía · La cuadra de Nena',mensaje||'«¿Vos sabéis qué me provoca? Una jarra de agua fría. Mové esa mecedora pa’ la sombra y avisame si empieza la pelota».',(c,t)=>{
    lamina(c,'santa')
    pantalla(c,418,172,44,32,t)
-   alguien(c,'abuela',76,318,t)
-   alguien(c,'gaitero',174,322,t)
-   alguien(c,'tejedora',354,318,t)
-   alguien(c,'nino',300+Math.sin(quieto(t)/1500)*90,392,t,{anda:true,fila:Math.cos(quieto(t)/1500)>0?3:2})
-   alguien(c,s.lider,560,372,t)
+   vecino(c,'abuela',76,318,t)
+   vecino(c,'gaitero',174,322,t)
+   vecino(c,'tejedora',354,318,t)
+   vecino(c,'nino',300+Math.sin(quieto(t)/1500)*90,392,t,{anda:true,fila:Math.cos(quieto(t)/1500)>0?2:1})
+   vecino(c,s.lider,560,372,t)
    llama(c,509,178,t)
   },[['Traer la jarra',traer],['Ver la pelota con Nena',()=>casaNena('juego'),!b.agua],['Pasar a la sala de Nena',()=>casaNena()]],
-  {zonas:[[232,268,50,36,0],[404,152,72,80,1],[402,240,44,48,2]]})
+  {zonas:[[228,266,56,50,0],[402,150,76,82,1],[328,176,44,106,2]]})
  }
  function casaNena(modo='',mensaje=''){
   const b=estado()
@@ -593,15 +613,15 @@ const BARRIOS=(()=>{
   estampa(jugando?'La novena entrada':'La sala de Nena',mensaje||(jugando?'«¡Mirá! Dos corredores en base, cero a cero. La pelota pasó la cerca. ¿Cuántas carreras entran?»':'«Pasá, que aquí en mi casa el ventilador sí sirve. ¿Vos ya almorzasteis?»'),(c,t)=>{
    lamina(c,'salas-1',1)
    vidaDeSala(c,'zulia',t)
-   alguien(c,'abuela',260,232,t,{k:2})
-   alguien(c,'maru',372,296,t)
-   alguien(c,s.lider,230,330,t)
+   vecino(c,'abuela',260,232,t,{})
+   vecino(c,'maru',372,296,t)
+   vecino(c,s.lider,230,330,t)
    if(jugando){
-    bloque(c,358,86,210,140,tinta);pantalla(c,366,94,194,124,t)
-    for(const [x,y] of [[462,200],[510,166],[412,166]]){bloque(c,x-4,y+4,18,7,marfil);alguien(c,'beisbolista',x+5,y+8,t,{k:1})}
+    bloque(c,358,86,210,140,tinta);bloque(c,360,88,206,136,'#7a4a34');bloque(c,360,88,206,2,'#c89060');pantalla(c,366,94,194,124,t)
+    for(const [x,y] of [[462,200],[510,166],[412,166]]){bloque(c,x-4,y+8,20,4,marfil);bloque(c,x,y+6,12,2,marfil);vecino(c,'beisbolista',x+5,y+8,t,{k:1})}
     rotulo(c,'ÁGUILAS 0 · 0 VISITA',463,112,14,marfil,180)
    }
-  },botones,{volver:()=>santa(),zonas:jugando?[]:[[40,10,96,42,0],[546,68,30,58,1],[226,212,34,44,2],[72,170,48,32,3]]})
+  },botones,{volver:()=>santa(),zonas:jugando?[]:[[88,56,60,52,0],[496,124,52,112,1],[144,252,56,76,2],[48,168,60,44,3]]})
  }
 
  // ───────── La casona de Coro ─────────
@@ -628,24 +648,23 @@ const BARRIOS=(()=>{
    lamina(c,'casona')
    const im=ART[ruina]
    if(im)for(const [x,y,w,h] of zonasObra.slice(0,i))c.drawImage(im,x,416+y,w,h,x,y,w,h)
-   alguien(c,'guia-coro',108,398,t)
-   alguien(c,s.lider,452,402,t,{fila:1})
-   if(i<3){const [x,y,w]=zonasObra[i];bloque(c,x+w/2-6,y+4+Math.floor(quieto(t)/300)%2*5,12,14,oro);bloque(c,x+w/2-2,y+20+Math.floor(quieto(t)/300)%2*5,4,4,oro)}
+   vecino(c,'guia-coro',108,398,t)
+   vecino(c,s.lider,452,402,t,{fila:3})
+   if(i<3){const [x,y,w]=zonasObra[i];flecha(c,x+w/2,y+6+Math.floor(quieto(t)/300)%2*6)}
    oscurece(c)
-  },botones,{zonas:i<3?obras.slice(0,i).map((o,j)=>[zonasObra[j][0]+120,zonasObra[j][1]+40,56,48,desde+j]):[[150,200,70,130,0],[346,180,200,110,1]]})
+  },botones,{zonas:i<3?obras.slice(0,i).map((o,j)=>[zonasObra[j][0]+120,zonasObra[j][1]+40,56,48,desde+j]):[[146,190,80,182,0],[354,178,214,132,1]]})
  }
  function fotografo(aviso=''){
   estampa('El cuarto del fotógrafo',aviso||'Huele a químicos viejos. «Aquí trabajaba el maestro Ildemaro. Retrató a medio Coro y casi nunca cobró completo».',(c,t)=>{
    lamina(c,'salas-4',1)
-   alguien(c,'guia-coro',250,330,t)
-   alguien(c,s.lider,420,320,t,{fila:2})
-   llama(c,592,106,t)
+   vecino(c,'guia-coro',250,330,t)
+   vecino(c,s.lider,420,320,t,{fila:1})
   },[
    ['La cámara de fuelle',()=>fotografo('Todavía tiene puesta una placa. En el borde escribió a lápiz: «No moverse hasta que yo cuente tres y medio».')],
    ['Las fotos colgadas',()=>fotografo('Bodas, primeras comuniones y un burro con sombrero. Detrás del burro: «Pagó su dueño. El retratado no opinó».')],
    ['Las cubetas de revelar',()=>fotografo('En el fondo de una cubeta quedó la foto de esta casa recién pintada. Mariela la usa para escoger el color.'+premio('fotografo',8))],
    ['Volver a la casona',()=>restaurar()]
-  ],{volver:()=>restaurar(),zonas:[[276,130,100,84,0],[48,14,200,40,1],[72,206,120,44,2]]})
+  ],{volver:()=>restaurar(),zonas:[[264,144,140,128,0],[68,38,218,66,1],[70,192,136,68,2]]})
  }
 
  // ───────── Centros comerciales ─────────
@@ -662,12 +681,20 @@ const BARRIOS=(()=>{
   const n=finde()?8:3
   for(let i=0;i<n;i++){
    const u=quieto(t)/(3400+i*260)+i*1.7,[x,y,largo]=filas[i%filas.length]
-   alguien(c,tipos[i],x+Math.sin(u)*largo,y,t,{anda:true,fila:Math.cos(u)>0?3:2})
+   vecino(c,tipos[i],x+Math.sin(u)*largo,y,t,{anda:true,fila:Math.cos(u)>0?2:1})
   }
  }
  function marquesina(c,texto,color){
-  bloque(c,150,2,340,34,tinta);bloque(c,154,6,332,26,color)
+  bloque(c,150,2,340,34,tinta);bloque(c,154,6,332,26,color);bloque(c,154,6,332,2,'#ffffff88');bloque(c,154,28,332,4,'#00000044')
+  for(let x=158;x<482;x+=18){bloque(c,x,8,4,4,oro);bloque(c,x+8,28,4,4,marfil)}
   rotulo(c,texto.toUpperCase(),320,25,18,marfil,320)
+ }
+ function publico(c,t,gente){
+  const im=ART['estampa-casa-centro-1']
+  ;[...gente].sort((a,b)=>a[2]-b[2]).forEach(([g,x,y,o])=>{
+   vecino(c,g,x,y-8,t,{mitad:true,...o})
+   if(im)c.drawImage(im,x-32,416+y-40,64,26,x-32,y-40,64,26)
+  })
  }
  function comercial(piso=0,aviso=''){
   const [nombre,tiendas,color,ambiente,peli]=centroDe()
@@ -695,34 +722,34 @@ const BARRIOS=(()=>{
    [['Maquinitas',maquinita],['Feria de comida',()=>restaurante(0,'',()=>comercial(2))],['Dulcería de la feria',()=>panaderia(true,()=>comercial(2))],['Bajar una planta',()=>comercial(1)]]
   ]
   const zonas=[
-   [[154,250,210,100,0],[20,46,130,92,1],[462,120,140,170,3]],
+   [[158,228,204,122,0],[14,48,140,134,1],[470,90,154,200,3]],
    [[108,32,424,175,0]],
-   [[450,62,180,100,0],[10,10,420,120,1]]
+   [[462,60,170,104,0],[6,32,440,126,1]]
   ]
   estampa(nombre+' · '+titulos[piso],aviso||charlas[piso],(c,t)=>{
    lamina(c,piso<2?'centro-1':'centro-2',piso===1?1:0)
    if(piso===0){
-    tiendas.forEach((v,i)=>rotulo(c,v,[79,229,379][i],66,14,marfil,126))
+    tiendas.forEach((v,i)=>rotulo(c,v,[84,234,384][i],69,14,marfil,120))
     for(let i=0;i<22;i++){
      const u=(quieto(t)/900+i/22)%1,k=i%2?1:-1
-     bloque(c,260+k*u*(20+i%3*9),232-Math.sin(u*Math.PI)*26+u*u*62,3,4,'#d8f8ff')
+     bloque(c,par(260+k*u*(20+i%3*9)),par(232-Math.sin(u*Math.PI)*26+u*u*62),4,4,'#d8f8ff')
     }
-    for(let i=0;i<4;i++){const u=(quieto(t)/2600+i/4)%1;bloque(c,488+u*126,286-u*208,22,3,'#fff4a8')}
+    for(let i=0;i<4;i++){const u=(quieto(t)/2600+i/4)%1;bloque(c,par(498+u*112),par(292-u*188),20,2,'#fff4a8')}
     marquesina(c,nombre,color)
-    gentio(c,t,[[150,180,110],[420,370,160],[130,398,90],[470,330,60]])
-    alguien(c,s.lider,366,362,t)
+    gentio(c,t,[[150,200,110],[420,374,160],[130,402,90],[470,330,60]])
+    vecino(c,s.lider,366,362,t)
    }else if(piso===1){
     rotulo(c,'HOY',320,84,22,color)
     rotulo(c,peli.toUpperCase(),320,128,28,color,400)
     rotulo(c,'matiné y vespertina',320,160,16,'#54485e')
     const n=finde()?10:3
-    for(let i=0;i<n;i++)alguien(c,['estudiante','nina','abuela','patineta','nino','artesana','turista','chofer','enfermera','beisbolista'][i],[60,470,130,540,200,420,96,506,586,164][i],[270,270,304,304,344,344,392,392,344,270][i],t,{mitad:true})
+    publico(c,t,[['estudiante',60,270],['nina',470,270],['abuela',130,304],['patineta',540,304],['nino',200,344],['artesana',420,344],['turista',96,392],['chofer',506,392],['enfermera',586,344],['beisbolista',164,270]].slice(0,n))
     marquesina(c,nombre,color)
    }else{
     marquesina(c,nombre,color)
-    ;['cocinera','tendero','artesana'].forEach((g,i)=>alguien(c,g,75+i*146,138,t,{mitad:true,k:1.5}))
+    ;['cocinera','tendero','artesana'].forEach((g,i)=>vecino(c,g,74+i*146,136,t,{mitad:true}))
     gentio(c,t,[[190,200,140],[320,306,230],[210,406,130],[500,210,80]])
-    alguien(c,s.lider,560,214,t,{fila:1})
+    vecino(c,s.lider,560,214,t,{fila:3})
    }
   },opciones[piso],{volver:piso?()=>comercial(piso-1):abrir,zonas:zonas[piso]})
  }
@@ -741,18 +768,19 @@ const BARRIOS=(()=>{
   }
   function jugar(texto){
    estampa('Carrera de carritos',texto||'Pulse Freno cuando el carrito esté en la franja amarilla. Pare en el centro tres veces seguidas.',(c,t)=>{
-    lamina(c,'centro-2')
-    alguien(c,s.lider,90,372,t,{k:2,fila:1})
-    alguien(c,'patineta',560,372,t,{k:2})
-    bloque(c,70,90,500,250,tinta);bloque(c,76,96,488,238,'#8a2c78');bloque(c,96,136,448,150,'#2a2448')
+    lamina(c,'maquinita')
+    vecino(c,s.lider,56,392,t,{fila:2})
+    vecino(c,'patineta',588,392,t,{fila:1})
     rotulo(c,'PARADA · '+aciertos+' / 3',320,124,22)
-    bloque(c,256,136,128,150,'#e8b83c55')
-    bloque(c,96,240,448,6,'#8a869a')
-    for(let i=0;i<14;i++)bloque(c,104+i*32,242,16,2,marfil)
-    const x=96+paso()*448
-    bloque(c,x-26,212,52,22,tinta);bloque(c,x-23,215,46,16,'#fc6a45');bloque(c,x-12,200,24,15,tinta);bloque(c,x-9,203,18,12,'#65c5dc')
-    for(const d of [-20,8])bloque(c,x+d,230,12,12,tinta)
-    rotulo(c,'CARRITOS DE LA FERIA',320,316,18,oro)
+    bloque(c,256,138,128,148,'#e8b83c44');bloque(c,256,138,4,148,'#ffd860aa');bloque(c,380,138,4,148,'#ffd860aa')
+    const x=par(96+paso()*448)
+    bloque(c,x-28,244,56,4,'#10082c88')
+    bloque(c,x-14,198,28,18,tinta);bloque(c,x-28,212,56,24,tinta)
+    bloque(c,x-10,202,20,12,'#65c5dc');bloque(c,x-10,202,20,2,'#d8f8ff');bloque(c,x,202,2,12,tinta)
+    bloque(c,x-24,214,48,18,'#fc6a45');bloque(c,x-24,214,48,4,'#ffa478');bloque(c,x-24,228,48,4,'#b83c34')
+    bloque(c,x+18,218,6,6,'#fff4a8');bloque(c,x-24,218,4,6,'#8a1c30')
+    for(const d of [-22,8]){bloque(c,x+d,228,14,14,tinta);bloque(c,x+d+4,232,6,6,'#a8a4b8')}
+    rotulo(c,'CARRITOS DE LA FERIA',320,392,18,oro)
    },[['Freno',frenar]],{volver:()=>comercial(2),zonas:[[256,136,128,150,0]]})
   }
   jugar()
@@ -783,14 +811,13 @@ const BARRIOS=(()=>{
    c.save()
    c.beginPath();c.rect(108,32,424,175);c.clip()
    bloque(c,108,32,424,175,['#f0a878','#7ac0d8','#3c3478'][escenaActual])
-   for(let x=108;x<532;x+=6){const h=46+Math.round(Math.sin(x/47)*22+Math.sin(x/19)*7);bloque(c,x,207-h,6,h,'#3a5a50')}
-   alguien(c,reparto[0],220+escenaActual*20,180,t,{k:2})
+   for(let x=108;x<532;x+=8){const h=par(46+Math.sin(x/47)*22+Math.sin(x/19)*7);bloque(c,x,208-h,8,h,'#3a5a50');bloque(c,x,208-h,8,4,'#6c9a6c');bloque(c,x,208-h/2,8,h/2,'#2c4844')}
+   vecino(c,reparto[0],220+escenaActual*20,180,t,{})
    rotulo(c,gritos[escenaActual],360,64+Math.floor(quieto(t)/300)%2*4,20)
-   if(escenaActual>0)alguien(c,reparto[1],430,190,t,{k:2})
-   if(escenaActual===2)reparto.slice(2).forEach((g,i)=>alguien(c,g,150+i*110,206,t,{k:2}))
+   if(escenaActual>0)vecino(c,reparto[1],430,190,t,{})
+   if(escenaActual===2)reparto.slice(2).forEach((g,i)=>vecino(c,g,150+i*110,206,t,{}))
    c.restore()
-   ;['estudiante','abuela','patineta','artesana'].forEach((g,i)=>alguien(c,g,[90,218,430,548][i],[304,344,344,304][i],t,{mitad:true}))
-   alguien(c,s.lider,166,392,t,{mitad:true,fila:1})
+   ;publico(c,t,[['estudiante',90,304],['abuela',218,344],['patineta',430,344],['artesana',548,304],[s.lider,166,392,{fila:3}]])
    rotulo(c,escenaActual===2?'FIN':'CINE',320,232,16,color)
   },escenaActual<2?[['Seguir la función',()=>cineLocal(escenaActual+1)]]:[['Salir del cine',()=>comercial(1,'Guardó la entrada de su primera función.'+premio('matine',6))]],{volver:()=>comercial(1)})
  }
@@ -834,15 +861,14 @@ const BARRIOS=(()=>{
   estampa(nombre+' · '+lugar,aviso||voz+' '+platos[i]+' · +'+vida+' de vida al grupo.',(c,t)=>{
    lamina(c,hoja,parte,'local')
    const [a,b]=comensales[lugar]
-   alguien(c,a,150,318,t,{k:3.5,mitad:true})
-   alguien(c,b,490,318,t,{k:3.5,mitad:true})
-   alguien(c,'cocinera',320,310,t,{k:3,mitad:true})
+   vecino(c,a,112,244,t)
+   vecino(c,b,528,244,t)
+   vecino(c,'cocinera',320,226,t)
    const n=platosDibujados.indexOf(platos[i])
    sprite(c,'estampa-mesa-platos',n%6*200,Math.floor(n/6)*130,200,130,220,250)
    if(/Pisca|Mute|Hervido|Chivo|Carne|Pabellón|Hallaca|Asado|frit/.test(platos[i])){vapor(c,292,298,t);vapor(c,342,296,t+600)}
-   if(parte===1&&hoja==='comedor-1'){llama(c,500,252,t);llama(c,540,256,t);llama(c,562,250,t)}
-   if(hoja==='comedor-2'&&!parte){llama(c,516,232,t);llama(c,540,230,t)}
-   bloque(c,120,386,400,26,tinta)
+   if(parte===1&&hoja==='comedor-1'){llama(c,424,222,t);llama(c,446,224,t);llama(c,466,220,t)}
+   if(hoja==='comedor-2'&&!parte){llama(c,428,194,t);llama(c,448,192,t)}
    rotulo(c,platos[i],320,405,17,marfil,384)
   },acciones,{volver,zonas:[[240,270,160,90,platos.length]]})
  }
@@ -883,12 +909,11 @@ const BARRIOS=(()=>{
    '«Soy '+panadero+'. Sin pena, dígame qué le aparto. Los cachitos están calienticos».'
   function fondo(c,t){
    lamina(c,dulce?'dulceria':'panaderia',0,'local')
-   const color=tono[semilla(aqui())%6]
-   for(let x=194;x<446;x+=21){bloque(c,x,dulce?62:48,20,10,color);bloque(c,x+4,dulce?72:58,12,4,color)}
-   rotulo(c,(dulce?'Dulces criollos':casaPan).toUpperCase(),320,dulce?48:33,17,marfil,244)
-   alguien(c,dulce?'artesana':figura,320,252,t,{k:4,mitad:true})
-   if(dulce){vapor(c,546,196,t);vapor(c,582,196,t+500);llama(c,552,244,t);llama(c,576,246,t)}
-   else{vapor(c,538,232,t);vapor(c,580,232,t+700)}
+   suelta(c,0,semilla(aqui())%6*18,132,18,350,56)
+   rotulo(c,(dulce?'Dulces criollos':casaPan).toUpperCase(),480,39,17,marfil,232)
+   busto(c,dulce?'artesana':figura,144,8,t)
+   if(dulce){vapor(c,546,204,t);vapor(c,582,204,t+500);llama(c,552,336,t);llama(c,576,338,t)}
+   else{vapor(c,536,142,t);vapor(c,580,142,t+700)}
   }
   function llevar(id){
    const q=COMERCIO.comprar(s,id)
@@ -925,11 +950,11 @@ const BARRIOS=(()=>{
     if(dulce)fondo(c,t)
     else{
      lamina(c,'panaderia',1,'local')
-     alguien(c,figura,330,262,t,{k:3})
-     llama(c,108,210,t);llama(c,140,208,t);llama(c,172,210,t)
-     if(paso>=2){vapor(c,130,196,t);vapor(c,160,196,t+500)}
+     busto(c,figura,256,58,t,paso?1:0)
+     llama(c,100,222,t);llama(c,128,216,t);llama(c,158,222,t)
+     if(paso>=2){vapor(c,112,180,t);vapor(c,150,180,t+500)}
     }
-    bloque(c,540,378,92,28,tinta)
+    suelta(c,136,0,48,16,538,376)
     rotulo(c,paso+' de 3',586,398,18,oro,84)
    },[2,0,1].map(i=>[pasos[i],()=>obrador(paso+(i===paso?1:0),i===paso?'':'«Se nos adelantó un poco. ¿Qué hacemos antes?»'),i<paso]),{volver:vitrina})
   }
@@ -938,19 +963,19 @@ const BARRIOS=(()=>{
  // ───────── Posadas ─────────
  // Cada tierra tiene su posada: lámina, hueco de la ventana, cuartos, vista y desayuno.
  const posadas={
-  piedra:{hoja:'posada-1',parte:0,hueco:[260,2,136,60],
+  piedra:{hoja:'posada-1',parte:0,postigo:0,hueco:[256,52,128,92],
    saludo:'«Pase adelante, {mijo|mija}. La chimenea ya está prendida y las cobijas son de lana de verdad».',
    cuartos:['el cuarto de la chimenea','el del ventanuco de la neblina'],vistas:['el valle de neblina','las huertas'],
    desayuno:'Pisca andina, arepa de trigo y chocolate caliente'},
-  patio:{hoja:'posada-1',parte:1,hueco:[216,4,208,60],
+  patio:{hoja:'posada-1',parte:1,postigo:1,hueco:[236,56,168,96],
    saludo:'«Bienvenidos a la casona. Los dos cuartos dan al patio; el aljibe no es para asomarse».',
    cuartos:['el cuarto de los arcos','el del tinajero'],vistas:['el patio de las trinitarias','la calle de ventanas'],
    desayuno:'Arepa pelada, queso de cabra y dulce de leche'},
-  mar:{hoja:'posada-2',parte:0,hueco:[108,2,424,60],
+  mar:{hoja:'posada-2',parte:0,postigo:2,hueco:[192,48,256,108],
    saludo:'«{Mijo|Mija}, deja las cholas afuera. Desde la cama se ve llegar el peñero».',
    cuartos:['el balcón grande','el cuartico de la brisa'],vistas:['el mar de frente','las lanchas del muelle'],
    desayuno:'Empanada de cazón, jugo de guayaba y café'},
-  hamacas:{hoja:'posada-2',parte:1,hueco:[36,6,568,58],
+  hamacas:{hoja:'posada-2',parte:1,postigo:3,hueco:[208,60,224,116],
    saludo:'«Aquí se duerme guindado. Cuelgue su chinchorro donde le guste, menos encima del perro».',
    cuartos:['la churuata grande','el corredor del arpa'],vistas:['la sabana abierta','el morichal'],
    desayuno:'Cachapa, casabe, queso de mano y suero'}
@@ -965,15 +990,13 @@ const BARRIOS=(()=>{
    if(indice){c.translate(640,0);c.scale(-1,1)}
    lamina(c,p.hoja,p.parte)
    const [x,y,w,h]=p.hueco
-   if(!abierta){
-    bloque(c,x-4,y,w+8,h,tinta)
-    for(let a=x;a<x+w-20;a+=34){bloque(c,a,y+3,30,h-6,'#8a5a3a');for(let v=y+9;v<y+h-8;v+=9)bloque(c,a+3,v,24,3,'#5a3430')}
-   }else{
-    if(tipoPosada()==='mar')for(let i=0;i<9;i++)bloque(c,x+(i*53+quieto(t)/60)%(w-20),34+i%4*5,14,2,'#e8ffff')
+   if(!abierta)lamina(c,'postigos',p.postigo)
+   else{
+    if(tipoPosada()==='mar')for(let i=0;i<9;i++)bloque(c,par(x+(i*53+quieto(t)/60)%(w-20)),110+i%4*10,12,2,'#e8ffff')
     if(night())bloque(c,x,y,w,h,'rgba(20,16,70,.5)')
-    if(night()||tipoPosada()==='hamacas')for(let i=0;i<6;i++)if((Math.floor(quieto(t)/350)+i)%3)bloque(c,x+(i*97)%w,y+10+(i*23)%(h-14),3,3,night()?'#c8ff6a':'#fff4a8')
+    if(night()||tipoPosada()==='hamacas')for(let i=0;i<6;i++)if((Math.floor(quieto(t)/350)+i)%3)bloque(c,par(x+(i*97)%(w-8)),par(y+10+(i*23)%(h-16)),4,4,night()?'#c8ff6a':'#fff4a8')
    }
-   if(tipoPosada()==='piedra'){llama(c,528,116,t);llama(c,546,104,t);llama(c,556,118,t)}
+   if(tipoPosada()==='piedra'){llama(c,500,224,t);llama(c,518,206,t);llama(c,534,224,t)}
    c.restore()
   }
   function habitacion(indice,abierta,aviso=''){
@@ -992,8 +1015,8 @@ const BARRIOS=(()=>{
    ]
    const [x,y,w,h]=p.hueco
    estampa('Cuarto '+(indice+1)+' · '+p.cuartos[indice],aviso||(abierta?'Por la ventana entra el fresco y se ve '+p.vistas[indice]+'.':('La ventana da a '+p.vistas[indice]).replace(' a el ',' al ')+'. El desayuno está incluido.'),
-    (c,t)=>{fondo(c,t,indice,abierta);alguien(c,s.lider,indice?456:184,262,t)},
-    acciones,{volver:posada,zonas:[[indice?640-x-w:x,y,w,h,0],[indice?448:66,140,128,84,1]]})
+    (c,t)=>{fondo(c,t,indice,abierta);vecino(c,s.lider,indice?400:240,280,t)},
+    acciones,{volver:posada,zonas:[[indice?640-x-w:x,y,w,h,0],[indice?442:66,164,132,80,1]]})
   }
   function desayuno(){
    const viajeros=[['turista','Una viajera de Quíbor · «En Coro, pregunte por la casa que restaura Mariela. A mí me guardó una llave».'],
@@ -1002,9 +1025,9 @@ const BARRIOS=(()=>{
    const [viajero,cuento]=viajeros[dia()%3]
    estampa('El desayuno de la casa',p.desayuno+'. '+cuento,(c,t)=>{
     fondo(c,t,0,true)
-    alguien(c,viajero,262,300,t)
-    alguien(c,s.lider,330,300,t)
-    alguien(c,'maru',398,300,t)
+    vecino(c,viajero,262,300,t)
+    vecino(c,s.lider,330,300,t)
+    vecino(c,'maru',398,300,t)
     pieza(c,320,220,222,268)
     vapor(c,270,300,t);vapor(c,390,300,t+600)
    },[['Despedirse y bajar',()=>{delete b.desayuno;save();RONDA.cerrar()}]],{volver:posada})
@@ -1013,9 +1036,9 @@ const BARRIOS=(()=>{
   if(b.desayuno===aqui())botones.push(['Compartir el desayuno',desayuno])
   estampa(nombre,p.saludo,(c,t)=>{
    fondo(c,t,0,true)
-   alguien(c,'cocinera',320,250,t,{k:2})
-   alguien(c,s.lider,300,344,t,{fila:1})
-  },botones,{zonas:[[66,140,128,84,0],[...p.hueco,1]]})
+   vecino(c,'cocinera',320,250,t,{})
+   vecino(c,s.lider,300,344,t,{fila:3})
+  },botones,{zonas:[[66,164,132,80,0],[...p.hueco,1]]})
  }
  // ───────── Arepera de madrugada ─────────
  const rellenos=['Reina pepiada','Pelúa','Dominó','Pernil']
@@ -1029,10 +1052,10 @@ const BARRIOS=(()=>{
   function fondo(c,t){
    lamina(c,'arepera',noche?0:1,'local')
    const parpadea=noche&&Math.floor(quieto(t)/2300)%5===4
-   rotulo(c,'LA TRASNOCHADA',320,39,21,parpadea?'#8a3a78':noche?'#ff9ae0':marfil,240)
-   rotulo(c,'AREPAS · 24 HORAS',320,52,11,noche?'#7af0e0':oro,240)
-   alguien(c,'cocinera',350,254,t,{k:3,mitad:true})
-   vapor(c,224,200,t);vapor(c,262,198,t+400);vapor(c,294,202,t+900)
+   rotulo(c,'LA TRASNOCHADA',328,23,19,parpadea?'#8a3a78':noche?'#ff9ae0':marfil,240)
+   rotulo(c,'AREPAS · 24 HORAS',328,40,11,noche?'#7af0e0':oro,240)
+   busto(c,'cocinera',274,80,t)
+   vapor(c,212,232,t);vapor(c,240,228,t+400);vapor(c,268,232,t+900)
   }
   function comer(pedido=''){
    estampa('La barra · Con malta fría',pedido||'Arepa y malta por 14 cacaos. Hasta 24 de vida para cada integrante en pie.',fondo,
@@ -1068,11 +1091,11 @@ const BARRIOS=(()=>{
     }])
     estampa('La bolsa de la guardia',texto,(c,t)=>{
      fondo(c,t)
-     alguien(c,'enfermera',140,340,t,{k:3})
-     bloque(c,290,284,100,86,tinta);bloque(c,294,288,92,78,'#d8b078');bloque(c,294,288,92,12,'#b8905c')
-     bolsa.forEach((k,i)=>{bloque(c,306+i*18,278-i%2*6,30,14,tinta);bloque(c,308+i*18,280-i%2*6,26,10,'#f4dc98')})
+     vecino(c,'enfermera',140,340,t)
+     suelta(c,136,20,56,56,284,258)
+     bolsa.forEach((k,i)=>suelta(c,136,80,18,14,292+i*30,250+i%2*6))
      c.font='bold 12px monospace';c.textAlign='center';c.fillStyle=tinta
-     c.fillText(bolsa.length+' de 3',340,340,84)
+     c.fillText(bolsa.length+' de 3',342,338,56)
     },botones,{volver:()=>arepera()})
    }
    armar(dicho||pedido)
@@ -1087,10 +1110,10 @@ const BARRIOS=(()=>{
    }]]:[['Buscar un golfeado en la panadería',()=>panaderia(false,()=>arepera())]]
    estampa('La cuadrilla de la placa',dicho||'El maestro Ramón · «Vaciamos placa toda la noche y al nuevo se le quedó la vianda. Con un golfeado de la panadería revive».'+(tiene?' Usted lleva uno en la mochila.':''),(c,t)=>{
     fondo(c,t)
-    alguien(c,'petrolero',150,344,t,{k:3})
-    alguien(c,'chivero',240,350,t,{k:3})
-    alguien(c,'nino',470,350,t,{k:3})
-    alguien(c,s.lider,390,354,t,{k:3,fila:2})
+    vecino(c,'petrolero',150,344,t)
+    vecino(c,'chivero',240,350,t)
+    vecino(c,'nino',470,350,t)
+    vecino(c,s.lider,390,354,t,{fila:1})
    },botones,{volver:()=>arepera()})
   }
   function rumba(){
@@ -1115,9 +1138,9 @@ const BARRIOS=(()=>{
    alguien(c,'chivero',484,352,t,{k:2})
    alguien(c,'ejecutiva',546,338,t,{k:2})
    alguien(c,'musico',596,348,t,{k:2})
-   if(mis<3)alguien(c,'estudiante',266,344,t,{k:2,fila:1})
+   if(mis<3)alguien(c,'estudiante',266,344,t,{k:2,fila:3})
    else alguien(c,'estudiante',266,344,t,{k:2})
-  },botones,{zonas:noche?[[230,210,180,50,0],[162,312,48,70,1],[94,264,48,70,2],[416,270,90,76,3],[524,262,96,80,4]]:[[180,230,280,70,0]]})
+  },botones,{zonas:noche?[[230,250,180,50,0],[162,312,48,70,1],[94,264,48,70,2],[416,270,90,76,3],[524,262,96,80,4]]:[[180,230,280,70,0]]})
  }
 
  // ───────── Perros calientes ─────────
@@ -1168,18 +1191,18 @@ const BARRIOS=(()=>{
    if(b.recado===2)botones.push(['Volver a la arepera',()=>arepera()])
    estampa('El carrito de Lalo · '+(b.perros||0)+' servidos',(aviso?aviso+' ':'')+pedido,(c,t)=>{
     lamina(c,'calle',0,'local')
-    alguien(c,'tendero',136,252,t,{k:2.5})
     carroGrande(c,6,14,104)
-    for(let i=2;i>=0;i--)alguien(c,clientela[((b.perros||0)+i)%8],356+i*86,290+i*5,t,{k:2.5,fila:i?2:0})
+    vecino(c,'tendero',272,290,t)
+    for(let i=2;i>=0;i--)vecino(c,clientela[((b.perros||0)+i)%8],368+i*84,290+i*5,t,{fila:i?1:0})
     // El pedido, en el globo del primero de la fila.
-    bloque(c,262,42,366,86,tinta);bloque(c,266,46,358,78,marfil);bloque(c,340,128,20,10,marfil);bloque(c,344,138,10,8,marfil)
+    suelta(c,0,136,186,54,259,40)
     const nombres=receta.map(i=>aderezos[i]),mitad=Math.ceil(nombres.length/2)
     ;[nombres.slice(0,mitad),nombres.slice(mitad)].forEach((f,j)=>{
      c.font='bold 13px monospace';c.textAlign='center';c.fillStyle=tinta
      c.fillText(f.join(' · '),445,78+j*22,340)
     })
     rotulo(c,'Racha '+(b.racha||0),566,28,18,oro,120)
-    bloque(c,130,300,380,108,tinta);bloque(c,134,304,372,100,'#c8ccd8');bloque(c,140,310,360,88,'#eef2f8')
+    suelta(c,0,192,196,58,124,296)
     sprite(c,'estampa-local-perro',0,0,360,120,140,292)
     for(const i of orden)if(preferidos.includes(i))sprite(c,'estampa-local-perro',0,capaDe[i]*120,360,120,140,292)
    },botones,{zonas:[[140,320,360,80,aderezos.length]]})
@@ -1201,8 +1224,8 @@ const BARRIOS=(()=>{
   ]
   function fondo(c,t,gesto){
    lamina(c,'bodega',0,'local')
-   rotulo(c,nombre.toUpperCase(),320,28,14,marfil,180)
-   sprite(c,'cara-'+figura,96*gesto,0,96,96,248,90+Math.floor(quieto(t)/700)%2,144,144)
+   rotulo(c,nombre.toUpperCase(),320,31,14,marfil,196)
+   busto(c,figura,224,40,t,gesto)
    c.font='bold 11px monospace';c.textAlign='center';c.fillStyle=tinta
    c.fillText('FIADO',296,280,56)
    c.fillText(cuenta.turno<3?'sin ficha':'Debe '+cuenta.debe,296,298,56)
@@ -1308,15 +1331,15 @@ const BARRIOS=(()=>{
   acciones.push(['Carrito de perros',carrito])
   estampa(nombre,aviso||texto+(llueve()?' «Hoy me puse donde hay techo».':''),(c,t)=>{
    lamina(c,'calle',0,'local')
-   alguien(c,figura,188,306,t,{k:3})
+   vecino(c,figura,196,340,t)
    carroGrande(c,i,220,170)
    // Los muchachos salen corriendo al oír el pregón.
    ;['nino','nina'].forEach((g,j)=>{
     const llega=Math.min(1,quieto(t)%9000/2600+j*.08)
-    alguien(c,g,motion.matches?500+j*70:690+j*60-llega*(190-j*10),372+j*20,t,{k:2.5,anda:llega<1,fila:llega<1?2:0})
+    vecino(c,g,motion.matches?500+j*70:690+j*60-llega*(190-j*10),372+j*20,t,{anda:llega<1,fila:llega<1?1:0})
    })
    const salto=Math.floor(quieto(t)/500)%2*4
-   bloque(c,188,46-salto,264,38,tinta);bloque(c,192,50-salto,256,30,marfil);bloque(c,240,84-salto,14,12,marfil)
+   suelta(c,0,108,134,26,186,46-salto)
    c.font='bold 17px monospace';c.textAlign='center';c.fillStyle=tinta
    c.fillText(grito,320,71-salto,240)
    if(i===4&&Math.floor(quieto(t)/250)%2)rotulo(c,'♪',460,150,24,oro,30)
@@ -1336,31 +1359,43 @@ const BARRIOS=(()=>{
     c.drawImage(ART[hoja],32*(paso?Math.floor(quieto(t)/170)%4:0),40*fila,32,40,Math.round(x-16),pie-40,32,40)
    }
    pide('estampa-local-carritos')
-   figurita(v[4],cx-dir*24,dir>0?3:2,!motion.matches)
+   figurita(v[4],cx-dir*24,dir>0?2:1,!motion.matches)
    bloque(c,cx-22,pie-2,44,5,'#24143a55')
    if(ART['estampa-local-carritos'])c.drawImage(ART['estampa-local-carritos'],i*56,600,56,56,cx-28,pie-54,56,56)
    // Dos muchachos le corren detrás desde media cuadra.
    ;['nino','nina'].forEach((g,j)=>{
     const u=(quieto(t)/5200+j*.45)%1,lejos=Math.max(0,1-u*1.8)
     const x=cx-dir*(52+j*24+lejos*110)
-    if(l.rejilla[q.y]?.[Math.floor(x/32)]==='.')figurita(g,x,dir>0?3:2,lejos>0||!motion.matches)
+    if(l.rejilla[q.y]?.[Math.floor(x/32)]==='.')figurita(g,x,dir>0?2:1,lejos>0||!motion.matches)
    })
-   if(Math.floor(quieto(t)/1800)%3===0){
+   // De cerca ya sale su nombre: el pregón es para llamar de lejos.
+   if(Math.floor(quieto(t)/1800)%3===0&&Math.abs(s.x-q.x)+Math.abs(s.y-q.y)>2){
     c.font='bold 10px monospace';c.textAlign='center'
     const ancho=v[5].length*6+10
-    bloque(c,cx-ancho/2,pie-72,ancho,15,tinta);bloque(c,cx-ancho/2+1,pie-71,ancho-2,13,marfil)
+    // Globo de esquinas mordidas, con su sombra por dentro y el pico hacia el carrito.
+    const gx=Math.round(cx-ancho/2),gy=pie-74
+    bloque(c,gx+2,gy,ancho-4,17,tinta);bloque(c,gx,gy+2,ancho,13,tinta);bloque(c,gx+1,gy+1,ancho-2,15,tinta)
+    bloque(c,gx+2,gy+1,ancho-4,15,marfil);bloque(c,gx+1,gy+2,ancho-2,13,marfil);bloque(c,gx+2,gy+14,ancho-4,2,'#d8c094')
+    for(let k=0;k<4;k++){bloque(c,cx-4+k,gy+16+k,8-k*2,1,tinta);if(k<3)bloque(c,cx-3+k,gy+15+k,6-k*2,1,'#d8c094')}
     c.fillStyle=tinta;c.fillText(v[5],cx,pie-61)
    }
    return
   }
   if(l.tipo!=='interior')return
   if(vivienda()){
-   const n=semilla(clave())%91
-   for(const [x,m] of [[40+n%4*32,n],[73+n%4*32,n+1]]){
-    bloque(c,x-1,14,30,32,tinta);bloque(c,x,15,28,30,madera);bloque(c,x+3,18,22,23,'#ffe9b7')
-    bloque(c,x+5,20,18,19,['#7696ae','#efa969','#7ebd9d'][m%3])
-    bloque(c,x+10,24,9,9,tinta);bloque(c,x+11,27,7,6,'#e69a69');bloque(c,x+8,33,13,6,m%2?marfil:tinta)
-   }
+   // Los retratos de la sala son de quienes viven en la casa.
+   const {figuras,n}=familia()
+   ;[figuras[0],figuras[1]||s.lider].forEach((id,k)=>{
+    const x=(k?73:40)+n%4*32,[claro,hondo]=[['#9cc0d0','#6c90ac'],['#f4c484','#d08c58'],['#a4d4b0','#68a48c']][(n+k)%3],hoja='anda-'+id
+    pide(hoja)
+    bloque(c,x+13,9,2,2,'#f4d078');bloque(c,x+9,12,3,1,tinta);bloque(c,x+16,12,3,1,tinta);bloque(c,x+12,11,1,1,tinta);bloque(c,x+15,11,1,1,tinta)
+    bloque(c,x+2,45,28,3,'#24143a55')
+    bloque(c,x-1,13,30,32,tinta);bloque(c,x,14,28,30,madera);bloque(c,x,14,28,1,'#d89c5c');bloque(c,x,14,1,30,'#d89c5c');bloque(c,x,43,28,1,'#5a3426');bloque(c,x+27,14,1,30,'#5a3426')
+    bloque(c,x+3,17,22,24,'#ffe9b7');bloque(c,x+3,17,22,1,'#c8a878');bloque(c,x+4,18,20,22,claro);bloque(c,x+4,32,20,8,hondo)
+    for(let i=0;i<20;i+=2){bloque(c,x+4+i,30,1,1,hondo);bloque(c,x+5+i,31,1,1,hondo)}
+    if(ART[hoja])c.drawImage(ART[hoja],6,2,20,22,x+4,18,20,22)
+    bloque(c,x+20,19,2,1,'#ffffff90');bloque(c,x+18,20,2,1,'#ffffff90');bloque(c,x+16,21,2,1,'#ffffff90')
+   })
   }
  }
  function hablar(v){

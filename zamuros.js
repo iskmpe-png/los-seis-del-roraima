@@ -21,15 +21,33 @@ const ZAMUROS=(()=>{
  const presentados=()=>(s.trio||0)>0||datos().cap>0
  const aca=()=>{const d=datos();return presentados()&&!d.final&&CAPITULOS[d.cap]?.donde.includes(aqui())}
  const sitios=c=>c.donde.map(id=>LUGARES[id]?.nombre||id).join(', ')
- // Tres láminas llevan solo los objetos: detrás va la calle o el paisaje de donde se encuentran.
- const DETRAS={esquina:()=>'calle-'+(CAPITULOS[0].donde.includes(aqui())?aqui():'valencia')+'-tarde',paramo:()=>'paisaje-andes-noche',encrucijada:()=>'paisaje-gransabana-dia'}
+ // Tres láminas van sin fondo: detrás va la calle de noche, el páramo o la sabana al atardecer.
+ const DETRAS={esquina:()=>'calle-'+(CAPITULOS[0].donde.includes(aqui())?aqui():'valencia')+'-noche',paramo:()=>'paisaje-andes-noche',encrucijada:()=>'paisaje-gransabana-tarde'}
  function preparar(fondo){
   if(DETRAS[fondo])pide(DETRAS[fondo]())
   pide('estampa-zamuro-'+fondo,...BANDA.flatMap(id=>['anda-'+id,'cara-'+id]),'anda-'+s.lider,'anda-maru')
  }
- function persona(c,id,x,y,fila=0,paso=0,k=2){
+ // Todo lo que se pinta por código va en el píxel de las láminas: coordenadas nativas, al doble.
+ const px=(c,x,y,color,w=1,h=1)=>{c.fillStyle=color;c.fillRect(Math.round(x)*2,Math.round(y)*2,w*2,h*2)}
+ function apoyo(c,cx,cy,rx){
+  for(let j=-3;j<=3;j++)for(let i=-rx;i<=rx;i++){const d=Math.hypot(i/rx,j/3.4);if(d<.7||(d<1&&(cx+i+cy+j)&1))px(c,cx+i,cy+j,'#160c2c6e')}
+ }
+ function persona(c,id,x,y,fila=0,paso=0,k=2,salto=0){
   const im=arte('anda-'+id)
-  if(im)spr(c,im,paso*32,fila*40,32,40,Math.round(x-16*k),Math.round(y-40*k),k)
+  if(!im)return
+  apoyo(c,x/2+1,y/2-1,13)
+  spr(c,im,paso*32,fila*40,32,40,Math.round(x/2-8*k)*2,Math.round(y/2-20*k+salto/2)*2,k)
+ }
+ // Zamuros planeando en el cielo de cada parada.
+ const CIELO={patio:[200,16],taller:[112,48],encrucijada:[212,34],paramo:[58,54]}
+ function planeo(c,t,fondo){
+  if(!CIELO[fondo])return
+  const [cx,cy]=CIELO[fondo]
+  for(let i=0;i<2;i++){
+   const u=t/(5200+i*1300)+i*2.6,x=Math.round(cx+Math.cos(u)*(26+i*12)),y=Math.round(cy+Math.sin(u)*(6+i*3))+i*5,a=Math.sin(t/320+i*3)>.55?1:-1
+   for(const [dx,dy] of [[-5,a],[-4,a],[-3,0],[-2,0],[-1,1],[0,1],[1,1],[2,0],[3,0],[4,a],[5,a],[0,2]])px(c,x+dx,y+dy,'#160c2c')
+   px(c,x,y,'#8c8494')
+  }
  }
  // La lámina y, encima, la banda y los nuestros respirando.
  function escena(fondo,extra){
@@ -40,19 +58,18 @@ const ZAMUROS=(()=>{
    if(lejos)c.drawImage(lejos,0,0,320,208,0,0,640,416)
    if(im&&(lejos||!DETRAS[fondo]))c.drawImage(im,0,0)
    else{c.fillStyle='#3c3458';c.fillRect(0,0,640,416);c.fillStyle='#8c6c5c';c.fillRect(0,240,640,176)}
-   const respira=i=>quieto?0:Math.round(Math.sin(t/480+i*2)*1.6)
+   const respira=i=>quieto?0:Math.round(Math.sin(t/480+i*2))*2
+   if(!quieto)planeo(c,t,fondo)
+   const patio=fondo==='patio'
+   const golpea=patio&&!quieto?Math.floor(t/300)%2*2:0
+   persona(c,'morocho',patio?320:96,patio?262:372,patio?0:2,0,2,patio?golpea:respira(2))
+   persona(c,'severo',patio?120:150,330,2,0,2,respira(0))
+   persona(c,'brasa',patio?180:220,352,2,0,2,respira(1))
+   persona(c,s.lider,460,344,1,0,2,respira(3))
+   persona(c,'maru',524,364,1,0,2,respira(4))
+   // Latas, humo y luces van por delante de la gente.
    extra?.(c,t)
-   if(fondo!=='patio')persona(c,'severo',150,330+respira(0),2)
-   else persona(c,'severo',120,330+respira(0),2)
-   persona(c,'brasa',fondo==='patio'?180:220,352+respira(1),2)
-   const golpea=fondo==='patio'&&!quieto?Math.floor(t/300)%2:0
-   persona(c,'morocho',fondo==='patio'?320:96,(fondo==='patio'?262:372)+respira(2)+golpea*2,fondo==='patio'?0:2)
-   persona(c,s.lider,460,344+respira(3),1)
-   persona(c,'maru',524,364+respira(4),1)
-   if(!quieto){
-    c.fillStyle='#fff8ee55'
-    for(let i=0;i<6;i++){const u=(t/5200+i/6)%1;c.fillRect(Math.round(u*640),Math.round(300+Math.sin(u*20+i)*60),3,2)}
-   }
+   if(!quieto&&fondo!=='paramo')for(let i=0;i<7;i++){const u=(t/6400+i/7)%1;px(c,u*320,128+Math.sin(u*17+i*2)*34,i%2?'#fff4da66':'#ffd89055')}
   }
  }
  function mostrar(titulo,texto,acciones,fondo,extra,opciones={}){
@@ -86,6 +103,30 @@ const ZAMUROS=(()=>{
    ['«Ladrones desde chiquitos»',()=>cerrarCapitulo(-1,'Los llamaron ladrones en su propia esquina.',dice('brasa','Lo botado no tiene dueño. Anote eso, que sabe tanto.'))]
   ],'esquina')
  }
+ const LETRA={T:'31,4,4,4,4,4,4',O:'14,17,17,17,17,17,14',Q:'14,17,17,17,21,18,13',U:'17,17,17,17,17,17,14',E:'31,16,16,30,16,16,31',D:'30,17,17,17,17,17,30',
+  0:'14,17,19,21,25,17,14',1:'4,12,4,4,4,4,14',2:'14,17,1,2,4,8,31',3:'30,1,1,14,1,1,30',4:'2,6,10,18,31,2,2',5:'31,16,30,1,1,17,14','·':'0,0,0,4,0,0,0'}
+ function letras(c,t,x,y,color,sombra='#160c24'){
+  [...t].forEach((ch,n)=>LETRA[ch]?.split(',').forEach((fila,j)=>{for(let i=0;i<5;i++)if(+fila&(16>>i)){if(sombra)px(c,x+n*6+i+1,y+j+1,sombra);px(c,x+n*6+i,y+j,color)}}))
+ }
+ // Una lata vieja con su etiqueta: cilindro con luz a la izquierda, borde y número. Se hunde al sonar.
+ function lata(c,cx,color,i,suena){
+  const top=143+(suena?3:0),base=174,R=14
+  apoyo(c,cx+3,base+1,18)
+  for(let dx=-R;dx<=R;dx++){
+   const k=dx/R,tapa=Math.round(Math.sqrt(1-k*k)*4),luz=k<-.72?'#8c84a0':k<-.38?'#f0ecf8':k<.1?'#c4bed4':k<.55?'#948ca8':'#5c5474'
+   for(let y=top+4-tapa;y<=base-4+tapa;y++){
+    const enEtiqueta=y>top+9&&y<base-7
+    px(c,cx+dx,y,enEtiqueta?color:(y===top+9||y===base-7)?'#3c3450':luz)
+    if(enEtiqueta&&k>.3)px(c,cx+dx,y,k>.68?'#160c2c80':'#160c2c48')
+    if(enEtiqueta&&k>-.66&&k<-.42)px(c,cx+dx,y,'#fff6dc59')
+   }
+   px(c,cx+dx,base-3+tapa,'#21192b');px(c,cx+dx,top+3-tapa,'#21192b')
+   for(let y=top+4-tapa;y<=top+4+tapa;y++)px(c,cx+dx,y,y===top+4+tapa||y===top+4-tapa?'#fbf8ff':suena?'#fff2b0':k<0?'#8c84a0':'#6c6488')
+  }
+  px(c,cx-R-1,top+4,'#21192b',1,base-top-7);px(c,cx+R+1,top+4,'#21192b',1,base-top-7)
+  px(c,cx-5,top+12,'#21192b',11,11);px(c,cx-4,top+13,'#fff4da',9,9);letras(c,String(i+1),cx-2,top+14,'#3c2440','')
+  if(suena)for(const lado of [-1,1])for(const [dx,dy] of [[18,6],[19,7],[20,8],[20,9],[19,10],[18,11],[22,3],[23,4],[24,5],[25,7],[25,8],[25,9],[25,10],[24,12],[23,13],[22,14]])px(c,cx+lado*dx,top+dy,'#fff4da')
+ }
  // Morocho no habla: toca. Se repite lo que toca en tres latas, cada vez más largo.
  function toque(){
   const COMPASES=[[0,1,0],[2,0,1,2],[1,1,2,0,2]], LATAS=[['Lata grave','#c8503c'],['Lata media','#f7be46'],['Lata aguda','#4c8cd8']]
@@ -95,16 +136,10 @@ const ZAMUROS=(()=>{
    desde??=t
    const u=Math.floor((t-desde-700)/650),orden=COMPASES[vuelta]
    const viva=u>=0&&u<orden.length&&(t-desde-700)%650<400?orden[u]:t<golpeHasta?golpe:-1
-   LATAS.forEach(([,color],i)=>{
-    const x=242+i*78,alto=viva===i?6:0
-    c.fillStyle='#21192b';c.fillRect(x-28,286+alto,56,64-alto)
-    c.fillStyle=viva===i?'#fff4da':color;c.fillRect(x-25,289+alto,50,58-alto)
-    c.fillStyle='#21192b88';c.fillRect(x-25,304+alto,50,5);c.fillRect(x-25,328,50,5)
-    c.fillStyle='#21192b';c.font='bold 20px monospace';c.textAlign='center';c.fillText(String(i+1),x,324+alto/2)
-   })
-   c.fillStyle='#21192bdd';c.fillRect(120,14,400,34);c.fillStyle='#ffdb81';c.font='bold 18px monospace';c.textAlign='center'
-   c.fillText('Toque '+(vuelta+1)+' de 3 · '+puesto+' de '+orden.length,320,37,390)
-   c.textAlign='left'
+   LATAS.forEach(([,color],i)=>lata(c,121+i*39,color,i,viva===i))
+   const rotulo='TOQUE '+(vuelta+1)+' DE 3 · '+puesto+' DE '+orden.length,ancho=rotulo.length*6+9,x0=160-Math.round(ancho/2)
+   px(c,x0-1,6,'#21192b',ancho+2,15);px(c,x0,7,'#8a5434',ancho,13);px(c,x0+1,8,'#3c2440',ancho-2,11);px(c,x0+1,8,'#54345c',ancho-2,1)
+   letras(c,rotulo,x0+5,10,'#ffdb81')
   }
   function tocar(i){
    golpe=i;golpeHasta=reloj+220;sound('step')
@@ -137,8 +172,10 @@ const ZAMUROS=(()=>{
   }
   const humo=(c,t)=>{
    if(motion.matches)return
-   c.fillStyle='#e8e4ec99'
-   for(let i=0;i<5;i++){const u=(t/1200+i/5)%1;c.fillRect(Math.round(240-u*60),Math.round(352-u*50),6+Math.round(u*10),5+Math.round(u*8))}
+   for(let i=0;i<5;i++){
+    const u=(t/1600+i/5)%1,x=Math.round(136-u*16),y=Math.round(167-u*16),r=1+Math.round(u*3)
+    for(let j=-r;j<=r;j++)for(let k=-r;k<=r;k++)if(k*k+j*j<=r*r&&(u<.55||(x+k+y+j)&1))px(c,x+k,y+j,j<-r/3?'#f4f0f8cc':'#b8b0c8bb')
+   }
   }
   mostrar('La moto de la abuela',dice('brasa','Se murió en plena vía. La abuela decía el orden: la bujía primero limpia y luego puesta; después que beba; la patada es lo último.')+'\nHecho: '+(hechos.length?hechos.map(i=>PASOS[i]).join(' → '):'nada todavía.'),
    orden.map(i=>[PASOS[i],()=>probar(i),hechos.includes(i)]),'taller')
@@ -151,8 +188,7 @@ const ZAMUROS=(()=>{
    ['«Ese es problema de ustedes»',()=>cerrarCapitulo(-1,'Los dejaron solos frente a El Olvido.',dice('brasa','Siempre lo ha sido. Buenas noches.'))]
   ],'paramo',(c,t)=>{
    if(motion.matches)return
-   c.fillStyle='#c8b0ff55'
-   for(let i=0;i<10;i++){const u=(t/2600+i/10)%1;c.fillRect(Math.round(430-u*220+Math.sin(u*9+i)*14),Math.round(186+u*90),4,4)}
+   for(let i=0;i<10;i++){const u=(t/2600+i/10)%1,x=Math.round(80+u*43+Math.sin(u*9+i)*6),y=Math.round(136-u*46+Math.cos(u*7+i)*5);px(c,x,y,i%3?'#c8b0ff':'#ffffff');if(i%3===0){px(c,x-1,y,'#8a68d8');px(c,x+1,y,'#8a68d8');px(c,x,y-1,'#8a68d8');px(c,x,y+1,'#8a68d8')}}
   })
  }
  function encrucijada(){
