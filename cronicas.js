@@ -193,9 +193,9 @@ const CRONICAS = (() => {
       }
       else if (falta) saludo += ' ¿Y '+falta+'? La otra vez vino '+segun('contigo','con usted','con vos')+'.'
       else if (registro.mes !== mes()) saludo += ' Desde '+nombreMes(registro.mes)+' que no nos veíamos.'
-      else if (insiste && afuera()) {
+      else if (insiste && afuera() && !pendiente(g)) {
         saludo = segun('¿Se te quedó algo? ¿O andas {perdido|perdida}?','¿Se le quedó algo? ¿O anda {perdido|perdida}?','¿Se te quedó algo? ¿O andáis {perdido|perdida}?')
-        luego = () => direcciones(0,v,null)
+        luego = () => direcciones(0,v)
       }
       else if (chisme && chisme.lugar === aqui() && chisme.de !== g.nombre) {
         saludo = '¡'+nombre+'! Me contó '+chisme.de+' que '+segun('le compraste. Aquí todo se sabe.','le compró. Aquí todo se sabe.','le compraste. Aquí todo se sabe, vos.')
@@ -217,9 +217,11 @@ const CRONICAS = (() => {
       if (!hecho(relato.id) || novedad) luego = () => tertulia(relato)
       cierre = ''
     } else if (s.lugar === 'int-baralt' && g.nombre === 'Josué' && !hecho('cine')) {
-      extra = 'En la cabina hay una lata. ¿Y si la abrimos? '+segun('Busca','Busque','Buscá')+' «Cine en el Baralt» en la guía.'
+      extra = 'En la cabina hay una lata. ¿Y si la abrimos?'
     }
     say('1:'+saludo+(luego&&!relato?'':'|'+g.dice)+(extra?'|0:'+extra:'')+(cierre?'|0:'+cierre:''),g.id,g.nombre,v)
+    // Primero lo que tenga que contar; si no, en su casa enseña la sala y Beto ofrece la mototaxi.
+    luego ||= pendiente(g) || (g.visita && BARRIOS.vivienda() ? BARRIOS.abrir.casa : relato?.id==='beto' && hecho('beto2') ? () => atajos() : null)
     if (luego) dialogue.luego = luego
     return true
   }
@@ -286,7 +288,7 @@ const CRONICAS = (() => {
     }
     return pasos.length ? 'Desde aquí: '+pasos.slice(0,4).map(q=>q.cuenta+(q.cuenta===1?' paso ':' pasos ')+q.direccion).join(', después ')+(pasos.length>4?'…':'.') : ''
   }
-  function direcciones(pagina=0, vecino=[...vecinos].sort((a,b)=>dist(a,s)-dist(b,s))[0], volver=abrir) {
+  function direcciones(pagina=0, vecino=[...vecinos].sort((a,b)=>dist(a,s)-dist(b,s))[0], volver=RONDA.regreso) {
     const lugar = plano()
     const destinos = lugar.puertas.filter((p,i,l)=>p.rotulo && l.findIndex(t=>t.rotulo===p.rotulo)===i)
     if (lugar.parada) destinos.unshift({...lugar.parada,rotulo:'la parada del por puesto',parada:true})
@@ -322,17 +324,9 @@ const CRONICAS = (() => {
     }
     const acciones = destinos.slice(pagina*6,pagina*6+6).map(d=>[d.rotulo,()=>rutaLocal(d)])
     if (destinos.length>6) acciones.push(['Más lugares →',()=>direcciones((pagina+1)%Math.ceil(destinos.length/6),vecino,volver)])
-    if (vecinos.length>1) acciones.push(['Preguntar a otro vecino',()=>elegirVecino(0,pagina,volver)])
     RONDA.mostrar({titulo:'¿Cómo llego?',subtitulo:vecino?.g.nombre||lugar.nombre,
       texto:vecino?bienvenida(vecino.g,!!conocido(vecino).veces)+' '+segun('Dime qué buscas y te doy las señas.','Dígame qué busca y le doy las señas.','Decime qué buscáis y te doy las señas.'):'Consulta el croquis de la zona.',
       acciones,volver})
-  }
-  function elegirVecino(grupo,pagina,volver) {
-    const lista=[...vecinos].sort((a,b)=>dist(a,s)-dist(b,s))
-    const acciones=lista.slice(grupo*7,grupo*7+7).map(v=>[v.g.nombre,()=>direcciones(pagina,v,volver)])
-    if(lista.length>7)acciones.push(['Más vecinos →',()=>elegirVecino((grupo+1)%Math.ceil(lista.length/7),pagina,volver)])
-    RONDA.mostrar({titulo:'¿A quién le preguntamos?',subtitulo:plano().nombre,
-      texto:'Los vecinos más cercanos están al principio de la lista.',acciones,volver:()=>direcciones(pagina,undefined,volver)})
   }
   const medidas = lugar => { const k = Math.min(596/lugar.w,364/lugar.h); return {k,x:(640-lugar.w*k)/2,y:(416-lugar.h*k)/2} }
   function dibujarRuta(c,lugar,ruta,meta,opciones=[]) {
@@ -459,17 +453,18 @@ const CRONICAS = (() => {
   ]
   const segunda = p => hecho(p.id) && !hecho(p.id+'2') && reposado(p.id)
   function tertulia(p,aviso='') {
+    // Por el diario solo se relee: lo nuevo se vive hablando con la persona.
+    const enPersona = RONDA.volverA(vecindario)===RONDA.regreso
     const otra = segunda(p), id = otra||hecho(p.id+'2') ? p.id+'2' : p.id, capitulo = id === p.id ? p : p.luego
     const guardado = hecho(id), eleccion = paso(id)
-    const texto = aviso || (guardado ? capitulo.vuelta : eleccion ? capitulo.planes[eleccion-1][1] : capitulo.tema)
+    const texto = aviso || (guardado ? capitulo.vuelta : !enPersona ? p.nombre+' tiene algo nuevo que contar. Hay que ir hasta '+LUGARES[p.lugar].nombre+' y oírlo de su boca.' : eleccion ? capitulo.planes[eleccion-1][1] : capitulo.tema)
     const acciones = []
-    if (!guardado && !eleccion) capitulo.planes.forEach(([nombre],i)=>acciones.push([nombre,()=>{avanzar(id,i+1);tertulia(p)}]))
-    if (!guardado && eleccion) acciones.push([id===p.id?'Anotar el recuerdo · 18 cacaos':'Guardar la segunda visita · 24 cacaos',()=>{premiar(id,id===p.id?18:24);tertulia(p,capitulo.vuelta)}])
-    if (p.id==='beto' && hecho('beto2') && s.lugar==='valencia') acciones.push(['Atajos de Beto',()=>atajos()])
+    if (enPersona && !guardado && !eleccion) capitulo.planes.forEach(([nombre],i)=>acciones.push([nombre,()=>{avanzar(id,i+1);tertulia(p)}]))
+    if (enPersona && !guardado && eleccion) acciones.push([id===p.id?'Anotar el recuerdo · 18 cacaos':'Guardar la segunda visita · 24 cacaos',()=>{premiar(id,id===p.id?18:24);tertulia(p,capitulo.vuelta)}])
+    if (p.id==='beto' && hecho('beto2') && s.lugar==='valencia' && enPersona) acciones.push(['Atajos de Beto',()=>atajos()])
     p.cosas.forEach(([n,,,t],i)=>acciones.push([(mira(p.id+'-casa',i)?'✓ ':'')+n,()=>{mirar(p.id+'-casa',i);tertulia(p,t)}]))
-    if (guardado) acciones.push(['Ver el vecindario',vecindario])
     RONDA.mostrar({titulo:p.titulo,subtitulo:p.nombre+' · '+LUGARES[p.lugar].nombre+(id!==p.id?' · Segunda visita':guardado?' · Vuelva dentro de unas horas':''),
-      texto:concuerda(texto),acciones,volver:vecindario,pintar:hogar(p.abierta&&hecho(p.id)?p.abierta:p.lamina,p.cara,p.nombre,p.sitio,p.cosas,p.id+'-casa'),
+      texto:concuerda(texto),acciones,volver:RONDA.volverA(vecindario),pintar:hogar(p.abierta&&hecho(p.id)?p.abierta:p.lamina,p.cara,p.nombre,p.sitio,p.cosas,p.id+'-casa'),
       tocar:(x,y)=>{const i=cercano(p.cosas.map(q=>[q[1],q[2]]),x,y,46);if(i>=0){mirar(p.id+'-casa',i);tertulia(p,p.cosas[i][3])}}})
   }
   const cercano = (puntos,x,y,radio) => {
@@ -493,17 +488,17 @@ const CRONICAS = (() => {
     if(puertas.length>6)acciones.push(['Más puertas →',()=>atajos((pagina+1)%Math.ceil(puertas.length/6))])
     const p=PERSONAS.find(q=>q.id==='beto')
     RONDA.mostrar({titulo:'Atajos de Beto',subtitulo:l.nombre+' · '+s.cacao+' cacaos',texto:'«Agárrate duro y no me tapes el retrovisor. ¿Adónde te llevo?»',
-      acciones,volver:()=>tertulia(p),pintar:hogar(p.lamina,p.cara,p.nombre,p.sitio,[],'')})
+      acciones,pintar:hogar(p.lamina,p.cara,p.nombre,p.sitio,[],'')})
   }
   function vecindario() {
     const acciones = PERSONAS.map(p=>{
-      const local = p.lugar===aqui() || hecho(p.id)
+      const local = hecho(p.id)
       return [(hecho(p.id+'2')?'✓✓ ':segunda(p)?'¡Novedad! ':hecho(p.id)?'✓ ':'')+p.titulo+' · '+LUGARES[p.lugar].nombre,()=>tertulia(p),!local]
     })
     const n=PERSONAS.reduce((a,p)=>a+hecho(p.id)+hecho(p.id+'2'),0)
     RONDA.mostrar({titulo:'La cuadra',subtitulo:n+' de 12 recuerdos',
       texto:'Busque a cada vecino en su ciudad y hable con él. La primera vez abre su casa. Unas horas después siempre ha pasado algo más.',
-      acciones,volver:abrir})
+      acciones})
   }
 
   // ---- Familias repartidas. Quien haga falta para el paso siguiente espera de verdad en el mapa, cerca de la entrada.
@@ -513,7 +508,7 @@ const CRONICAS = (() => {
         {lugar:'caracas',nombre:'Señora Tere',cara:'abuela',lamina:'tere',sitio:[262,232],frase:'Mi nieta Lucía manda notas de voz desde Lima. Yo las pongo mientras riego las matas. Anda a Valencia y dile a su hermano que aquí sigue su cama.',boton:'Guardar el recado'},
         {lugar:'valencia',nombre:'Julián',cara:'estudiante',dice:'¿Vienes de parte de mi abuela? Ven, apártate un poquito, que esto es secreto.',frase:'No le digas nada a mi abuela todavía. Mi hermana logró cambiar el pasaje para diciembre. Pasa por Porlamar, que tía Mireya tiene lo único que nos falta.',boton:'Anotar el vuelo'},
         {lugar:'porlamar',nombre:'Tía Mireya',cara:'margarita',dice:'¡Te estaba esperando, mi cielo! Julián me avisó. Tengo la foto en la cartera.',frase:'Aquí está. Mírala, Lucía aprendiendo a nadar con un pote de mantequilla en cada mano. Vamos a ponerla en su cuarto.',boton:'Llevar la foto'},
-        {lugar:'caracas',nombre:'Julián',cara:'estudiante',lamina:'lucia',sitio:[350,240],boton:'Reunir a la familia',
+        {lugar:'caracas',nombre:'Julián',cara:'estudiante',lamina:'lucia',sitio:[350,240],boton:'Reunir a la familia',dice:'¡Epa! Suban callados, que abuela está en el balcón. Ya casi está listo el cuarto de Lucía.',
           frase:'Abuela está en el balcón y no sospecha nada. Ayúdame a dejar el cuarto como si Lucía hubiera salido ayer.',
           listo:'Ya oí la maleta dando tumbos en la escalera. ¿Le avisamos, o que Lucía le tape los ojos como cuando era chiquita?',
           espera:'El cuarto está listo. El vuelo de Lucía llega en diciembre: volvamos entonces. El calendario se puede adelantar descansando.',
@@ -535,12 +530,12 @@ const CRONICAS = (() => {
     const f=FAMILIAS[id], listo=hecho(id), i=Math.min(paso(id),f.pasos.length-1), p=f.pasos[i]
     const aquiMismo = p.lugar===aqui(), tareas=p.tareas||[], pendiente=tareas.some((_,k)=>!mira(id+'-tareas',k))
     const espera = !listo && i===f.pasos.length-1 && (f.mes&&mes()!==f.mes || p.reposo&&!reposado(p.reposo))
-    const volver = () => abrir()
+    const volver = RONDA.volverA(familias)
     if (listo) return RONDA.mostrar({titulo:f.titulo,subtitulo:f.cierre[0]+' · '+f.premio+' cacaos',texto:f.cierre[1],
-      acciones:[['Otras familias',familias]],volver,pintar:id==='regreso'?retratoFamilia:llamada})
+      volver,pintar:id==='regreso'?retratoFamilia:llamada})
     const donde = (i+1)+' de '+f.pasos.length+' · '+p.nombre+' · '+LUGARES[p.lugar].nombre
-    if (!aquiMismo) return RONDA.mostrar({titulo:f.titulo,subtitulo:donde,texto:p.nombre+' '+(vecinoFijo(p)?'vive':'espera')+' en '+LUGARES[p.lugar].nombre+(vecinoFijo(p)?'.':', cerca de la entrada.')+' Viaje hasta allí y converse en persona.',
-      acciones:[['Otras familias',familias]],volver,pintar:postal(p.lugar,p.cara,p.nombre)})
+    if (!aquiMismo || volver===familias) return RONDA.mostrar({titulo:f.titulo,subtitulo:donde,texto:p.nombre+' '+(vecinoFijo(p)?'vive':'espera')+' en '+LUGARES[p.lugar].nombre+(vecinoFijo(p)?'.':', cerca de la entrada.')+' Viaje hasta allí y converse en persona.',
+      volver,pintar:postal(p.lugar,p.cara,p.nombre)})
     const acciones=[], seguir=()=>{
       if (i<f.pasos.length-1) { avanzar(id); if (id==='gallos') estado().cuando['gallos-envio']=s.clock } else premiar(id,f.premio)
       poblar();familia(id)
@@ -552,7 +547,7 @@ const CRONICAS = (() => {
       pintar:p.lamina?hogar(p.lamina,p.cara,p.nombre,p.sitio,tareas,id+'-tareas'):postal(p.lugar,p.cara,p.nombre),
       tocar:pendiente?(x,y)=>{const k=cercano(tareas.map(q=>[q[1],q[2]]),x,y,50);if(k>=0&&!mira(id+'-tareas',k)){mirar(id+'-tareas',k);familia(id,tareas[k][3])}}:undefined})
   }
-  const vecinoFijo = p => LUGARES[p.lugar].gente.some(g=>g.nombre===p.nombre) || p.lamina
+  const vecinoFijo = p => LUGARES[p.lugar].gente.some(g=>g.nombre===p.nombre)
   function cuarto(aviso='') {
     const cosas=[['La cartelera',114,62,'Una entrada de concierto, el horario de quinto año y un papel: «Lima: abrigo, papeles, número de Julián». Lo demás lo aprendió allá.'],
       ['El cuatro',544,60,'Le falta la segunda cuerda. Tere no la cambió: «Eso lo arregla ella, que es quien lo desafinó».'],
@@ -566,7 +561,7 @@ const CRONICAS = (() => {
   function familias() {
     RONDA.mostrar({titulo:'Familias repartidas',subtitulo:Object.keys(FAMILIAS).filter(hecho).length+' de 2 reencuentros',
       texto:'Unos se fueron y otros se quedaron. En cada paso hay alguien esperándole en persona, en su ciudad.',
-      acciones:Object.entries(FAMILIAS).map(([id,f])=>[(hecho(id)?'✓ ':'')+f.titulo+' · '+(hecho(id)?f.cierre[0]:LUGARES[f.pasos[Math.min(paso(id),f.pasos.length-1)].lugar].nombre),()=>familia(id)]),volver:abrir})
+      acciones:Object.entries(FAMILIAS).map(([id,f])=>[(hecho(id)?'✓ ':'')+f.titulo+' · '+(hecho(id)?f.cierre[0]:LUGARES[f.pasos[Math.min(paso(id),f.pasos.length-1)].lugar].nombre),()=>familia(id)])})
   }
 
   // ---- Gente que solo está a ratos: familiares de paso, patinadores del domingo y patinata de diciembre.
@@ -575,7 +570,7 @@ const CRONICAS = (() => {
     navidad:[['nina','Patinadora Mari','¡Es la patinata! Nos dan las tres de la mañana y las mamás nos traen chocolate.'],['musico','Aguinaldero Efraín','Estamos ensayando el aguinaldo. Falta quien toque la charrasca y sobra quien opine.'],['cocinera','Hallaquera Mery','Una pone la masa, otra el guiso y otra amarra. Si se calla la cocina es que alguien se comió las aceitunas.']]
   }
   function sitioLibre(l, n) {
-    const ocupado=(x,y)=>[...l.gente,...l.cofres,...l.carteles,l.parada,l.teleferico,...(l.puestos||[]).map(([a,b])=>({x:a,y:b}))].some(g=>g&&Math.abs(g.x-x)<2&&Math.abs(g.y-y)<2)
+    const ocupado=(x,y)=>[...l.gente,...l.cofres,...l.carteles,l.parada,l.teleferico,...(l.puestos||[]).map(([a,b])=>({x:a,y:b})),...SITIOS.ocupadas(l)].some(g=>g&&Math.abs(g.x-x)<2&&Math.abs(g.y-y)<2)
     const pisa=(x,y)=>l.rejilla[y]?.[x]==='.'
     const lista=[]
     for(let r=3;r<16&&lista.length<=n;r++)for(let y=l.entrada.y-r;y<=l.entrada.y+r;y++)for(let x=l.entrada.x-r;x<=l.entrada.x+r;x++) {
@@ -602,60 +597,56 @@ const CRONICAS = (() => {
   // Los siete capítulos grandes se juegan en la zona de origen. Sus fichas quedan en el cuaderno.
   const BIBLIO='https://bibliofep.fundacionempresaspolar.org/'
   const CAPITULOS = [
-    {id:'actas',lugar:'caracas',autor:'Candelaria, archivera',titulo:'Dos fechas en Caracas',fecha:'1810 y 1811',
+    {id:'actas',donde:'Tiene su mesa de papeles cerca de la Casa Natal.',lugar:'caracas',autor:'Candelaria, archivera',titulo:'Dos fechas en Caracas',fecha:'1810 y 1811',
       memoria:'El 19 de abril de 1810 se formó en Caracas una Junta que gobernaría en nombre de Fernando VII. El Congreso declaró la Independencia el 5 de julio de 1811.',
       fuente:'Fundación Empresas Polar · Revolución del 19 de abril de 1810 y 5 de julio de 1811',
       enlaces:[BIBLIO+'dhv/entradas/r/revolucion-del-19-de-abril-de-1810/',BIBLIO+'dhv/entradas/5/5-de-julio-de-1811/'],jugar:actas},
-    {id:'sierra',lugar:'coro',autor:'Digna, investigadora',titulo:'Voces de la sierra',fecha:'1795',
+    {id:'sierra',donde:'Anda por la calle de los balcones, con su libreta.',lugar:'coro',autor:'Digna, investigadora',titulo:'Voces de la sierra',fecha:'1795',
       memoria:'José Leonardo Chirino encabezó en 1795 una insurrección en la sierra de Coro contra la esclavitud y las desigualdades coloniales. Fue perseguido, apresado y condenado. Su familia también fue castigada.',
       fuente:'Fundación Empresas Polar · José Leonardo Chirino',
       enlaces:[BIBLIO+'dhv/entradas/c/chirino-jose-leonardo/'],jugar:sierra},
-    {id:'cine',lugar:'maracaibo',autor:'Josué y la restauradora Yraida',titulo:'Cine en el Baralt',fecha:'1897',
+    {id:'cine',donde:'Están dentro del Teatro Baralt.',lugar:'maracaibo',autor:'Josué y la restauradora Yraida',titulo:'Cine en el Baralt',fecha:'1897',
       memoria:'En enero de 1897 se proyectaron en el Teatro Baralt de Maracaibo cintas que mostraban escenas de la vida local. Una de ellas mostraba a muchachos bañándose en la laguna de Maracaibo.',
       fuente:'Fundación Empresas Polar · Cine',enlaces:[BIBLIO+'dhv/entradas/c/cine/'],jugar:cineBaralt},
-    {id:'pozo',lugar:'cabimas',autor:'Yenifer y su álbum',titulo:'La orilla y el pozo',fecha:'1922',
+    {id:'pozo',donde:'Vive en la Casa verde.',lugar:'cabimas',autor:'Yenifer y su álbum',titulo:'La orilla y el pozo',fecha:'1922',
       memoria:'El 14 de diciembre de 1922 reventó el pozo Los Barrosos n.º 2, cerca de Cabimas. La explotación petrolera transformó la costa oriental del lago. Los campamentos diferenciaban las viviendas según el puesto de sus trabajadores.',
       fuente:'Fundación Empresas Polar · Petróleo crudo y campamentos petroleros',
       enlaces:[BIBLIO+'dhv/entradas/p/petroleo-crudo/',BIBLIO+'media/1029/gv_t3_c28_p486_611_lres_single_preview.pdf#page=9'],jugar:pozo},
-    {id:'voto',lugar:'barinas',autor:'Profesora Ana y su madre',titulo:'Mi madre en la fila',fecha:'1946',
+    {id:'voto',donde:'Está en su calle de siempre.',lugar:'barinas',autor:'Profesora Ana y su madre',titulo:'Mi madre en la fila',fecha:'1946',
       memoria:'En julio de 1944 se presentaron 12.346 firmas por el voto femenino. En 1946, al elegir la Asamblea Nacional Constituyente, hombres y mujeres de 18 años en adelante pudieron votar sin distinción de sexo ni de grado de instrucción. También fueron elegidas mujeres para la Asamblea.',
       fuente:'Fundación Empresas Polar · Historia del sufragio femenino',
       enlaces:[BIBLIO+'media/1280104/vsxx_l1_10_nosotros_9_t.pdf#page=16'],jugar:voto},
-    {id:'callao',lugar:'gransabana',autor:'Madama Eloísa',titulo:'Carnaval de El Callao',fecha:'El Callao · Bolívar',
+    {id:'callao',donde:'Cose las faldas de las madamas al aire libre.',lugar:'gransabana',autor:'Madama Eloísa',titulo:'Carnaval de El Callao',fecha:'El Callao · Bolívar',
       memoria:'El carnaval de El Callao lleva en sus comparsas y su calipso la memoria afroantillana de la localidad. Las madamas transmiten la historia de la comunidad y sus valores.',
       fuente:'UNESCO · El Carnaval de El Callao',
       enlaces:['https://ich.unesco.org/es/RL/el-carnaval-de-el-callao-representacion-festiva-de-una-memoria-e-identidad-cultural-01198'],jugar:callao},
-    {id:'hato',lugar:'elorza',autor:'Chelo',titulo:'El hato de Chelo',fecha:'Apure · Elorza',
+    {id:'hato',donde:'El caporal reúne a la gente del arreo.',lugar:'elorza',autor:'Chelo',titulo:'El hato de Chelo',fecha:'Apure · Elorza',
       memoria:'Los cantos de trabajo del llano acompañan el arreo y el ordeño. Se cantan a capela y se transmiten al compartir las faenas del hato en los llanos de Colombia y Venezuela.',
       fuente:'UNESCO · Cantos de trabajo de Los Llanos de Colombia y Venezuela',
       enlaces:['https://ich.unesco.org/es/USL/cantos-de-trabajo-de-los-llanos-de-colombia-y-venezuela-01285'],jugar:hato}
   ]
-  function local(c) {
-    return aqui()===c.lugar || (c.id==='callao'&&aqui()==='canaima') || (c.id==='hato'&&aqui()==='barinas')
-  }
   function abrirFicha(c) {
     if (hecho(c.id)) return ficha(c)
-    if (local(c)) return c.jugar(c)
     RONDA.mostrar({titulo:c.titulo,subtitulo:c.fecha,
-      texto:'Para iniciar este episodio, visite '+LUGARES[c.lugar].nombre+' y abra las Crónicas. '+c.autor+' le espera allí.',
-      acciones:[['Volver al cuaderno',cuaderno]],volver:cuaderno})
+      texto:'Hoja por recuperar. En '+LUGARES[c.lugar].nombre+' hay alguien que la cuenta: '+c.autor+'. '+c.donde,
+      acciones:[],volver:cuaderno})
   }
   function cuaderno() {
     const total = CAPITULOS.filter(c=>hecho(c.id)).length
-    const acciones = CAPITULOS.map(c=>[(hecho(c.id)?'✓ ':local(c)?'Aquí · ':'')+c.titulo+' · '+(hecho(c.id)?c.fecha:LUGARES[c.lugar].nombre),()=>abrirFicha(c)])
+    const acciones = CAPITULOS.map(c=>[(hecho(c.id)?'✓ ':'')+c.titulo+' · '+(hecho(c.id)?c.fecha:LUGARES[c.lugar].nombre),()=>abrirFicha(c)])
     RONDA.mostrar({titulo:'Las hojas de Aurora',subtitulo:total+' de 7 hojas recuperadas',
       texto:'Encuentre cinco capítulos de historia y dos de cultura. Las fichas recogen hechos documentados. Los diálogos y las pruebas son ficción.',
-      acciones,volver:abrir})
+      acciones})
   }
   function ficha(c) {
     premiar(c.id,60)
-    const acciones=[['Cuaderno',cuaderno]]
+    const volver=RONDA.volverA(cuaderno), acciones=volver===cuaderno?[]:[['Guardarla en el diario',RONDA.cerrar]]
     c.enlaces.forEach((url,i)=>acciones.push(['Fuente'+(c.enlaces.length>1?' '+(i+1):'')+' ↗',()=>globalThis.open?.(url,'_blank','noopener,noreferrer')]))
     RONDA.mostrar({titulo:c.titulo,subtitulo:c.fecha+' · Hoja recuperada · 60 cacaos',texto:c.memoria+'\n\n'+c.fuente+'.',
-      acciones,volver:cuaderno,pintar:escena(c.id,4)})
+      acciones,volver,pintar:escena(c.id,4)})
   }
   function pagina(c,texto,acciones,detalle=0,opciones={}) {
-    RONDA.mostrar({titulo:c.titulo,subtitulo:c.fecha+' · '+c.autor,texto,acciones,volver:cuaderno,pintar:escena(c.id,detalle),...opciones})
+    RONDA.mostrar({titulo:c.titulo,subtitulo:c.fecha+' · '+c.autor,texto,acciones,volver:RONDA.volverA(cuaderno),pintar:escena(c.id,detalle),...opciones})
   }
   // ---- Lugares de época. Se recorren con el farol de doña Aurora: nadie viaja al pasado, el farol solo alumbra lo que cuentan los papeles.
   let luz = {id:'',x:320,y:300,de:[320,300],at:-1e9}
@@ -1246,21 +1237,27 @@ const CRONICAS = (() => {
     }
   }
 
-  function acciones() {
-    const lista = CAPITULOS.filter(c=>local(c)&&!hecho(c.id)).map(c=>[c.titulo,()=>abrirFicha(c)])
-    const persona = PERSONAS.find(p=>p.lugar===aqui()&&(!hecho(p.id)||segunda(p)))
-    if(persona) lista.push([persona.titulo,()=>tertulia(persona)])
-    for(const [id,f] of Object.entries(FAMILIAS))if(!hecho(id)&&f.pasos[paso(id)].lugar===aqui())lista.push([f.titulo,()=>familia(id)])
-    if(s.lugar==='valencia'&&hecho('beto2'))lista.push(['Atajos de Beto',()=>atajos()])
-    if(afuera())lista.push(['Pedir indicaciones',()=>direcciones()])
-    return lista
+  const capitulo = id => { const c=CAPITULOS.find(c=>c.id===id); return hecho(id)?ficha(c):c.jugar(c) }
+  // Lo que una persona tiene pendiente con el grupo, por orden: su recuerdo, un recado de familia o su capítulo.
+  const CUENTAN = {'barinas|Profesora Ana':'voto','cabimas|Yenifer':'pozo','maracaibo|Josué':'cine','maracaibo|Restauradora Yraida':'cine'}
+  function pendiente(g) {
+    const p = PERSONAS.find(p=>p.lugar===aqui()&&p.nombre===g.nombre)
+    if (p && (!hecho(p.id)||segunda(p))) return () => tertulia(p)
+    const f = Object.entries(FAMILIAS).find(([id,f])=>!hecho(id)&&f.pasos[paso(id)]?.lugar===aqui()&&f.pasos[paso(id)].nombre===g.nombre)
+    if (f) return () => familia(f[0])
+    const c = CUENTAN[aqui()+'|'+g.nombre]
+    if (c && !hecho(c) && (c!=='cine'||s.lugar==='int-baralt')) return () => capitulo(c)
+    return null
   }
-  function abrir() {
-    const entradas=acciones()
-    entradas.push(['Familias repartidas',familias],['La cuadra · historias de vecinos',vecindario],['Cuaderno de historia y cultura',cuaderno])
-    RONDA.mostrar({titulo:'Crónicas de Venezuela',subtitulo:plano().nombre,
-      texto:'Conversar, pedir el camino o seguir los apuntes de doña Aurora. Las historias disponibles aquí aparecen primero.',
-      acciones:entradas})
+
+  // Para el diario: cuánto va contado y quién falta, con su ciudad.
+  function porContar(tipo) {
+    const lista = {
+      hojas:()=>CAPITULOS.map(c=>[hecho(c.id),c.autor.split(',')[0]+', en '+LUGARES[c.lugar].nombre+'.']),
+      cuadra:()=>PERSONAS.flatMap(p=>[p.id,p.id+'2'].map(id=>[hecho(id),p.nombre+', en '+LUGARES[p.lugar].nombre+'.'])),
+      familias:()=>Object.entries(FAMILIAS).map(([id,f])=>{const p=f.pasos[Math.min(paso(id),f.pasos.length-1)];return [hecho(id),p.nombre+', en '+LUGARES[p.lugar].nombre+'.']})
+    }[tipo]()
+    return {van:lista.filter(q=>q[0]).length,total:lista.length,falta:[...new Set(lista.filter(q=>!q[0]).map(q=>q[1]))]}
   }
-  return {abrir,acciones,hablar,compra,pregon,acento,gente}
+  return {porContar,hablar,compra,pregon,acento,gente,capitulo,pendiente,cuaderno,vecindario,familias}
 })()

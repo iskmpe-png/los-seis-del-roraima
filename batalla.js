@@ -232,8 +232,8 @@ function caraChica(m,x,y,l,t,i=s.heroes.indexOf(m)){
  const yo=m.oficio?heroe(i):m.rid,ficha=yo&&ART['ficha-'+yo]
  ctx.save();ctx.beginPath();ctx.rect(x,y,l,l);ctx.clip();ctx.imageSmoothingEnabled=false
  if(ficha)ctx.drawImage(ficha,((m.rango||m.fase||1)-1)*48,(m.hp<=0?2:m.hp<m.max*.4?1:0)*48,48,48,x,y,l,l)
- else if(yo&&ART[hojaPelea(m)]&&puntoDe(m,'cabeza')){const [a,b]=puntoDe(m,'cabeza'),z=l>30?1:1.5;ctx.drawImage(ART[hojaPelea(m)],Math.max(0,Math.round(a-l/z/2)),Math.max(0,Math.round(b-l/z*.52)),Math.round(l/z),Math.round(l/z),x,y,l,l)}
  else if(yo&&ART['cara-'+yo])ctx.drawImage(ART['cara-'+yo],expression(m,t)*96+20,12,56,56,x,y,l,l)
+ else if(yo&&ART[hojaPelea(m)]&&puntoDe(m,'cabeza')){const [a,b]=puntoDe(m,'cabeza'),z=l>30?1:1.5;ctx.drawImage(ART[hojaPelea(m)],Math.max(0,Math.round(a-l/z/2)),Math.max(0,Math.round(b-l/z*.52)),Math.round(l/z),Math.round(l/z),x,y,l,l)}
  else if(!yo){
   const e=especie(m),mini=ART['mini-'+e],im=ART['bicho-'+e]
   if(mini)ctx.drawImage(mini,0,0,32,32,x+l/2-(l>30?32:16),y+l/2-(l>30?34:18),l>30?64:32,l>30?64:32)

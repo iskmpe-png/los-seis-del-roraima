@@ -1,6 +1,6 @@
 'use strict'
-// Santa Rosalía se visita como una excursión. Al cerrar el cuaderno se vuelve
-// al mismo punto del viaje. Solo los datos de la partida viven en s.barragan.
+// La campaña de Santa Rosalía ocurre en su pueblo, un lugar más del mapa: las visitas
+// se abren al tocar cada puerta. Solo los datos de la partida viven en s.barragan.
 const BARRAGAN = (() => {
   const lugares = [
     ['Escuela','Grupo Escolar Amada Gil','escuela','abuela','Maestra Clara'],
@@ -32,7 +32,7 @@ const BARRAGAN = (() => {
     [4,4,'Reúna a los vecinos en la plaza y escuche a Julián.'],
     [5,1,'Encare a Barragán. Cada favor en el pueblo le quita apoyo.']
   ]
-  const nombres = [...lugares.map(l=>l[2]),'comandante','pueblo','libre','concejo','clase','refugio','mural']
+  const nombres = [...lugares.map(l=>l[2]),'comandante','concejo','clase','refugio','mural']
   const pobladores = ['nino','abuela','andina','llanero','nina','artesana','tendero','estudiante']
   const oro = '#ffdb81', marfil = '#fff4da', jade = '#80efd4', tinta = '#20192f'
   const medalla = () => s.barragan?.paso === camino.length
@@ -47,7 +47,7 @@ const BARRAGAN = (() => {
   const dicho = (i,libre) => typeof ROSALIA!=='undefined'&&ROSALIA.dicho(i,libre)
   const etapa = () => medalla() ? 'Santa Rosalía libre' : misiones[actual()[0]]
   const paisano = i => i===1 && medalla() ? ['abuela','Maestra Clara'] : lugares[i].slice(3)
-  const volver = () => mapa()
+  const volver = () => calle()
   // La medalla es un accesorio de verdad: entra en la mochila y protege a quien la lleve puesta.
   const MEDALLA='medalla-dignidad', equipos=['lider','chelo','maru','goyo','rosi','kaiy']
   if(COMERCIO.OBJETOS&&!COMERCIO.OBJETOS[MEDALLA])COMERCIO.OBJETOS[MEDALLA]={n:'Medalla de la Dignidad',tipo:'equipo',precio:0,
@@ -57,16 +57,6 @@ const BARRAGAN = (() => {
     if(!COMERCIO.OBJETOS?.[MEDALLA]||!COMERCIO.tener||COMERCIO.tener(s,MEDALLA))return
     if(!equipos.some(h=>s.equipo?.[h]?.pieza===MEDALLA))COMERCIO.dar(s,MEDALLA)
   }
-  function abrir() {
-    if (!Number.isInteger(s.barragan?.paso) || s.barragan.paso<0 || s.barragan.paso>camino.length) {
-      s.barragan = {paso:0,favores:{},sitio:4,prensa:'',voz:'',apuntes:[]}
-    }
-    const amigos = [...new Set(['barragan','julian','escolta',...pobladores,'maru','chelo','ayari','yaco','cocinera','abuelo',...s.heroes.map((_,i)=>equipos[i]==='lider'?s.lider:equipos[i])])].filter(Boolean)
-    pide(...[...nombres,'jefe','mercado-libre'].map(id=>'barragan-'+id),'lucha-barragan','enfado-barragan',...amigos.flatMap(id=>['cara-'+id,'habla-'+id,'anda-'+id]),...hojasDuelo().map(h=>h[0]))
-    if(medalla()){entregar();save()}
-    mapa()
-  }
-
   function fondo(g,id) {
     const hoja = ART['barragan-'+id]
     g.fillStyle=tinta
@@ -144,254 +134,166 @@ const BARRAGAN = (() => {
     else g.drawImage(im,0,0,96,96,x,y,96,96)
   }
   // ---- El pueblo se recorre: el grupo anda por las calles de verdad, con flechas o tocando.
-  const PUERTAS=[[80,142],[320,142],[528,142],[96,270],[268,192],[528,270],[80,398],[320,398],[560,398]]
-  const CALLES=[[8,136,632,158],[8,264,632,286],[8,392,632,412],[186,136,226,412],[414,136,454,412],[236,158,404,286]]
-  const ESTORBOS=[[288,170,352,262],[224,226,288,250],[352,226,416,250]]
-  const dentroDe=(r,x,y)=>x>=r[0]&&x<=r[2]&&y>=r[1]&&y<=r[3]
-  const pisable=(x,y)=>CALLES.some(r=>dentroDe(r,x,y))&&!ESTORBOS.some(r=>dentroDe(r,x,y))
-  // Camino más corto por una cuadrícula de 8 píxeles.
-  function ruta(x,y,u,v){
-    const celda=(a,b)=>Math.floor(b/8)*80+Math.floor(a/8), ini=celda(x,y)
-    let fin=celda(u,v), cerca=Infinity
-    const de=new Map([[ini,ini]]), cola=[ini]
-    for(let i=0;i<cola.length;i++){
-      const c=cola[i], cx=c%80*8+4, cy=Math.floor(c/80)*8+4, d=Math.hypot(cx-u,cy-v)
-      if(d<cerca){cerca=d;fin=c}
-      if(d<6)break
-      for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){
-        const a=cx+8*dx, b=cy+8*dy, n=celda(a,b)
-        if(a>0&&a<640&&b>0&&b<416&&!de.has(n)&&pisable(a,b)){de.set(n,c);cola.push(n)}
-      }
-    }
-    const pasos=[]
-    for(let c=fin;c!==ini;c=de.get(c))pasos.unshift([c%80*8+4,Math.floor(c/80)*8+4])
-    if(pisable(u,v)&&Math.hypot(fin%80*8+4-u,Math.floor(fin/80)*8+4-v)<9)pasos.push([u,v])
-    return pasos
-  }
-  const puertaCerca=(x,y,r=20)=>PUERTAS.findIndex(([a,b])=>Math.hypot(a-x,b-y)<=r)
-  const seguir=()=>s.heroes.map((h,i)=>({h,id:i?equipos[i]:s.lider})).filter(q=>q.h.unido).slice(1,3).map(q=>q.id)
-  // Vecinos que andan por la calle: [figura, x0, x1, y, velocidad, frase]
-  const transeuntes=[
-    ['abuela',20,170,148,.022,'«Yo compré un bombillo y me preguntaron para quién era la luz».'],
-    ['tendero',450,620,276,.03,'«Los sacos salieron de noche. Yo oí el camión de la estrella».'],
-    ['artesana',190,190,300,.02,'«Me mandaron coser cien banderas. Con esa tela vestía a la escuela entera».'],
-    ['llanero',20,400,404,.04,'«La radio dice que hay abundancia. La radio no ha visto mi olla».']
+  // ───── El pueblo de verdad: se llega en por puesto, se camina y se entra por las puertas.
+  const PUEBLO='santarosalia'
+  // Vecinos con algo que contar: [figura, nombre, frase]
+  const testigos=[
+    ['abuela','Señora Eduvigis','Yo compré un bombillo y me preguntaron para quién era la luz.'],
+    ['tendero','Don Rómulo','Los sacos salieron de noche. Yo oí el camión de la estrella.'],
+    ['artesana','Costurera Alida','Me mandaron coser cien banderas. Con esa tela vestía a la escuela entera.'],
+    ['llanero','Arriero Juvenal','La radio dice que hay abundancia. La radio no ha visto mi olla.']
   ]
   const fiesta=[
-    ['nino',240,400,278,.08,'«¡La lleva usted!».'],['nina',20,180,404,.07,'«Mire el mural: ese de la mata es mi primo».'],
-    ['andina',460,620,148,.025,'«Hoy sí hay papas. Lleve, que están bonitas».'],['estudiante',430,430,190,.03,'«A las cinco leemos el periódico del pueblo».']
+    ['nino','Pedrito','¡La lleva usted! ¡Corra, corra!'],['andina','Señora Hortensia','Hoy sí hay papas. Lleve, que están bonitas.'],
+    ['estudiante','Ninoska','A las cinco leemos el periódico del pueblo. ¡Traiga silla!'],['musico','Arpista Ramón','Esta la aprendí de oído. La letra la pone la calle.']
   ]
-  const vaivenDe=(a,b,v,t)=>{
-    if(a===b)return [0,0]
-    const L=b-a, u=(t*v)%(2*L)
-    return [u<L?a+u:b-(u-L), u<L?1:-1]
-  }
-  const andante=([id,x0,x1,y,v],t)=>{
-    if(x0===x1){const [p,d]=vaivenDe(y-60,y+60,v,motion.matches?0:t);return {id,x:x0,y:p||y,fila:d<0?3:0}}
-    const [p,d]=vaivenDe(x0,x1,v,motion.matches?0:t)
-    return {id,x:p||x0,y,fila:d<0?1:2}
-  }
-  // Rondas de guardia: [x0,y0,x1,y1,velocidad,desfase]. Miran hacia donde caminan.
-  const RONDAS=[[150,148,420,148,.05,0],[240,274,600,274,.06,300],[206,180,206,380,.045,90],[150,402,520,402,.055,520],[434,150,434,390,.04,200]]
-  function guardiaEn([x0,y0,x1,y1,v,fase],t){
-    const L=Math.hypot(x1-x0,y1-y0), u=(t*v+fase)%(2*L), ida=u<L, k=(ida?u:2*L-u)/L
+  // Rondas de guardia por las calles, en casillas: [x0,y0,x1,y1,desfase]. Miran hacia donde caminan.
+  const RONDAS=[[6,12.5,42,12.5,0],[17,24.5,45,24.5,6],[14.5,14,14.5,31,2],[6,32.5,42,32.5,10],[32.5,14,32.5,31,4]], PASO=2.2
+  function guardiaEn([x0,y0,x1,y1,fase],t){
+    const L=Math.hypot(x1-x0,y1-y0), u=(t/1000*PASO+fase)%(2*L), ida=u<L, k=(ida?u:2*L-u)/L
     return {x:x0+(x1-x0)*k,y:y0+(y1-y0)*k,dx:Math.sign(x1-x0)*(ida?1:-1),dy:Math.sign(y1-y0)*(ida?1:-1)}
   }
-  const teVe=(q,x,y,alcance)=>{
-    const a=(x-q.x)*q.dx+(y-q.y)*q.dy, l=Math.abs((x-q.x)*q.dy-(y-q.y)*q.dx)
-    return a>-10&&a<alcance&&l<20
-  }
-  // juego: {titulo,texto,metas:[sitios],hechas,guardias,noche,vecinos,alTocar,alTerminar}
-  function mapa(destino,juego,previo){
-    const b=s.barragan
-    const libre=medalla()
-    if(!b.pos||!pisable(b.pos.x,b.pos.y)){const [x,y]=PUERTAS[b.sitio]||PUERTAS[4];b.pos={x,y}}
-    const salida={...b.pos}
-    let camino=[], meta=null, antes=null, reloj=0, fila=0, aviso='', hasta=0, habla=null
-    if(previo)({camino,meta,reloj,fila,aviso,hasta,habla}=previo)
-    const rastro=[]
-    const testigos=!juego&&!libre&&b.paso===0&&(b.pistas?.length||0)<3
-    const gente=libre?[...transeuntes,...fiesta]:transeuntes
-    const activos=()=>(juego?.guardias||[]).length&&!(b.vistas>=3&&b.ayudaRonda)
-    function irA(i){
-      meta=i
-      camino=ruta(b.pos.x,b.pos.y,...PUERTAS[i])
-      if(!camino.length)llegar()
+  // El encargo que se está haciendo por la calle: {titulo,metas:[sitios],hechas,guardias,noche,desde,salida,alTerminar}
+  let juego=null
+  const enPueblo=()=>s.lugar===PUEBLO
+  const alcance=()=>s.barragan.vistas>=3?3:4.5
+  const patrullas=()=>juego&&!s.barragan.ayudaRonda?juego.guardias.map(n=>guardiaEn(RONDAS[n],ahora()-juego.reloj)):[]
+  const faltan=()=>juego.metas.filter(m=>!juego.hechas.includes(m))
+  const marcados=()=>!medalla()&&typeof ROSALIA!=='undefined'?ROSALIA.marcas():[]
+  const buscandoTestigos=()=>s.barragan.paso===0&&(s.barragan.pistas?.length||0)<3
+  // Adónde toca ir ahora, si es una puerta o la plaza.
+  const toca=()=>juego?faltan()[0]:buscandoTestigos()?undefined:actual()?.[1]??despuesDe()?.[0]
+  const puertaDe=i=>i===4?LUGARES[PUEBLO].puntos.luz:LUGARES[PUEBLO].puertas.find(p=>p.visita===i)
+  function preparar(){
+    if (!Number.isInteger(s.barragan?.paso) || s.barragan.paso<0 || s.barragan.paso>camino.length) {
+      s.barragan = {paso:0,favores:{},sitio:4,prensa:'',voz:'',apuntes:[]}
     }
-    function llegar(){
-      const i=meta
-      meta=null
-      if(i===null||i===undefined)return
-      b.sitio=i
-      if(!juego){visitar(i);return true}
-      if(!juego.metas.includes(i)||juego.hechas.includes(i))return
-      juego.hechas.push(i)
+    const amigos = [...new Set(['barragan','julian','escolta',...pobladores,'maru','chelo','ayari','yaco','cocinera','abuelo',...s.heroes.map((_,i)=>equipos[i]==='lider'?s.lider:equipos[i])])].filter(Boolean)
+    pide(...[...nombres,'jefe','mercado-libre'].map(id=>'barragan-'+id),'lucha-barragan','enfado-barragan',...amigos.flatMap(id=>['cara-'+id,'habla-'+id,'anda-'+id]),...hojasDuelo().map(h=>h[0]))
+    if(medalla())entregar()
+  }
+  // De vuelta a la calle; con destino, el grupo echa a andar hacia allá.
+  function calle(destino){
+    RONDA.cerrar()
+    if(!enPueblo())return
+    poblar()
+    if(destino!==undefined){const p=puertaDe(destino);irA(p.x,p.y)}
+  }
+  // Quien vive y vigila en la calle.
+  function gente(l){
+    if(l.id!==PUEBLO||juego&&juego.de!==s.barragan)juego=null
+    if(l.id!==PUEBLO)return []
+    preparar()
+    const p=l.puntos, en=(q,id,nombre,dice,rosalia,n)=>({id,nombre,dice,x:q.x,y:q.y,rosalia,n})
+    const lista=[en(p.luz,'nina','Luz Marina','',juego&&!juego.metas.includes(4)?'callada':'luz')]
+    if(medalla())fiesta.forEach((q,n)=>lista.push(en(p.fiesta[n],...q,'fiesta',n)))
+    else if(!juego){
+      testigos.forEach((q,n)=>lista.push(en(p.calle[n],...q,'testigo',n)))
+      p.guardias.forEach(q=>lista.push(en(q,'escolta','Escolta','Circulen, circulen. Aquí nadie se reúne sin permiso del comandante.','guardia')))
+    }
+    return lista
+  }
+  function hablar(v){
+    const g=v.g, b=s.barragan
+    if(!g.rosalia)return false
+    if(g.rosalia==='luz'){entrar(4);return true}
+    if(g.rosalia==='callada'){say('0:Yo no los vi. Y si me preguntan, tampoco los oí.',g.id,g.nombre,v);if(juego?.desde===4)dialogue.luego=()=>entrar(4);return true}
+    say((g.rosalia==='guardia'?'2:':g.rosalia==='fiesta'?'1:':'3:')+g.dice,g.id,g.nombre,v)
+    if(g.rosalia==='testigo'&&buscandoTestigos()&&!(b.pistas??=[]).includes(g.n)){
+      b.pistas.push(g.n)
+      b.apuntes.push('Testimonio de '+g.nombre+': «'+g.dice+'»')
       save()
-      if(juego.metas.every(m=>juego.hechas.includes(m))){juego.alTerminar();return true}
-      aviso='Listo en '+lugares[i][0]+'. Faltan '+(juego.metas.length-juego.hechas.length)+'.'
-      hasta=reloj+2500
+      avisar(b.pistas.length<3?'◆ Testimonios: '+b.pistas.length+' de 3.':'◆ Ya son tres. Luz Marina los espera en la plaza.')
     }
-    // Devuelve true cuando la escena cambió y no hay que seguir pintando.
-    function mirar(){
-      const {x,y}=b.pos
-      if(activos()&&juego.guardias.some(n=>teVe(guardiaEn(RONDAS[n],reloj),x,y,b.vistas>=3?48:74))){
-        b.vistas=(b.vistas||0)+1
-        b.pos={...salida}
-        camino=[];meta=null;rastro.length=0
-        aviso='«¡Alto ahí!». Se escabullen y vuelven a empezar.';hasta=reloj+2500
-        if(b.vistas===3){save();mapa(undefined,juego);return true}
-        return false
-      }
-      if(testigos)for(const [n,q] of gente.entries()){
-        const a=andante(q,reloj)
-        if(Math.hypot(a.x-x,a.y-y)<24&&(b.pistas??=[]).length<3&&!b.pistas.includes(n)){
-          b.pistas.push(n)
-          b.apuntes.push('Testimonio: '+q[5])
-          save()
-          habla={id:q[0],dice:q[5]};hasta=reloj+4200
-          aviso=b.pistas.length<3?'Testimonios: '+b.pistas.length+' de 3.':'Ya son tres. Luz Marina los espera en la plaza.'
-          // Con el tercero cambia el encargo: se rehace el plano y se conserva lo que se está diciendo.
-          if(b.pistas.length===3){mapa(undefined,undefined,{camino,meta,reloj,fila,aviso,hasta,habla});return true}
-        }
-      }
-      return false
-    }
-    function paso(dx,dy){
-      const x=b.pos.x+dx, y=b.pos.y+dy
-      fila=dy<0?3:dy>0?0:dx<0?1:2
-      if(!pisable(x,y))return false
-      rastro.unshift({...b.pos,fila})
-      rastro.length=Math.min(rastro.length,9)
-      b.pos={x,y}
-      return true
-    }
-    function entrar(){
-      const i=puertaCerca(b.pos.x,b.pos.y,26)
-      if(i>=0){meta=i;camino=[];llegar();return}
-      const cerca=PUERTAS.map((p,i)=>[Math.hypot(p[0]-b.pos.x,p[1]-b.pos.y),i]).sort((a,c)=>a[0]-c[0])[0][1]
-      irA(cerca)
-    }
-    const objetivoEn=juego?juego.metas.find(m=>!juego.hechas.includes(m)):testigos?undefined:actual()?.[1]??despuesDe()?.[0]
-    const encargado=!juego&&!libre&&typeof ROSALIA!=='undefined'&&ROSALIA.marcas().length>0
-    const acciones=[]
-    if(objetivoEn!==undefined)acciones.push(['Caminar a '+lugares[objetivoEn][0],()=>irA(objetivoEn)])
-    if(juego){
-      if(b.vistas>=3&&juego.guardias.length&&!b.ayudaRonda)acciones.push(['Que Yuraima entretenga la ronda',()=>{b.ayudaRonda=true;save();mapa(undefined,juego)}])
-      acciones.push(['Dejarlo para luego',()=>mapa()])
-    }else acciones.push(['Entrar por la puerta',entrar],['Ver las nueve paradas',indice],['Cuaderno y favores',notas])
-    RONDA.mostrar({
-      titulo:juego?.titulo||'Santa Rosalía del Monte',
-      subtitulo:etapa()+' · '+(actual()?.[0]??6)+' de 6 resueltas',
-      texto:juego?juego.texto:testigos?'El pueblo anda callado. Arrímese a tres vecinos en la calle y escúchelos. Flechas para andar, o toque adonde quiere ir.':objetivo()+' Camine con las flechas o toque adonde quiere ir; E entra por la puerta.'+(encargado?' El rombo ◇ marca el encargo de un vecino.':''),
-      acciones,
-      tocar(x,y){
-        const i=PUERTAS.findIndex(([a,c])=>Math.abs(x-a)<52&&y>c-96&&y<c+6)
-        if(i>=0){irA(i);return}
-        meta=null
-        camino=ruta(b.pos.x,b.pos.y,x,y)
-      },
-      tecla(k){
-        const d={arrowup:[0,-8],arrowdown:[0,8],arrowleft:[-8,0],arrowright:[8,0]}[k]
-        if(d){
-          camino=[];meta=null
-          const i=puertaCerca(b.pos.x,b.pos.y,18)
-          if(!paso(...d)&&k==='arrowup'&&i>=0){meta=i;llegar()}
-          else mirar()
-        }else if(k==='e'||k==='enter')entrar()
-        else if(/^[1-9]$/.test(k))irA(+k-1)
-        else return false
-        return true
-      },
-      pintar(g,t){
-        const dt=antes===null?0:Math.min(100,Math.max(0,t-antes))
-        antes=t;reloj+=dt
-        let queda=dt*.15
-        while(camino.length&&queda>0){
-          const [u,v]=camino[0], dx=u-b.pos.x, dy=v-b.pos.y, d=Math.hypot(dx,dy)
-          if(d<=queda){
-            fila=Math.abs(dy)>Math.abs(dx)?(dy<0?3:0):(dx<0?1:2)
-            rastro.unshift({x:b.pos.x,y:b.pos.y,fila});rastro.length=Math.min(rastro.length,9)
-            b.pos={x:u,y:v};camino.shift();queda-=d
-          }else{
-            fila=Math.abs(dy)>Math.abs(dx)?(dy<0?3:0):(dx<0?1:2)
-            rastro.unshift({x:b.pos.x,y:b.pos.y,fila});rastro.length=Math.min(rastro.length,9)
-            b.pos={x:b.pos.x+dx/d*queda,y:b.pos.y+dy/d*queda};queda=0
-          }
-          if(mirar())return
-        }
-        if(!camino.length&&meta!==null&&llegar())return
-        if(mirar())return
-        fondo(g,libre?'libre':'pueblo')
-        const x=b.pos.x, y=b.pos.y
-        // Banderas, agua de la pila y humo de las cocinas.
-        if(!motion.matches){
-          g.fillStyle='#fff8ee88'
-          for(const [hx,hy] of [[137,288]])for(let i=0;i<3;i++){const u=(t/2400+i/3)%1;g.fillRect(Math.round(hx+Math.sin(u*7+i)*5),Math.round(hy-u*30),4+i,4)}
-        }
-        // En el balcón, el comandante no para de hablarle a la calle.
-        if(!libre&&!juego?.noche){
-          cuerpo(g,Math.hypot(x-320,y-142)<70?3:[1,2,4][motion.matches?0:Math.floor(t/900)%3],320,101,1)
-          const plano=ART['barragan-pueblo']
-          if(plano)g.drawImage(plano,284,68,74,36,284,68,74,36)
-        }
-        const figuras=[]
-        if(!juego)for(const q of gente){const a=andante(q,reloj);figuras.push([a.y,()=>caminante(g,a.id,a.x,a.y,t,1,a.fila)])}
-        seguir().forEach((id,i)=>{const p=rastro[i*4+3]||{x:x-18-i*16,y,fila};figuras.push([p.y-1,()=>caminante(g,id,p.x,p.y,camino.length?t:0,1,p.fila)])})
-        figuras.push([y,()=>caminante(g,s.lider,x,y,camino.length?t:0,1,fila)])
-        const guardias=activos()?juego.guardias.map(n=>guardiaEn(RONDAS[n],reloj)):[]
-        if(!juego&&!libre)guardias.push({x:262,y:158,dx:0,dy:1,fijo:1},{x:384,y:158,dx:0,dy:1,fijo:1})
-        for(const q of guardias)figuras.push([q.y,()=>caminante(g,'escolta',q.x,q.y,q.fijo?0:t,1,q.dx?(q.dx<0?1:2):q.dy<0?3:0)])
-        figuras.sort((a,c)=>a[0]-c[0]).forEach(f=>f[1]())
-        if(juego?.noche){
-          g.fillStyle='#0c0e3c99';g.fillRect(0,0,640,416)
-          g.fillStyle='#ffd87022'
-          for(const [fx,fy] of [[240,170],[400,170],[80,120],[528,120],[320,376]]){g.beginPath?.();g.ellipse?.(fx,fy,34,18,0,0,7);g.fill?.()}
-        }
-        const alcance=b.vistas>=3?48:74
-        for(const q of guardias)if(!q.fijo){
-          g.fillStyle='#ffe25a55'
-          if(q.dx)g.fillRect(Math.round(q.dx>0?q.x:q.x-alcance),Math.round(q.y-30),alcance,40)
-          else g.fillRect(Math.round(q.x-20),Math.round(q.dy>0?q.y:q.y-alcance),40,alcance)
-        }
-        if(juego?.noche)caminante(g,s.lider,x,y,camino.length?t:0,1,fila)
-        const dy=motion.matches?0:Math.round(Math.sin(t/300)*3)
-        for(const i of juego?juego.metas.filter(m=>!juego.hechas.includes(m)):objetivoEn===undefined?[]:[objetivoEn]){
-          const [a,c]=PUERTAS[i]
-          bloque(g,a-9,c-72+dy,18,22,tinta,oro);letras(g,'!',a,c-55+dy,16,oro,19,'center')
-        }
-        if(testigos)gente.forEach((q,n)=>{
-          if(b.pistas?.includes(n))return
-          const a=andante(q,reloj)
-          bloque(g,a.x-8,a.y-58+dy,16,19,tinta,jade);letras(g,'?',a.x,a.y-44+dy,14,jade,17,'center')
-        })
-        if(!juego&&!libre&&typeof ROSALIA!=='undefined')for(const m of ROSALIA.marcas()){
-          const [a,c]=PUERTAS[m]
-          // Un rombo al lado de la puerta, sin tapar el rótulo.
-          for(let k=-10;k<=10;k+=2){const w=11-Math.abs(k);g.fillStyle=tinta;g.fillRect(a+28-w-2,c-24+k+dy,w*2+4,2);g.fillStyle=jade;g.fillRect(a+28-w,c-24+k+dy,w*2,2)}
-        }
-        const i=puertaCerca(x,y,30)
-        if(i>=0){bloque(g,Math.min(470,Math.max(6,x-82)),y-68,164,22,tinta,oro);letras(g,lugares[i][0]+' · E',Math.min(552,Math.max(88,x)),y-51,156,marfil,16,'center')}
-        if(aviso&&reloj<hasta){
-          bloque(g,20,4,600,habla?88:28,tinta,oro)
-          if(habla){rostro(g,habla.id,24,-4,t);renglones(habla.dice,50).forEach((r,k)=>letras(g,r,124,28+k*20,488,marfil,16));letras(g,aviso,124,80,488,jade,16)}
-          else letras(g,aviso,320,25,580,oro,18,'center')
-        }else if(juego)letras(g,'Pendientes: '+juego.metas.filter(m=>!juego.hechas.includes(m)).map(m=>lugares[m][0]).join(' · '),320,24,600,marfil,17,'center')
-      }
-    })
-    if(destino!==undefined)irA(destino)
+    return true
   }
-  function indice(){
-    RONDA.mostrar({titulo:'Las nueve paradas',subtitulo:'Santa Rosalía del Monte',texto:objetivo(),
-      acciones:lugares.map(([n],i)=>[(i+1)+' · '+n+(actual()?.[1]===i?' ◆':'')+(!medalla()&&typeof ROSALIA!=='undefined'&&ROSALIA.marcas().includes(i)?' ◇':''),()=>mapa(i)]),volver})
+  // Tocar una puerta: en medio de un encargo cuenta como entrega; si no, se visita.
+  function entrar(i){
+    if(!juego){visitar(i);return}
+    if(faltan().includes(i)){
+      juego.hechas.push(i)
+      if(faltan().length){sound('win');avisar('◆ Listo en '+lugares[i][0]+'. Falta: '+faltan().map(m=>lugares[m][0]).join(', ')+'.');return}
+      const {alTerminar}=juego
+      juego=null;poblar();alTerminar()
+    }else if(i===juego.desde)MENU.abrir(juego.titulo,[{n:'Seguir con el encargo'},{n:'Dejarlo para luego',f:()=>{juego=null;poblar();visitar(i)}}])
+    else avisar(juego.metas.includes(i)?'Ahí ya pasaron.':'Esa puerta no es. Falta: '+faltan().map(m=>lugares[m][0]).join(', ')+'.')
   }
-  function notas(){
+  // La linterna alcanza a quien se le cruce por delante.
+  function rondar(){
+    if(!juego||!enPueblo()||mode!=='world'||dialogue||RONDA.abierto()||MENU.abierto)return
+    const b=s.barragan
+    if(!patrullas().some(q=>{const a=(s.x-q.x)*q.dx+(s.y-q.y)*q.dy;return a>-.4&&a<alcance()&&Math.abs((s.x-q.x)*q.dy-(s.y-q.y)*q.dx)<.8}))return
+    b.vistas=(b.vistas||0)+1
+    Object.assign(s,juego.salida);juego.reloj=ahora()
+    stride=ruta=null;estela=[];rastro=[];sound('timbre')
+    avisar('«¡Alto ahí!». Se escabullen y vuelven a empezar.')
+    if(b.vistas%3===0&&!b.ayudaRonda)MENU.abrir('La ronda ya los conoce',[{n:'Que Yuraima los entretenga',f:()=>{b.ayudaRonda=true;save();avisar('Yuraima sacó el café y los guardias se quedaron conversando.')}},{n:'Intentarlo otra vez'}])
+    save();sync()
+  }
+  // Lo que indica la flecha del mapa: [x, y, texto]
+  function rumbo(){
+    if(!enPueblo())return s.sigue==='rosalia'&&!medalla()?[null,null,s.barragan?'Santa Rosalía · '+objetivo():'Tome un por puesto a Santa Rosalía, entre Guanare y El Samán']:null
+    if(!s.barragan)return null
+    if(buscandoTestigos()&&!juego){
+      const n=testigos.map((_,n)=>n).filter(n=>!s.barragan.pistas?.includes(n)).map(n=>LUGARES[PUEBLO].puntos.calle[n]).sort((a,b)=>dist(a,s)-dist(b,s))[0]
+      return [n.x,n.y,'El pueblo anda callado. Escuche a tres vecinos en la calle · '+(s.barragan.pistas?.length||0)+' de 3']
+    }
+    const i=toca()
+    if(i===undefined)return null
+    const p=puertaDe(i)
+    return [p.x,p.y,juego?juego.titulo+' · Falta: '+faltan().map(m=>lugares[m][0]).join(', '):objetivo()]
+  }
+  function llama(g){
+    if(g.rosalia==='testigo')return !juego&&buscandoTestigos()&&!s.barragan.pistas?.includes(g.n)?'#8fd0ff':null
+    return g.rosalia==='luz'?toca()===4?oro:marcados().includes(4)?jade:null:null
+  }
+  // El haz de las linternas va en el suelo, debajo de la gente.
+  function suelo(g){
+    if(!enPueblo()||!s.barragan)return
+    for(const q of patrullas()){
+      const X=Math.round(q.x*T+16), Y=Math.round(q.y*T+16), L=alcance()*T
+      for(let i=8;i<L;i+=4){
+        const a=6+Math.round(i*.17)
+        g.fillStyle=i>L-24?'#ffe88a40':'#ffe88a78'
+        if(q.dx)g.fillRect(X+(q.dx>0?i:-i-4),Y-a,4,a*2);else g.fillRect(X-a,Y+(q.dy>0?i:-i-4),a*2,4)
+      }
+    }
+  }
+  // En el balcón, el comandante no para de hablarle a la calle. Va delante de la fachada, cortado por la baranda.
+  function balcon(){
+    if(!enPueblo()||!s.barragan||medalla()||juego?.noche)return
+    const {balcon:{px,py},baranda}=plano().puntos, im=ART['barragan-jefe'], t=motion.matches?0:ahora()
+    if(!im||!seVe(px,py,96))return
+    const gesto=Math.hypot(s.x*T+16-px,s.y*T-py)<150?3:[1,2,4][Math.floor(t/900)%3], boca=Math.floor(t/170)%5%2
+    spr(ctx,im,64*gesto,boca?64:0,64,baranda.y+2-(py-63),px-32,py-63)
+  }
+  function figuras(l){
+    if(l.id!==PUEBLO||!s.barragan)return []
+    const r=[]
+    for(const q of patrullas()){
+      const X=Math.round(q.x*T+16), Y=Math.round(q.y*T+28)
+      r.push({x:X,y:Y,dibuja(){halo(X+q.dx*14,Y-16+q.dy*8,1.6,.6);oval(ctx,X,Y,10,4,'#1a113070');caminante(ctx,'escolta',X,Y,ahora(),1,q.dx?(q.dx<0?1:2):q.dy<0?3:0)}})
+    }
+    for(const p of l.puertas)if(p.visita!==undefined){
+      const color=toca()===p.visita||juego&&faltan().includes(p.visita)?oro:!juego&&marcados().includes(p.visita)?jade:null
+      if(color)r.push({x:p.x*T+16,y:p.y*T+40,dibuja(){if(!dialogue)SITIOS.seña(p.x*T+16,p.y*T-34,color,p.x)}})
+    }
+    return r
+  }
+  // Alguien de fuera les habló del pueblo: queda en La Senda.
+  const oido=()=>{s.av.rosalia=1;s.sigue='rosalia';save()}
+  // Las seis partes de la campaña, hasta la que toca, para La Senda.
+  const pasos=()=>{const n=actual()?.[0]??6;return [...misiones.slice(0,n+1).map((d,i)=>({d,va:i<n})),...n<6?[{d:objetivo(),va:false}]:[]]}
+  const deNoche=()=>!!juego?.noche&&enPueblo()
+  function notas(volver=RONDA.regreso){
+    preparar()
     const b=s.barragan
     const lista=misiones.map((m,i)=>((actual()?.[0]??6)>i?'✓ ':actual()?.[0]===i?'◆ ':'· ')+m)
     const diario = [...lista,'',...b.apuntes]
     if(medalla())diario.push('Medalla de la Dignidad · quien la lleve puesta no sufre miedo ni aturdimiento.')
-    else diario.push('','Ayude a los vecinos: cada uno que ayude le quita apoyo a Barragán. En el plano, ◇ marca un encargo.',...(typeof ROSALIA!=='undefined'?ROSALIA.notas():[]))
-    RONDA.mostrar({titulo:'Cuaderno de Santa Rosalía',subtitulo:ayudados()+' de '+TOTAL+' vecinos · '+etapa(),
-      texto:diario.join('\n'),acciones:[['Abrir plano',volver],['Nueve paradas',indice]],volver})
+    else diario.push('','Ayude a los vecinos: cada uno que ayude le quita apoyo a Barragán. La seña verde sobre una puerta marca un encargo.',...(typeof ROSALIA!=='undefined'?ROSALIA.notas():[]))
+    RONDA.mostrar({titulo:'Santa Rosalía',subtitulo:ayudados()+' de '+TOTAL+' vecinos · '+etapa(),
+      texto:diario.join('\n'),acciones:[],volver})
   }
   const gestoHumor=t=>[4,3,discursea(t),1,4][(s.barragan.humor||0)%5]
   function visita(g,t,i,id){
@@ -430,7 +332,7 @@ const BARRAGAN = (() => {
     const extras=observar?[['Mirar · '+detalle,mirar]]:[]
     RONDA.mostrar({
       titulo:lugares[i][1],subtitulo:etapa(),texto:nombre+' · '+texto,
-      acciones:[...acciones,...extras,['Plano del pueblo',volver]],
+      acciones:[...acciones,...extras,['Salir a la calle',volver]],
       volver, tocar:opciones.tocar||(observar?(u,v)=>{if(Math.hypot(u-x,v-y)<57)mirar()}:undefined),
       pintar(g,t){
         visita(g,t,i,id)
@@ -454,7 +356,7 @@ const BARRAGAN = (() => {
     b.apuntes.push(aviso)
     save()
     const destino=actual()[1]
-    escena(b.sitio,aviso+' '+objetivo(),[['Ir a '+lugares[destino][0],()=>mapa(destino)]],persona?{persona}:{})
+    escena(b.sitio,aviso+' '+objetivo(),[['Ir a '+lugares[destino][0],()=>calle(destino)]],persona?{persona}:{})
   }
   const bien=(n,dice,persona)=>[n,()=>avanzar(dice,persona)]
   function opcion(i,n,dice){
@@ -500,7 +402,6 @@ const BARRAGAN = (() => {
   function visitar(i){
     const b=s.barragan
     b.sitio=i
-    b.pos={x:PUERTAS[i][0],y:PUERTAS[i][1]}
     if(b.duelo && i===1){batalla();return}
     const turno=i===actual()?.[1],tarea=favores[i]
     const acciones=[]
@@ -509,7 +410,7 @@ const BARRAGAN = (() => {
     if(!medalla()&&typeof ROSALIA!=='undefined')acciones.push(...ROSALIA.favor(i))
     if(medalla()&&typeof ROSALIA_DESPUES!=='undefined')acciones.push(...ROSALIA_DESPUES.tareas(i))
     if(!turno){
-      if(!medalla())acciones.push(['Ir a '+lugares[actual()[1]][0],()=>mapa(actual()[1])])
+      if(!medalla())acciones.push(['Ir a '+lugares[actual()[1]][0],()=>calle(actual()[1])])
       if(i===1&&!medalla()){despacho(b.humor||0,acciones);return}
       escena(i,medalla()?dicho(i,true)||despues[i]:i===2&&b.paso>=11?'Ya declaré. Ahora falta que Eulogio entregue las llaves. Vayan, que yo de aquí no me muevo.':dicho(i)||vecinos[i],acciones)
       return
@@ -517,7 +418,7 @@ const BARRAGAN = (() => {
     switch(b.paso){
       case 0:
         if((b.pistas?.length||0)<3){
-          escena(i,'¿Ustedes vienen del otro lado del río? Yo sola no hablo. Arrímense a tres vecinos en la calle; si ellos se atreven, yo también.',[['Salir a escuchar',()=>mapa()],...acciones])
+          escena(i,'¿Ustedes vienen del otro lado del río? Yo sola no hablo. Arrímense a tres vecinos en la calle; si ellos se atreven, yo también.',[['Salir a escuchar',()=>calle()],...acciones])
           break
         }
         escena(i,'Bajito, que hasta el caballo de Bolívar tiene oídos. El comandante compró la radio, cerró la escuela y mandó a coser su cara en todas esas banderas.',[
@@ -582,16 +483,18 @@ const BARRAGAN = (() => {
       case 11:
         const sueltos=typeof ROSALIA!=='undefined'?ROSALIA.faltan():0
         escena(i,'¿Entrar en mi despacho? ¡Pero si el pueblo entero es mi despacho, camarita! Pasen, pasen, y vayan avisando en su casa que no los esperen ni hoy ni mañana. ¡Que enciendan todas las radios! Voy a decir unas palabritas… y esta cadena no la apaga nadie, ¿oyeron? ¡Nadie!\nContraataquen en la pausa, cúbranse ante el gran discurso y junten voces para el golpe del pueblo.'+(sueltos?'\nOjo: en el cuaderno '+(sueltos===1?'queda un asunto':'quedan '+sueltos+' asuntos')+' de vecinos sin atender. Cuando caiga Barragán ya no se podrán hacer.':''),[
-          ['Enfrentar a Barragán',comenzarDuelo],['Revisar los favores',notas],...acciones])
+          ['Enfrentar a Barragán',comenzarDuelo],['Revisar los favores',()=>notas(()=>visitar(1))],...acciones])
         break
     }
   }
+  // Un encargo por la calle: tocar unas puertas sin que alumbren las linternas.
   function reparto(titulo,metas,guardias,texto,alTerminar,noche=true){
     const b=s.barragan
     b.vistas=0;delete b.ayudaRonda
-    b.pos={x:PUERTAS[b.sitio][0],y:PUERTAS[b.sitio][1]}
+    juego={de:b,titulo,metas,guardias,noche,hechas:[],alTerminar,desde:b.sitio,reloj:ahora(),salida:{x:s.x,y:s.y}}
     save()
-    mapa(undefined,{titulo,texto,metas,guardias,noche,hechas:[],alTerminar})
+    calle(guardias.length?undefined:metas[0])
+    avisar('◆ '+texto)
   }
   // El humor del comandante da vueltas: de la risa al regaño en un suspiro, y siempre en cadena.
   function despacho(n,acciones){
@@ -895,6 +798,7 @@ const BARRAGAN = (() => {
     COMERCIO.ganar(s,180)
     entregar()
     save()
+    pedirLugar(PUEBLO);poblar()
     escena(1,'La sombra se desprende de la boina. «Eulogio, yo sí me acuerdo de usted. Era el único de la clase que sabía dibujar caballos. Ahora entregue las llaves». Barragán abre la boca para contestar y, por primera vez en la vida, no le sale ni un «compatriotas». Se sienta y obedece.',[
       ['Volver a la plaza',()=>{
         const voz=b.voz==='Clara'?'Clara pasa lista frente al mural. Esta vez están todos.':'Don Néstor cuenta siete sacos. Ahora sí le cuadran las cuentas.'
@@ -905,7 +809,7 @@ const BARRAGAN = (() => {
     ])
   }
   // Lo que usan las ampliaciones de la campaña.
-  const kit={lugares,PUERTAS,escena,visitar,mapa,volver,reparto,fondo,letras,renglones,bloque,caminante,cuerpo,rostro,discursea,medalla,apoyo,actual,equipos,colores:{oro,marfil,jade,tinta}}
-  return {abrir,medalla,kit}
+  const kit={lugares,escena,visitar,calle,volver,reparto,fondo,letras,renglones,bloque,caminante,cuerpo,rostro,discursea,medalla,apoyo,actual,equipos,colores:{oro,marfil,jade,tinta}}
+  return {preparar,entrar,gente,hablar,llama,rondar,rumbo,suelo,balcon,figuras,deNoche,notas,oido,pasos,medalla,kit}
 })()
 

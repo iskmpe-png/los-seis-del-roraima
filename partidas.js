@@ -21,7 +21,7 @@ const PARTIDAS=(()=>{
  function resumen(){
   const metas=AVENTURAS.historia(),siguiente=metas.find(q=>!q.va)
   const hecho=metas.filter(q=>q.va).at(-1)?.d
-  const proxima=s.fight?'Continúa el combate':s.sigue&&AVENTURAS.guia()?.[2]||siguiente?.d||'Visite a Aurora en la escuela'
+  const proxima=s.fight?'Continúa el combate':s.sigue&&(BARRAGAN.rumbo()||AVENTURAS.guia())?.[2]||siguiente?.d||'Visite a Aurora en la escuela'
   return 'Anteriormente · '+s.heroes[0].n+' en '+plano().nombre+' · '+tiempo(s)+'\n'+
    (hecho?'Último objetivo cumplido · '+hecho:'Aurora salió con su farol y dejó el cuaderno abierto.')+'\nAhora · '+proxima
  }
@@ -58,7 +58,7 @@ const PARTIDAS=(()=>{
     const titulo=p?.dañada?'Archivo dañado · recuperar':p?(p.heroes?.[0]?.n||'Partida antigua')+' · '+(LUGARES[p.lugar]?.nombre||'Escuela')+' · '+tiempo(p):'Disponible'
     return [(n===actual?'◆ ':'')+n+' · '+titulo,()=>detalle(n)]
    })
-   RONDA.mostrar({titulo:'Mis partidas',subtitulo:'Guardado automático · espacio '+actual,texto:aviso||'Elija un espacio para jugar o trasladar la partida a otro dispositivo.',acciones,volver:mode==='intro'?null:RONDA.guia})
+   RONDA.mostrar({titulo:'Mis partidas',subtitulo:'Guardado automático · espacio '+actual,texto:aviso||'Elija un espacio para jugar o trasladar la partida a otro dispositivo.',acciones,volver:null})
   }catch{RONDA.mostrar({titulo:'Mis partidas',texto:'El navegador no permite guardar aquí.',volver:null})}
  }
  function detalle(n){

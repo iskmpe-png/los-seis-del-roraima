@@ -10,15 +10,15 @@ const PANDILLA=(()=>{
   ['costa','Rosi','Mi abuela se sabía el cumpleaños de medio Choroní. Con el tambor llamaba hasta a los que estaban bravos.','¿Me enseñas a llamarlos?','Hagamos las paces con la vecina.','La vecina trae dos tazas. «Bueno, pues. Empieza tú».'],
   ['gransabana','Kaiy','Me dicen que cuide a todos. ¿Y si un día necesito yo que me cuiden?','Esta noche yo hago la guardia.','Repartamos los turnos entre los seis.','Kaiy deja la macana junto al catre y duerme hasta tarde.']
  ]
- function abrir(){
+ // Página del diario: cómo se lleva cada quien y qué se decidió por el camino.
+ function lazos(){
   const p=datos()
-  const acciones=[['Fogata y conversaciones',fogata],['Decisiones del camino',dilemas],['Escuela de Aurora',escuela]]
-  if(s.vencidos.includes('roraima'))acciones.unshift(['Aurora · otra expedición',epilogo])
-  RONDA.mostrar({titulo:'Los Seis',subtitulo:'En el camino · '+plano().nombre,
-   texto:postales.map((f,i)=>f[1]+' · '+(s.heroes[i+1].unido?['Conocidos','Confianza','Inseparables'][p.vinculos[heroIds[i+1]]||0]:'Aún por conocer')).join('\n')+'\n\nAl hacerse inseparable, cada compañero gana un 10 % de potencia. Tras la cumbre se abre otra expedición.',acciones})
+  RONDA.mostrar({titulo:'Los Seis',subtitulo:'Lazos y decisiones',
+   texto:postales.map((f,i)=>f[1]+' · '+(s.heroes[i+1].unido?['Conocidos','Confianza','Inseparables'][p.vinculos[heroIds[i+1]]||0]:'Aún por conocer')).join('\n')+'\n\nSe conversa junto al fogón, de noche. Al hacerse inseparable, cada compañero gana un 10 % de potencia.\n\n'+
+    opciones.map(([id,n,,,,uno,dos])=>p.decisiones[id]===undefined?'· '+n+' · alguien pide una mano en '+LUGARES[id].nombre+'.':'✓ '+n+' · '+[uno,dos][p.decisiones[id]]).join('\n'),acciones:[]})
  }
  function fogata(){
-  if(!night())return RONDA.mostrar({titulo:'A la luz del fogón',texto:'Chelo prepara la leña. Podemos esperar a que oscurezca o volver más tarde.',acciones:[['Acampar hasta la noche',()=>{esperar();fogata()}]],volver:abrir})
+  if(!night())return RONDA.mostrar({titulo:'A la luz del fogón',texto:'Chelo prepara la leña. Podemos esperar a que oscurezca o volver más tarde.',acciones:[['Acampar hasta la noche',()=>{esperar();fogata()}]]})
   const acciones=postales.flatMap((f,i)=>s.heroes[i+1].unido?[[f[1]+' · conversar',()=>charlar(i)]]:[])
   if(parejas.some(juntos))acciones.push(['Cosas entre ustedes',entreEllos])
   acciones.push(['Cocinar',()=>VIAJES.cocina('',true)],['Contar un espanto',espanto])
@@ -26,7 +26,7 @@ const PANDILLA=(()=>{
   const enPueblo=poblado()||!['mitico','ruta','rio'].includes(plano().tipo)&&poblado(LUGARES[aqui()])
   if(!enPueblo)acciones.push(['Dormir y sanar',()=>{restore();RELOJ.amanecer();RONDA.cerrar();avisar('¡Buenos días! La fogata es ceniza. El grupo recuperó la vida.')}])
   prepararCampamento()
-  RONDA.mostrar({titulo:'Bajo las estrellas',subtitulo:'Campamento · '+plano().nombre,texto:'Una rama seca estalla. Alguien pasa el café de mano en mano y otro afina el cuatro.'+(enPueblo?' Para dormir y sanar, en el pueblo están la posada y el ambulatorio.':''),acciones,pintar:campamento,volver:abrir})
+  RONDA.mostrar({titulo:'Bajo las estrellas',subtitulo:'Campamento · '+plano().nombre,texto:'Una rama seca estalla. Alguien pasa el café de mano en mano y otro afina el cuatro.'+(enPueblo?' Para dormir y sanar, en el pueblo están la posada y el ambulatorio.':''),acciones,pintar:campamento})
  }
  function prepararCampamento(){
   pide('estampa-viaje-fogata','estampa-viaje-mapa','paisaje-'+VIAJES.zonaDe(aqui())+'-noche',...s.heroes.flatMap((m,i)=>m.unido?['anda-'+heroe(i)]:[]))
@@ -122,22 +122,19 @@ const PANDILLA=(()=>{
   ['andes','El abrigo','En el refugio queda una última ruana. Esperan una caminante y el encargado de la posada.','Ayudar a la caminante','Ayudar al posadero','La caminante abre un atajo a Boconó.','El posadero ofrece descanso gratuito en Mérida.'],
   ['caracas','La cancha del barrio','La asamblea se reparte la cancha del sábado. ¿Quién se ocupa de la primera jornada?','El club de béisbol','La cooperativa de cocina','El club financia un torneo en la escuela.','Las cocineras abaratan la compra de ingredientes.']
  ]
- function dilemas(){
-  const p=datos(),acciones=opciones.map(([id,n,pregunta,a,b,uno,dos])=>[n+' · '+LUGARES[id].nombre,()=>{
-   const elegido=p.decisiones[id],local=aqui()===id
-   function resolver(i){
-    p.decisiones[id]=i
-    if(id==='saman'&&i===0)COMERCIO.dar(s,'madera',5)
-    save();dilemas()
-   }
-   const extras=[]
-   if(local&&id==='saman'&&elegido===1)extras.push(['Cruzar la pasarela a Elorza',()=>VIAJES.bajar('elorza')])
-   if(local&&id==='andes'&&elegido===0)extras.push(['Atajo a Boconó',()=>VIAJES.bajar('bocono')])
-   if(local&&id==='andes'&&elegido===1)extras.push(['Descansar en la posada',()=>{restore();RONDA.cerrar()}])
-   RONDA.mostrar({titulo:n,texto:elegido===undefined?pregunta+(local?'':'\nViaje a '+LUGARES[id].nombre+' para intervenir.'):[uno,dos][elegido],
-    acciones:elegido===undefined&&local?[[a,()=>resolver(0)],[b,()=>resolver(1)]]:extras,volver:dilemas})
-  }])
-  RONDA.mostrar({titulo:'Decisiones del camino',texto:'Los vecinos recuerdan sus decisiones. Hay una historia en cada destino.',acciones,volver:abrir})
+ // Cada decisión se toma allí, con quien la pide.
+ function dilema(id){
+  const p=datos(),[,n,pregunta,a,b,uno,dos]=opciones.find(o=>o[0]===id),elegido=p.decisiones[id]
+  const resolver=i=>()=>{
+   p.decisiones[id]=i
+   if(id==='saman'&&i===0)COMERCIO.dar(s,'madera',5)
+   save();dilema(id)
+  }
+  const extras=[]
+  if(id==='saman'&&elegido===1)extras.push(['Cruzar la pasarela a Elorza',()=>VIAJES.bajar('elorza')])
+  if(id==='andes'&&elegido===0)extras.push(['Atajo a Boconó',()=>VIAJES.bajar('bocono')])
+  if(id==='andes'&&elegido===1)extras.push(['Descansar en la posada',()=>{restore();RONDA.cerrar()}])
+  RONDA.mostrar({titulo:n,subtitulo:LUGARES[id].nombre,texto:elegido===undefined?pregunta:[uno,dos][elegido],acciones:elegido===undefined?[[a,resolver(0)],[b,resolver(1)]]:extras})
  }
  // Patio, salón y ruedo: recortes de las láminas de la propia escuela.
  const AULAS=[['lugar-escuela-suelo',930,606],['lugar-int-aula-suelo',96,88],['lugar-escuela-suelo',494,676],['lugar-escuela-suelo',494,676]]
@@ -163,7 +160,7 @@ const PANDILLA=(()=>{
   recogerPractica(p)
   const n=p.pruebas.length
   pide(...AULAS.map(a=>a[0]),'anda-'+s.lider,'estampa-viaje-mapa')
-  if(n>=4)return RONDA.mostrar({titulo:'Escuela de Aurora',texto:'Práctica completa. La próxima pista se la da el Director en el patio. Use Rutas y relatos para conocer cada parada.',acciones:[['Volver a practicar',()=>{p.pruebas=[];escuela()}],['Salir al camino',RONDA.cerrar]],volver:RONDA.guia})
+  if(n>=4)return RONDA.mostrar({titulo:'Escuela de Aurora',texto:'Práctica completa. La próxima pista se la da el Director en el patio. En cada parada hay quien tiene algo que contar.',acciones:[['Volver a practicar',()=>{p.pruebas=[];escuela()}],['Salir al camino',RONDA.cerrar]]})
   let x=0,y=0,trazos=[],dibujando=false,animo=''
   function pasar(){
    p.pruebas.push(n)
@@ -250,7 +247,7 @@ const PANDILLA=(()=>{
    tocar:(a,b)=>{if(n===0)mover(Math.sign(a-(159+x*106)),Math.sign(b-(135+y*95)));if(n===1&&b>135&&b<315)acciones[1][Math.floor((a-35)/190)]?.[1]()},
    tecla:k=>{const i=['arrowleft','arrowup','arrowdown','arrowright'].indexOf(k);if(n||i===-1)return false;acciones[0][i][1]();return true},
    trazo:n===3?(a,b,fase)=>{if(fase==='inicio'){trazos=[];dibujando=true}if(dibujando)trazos.push({x:a,y:b});if(fase==='fin')dibujando=false}:null,
-   volver:RONDA.guia})
+   })
  }
  // ---- Después de la cumbre: guardianes con maña, campeonatos, la laguna de Aurora y secretos.
  const ponerA=(lista,k,n)=>{for(const m of lista){(m.estados??={})[k]=n}}
@@ -271,11 +268,11 @@ const PANDILLA=(()=>{
  ]
  const ganadas=()=>datos().sedes??=[]
  function campeonatos(){
-  const acciones=SEDES.map(([id,lugar,n])=>[(ganadas().includes(id)?'✓ ':'')+n+' · '+LUGARES[lugar].nombre,()=>sede(id)])
+  const acciones=SEDES.map(([id,lugar,n])=>[(ganadas().includes(id)?'✓ ':'')+n+' · '+LUGARES[lugar].nombre,()=>sede(id,campeonatos)])
   RONDA.mostrar({titulo:'Campeonatos regionales',subtitulo:ganadas().length+' de '+SEDES.length+' copas',
    texto:'Cada plaza juega a su manera. Toque una para leer sus reglas; hay que estar allá para anotarse. Con cinco copas, la escuela cuelga su nombre en la pared.',acciones,volver:epilogo})
  }
- function sede(id){
+ function sede(id,volver){
   const [,lugar,nombre,regla,equipo,aplica,premio=240]=SEDES.find(q=>q[0]===id)
   RONDA.mostrar({titulo:nombre,subtitulo:LUGARES[lugar].nombre+(ganadas().includes(id)?' · copa ya ganada: revancha sin premio':' · premio '+premio+' cacaos'),texto:regla+(aqui()===lugar?'':'\nViaje a '+LUGARES[lugar].nombre+' para anotarse.'),
    acciones:aqui()===lugar?[['Anotarse',()=>{
@@ -284,7 +281,7 @@ const PANDILLA=(()=>{
     const f=s.fight;f.leyenda='sede:'+id
     for(const r of f.foes){r.hp=r.max=Math.ceil(r.max*1.25);r.nivel+=2;r.estados??={}}
     aplica(f);sync()
-   }]]:[],volver:campeonatos})
+   }]]:[],volver})
  }
  // La laguna donde Aurora encendió su primer farol.
  const FAROLES=[[186,266],[458,264],[512,316],[128,324],[320,356]]
@@ -312,9 +309,9 @@ const PANDILLA=(()=>{
     const f=s.fight;f.leyenda='laguna'
     for(const r of f.foes){r.n='Niebla de la laguna';r.hp=r.max=Math.ceil(r.max*1.2);r.nivel+=3;(r.estados??={}).regenera=99}
     sync()
-   }]],volver:epilogo})
+   }]]})
   RONDA.mostrar({titulo:'La laguna del farol',subtitulo:'La casa de Aurora',pintar:lamina(encendidos(5)),
-   texto:'La niebla levantó. Aurora deja el farol de Tomás en la puerta, prendido. «El que llegue de noche ya sabe adónde tocar».',volver:epilogo})
+   texto:'La niebla levantó. Aurora deja el farol de Tomás en la puerta, prendido. «El que llegue de noche ya sabe adónde tocar».'})
  }
  // Resplandor tramado de un farol, en píxeles de 2×2.
  const BRILLO=(()=>{
@@ -351,8 +348,7 @@ const PANDILLA=(()=>{
   RONDA.mostrar({titulo:'Los faroles de la orilla',subtitulo:'La casa de Aurora',pintar:lamina(pinta),
    texto:aviso||'«Aquí encendí mi primer farol, y mi primer alumno, Tomás, los prendía en un orden que era solo suyo». Los faroles parpadean una vez: repítalo.',
    acciones:[...FAROLES.map((_,i)=>['Farol '+(i+1),()=>prender(i)]),['Verlo otra vez',()=>faroles()]],
-   tocar(x,y){const i=FAROLES.findIndex(([a,b])=>Math.abs(x-a)<32&&y>b-48&&y<b+30);if(i>=0)prender(i)},
-   volver:epilogo})
+   tocar(x,y){const i=FAROLES.findIndex(([a,b])=>Math.abs(x-a)<32&&y>b-48&&y<b+30);if(i>=0)prender(i)}})
  }
  function memoria(aviso=''){
   const elegir=bien=>{
@@ -361,7 +357,7 @@ const PANDILLA=(()=>{
   }
   RONDA.mostrar({titulo:'La libreta de Tomás',subtitulo:'La casa de Aurora',pintar:lamina(encendidos(5)),
    texto:aviso||'La libreta termina a media línea. «Maestra, me voy antes del acto porque en la casa hace falta quien pesque. No es que no quiera el diploma. Es que…». ¿Cómo terminaba?',
-   acciones:[['«…usted enseña muy largo»',()=>elegir(false)],['«…me da pena que me vean llorar»',()=>elegir(true)],['«…los diplomas no se comen»',()=>elegir(false)]],volver:epilogo})
+   acciones:[['«…usted enseña muy largo»',()=>elegir(false)],['«…me da pena que me vean llorar»',()=>elegir(true)],['«…los diplomas no se comen»',()=>elegir(false)]]})
  }
  const SECRETOS=[
   ['banca','escuela',true,'De noche, en la escuela, hay una banca que no quiere que la muevan.','Debajo de la banca, tallado a navaja: «A+T, primera promoción». Aurora se queda callada un buen rato.',['vela',2],60],
@@ -371,20 +367,28 @@ const PANDILLA=(()=>{
  function secretos(){
   const p=datos(),van=p.secretos??=[]
   const texto=SECRETOS.map(q=>van.includes(q[0])?'✓ '+q[4]:'· '+q[3]).join('\n')
-  const q=SECRETOS.find(q=>q[1]===aqui()&&!van.includes(q[0])&&(!q[2]||night()))
   RONDA.mostrar({titulo:'Lo que nadie anotó',subtitulo:van.length+' de '+SECRETOS.length+' secretos',texto,
-   acciones:q?[['Buscar aquí',()=>{
-    van.push(q[0]);const [id,n]=q[5];if(COMERCIO.OBJETOS[id])COMERCIO.dar(s,id,n);COMERCIO.ganar(s,q[6]);save();secretos()
-   }]]:[],volver:epilogo})
+   volver:epilogo})
+ }
+ // Se encuentra en su sitio, buscando con los pies.
+ const escondido=k=>s.vencidos.includes('roraima')&&!datos().secretos?.includes(k)&&(k==='banca'?!!night():k!=='medano'||!night())
+ function secreto(k){
+  const q=SECRETOS.find(q=>q[0]===k),van=datos().secretos??=[]
+  if(!van.includes(k)){van.push(k);const [id,n]=q[5];if(COMERCIO.OBJETOS[id])COMERCIO.dar(s,id,n);COMERCIO.ganar(s,q[6]);save();sound('win')}
+  RONDA.mostrar({titulo:'Lo que nadie anotó',subtitulo:van.length+' de '+SECRETOS.length+' secretos',texto:q[4]+'\n+'+q[6]+' cacaos y '+(COMERCIO.OBJETOS[q[5][0]]?.n||q[5][0]).toLowerCase()+' ×'+q[5][1]+'.'})
+ }
+ // En la escuela Aurora solo cuenta dónde queda: el farol está a la orilla, en el camino del páramo (sitios.js).
+ function lejana(){
+  RONDA.mostrar({titulo:'La laguna de Aurora',subtitulo:LUGARES['ruta-paramo'].nombre,volver:epilogo,
+   texto:datos().aurora===3?'«Tomás ya terminó su frase. El farol sigue prendido en la orilla, por si alguien llega de noche».':'«Mi primer farol lo encendí a la orilla de una laguna, en el camino del páramo, entre Mérida y Boconó. Ahí sigue. Vayan ustedes, que a mí todavía me duele».'})
  }
  function epilogo(){
   const p=datos(),activas=['saman','andes','caripe','amazonas','maracaibo'],jefes=['raices','aguilas','guacharo','autana','relampago']
-  const i=activas.indexOf(aqui()),acciones=[]
-  if(i>=0&&!p.retos.includes(jefes[i]))acciones.push(['Desafiar a '+guardianes[jefes[i]].n,()=>reto(jefes[i])])
+  const acciones=[]
   if(aqui()==='escuela'&&(p.retos.length>=3||p.decisiones.caracas===0)&&!p.copa)acciones.push(['Torneo de la escuela',()=>reto('torneo')])
-  acciones.push(['Campeonatos regionales · '+ganadas().length+'/'+SEDES.length,campeonatos],['La laguna de Aurora',laguna],['Secretos del camino',secretos])
+  acciones.push(['Campeonatos regionales · '+ganadas().length+'/'+SEDES.length,campeonatos],['La laguna de Aurora',lejana],['Secretos del camino',secretos])
   if(p.copa&&p.retos.length>=5)acciones.push(['Nueva Partida+ · conservar progresos',()=>RONDA.mostrar({titulo:'Otra vuelta al país',texto:'Vuelve a la escuela con tus niveles, criaturas, cacaos, mochila, armas, bicicleta, álbum, trajes, recetas y amistades. Las reliquias regresan a sus sitios. Se reinician la trama principal, los guardianes y los rivales. Se conserva la partida anterior en su espacio.',acciones:[['Comenzar en espacio libre',otraVuelta]],volver:epilogo})])
-  RONDA.mostrar({titulo:'Aurora y los cinco ecos',texto:'«Me trajeron de vuelta. Ahora me toca acompañarlos. Busquemos las memorias que quedaron en las reliquias».\n'+activas.map((k,j)=>(p.retos.includes(jefes[j])?'✓ ':'· ')+LUGARES[k].nombre).join(' · ')+'\n'+(p.copa?'Copa escolar conseguida.':'El torneo de la escuela abre con tres ecos o el apoyo del club.')+(acciones.length&&i>=0&&!p.retos.includes(jefes[i])?'\nEste eco trae maña nueva. '+MANAS[jefes[i]][0]:''),acciones,volver:abrir})
+  RONDA.mostrar({titulo:'Aurora y los cinco ecos',texto:'«Me trajeron de vuelta. Ahora me toca acompañarlos. Busquemos las memorias que quedaron en las reliquias».\n'+activas.map((k,j)=>(p.retos.includes(jefes[j])?'✓ ':'· ')+LUGARES[k].nombre).join(' · ')+'\n'+(p.copa?'Copa escolar conseguida.':'El torneo de la escuela abre con tres ecos o el apoyo del club.'),acciones})
  }
  function reto(id){
   RONDA.salir()
@@ -430,5 +434,5 @@ const PANDILLA=(()=>{
   if(!save()){s=anterior;PARTIDAS.elegir(previo);colocar(s.lugar,[s.x,s.y]);return}
   RONDA.cerrar();verEscena('partida')
  }
- return {abrir,escuela,victoria,fogata,epilogo,dilemas}
+ return {lazos,escuela,victoria,fogata,epilogo,laguna,secreto,escondido,enLaguna:()=>datos().aurora??0,dilema,decidido:id=>datos().decisiones[id]!==undefined,sede,SEDES,ganadas,reto,ECOS:{saman:'raices',andes:'aguilas',caripe:'guacharo',amazonas:'autana',maracaibo:'relampago'},vencido:k=>datos().retos.includes(k)}
 })()

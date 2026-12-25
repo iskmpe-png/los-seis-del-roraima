@@ -79,7 +79,7 @@ const ROSALIA=(()=>{
   pedir()
   const [id,nombre]=persona
   RONDA.mostrar({titulo,subtitulo:o.sub||'Santa Rosalía del Monte',texto:(id?nombre+' · ':'')+texto,
-   acciones:[...acciones,['Plano del pueblo',K.volver]],volver:K.volver,tocar:o.tocar,tecla:o.tecla,
+   acciones:[...acciones,['Salir a la calle',K.volver]],volver:K.volver,tocar:o.tocar,tecla:o.tecla,
    pintar(g,t){
     ;(o.fondo||sala('plaza'))(g,t)
     ;(o.figuras===undefined?reparto(id):o.figuras)?.(g,t)
@@ -100,7 +100,7 @@ const ROSALIA=(()=>{
  // ---- Los seis encargos. sitio: dónde se retoma cada momento.
  const titulo=e=>'Encargo · '+e.n
  const en=(e,p)=>{const q=e.pasos[p][0];return typeof q==='function'?q(suyo(e.k)):q}
- // Pasa al momento siguiente y lleva al grupo por el plano.
+ // Pasa al momento siguiente y lleva al grupo por la calle.
  function seguir(k,cambios,recado,o={}){
   const e=ENCARGOS.find(q=>q.k===k)
   poner(k,{p:suyo(k).p+1,...cambios})
@@ -112,12 +112,10 @@ const ROSALIA=(()=>{
  function momento(k){
   const e=ENCARGOS.find(q=>q.k===k),p=suyo(k).p
   s.barragan.sitio=en(e,p)
-  const [x,y]=K.PUERTAS[s.barragan.sitio]
-  s.barragan.pos={x,y}
   e.pasos[p][1]()
  }
  function cerrar(k){poner(k,{fin:true});s.barragan.apuntes.push(ENCARGOS.find(q=>q.k===k).logro());save()}
- const final=(k,sitio)=>[['Seguir hablando',()=>K.visitar(sitio)],['Cuaderno de encargos',()=>K.mapa()]]
+ const final=(k,sitio)=>[['Seguir hablando',()=>K.visitar(sitio)]]
 
  // ================= La coral (Escuela) =================
  const VOCES=['baja','media','alta']
@@ -636,7 +634,16 @@ const ROSALIA=(()=>{
    antes:'Las libretas del mercado amanecieron en blanco. Nadie sabe quién debe, quién prestó ni de quién es la olla grande. Algo debajo del mostrador pasa las hojas y se las traga.',
    gano:'Las cuentas regresan completas, con todas sus deudas. Néstor dice que nunca algo lo había alegrado tanto y tan poquito.'}
  ]
- const sombrasHoy=()=>SOMBRAS.filter(q=>s.barragan.paso>=q.desde&&!datos().som[q.id])
+ // La victoria se guarda al ganar; si se recarga antes de cerrar el resumen, aquí se salda una sola vez.
+ function saldar(q){
+  const d=datos(),k='rosalia-'+q.id
+  if(!d.som[q.id]){d.som[q.id]=true;s.barragan.apuntes.push(q.gano)}
+  if(s.retos.includes(k))s.retos=s.retos.filter(o=>o!==k)
+ }
+ const sombrasHoy=()=>{
+  for(const q of SOMBRAS)if(s.retos?.includes('rosalia-'+q.id))saldar(q)
+  return SOMBRAS.filter(q=>s.barragan.paso>=q.desde&&!datos().som[q.id])
+ }
  // La sombra del Olvido: un bulto que humea, con el borde tramado y dos ojos.
  const oscura=(g,t)=>{
   const u=motion.matches?0:par(Math.sin(t/400)*6)
@@ -669,7 +676,7 @@ const ROSALIA=(()=>{
   const q=SOMBRAS.find(o=>'rosalia-'+o.id===k),d=datos(),a=d.antes
   dialogue=null
   s.retos=s.retos.filter(o=>o!==k)
-  if(!v.lost){d.som[q.id]=true;s.barragan.apuntes.push(q.gano)}
+  if(!v.lost)saldar(q)
   else if(a){colocar(a.lugar,[a.x,a.y]);s.vuelta=a.vuelta}
   delete d.antes
   s.barragan.sitio=q.sitio

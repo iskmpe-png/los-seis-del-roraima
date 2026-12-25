@@ -3,7 +3,7 @@
 // Lo que se guarda vive entero en s.barragan.despues, y se crea solo en partidas viejas.
 const ROSALIA_DESPUES=(()=>{
   const kit=BARRAGAN.kit
-  const {escena,visitar,mapa,volver,letras,caminante,rostro,equipos,lugares,colores}=kit
+  const {escena,visitar,calle,volver,letras,caminante,rostro,equipos,lugares,colores}=kit
   const {oro,marfil,jade,tinta}=colores
   // Todo lo que se pinta por código va en el mismo píxel de 2×2 que las láminas.
   const par=v=>Math.round(v/2)*2
@@ -101,7 +101,7 @@ const ROSALIA_DESPUES=(()=>{
   function pagina({titulo,texto,acciones=[],dibujo,quien,nombre,pie,tocar,tecla}){
     cargar()
     RONDA.mostrar({titulo,subtitulo:subtitulo(),texto:nombre?nombre+' · '+texto:texto,
-      acciones:[...acciones,['Plano del pueblo',volver]],volver,tocar,tecla,
+      acciones:[...acciones,['Salir a la calle',volver]],volver,tocar,tecla,
       pintar(g,t){dibujo(g,t);if(quien)franja(g,quien,nombre,pie)}})
   }
   const subtitulo=()=>{const d=datos();return d.ep<4?'Después de Barragán · '+(d.ep+1)+' de 4':'Santa Rosalía libre'}
@@ -115,7 +115,7 @@ const ROSALIA_DESPUES=(()=>{
     save()
     return 'Ganó '+episodios[n].cacao+' cacaos.'
   }
-  const siguiente=()=>{const d=datos();return d.ep<4?[['Siguiente · '+lugares[episodios[d.ep].sitio][0],()=>mapa(episodios[d.ep].sitio)]]:[]}
+  const siguiente=()=>{const d=datos();return d.ep<4?[['Siguiente · '+lugares[episodios[d.ep].sitio][0],()=>calle(episodios[d.ep].sitio)]]:[]}
 
   // ═════════ 1 · El agua por turnos (Plaza) ═════════
   const PROPUESTAS=[
@@ -675,7 +675,7 @@ const ROSALIA_DESPUES=(()=>{
   function anuncio(){
     const d=datos(),e=episodios[d.ep]
     charla(4,'nina','Luz Marina',e.aviso+' Eso es en '+lugares[e.sitio][1]+'.',
-      [['Caminar a '+lugares[e.sitio][0],()=>mapa(e.sitio)]],'Lo que toca: '+e.nombre)
+      [['Caminar a '+lugares[e.sitio][0],()=>calle(e.sitio)]],'Lo que toca: '+e.nombre)
   }
   function tareas(i){
     const d=datos(),botones=[]
@@ -688,7 +688,7 @@ const ROSALIA_DESPUES=(()=>{
     if(c)botones.push(['Qué dice '+c[1],()=>charla(i,c[0],c[1],c[2],[['Seguir la visita',()=>visitar(i)]],'Lo que se comenta')])
     return botones
   }
-  // [sitio, encargo] del episodio que toca, para el plano.
+  // [sitio, encargo] del episodio que toca, para la flecha del mapa.
   function recado(){
     const e=episodios[s.barragan.despues?.ep??0]
     return e?[e.sitio,'Toca «'+e.nombre+'», en '+lugares[e.sitio][1]+'.']:null

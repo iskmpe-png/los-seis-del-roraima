@@ -59,32 +59,14 @@ const VIAJES=(()=>{
   lista.push('Desde '+LUGARES[aqui()].nombre+' · '+weather[sky()]+' · '+nombreMes(mes())+'.')
   return lista
  }
- function acciones(){
-  const lista=[]
-  if(agua())lista.push(['Pescar aquí',pescar])
-  if(playa())lista.push(['Bajar a la playa',costa])
-  if(mes()===12)lista.push(['Diciembre en familia',navidad])
-  if(corte()&&(s.lugar===corte()[0]||plano().puertas.some(p=>p.a===corte()[0])))lista.push(['Brigada · '+corte()[1],()=>brigada()])
-  const h=huella()
-  if(h?.sendero&&lejos(h.x,h.y)<=4)lista.push([h.sendero[1],()=>cruzar(h.sendero)])
-  if(night())lista.push(['Acampar con los Seis',()=>PANDILLA.fogata()])
-  return lista
- }
- function abrir(){
-  const p=estado(),q=corte()
-  RONDA.mostrar({titulo:'Rutas, pesca y fogón',subtitulo:plano().nombre+' · '+nombreMes(mes()),texto:noticias().join('\n\n'),
-   acciones:[...acciones(),['Recetas y mercado',()=>cocina('',false)],['Terminal de pasajeros',terminal,!poblado()],
-    ['Bitácora de pesca · '+Object.keys(p.capturas).length,bitacora],...(q?[['Aviso de vialidad',()=>brigada()]]:[]),['Calendario de viaje',calendario]]})
- }
- function calendario(){
-  RONDA.mostrar({titulo:'Un año en la carretera',texto:'Una jornada de juego equivale a un mes. Avanzar al amanecer cambia las fiestas y la estación.\n\n'+fechaLarga(),
-   acciones:[['Dormir hasta el siguiente mes',()=>{RELOJ.amanecer();save();calendario()}],
-    ['Pasar a diciembre',()=>{while(mes()!==12)RELOJ.amanecer();save();navidad()},mes()===12],
-    ...(mes()===12?[['Navidad',navidad]]:[])],volver:abrir})
+ // En la posada se puede dejar pasar el tiempo; el diario solo enseña la fecha.
+ function quedarse(hasta){
+  do RELOJ.amanecer();while(hasta&&mes()!==hasta)
+  restore();save();poblar();sync();avisar('Pasaron los días en la posada. '+fechaLarga()+'.')
  }
  function brigada(destino,paso=0,mensaje=''){
   const evento=corte()
-  if(!evento)return abrir()
+  if(!evento)return RONDA.regreso()
   const [id,nombre,descripcion,...orden]=evento
   const cerca=destino||s.lugar===id||plano().puertas.some(p=>p.a===id)
   function resolver(i){
@@ -93,10 +75,10 @@ const VIAJES=(()=>{
    // La paga es una por jornada de verdad: dormir de corrido no la repite.
    const p=estado(),paga=(s.jugado||0)-(p.cobro??-1e9)>=1080000
    p.brigadas.push(jornada());if(paga){p.cobro=s.jugado||0;COMERCIO.ganar(s,45)}save()
-   RONDA.mostrar({titulo:'¡Vía libre!',texto:'La gente aplaude desde la buseta. '+(paga?'+45 cacaos. ':'Hoy la vialidad ya pagó su jornal. ')+'El paso queda abierto y la radio lo anuncia.',acciones:[['Seguir viaje',()=>destino?bajar(destino):RONDA.cerrar()]],volver:abrir})
+   RONDA.mostrar({titulo:'¡Vía libre!',texto:'La gente aplaude desde la buseta. '+(paga?'+45 cacaos. ':'Hoy la vialidad ya pagó su jornal. ')+'El paso queda abierto y la radio lo anuncia.',acciones:[['Seguir viaje',()=>destino?bajar(destino):RONDA.cerrar()]]})
   }
-  RONDA.mostrar({titulo:nombre,subtitulo:LUGARES[id].nombre,texto:descripcion+'\n'+(cerca?mensaje||'Organice el trabajo de la brigada. Paso '+(paso+1)+' de 3.':'Acérquese a la vía o tome una conexión local desde el terminal.'),
-   acciones:cerca?[...[1,2,0].filter(i=>i>=paso).map(i=>[orden[i],()=>resolver(i)]),...(destino?[['Tomar el desvío sin cobrar',()=>bajar(destino)]]:[])]:[],volver:abrir})
+  RONDA.mostrar({titulo:nombre,subtitulo:LUGARES[id].nombre,texto:descripcion+'\n'+(cerca?mensaje||'Organice el trabajo de la brigada. Paso '+(paso+1)+' de 3.':'Acérquese a la vía: la brigada trabaja allá.'),
+   acciones:cerca?[...[1,2,0].filter(i=>i>=paso).map(i=>[orden[i],()=>resolver(i)]),...(destino?[['Tomar el desvío sin cobrar',()=>bajar(destino)]]:[])]:[]})
  }
  function bajar(id){
   RONDA.salir();s.montado=false;s.monta=null;s.vuelta=null;colocar(id)
@@ -108,7 +90,7 @@ const VIAJES=(()=>{
   ['Camionetica del centro',['caracas','valencia','barquisimeto','quibor','carora'],'La señora del asiento de atrás lleva una caja de dulces de leche.','«Dale puesto a la caja, {mijo|mija}. Esa sí pagó pasaje».'],
   ['Jeep de montaña',['barinas','andes','bocono','quibor'],'Una florista protege sus orquídeas de las curvas.','«En Boconó le aparto una, si me ayuda a bajar el canasto».'],
   ['Expreso nocturno',['maracaibo','cabimas','coro','caracas','caripe','tucupita'],'El conductor de relevo comparte su termo.','«Váyase durmiendo, que yo le aviso cuando lleguemos».'],
-  ['Buseta del sur',['saman','elorza','amazonas','tucupita','escuela','gransabana','canaima'],'Un muchacho repasa el nombre de cada tepuy.','«En la escuela siempre guardan un plato para el que llega tarde».'],
+  ['Buseta del sur',['santarosalia','saman','elorza','amazonas','tucupita','escuela','gransabana','canaima'],'Un muchacho repasa el nombre de cada tepuy.','«En la escuela siempre guardan un plato para el que llega tarde».'],
   ['Autobús y ferry',['porlamar','caripe','caracas','costa','valencia'],'Una abuela cose el ruedo de un vestido frente a la ventana.','«¡Ay, mi amor! El mar me marea menos que este chofer».']
  ]
  function terminal(){
@@ -123,7 +105,7 @@ const VIAJES=(()=>{
    }
   }
   if(!night())acciones.push(['Esperar al expreso nocturno',()=>{esperar();terminal()}])
-  RONDA.mostrar({titulo:'Terminal de pasajeros',subtitulo:LUGARES[aqui()].nombre,texto:'Escoja línea y sentido. Para bajar, avise al chofer en la parada. El expreso sale de noche. Las demás conexiones están en el por puesto.',acciones,volver:abrir})
+  RONDA.mostrar({titulo:'Terminal de pasajeros',subtitulo:LUGARES[aqui()].nombre,texto:'Escoja línea y sentido. Para bajar, avise al chofer en la parada. El expreso sale de noche. Las demás conexiones están en el por puesto.',acciones})
  }
  function asiento(i,ruta){
   RONDA.mostrar({titulo:lineas[i][0],texto:'Recorrido · '+ruta.map(id=>LUGARES[id].nombre).join(' → '),acciones:['Ventanilla','Pasillo','Junto al chofer'].map(a=>[a,()=>viajarLocal(i,ruta,a)]),volver:terminal})
@@ -224,7 +206,7 @@ const VIAJES=(()=>{
  }
  function bitacora(){
   const lista=Object.entries(estado().capturas)
-  RONDA.mostrar({titulo:'Bitácora de pesca',texto:lista.map(([n,v])=>n+' · '+v.lugar+' · '+v.peso+' kg').join('\n')||'Busque un río, una curiara, una costa o un muelle. Las especies cambian según la luz y el mes.',acciones:agua()?[['Lanzar la línea',pescar]]:[],volver:abrir})
+  RONDA.mostrar({titulo:'Bitácora de pesca',texto:lista.map(([n,v])=>n+' · '+v.lugar+' · '+v.peso+' kg').join('\n')||'Busque un río, una curiara, una costa o un muelle. Las especies cambian según la luz y el mes.',acciones:[]})
  }
  const AGUAS={
   rio:{n:'río',color:['#3f8a78','#1c4a52'],base:'curiara'},lago:{n:'lago',color:['#2f86a8','#173f66'],base:'muelle'},
@@ -318,14 +300,14 @@ const VIAJES=(()=>{
   pide('paisaje-'+fondoAgua(tipo)+'-'+hora(),...unidos().map(q=>'anda-'+q))
   function recoger(){
    const exito=Math.abs(boya(now())-320)<=margen||s.sinTiempo||motion.matches
-   if(!exito)return RONDA.mostrar({titulo:'¡Se zafó!',texto:'Espere a que el flotador esté dentro de la marca amarilla.',pintar:(c,t)=>{escenaAgua(c,t,tipo)},acciones:[['Otra vez',pescar]],volver:bitacora})
+   if(!exito)return RONDA.mostrar({titulo:'¡Se zafó!',texto:'Espere a que el flotador esté dentro de la marca amarilla.',pintar:(c,t)=>{escenaAgua(c,t,tipo)},acciones:[['Otra vez',pescar]]})
    const registro=estado().capturas,peso=(.3+pick(55)/10).toFixed(1)
    if(!registro[pez]||+registro[pez].peso<+peso)registro[pez]={peso,lugar:plano().nombre}
    s.cocina??={sabidas:['arepa'],despensa:{}}
    const d=s.cocina.despensa
    d['pescado fresco']=(d['pescado fresco']||0)+1
    save()
-   RONDA.mostrar({titulo:pez+' · '+peso+' kg',texto:'Anotado en la bitácora. Hay pescado fresco en la despensa.',acciones:[['Volver a pescar',pescar],['Ver bitácora',bitacora]],volver:abrir,
+   RONDA.mostrar({titulo:pez+' · '+peso+' kg',texto:'Anotado en la bitácora. Hay pescado fresco en la despensa.',acciones:[['Volver a pescar',pescar],['Ver bitácora',bitacora]],
     pintar(c,t){
      escenaAgua(c,t,tipo)
      const salto=quieto()?0:Math.round(Math.abs(Math.sin(t/260))*14)
@@ -343,7 +325,7 @@ const VIAJES=(()=>{
     cana(c,mano,x,y-12)
     c.fillStyle='#e4f6ee';for(const d of [-22,14])c.fillRect(par(x+d),par(y)+10,10,2)
     doble(c,[272,352,16,24],x-16,y-26)
-   },acciones:[['¡Recoger!',recoger]],tocar:recoger,volver:bitacora})
+   },acciones:[['¡Recoger!',recoger]],tocar:recoger})
  }
  // La orilla: toldos abiertos de día; al atardecer se cierran y quedan los pescadores.
  function playita(c,t,tarde){
@@ -376,7 +358,7 @@ const VIAJES=(()=>{
   RONDA.mostrar({titulo:'Un día de playa',subtitulo:plano().nombre,texto:tarde?'Cierran los toldos. Los pescadores desenredan las redes y preparan la salida de madrugada.':'Las familias llegan con sus cavas. Los chamos entierran a su papá y la señora Nena reparte pescado frito.',
    pintar:(c,t)=>playita(c,t,tarde),
    acciones:[['La línea de los pescadores',pescar],['Una cocada · 7 cacaos',()=>{if(COMERCIO.dar(s,'cocada'))s.cacao-=7;save();costa()},tarde||s.cacao<7],
-    ['Partido de playa',()=>partido(0,0),tarde]],volver:abrir})
+    ['Partido de playa',()=>partido(0,0),tarde]]})
  }
  function partido(puntos,ronda){
   if(ronda===5){
@@ -459,13 +441,13 @@ const VIAJES=(()=>{
   const p=estado(),n=p.navidad
   laminas('patinata','pesebre','nochebuena','intercambio')
   pide(...[...unidos(),'abuela','nino','nina'].map(q=>'anda-'+q))
-  if(n>=diciembre.length)return RONDA.mostrar({titulo:'¡Feliz año!',texto:'Quedó la foto familiar. Los regalos están en la mochila. ¡Que les rinda lo que queda de diciembre!',pintar:(c,t)=>fiesta(c,t,4),volver:abrir})
+  if(n>=diciembre.length)return RONDA.mostrar({titulo:'¡Feliz año!',texto:'Quedó la foto familiar. Los regalos están en la mochila. ¡Que les rinda lo que queda de diciembre!',pintar:(c,t)=>fiesta(c,t,4)})
   const [titulo,texto,b]=diciembre[n]
   RONDA.mostrar({titulo,subtitulo:'Fiestas de diciembre · '+(n+1)+'/5',texto,acciones:[[b,()=>{
    if(n===2)COMERCIO.dar(s,'hallaca')
    if(n===3)s.heroes.forEach((m,i)=>{if(m.unido)COMERCIO.dar(s,['papelon','queso-mano','mandocas','pisca','cocada','guayoyo'][i])})
    p.navidad++;save();navidad()
-  }]],pintar:(c,t)=>fiesta(c,t,n),volver:abrir})
+  }]],pintar:(c,t)=>fiesta(c,t,n)})
  }
  function luces(c,x,y,t,n){
   for(let i=0;i<n;i++){
@@ -622,7 +604,7 @@ const VIAJES=(()=>{
   if(ev&&l.id===ev[0]){
    corteVisible(c,t,l,ev)
    const p=estado()
-   if(mode==='world'&&p.avisado!==jornada()){p.avisado=jornada();avisarLuego('La radio avisa: '+ev[1]+'. Abra la guía para ayudar a la brigada.')}
+   if(mode==='world'&&p.avisado!==jornada()){p.avisado=jornada();avisarLuego('La radio avisa: '+ev[1]+'. La jefa de la brigada está junto a la vía.')}
   }else if(afectado)for(const p of l.puertas.filter(p=>p.a===ev[0])){
    const dentro=(v,max)=>Math.min(Math.max(v,2),max-3)
    pieza(c,P.aviso,...firme(l,dentro(p.x,l.w)+1,dentro(p.y,l.h)))
@@ -632,5 +614,5 @@ const VIAJES=(()=>{
   if(['coro','costa','llanos'].includes(zona))iguana(c,t,l)
  }
  RADIO.alPedirNoticias=noticias
- return {acciones,abrir,noticias,bajar,cocina,terminal,paisaje,brigada,corte,navidad,pescar,costa,sentado,persona,paisajeDe,zonaDe}
+ return {quedarse,agua,playa,bitacora,hayLinea:id=>lineas.some(l=>l[1].includes(id)),noticias,bajar,cocina,terminal,paisaje,brigada,corte,navidad,pescar,costa,sentado,persona,paisajeDe,zonaDe}
 })()

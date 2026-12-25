@@ -1,7 +1,8 @@
 'use strict'
-// Un solo diálogo sirve a las escenas táctiles, al archivo de partidas y a la guía de viaje.
+// Un solo diálogo sirve a las escenas táctiles, al archivo de partidas y al diario.
+// Cada escena se abre desde una puerta, un vecino o un objeto del mapa, y al terminar se vuelve a la calle.
 const RONDA=(()=>{
- let vista=null,ultimo=0
+ let vista=null,ultimo=0,origen=null
  const abierto=()=>vista!==null
  // {verlo|verla} se resuelve según quién lidera el grupo, venga el texto de donde venga.
  const concuerda=t=>typeof t==='string'?t.replace(/\{([^|{}]*)\|([^{}]*)\}/g,(_,el,ella)=>s.lider==='ayari'?ella:el):t
@@ -25,7 +26,7 @@ const RONDA=(()=>{
   el('ronda-titulo').textContent=concuerda(pagina.titulo)
   el('ronda-sub').textContent=concuerda(pagina.subtitulo||'')
   el('ronda-texto').textContent=concuerda(pagina.texto||'')
-  el('ronda-atras').hidden=pagina.volver===null
+  el('ronda-atras').hidden=pagina.volver===null||(pagina.volver||regreso)===regreso&&!origen
   el('ronda-atras').onclick=atras
   el('ronda-salir').onclick=cerrar
   ventana.oncancel=e=>{if(e.cancelable===false)return;e.preventDefault();atras()}
@@ -70,10 +71,14 @@ const RONDA=(()=>{
  function atras(){
   if(!vista)return
   if(vista.volver===null)cerrar()
-  else (vista.volver||guia)()
+  else (vista.volver||regreso)()
  }
+ // Página del diario que está abierta; al cerrar la ventana se olvida.
+ const hojear=f=>{origen=f}
+ const regreso=()=>origen?origen():cerrar()
+ const volverA=f=>origen?f:regreso
  function salir(){
-  vista=null
+  vista=origen=null
   el('ronda').close()
   soltar()
  }
@@ -84,22 +89,5 @@ const RONDA=(()=>{
  }
  // Cada jornada resume un mes. Dos de cada siete caen en domingo: así se ve uno por cada hora larga de juego.
  const domingo=()=>[0,3].includes(Math.floor(s.clock/18)%7)
- function guia(){
-  if(mode!=='world'||dialogue||recuerdo||victory||cine||panel()||tiendaAbierta)return
-  cerrarPostal()
-  PLANO.cerrar()
-  const acciones=[
-   ...BARRIOS.acciones(),...CRONICAS.acciones(),...VIAJES.acciones(),...ZAMUROS.acciones(),
-   ['Casas, oficios y sabores',()=>BARRIOS.abrir()],
-   ['Vecinos y memoria histórica',()=>CRONICAS.abrir()],
-   ['Rutas, pesca y fogón',()=>VIAJES.abrir()],
-   ['Los Seis · lazos y aventuras',()=>PANDILLA.abrir()],
-   ['Santa Rosalía · campaña opcional',()=>BARRAGAN.abrir()],
-   ['Escuela · practicar',()=>PANDILLA.escuela()],
-   ['Mis partidas',()=>PARTIDAS.abrir()]
-  ]
-  mostrar({titulo:'Venezuela por dentro',subtitulo:plano().nombre+' · '+fechaLarga()+(domingo()?' · Hoy es domingo':''),
-   texto:VIAJES.noticias()[0],acciones,volver:null})
- }
- return {concuerda,mostrar,guia,abierto,pintar,cerrar,salir,domingo}
+ return {concuerda,mostrar,regreso,volverA,hojear,abierto,pintar,cerrar,salir,domingo}
 })()

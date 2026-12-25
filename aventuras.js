@@ -106,7 +106,7 @@ const AVENTURAS=(()=>{
  function claro(l,cerca,i=0){
   const k=l.id+cerca+i
   if(!claros.has(k)){
-   const [cx,cy]=cerca,tapado=[...l.gente,...l.cofres,...l.carteles||[],...l.puertas,...l.secretos||[],...l.recursos||[],...l.fieras||[],...(l.parada?[l.parada]:[]),l.entrada],usados=[...claros].filter(([q])=>q.startsWith(l.id)).map(([,v])=>v)
+   const [cx,cy]=cerca,tapado=[...l.gente,...l.cofres,...l.carteles||[],...l.puertas,...l.secretos||[],...l.recursos||[],...l.fieras||[],...(l.parada?[l.parada]:[]),l.entrada,...SITIOS.ocupadas(l)],usados=[...claros].filter(([q])=>q.startsWith(l.id)).map(([,v])=>v)
    const fiestas=FIESTAS.filter(f=>f.lugar===l.id).flatMap(f=>[...(f.solidas||[]),...[...(f.gente||[]),...(f.comparsa||[])].map(g=>[g.x,g.y])])
    let mejor=null,nota=1e9
    for(let y=2;y<l.h-2;y++)for(let x=2;x<l.w-2;x++){
@@ -167,7 +167,7 @@ const AVENTURAS=(()=>{
  function hablar(v){
   const g=v.g,k=clave(v)
   if(g.trio){encararTrio();return true}
-  if(g.aurora){const fin=s.lugar==='escuela'&&!s.av.fin;if(fin)s.av.fin=1;say(s.lugar==='escuela'?'1:Mis muchachos… Se fueron tres y volvieron seis.|0:El Relámpago no se apagaba por falta de luz. Se apagaba porque ya nadie lo contaba.|1:Así que cuenten. Cuéntenlo todo, y si exageran, mejor.':'1:Yo sabía que iban a leer todas mis botellas.|0:Vayan bajando. Yo los alcanzo en la escuela, que ese farol pesa.','aurora','Doña Aurora',v);if(fin&&dialogue)dialogue.luego=()=>presentar('Los Seis del Roraima','Fin del cuento. El camino sigue abierto.');return true}
+  if(g.aurora){const fin=s.lugar==='escuela'&&!s.av.fin;if(fin)s.av.fin=1;say(s.lugar==='escuela'?'1:Mis muchachos… Se fueron tres y volvieron seis.|0:El Relámpago no se apagaba por falta de luz. Se apagaba porque ya nadie lo contaba.|1:Así que cuenten. Cuéntenlo todo, y si exageran, mejor.':'1:Yo sabía que iban a leer todas mis botellas.|0:Vayan bajando. Yo los alcanzo en la escuela, que ese farol pesa.','aurora','Doña Aurora',v);if(fin&&dialogue)dialogue.luego=()=>presentar('Los Seis del Roraima','Fin del cuento. El camino sigue abierto.');else if(dialogue&&s.lugar==='escuela')dialogue.luego=()=>PANDILLA.epilogo();return true}
   for(const m of MISIONES){
    const n=paso(m.id),aqui=m.de[0]===s.lugar&&m.de[1]===g.nombre
    if(n<0){if(aqui&&(m.tipo==='grupo'||s.briefed&&puedeDarse(m))){s.misiones[m.id]=0;m.alEmpezar?.();s.sigue=m.id;say(m.pide,g.id,g.nombre,v);dialogue.luego=()=>{anunciar(m,'◆ '+m.n+': '+m.pasos[paso(m.id)]?.d);revisar();save()};return true}continue}

@@ -134,6 +134,7 @@ const SENDA=(()=>{
  // ---- Misiones y misterios.
  function filas(){
   const A=AVENTURAS,l=[{t:'historia',n:'El farol de Aurora',c:gold}]
+  if(s.briefed)l.push({t:'rosalia',m:{id:'rosalia'},n:s.barragan?'Santa Rosalía':'Un pueblo callado',c:'#ff9fb0',hecha:BARRAGAN.medalla()})
   const de=m=>({t:'mision',m,n:m.n,c:m.tipo==='grupo'?'#ff9fb0':'#92efda',hecha:A.hecha(m.id)}),abiertas=A.activas()
   l.push(...abiertas.map(de))
   // Lo que se sabe de quienes faltan por unirse, aunque todavía no se les haya hablado.
@@ -145,7 +146,7 @@ const SENDA=(()=>{
  function misiones(){
   const l=filas(),caben=8;mis=Math.min(mis,l.length-1);desde=Math.max(0,Math.min(desde,l.length-caben))
   l.slice(desde,desde+caben).forEach((f,q)=>{
-   const i=q+desde,y=58+q*41,sigue=f.t==='historia'?!s.sigue:f.m&&s.sigue===f.m.id,on=zona('m'+i,8,y,250,37,()=>{mis=i;if(f.t==='mision'&&!f.hecha){s.sigue=s.sigue===f.m.id?null:f.m.id;aviso=s.sigue?'La flecha del mapa sigue ahora «'+f.n+'».':'La flecha vuelve a la historia.'}else if(f.t==='historia'){s.sigue=null;aviso='La flecha del mapa sigue la historia.'}sound('menu')},f.n+(f.hecha?', terminada':sigue?', la está siguiendo':''))
+   const i=q+desde,y=58+q*41,sigue=f.t==='historia'?!s.sigue:f.m&&s.sigue===f.m.id,on=zona('m'+i,8,y,250,37,()=>{mis=i;if((f.t==='mision'||f.t==='rosalia')&&!f.hecha){s.sigue=s.sigue===f.m.id?null:f.m.id;aviso=s.sigue?'La flecha del mapa sigue ahora «'+f.n+'».':'La flecha vuelve a la historia.'}else if(f.t==='historia'){s.sigue=null;aviso='La flecha del mapa sigue la historia.'}sound('menu')},f.n+(f.hecha?', terminada':sigue?', la está siguiendo':''))
    if(on)mis=i
    placa(8,y,250,37,f.c,on||mis===i);MARCA(18,y+13,f.c,f.hecha);letra(f.n,38,y+25,190,{color:f.hecha?'#a08fbd':cream});if(sigue&&!f.hecha)for(let k=0;k<5;k++)box(238+k*2,y+12+k,2,12-k*2,gold)
    if(on)anillo(8,y,250,37)
@@ -155,6 +156,11 @@ const SENDA=(()=>{
   let y=84;letra(f.n,X,y,W,{escala:3,color:f.c,sombra:true});y+=26
   const paso=(t,va,cuenta)=>{MARCA(X,y-12,'#92efda',va);y=parrafo(t+(cuenta?' · '+cuenta[0]+' de '+cuenta[1]:''),X+22,y,W-22,{color:va?'#92efda':cream})+8}
   if(f.t==='historia'){y=parrafo('Doña Aurora desapareció buscando por qué se apaga el Relámpago.',X,y,W,{color:'#d8c8e6'})+8;const h=AVENTURAS.historia(),n=h.findIndex(q=>!q.va);for(const [i,q] of h.entries())if(n<0||i<=n+1)i<=n||n<0?paso(q.d,q.va,!q.va&&q.cuenta):(MARCA(X,y-12,'#92efda',false),pixelText('…',X+22,y,{color:'#8d7fb0'}))}
+  else if(f.t==='rosalia'){
+   y=parrafo(f.hecha?'El pueblo volvió a ser de todos.':'Entre Guanare y El Samán hay un pueblo donde nadie levanta la voz.',X,y,W,{color:'#d8c8e6'})+8
+   if(s.barragan)for(const p of BARRAGAN.pasos())paso(p.d,p.va)
+   else paso('Tome un por puesto a Santa Rosalía',false)
+  }
   else if(f.t==='rumor')parrafo('Alguien que no le tiene miedo a los espantos pregunta por ustedes. Pasen por allá.',X,y,W,{color:'#d8c8e6'})
   else if(f.t==='mision'){
    const n=AVENTURAS.paso(f.m.id);y=parrafo('Se lo pidió '+f.m.de[1]+', en '+LUGARES[f.m.de[0]].nombre+'.',X,y,W,{color:'#d8c8e6'})+8

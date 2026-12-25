@@ -193,8 +193,6 @@ article{padding:10px 0;border-top:1px solid #73546e}
  #help{display:none}
  #cabeza{display:none}
 }
-#guia-viaje{position:absolute;bottom:8px;right:9px;min-height:36px;padding:5px 10px;color:#ffe1a3;background:#241b35ed;border:2px solid #cc996e;box-shadow:0 3px #20182e;font-size:14px}
-body:is([data-postal=si],[data-panel=si],[data-pausa=si],[data-aviso=si],[data-plano="2"]) #guia-viaje{display:none}
 #ronda{width:min(1040px,96vw);max-width:96vw;padding:0;max-height:94dvh;background:#211931;color:var(--cream);border:2px solid #d59c71;box-shadow:0 0 0 5px #160f21,0 16px 70px #100b19}
 #ronda[data-arte=no]{width:min(620px,96vw)}
 #ronda::backdrop{background:#10091edb}
@@ -222,7 +220,6 @@ body:is([data-postal=si],[data-panel=si],[data-pausa=si],[data-aviso=si],[data-p
  #ronda-lista button{font-size:14px}
 }
 @media(max-height:520px) and (orientation:landscape){
- #guia-viaje{right:12px;bottom:124px;font-size:12px}
  #ronda-contenido{padding:8px;font-size:14px}
  #ronda-lista button{font-size:13px}
  #ronda header{padding:4px 8px}
@@ -236,7 +233,6 @@ body:is([data-postal=si],[data-panel=si],[data-pausa=si],[data-aviso=si],[data-p
 <div class="esquina"><button id="sound" aria-pressed="true" aria-label="Sonido: sí" title="Sonido"></button><button id="senda" aria-label="La senda: grupo, oficios, misiones" title="La senda (G)" hidden></button><button id="mapita" aria-label="Plano de la ciudad" title="Plano (P)" hidden></button><button id="bag" aria-label="Mochila" title="Mochila (I)" hidden></button><button id="ajustes" aria-label="Menú" title="Menú (M)" hidden></button></div>
 <div class="esquina" id="aparte" hidden><button id="bici" aria-label="Bicicleta" title="Bicicleta (B)" aria-pressed="false" hidden></button><button id="montar" aria-label="Montar una criatura" title="Montar una criatura (V)" aria-pressed="false" hidden></button><button id="cuaderno" aria-label="Cuaderno de Aurora" title="Cuaderno de Aurora (C)"></button><button id="carino" aria-label="Mimar a las criaturas" title="Mimar a las criaturas (K)"></button><button id="camara" aria-label="Modo foto" title="Modo foto (F)"></button></div>
 <div id="trazo" hidden></div>
-<button id="guia-viaje" hidden title="Venezuela por dentro (R)">Rutas y relatos</button>
 </div>
 <div id="barra">
 <div id="cabeza"><strong id="title"></strong><p id="objective" hidden></p><small id="status" role="status"></small></div>
@@ -254,11 +250,11 @@ body:is([data-postal=si],[data-panel=si],[data-pausa=si],[data-aviso=si],[data-p
 
 <dialog id="opciones" aria-label="Menú"><nav><b>Menú</b><button onclick="this.closest('dialog').close()">Volver</button></nav>
 <p id="resumen"></p>
-<div class="botones"><button id="rutas-menu">Rutas y relatos</button><button id="partidas-menu">Mis partidas</button><button id="mochila">Mochila</button><button id="book">La senda</button><button id="abrir-cuaderno">Cuaderno</button><button id="abrir-mimos">Mimar</button><button id="abrir-foto">Modo foto</button><button id="abrir-album">Álbum</button><button id="save">Guardar</button><button id="esperar">Esperar la noche</button><button id="portada">Ir a la portada</button></div>
+<div class="botones"><button id="rutas-menu">Diario de viaje</button><button id="partidas-menu">Mis partidas</button><button id="mochila">Mochila</button><button id="book">La senda</button><button id="abrir-cuaderno">Cuaderno</button><button id="abrir-mimos">Mimar</button><button id="abrir-foto">Modo foto</button><button id="abrir-album">Álbum</button><button id="save">Guardar</button><button id="esperar">Esperar la noche</button><button id="portada">Ir a la portada</button></div>
 <label>Volumen <input id="volume" type="range" min="0" max="100" value="35"></label>
 <label class="casilla"><input id="a-tiempo" type="checkbox" checked> Golpes a tiempo (el aro que se cierra)</label>
 <label class="casilla"><input id="suave" type="checkbox"> Sustos suaves (sin sobresaltos en los sitios de miedo)</label>
-<small>Flechas o WASD para caminar, o toque el lugar al que quiere ir. E, Enter o Espacio para hablar, leer y abrir. I abre la mochila, P el plano de la ciudad, G la senda (grupo, oficios, armas y misiones), C el cuaderno de Aurora, L el álbum, K mima a las criaturas, F toma fotos, B saca la bicicleta y M abre este menú. En la hierba alta, el agua y las cuevas pueden salir criaturas.</small></dialog>
+<small>Flechas o WASD para caminar, o toque el lugar al que quiere ir. E, Enter o Espacio para hablar, leer y abrir. I abre la mochila, P el plano de la ciudad, G la senda (grupo, oficios, armas y misiones), C el cuaderno de Aurora, R el diario de viaje, L el álbum, K mima a las criaturas, F toma fotos, B saca la bicicleta y M abre este menú. En la hierba alta, el agua y las cuevas pueden salir criaturas.</small></dialog>
 <dialog id="ronda" aria-labelledby="ronda-titulo">
 <header><button id="ronda-atras" aria-label="Atrás">←</button><h2 id="ronda-titulo" tabindex="-1"></h2><button id="ronda-salir" aria-label="Cerrar">✕</button></header>
 <div id="ronda-cuerpo"><canvas id="ronda-arte" width="640" height="416" aria-label="Escena interactiva"></canvas>
@@ -300,6 +296,8 @@ body:is([data-postal=si],[data-panel=si],[data-pausa=si],[data-aviso=si],[data-p
 <script src="barragan.js"></script>
 <script src="rosalia.js"></script>
 <script src="rosalia-despues.js"></script>
+<script src="sitios.js"></script>
+<script src="diario.js"></script>
 <script src="game.js"></script>
 </body>
 </html>

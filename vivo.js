@@ -20,13 +20,13 @@ function avanzarReloj(t){
  else{const d=meta-relojVisto,paso=Math.min(3.2,Math.max(.25,Math.abs(d)*1.5))*dt;relojVisto=Math.abs(d)<=paso?meta:relojVisto+Math.sign(d)*paso}
 }
 function luzAhora(){
- const q=Math.round((relojVisto??s.clock)*8)/8
+ const q=BARRAGAN.deNoche()?13.5:Math.round((relojVisto??s.clock)*8)/8
  if(luzVista?.q===q)return luzVista
  const h=(q%18+18)%18,i=LUCES.findIndex((f,n)=>h<LUCES[n+1][0]),a=LUCES[i],b=LUCES[i+1],p=(h-a[0])/(b[0]-a[0]),n=k=>a[k]+(b[k]-a[k])*p,c=k=>{const v=mezclar(a[k],b[k],p);return v==='#ffffff'?null:v}
  return luzVista={q,tono:c(1),figuras:c(2),farol:n(3),faros:n(4),noche:n(5)}
 }
-// Lo que solo sale a cierta hora: guácharos y luciérnagas de noche, mariposas de día.
-const aSuHora=v=>!v.cuando||(luzAhora().noche>.5)===(v.cuando==='noche')
+// Lo que solo sale a cierta hora (guácharos de noche, mariposas de día) o según esté Santa Rosalía, ocupada o libre.
+const aSuHora=v=>!v.cuando||(v.cuando==='libre'||v.cuando==='ocupado'?BARRAGAN.medalla()===(v.cuando==='libre'):(luzAhora().noche>.5)===(v.cuando==='noche'))
 // ---- Lluvia: el suelo se moja poco a poco y los charcos reflejan a quien pasa.
 let mojado=0
 const llueve=()=>['Lluvia','Tormenta'].includes(weather[sky()])
@@ -377,5 +377,5 @@ let vivoAt=0
 function vivir(){
  const t=now(),dt=Math.min(.1,Math.max(0,(t-vivoAt)/1000));vivoAt=t
  avanzarReloj(t);mojar(dt);if(!ocupado()&&!hayDialogo())circular(dt)
- vivirCalendario();seguirRecuerdo();AMBIENTE.mover(dt,t);ANDANZAS.moverMetro()
+ vivirCalendario();SITIOS.repasar();seguirRecuerdo();AMBIENTE.mover(dt,t);ANDANZAS.moverMetro()
 }

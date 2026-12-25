@@ -817,6 +817,7 @@ function update(){
  if(mode==='world')vivir()
  if(mode==='world'&&s.practicar&&!ocupado()&&!hayDialogo()&&!dialogue&&!victory){delete s.practicar;PANDILLA.escuela();return}
  TERROR.mover()
+ BARRAGAN.rondar()
  // Con el plano abierto solo queda su botón en la esquina: los demás taparían la lista.
  if(document.body&&document.body.dataset.plano!==String(PLANO.estado))document.body.dataset.plano=String(PLANO.estado)
  venceAro()
@@ -857,7 +858,6 @@ function sync(next=mode){
  el('scene').style.touchAction=enMapa||worldMode?'none':''
  el('bag').hidden=!(worldMode||mode==='fight')
  el('ajustes').hidden=inicio;el('mapita').hidden=!worldMode||!afuera();el('senda').hidden=!worldMode||!!dialogue||!!victory
- el('guia-viaje').hidden=!worldMode||!!dialogue||!!victory
  el('aparte').hidden=!worldMode||!!dialogue||!!victory;el('bici').hidden=!worldMode||!tieneBici()||!sitioDeBici();el('bici').setAttribute('aria-pressed',String(enBici()));el('montar').hidden=!worldMode||!afuera()||!ANDANZAS.establo().length&&!montando();el('montar').setAttribute('aria-pressed',String(montando()))
  el('turn').hidden=inicio||!s.fight||!actor()||mode==='timing'
  el('help').textContent=enMapa?'Flechas o toque una parada · Arrastre para mirar · E para viajar':mode==='elegir'?'◀ ▶ para elegir · Enter para empezar':worldMode?victory?'E para continuar':'Flechas o toque el mapa para caminar · E hablar · G senda · I mochila · C cuaderno · L álbum · F foto · M menú':timing?'Toque la escena o pulse Espacio cuando los aros se junten':mode==='intro'?'':'Teclas 1 a 6 para elegir · Flechas cambian el blanco · I mochila'
@@ -869,7 +869,7 @@ function sync(next=mode){
  }
  paint()
  const lugarN=plano().nombre
- el('title').textContent=inicio?'Los Seis del Roraima':enMapa?'Mapa de Venezuela':lugarN+' · '+{dia:'Día',tarde:'Atardecer',noche:'Noche'}[hora()]+' · '+weather[sky()]
+ el('title').textContent=inicio?'Los Seis del Roraima':enMapa?'Mapa de Venezuela':lugarN+' · '+{dia:'Día',tarde:'Atardecer',noche:'Noche'}[BARRAGAN.deNoche()?'noche':hora()]+' · '+weather[sky()]
  const info=el('msg')
  if(mode==='intro'){
   if(pendiente){
@@ -910,8 +910,6 @@ function sync(next=mode){
   info.textContent=viaje.ida?'¡Agárrense! Rumbo '+aSitio(viaje.ida.a.nombre)+'...':p.nombre+'\n'+p.dato
   if(viaje.ida){button('Llegar ya',()=>{if(viaje?.ida)llegar()});return}
   button(ir?'Viajar '+aSitio(p.nombre):p.id===aqui()?'Están aquí':'El por puesto no llega',()=>viajar(),!ir)
-  button('Pasaje local',()=>{menu('world');VIAJES.terminal()})
-  button('Santa Rosalía',()=>{menu('world');BARRAGAN.abrir()})
   button('Bajarse',()=>{msg='';menu('world')})
   return
  }
@@ -953,8 +951,7 @@ function opciones(){
 }
 const cierra=f=>()=>{el('opciones').close?.();el('opciones').open=false;f()}
 el('ajustes').onclick=opciones
-el('guia-viaje').onclick=RONDA.guia
-el('rutas-menu').onclick=cierra(RONDA.guia)
+el('rutas-menu').onclick=cierra(()=>DIARIO.abrir())
 el('partidas-menu').onclick=cierra(()=>PARTIDAS.abrir())
 el('partidas-portada').onclick=()=>PARTIDAS.abrir()
 el('bag').onclick=mochila
@@ -1074,7 +1071,7 @@ document.addEventListener('keydown',e=>{
  if(mode==='elegir'){if(k==='arrowleft'||k==='arrowright'){e.preventDefault();escoger(k==='arrowleft'?'ayari':'yaco')}else if(k==='enter'&&!boton)comenzar();return}
  if(mode==='intro'){if(k==='enter'&&!boton)el('actions').firstChild.click();return}
  if(mode==='timing'){if(e.code==='Space'||k==='enter'||k==='e'){e.preventDefault();if(!e.repeat)pulsar()}return}
- if(k==='r'&&!e.repeat){RONDA.guia();return}
+ if(k==='r'&&!e.repeat){DIARIO.abrir();return}
  if(k==='m'&&!e.repeat){opciones();return}
  if(k==='i'&&!e.repeat){mochila();return}
  if(k==='p'&&!e.repeat){verPlano();return}

@@ -73,26 +73,23 @@ const ZAMUROS=(()=>{
   }
  }
  function mostrar(titulo,texto,acciones,fondo,extra,opciones={}){
-  RONDA.mostrar({titulo,subtitulo:opciones.sub||'Los Zamuros · '+plano().nombre,texto,acciones,pintar:escena(fondo,extra),volver:opciones.volver||abrir,tocar:opciones.tocar,tecla:opciones.tecla})
+  RONDA.mostrar({titulo,subtitulo:opciones.sub||'Los Zamuros · '+plano().nombre,texto,acciones,pintar:escena(fondo,extra),volver:opciones.volver,tocar:opciones.tocar,tecla:opciones.tecla})
  }
  const dice=(quien,t)=>NOMBRE[quien]+': «'+t+'»'
  function cerrarCapitulo(puntos,nota,texto){
   const d=datos(),c=CAPITULOS[d.cap]
   d.cap++;d.puntos+=puntos;d.notas.push(nota);save()
   const sigue=CAPITULOS[d.cap]
-  mostrar(c.n,texto+(sigue?'\n\nSe corre la voz: la próxima vez andarán por '+sitios(sigue)+'.':''),[['Seguir el camino',()=>RONDA.cerrar()],['Su historia',abrir]],c.fondo)
+  mostrar(c.n,texto+(sigue?'\n\nSe corre la voz: la próxima vez andarán por '+sitios(sigue)+'.':''),[['Seguir el camino',()=>RONDA.cerrar()]],c.fondo)
  }
  function abrir(){
   const d=datos(),c=CAPITULOS[d.cap]
   const lista=CAPITULOS.map((q,i)=>(i<d.cap?'✓ ':i===d.cap&&!d.final?'◆ ':'· ')+(i<=d.cap?q.n:'Por saber')).join('\n')
-  const acciones=[]
-  if(aca())acciones.push(['Capítulo '+(d.cap+1)+' · '+c.n,jugar])
-  if(d.final)acciones.push(...amistad())
   mostrar('Los Zamuros',(d.final?'Quedaron así: '+FINALES[d.final]+'.':c?'Búsquelos en '+sitios(c)+'.':'')+'\n'+lista+(d.notas.length?'\n\n'+d.notas.join('\n'):''),
-   acciones,d.final==='rivales'?'taller':c?c.fondo:'encrucijada',null,{volver:RONDA.guia,sub:'Lo que se sabe de la banda'})
+   [],d.final==='rivales'?'taller':c?c.fondo:'encrucijada',null,{sub:'Lo que se sabe de la banda'})
  }
  function jugar(){
-  if(!aca())return abrir()
+  if(!aca())return RONDA.regreso()
   ;[esquina,toque,moto,hombre,encrucijada][datos().cap]()
  }
  function esquina(){
@@ -195,7 +192,7 @@ const ZAMUROS=(()=>{
   const d=datos()
   const fin=(final,texto,premio)=>()=>{
    d.final=final;d.cap=CAPITULOS.length;d.notas.push('Final: '+FINALES[final]+'.');premio();save()
-   mostrar(FINALES[final],texto,[['Seguir el camino',()=>RONDA.cerrar()],['Su historia',abrir]],'encrucijada')
+   mostrar(FINALES[final],texto,[['Seguir el camino',()=>RONDA.cerrar()]],'encrucijada')
   }
   const dar=(id,n)=>{if(COMERCIO.OBJETOS[id])COMERCIO.dar(s,id,n)}
   const acciones=[]
@@ -211,7 +208,7 @@ const ZAMUROS=(()=>{
    const msj=hacer()
    if(msj)d.ayuda=jornada()
    save()
-   mostrar(titulo,msj||'«Sin cacaos no hay trueque», dice Brasa.',[['Listo',abrir]],'taller')
+   mostrar(titulo,msj||'«Sin cacaos no hay trueque», dice Brasa.',[['Listo',RONDA.cerrar]],'taller')
   },ya]
   if(d.final==='redencion')return [una('Pedirles una mano','Una mano',()=>{
    for(const m of [...s.heroes,...s.team])m.hp=m.max
@@ -229,12 +226,13 @@ const ZAMUROS=(()=>{
    sync()
   },ya]]
  }
- function acciones(){
-  const d=datos(),lista=[]
-  if(aca())lista.push(['Los Zamuros andan aquí · '+CAPITULOS[d.cap].n,jugar])
-  if(d.final)lista.push(...amistad().filter(a=>!a[2]))
-  if(presentados())lista.push(['Los Zamuros · su historia',abrir])
-  return lista
+ // Con quién se topa uno en la calle: la parada de su historia o, al final, donde se quedaron.
+ const QUEDARON=['valencia','barinas','maracaibo']
+ const andan=id=>presentados()&&(datos().final?QUEDARON.includes(id):!!CAPITULOS[datos().cap]?.donde.includes(id))
+ function encontrar(){
+  const d=datos()
+  if(!d.final)return jugar()
+  mostrar('Los Zamuros',d.final==='rivales'?dice('brasa','Miren quiénes vienen. ¿Otra vez, o ya se cansaron?'):dice('severo','¡Epa! Arrímense, que aquí hay puesto.'),amistad(),'taller')
  }
  function noticia(){
   const d=datos()
@@ -244,5 +242,5 @@ const ZAMUROS=(()=>{
   if(aca())return 'Vieron la moto de Los Zamuros por aquí.'
   return d.cap?'Los Zamuros andarán por '+sitios(CAPITULOS[d.cap])+'.':''
  }
- return {abrir,acciones,noticia}
+ return {abrir,encontrar,andan,presentados,noticia,SITIOS:[...new Set([...CAPITULOS.flatMap(c=>c.donde),...QUEDARON])]}
 })()

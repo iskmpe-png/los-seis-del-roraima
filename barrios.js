@@ -148,7 +148,7 @@ const BARRIOS=(()=>{
  }
  const oscurece=c=>{if(night())bloque(c,0,0,640,416,'rgba(28,20,78,.38)')}
  // Las zonas [x,y,ancho,alto,acción] se tocan en la lámina; el número también vale en el teclado.
- function estampa(titulo,texto,dibujo,acciones,{volver=abrir,zonas=[]}={}){
+ function estampa(titulo,texto,dibujo,acciones,{volver=RONDA.regreso,zonas=[]}={}){
   const usar=z=>{if(z&&acciones[z[4]]&&!acciones[z[4]][2])acciones[z[4]][1]()}
   RONDA.mostrar({
    titulo,subtitulo:ciudad().nombre+' · '+s.cacao+' cacaos',texto,acciones,volver,
@@ -424,7 +424,7 @@ const BARRIOS=(()=>{
  }
  function domingo(anfitriona){
   const b=estado()
-  if(!RONDA.domingo()){abrir();return}
+  if(!RONDA.domingo()){RONDA.regreso();return}
   const ronda=Math.floor(dia()/7)
   const pasos=b.semana===ronda?b.almuerzo:0
   const historias=[
@@ -516,7 +516,7 @@ const BARRIOS=(()=>{
     vecino(c,'artesana',392,306,t)
     vecino(c,s.lider,320,262,t,{fila:3})
    }
-  },rutas[i],{volver:i?()=>cerro(0):abrir,zonas:i?[[304,150,36,90,0]]:[[298,250,48,110,0],[396,344,48,60,1]]})
+  },rutas[i],{volver:i?()=>cerro(0):RONDA.regreso,zonas:i?[[304,150,36,90,0]]:[[298,250,48,110,0],[396,344,48,60,1]]})
  }
  const techos=[[92,340],[110,214],[104,90],[296,122],[300,286],[498,326],[506,194],[496,72]]
  const azotea=[
@@ -751,7 +751,7 @@ const BARRIOS=(()=>{
     gentio(c,t,[[190,200,140],[320,306,230],[210,406,130],[500,210,80]])
     vecino(c,s.lider,560,214,t,{fila:3})
    }
-  },opciones[piso],{volver:piso?()=>comercial(piso-1):abrir,zonas:zonas[piso]})
+  },opciones[piso],{volver:piso?()=>comercial(piso-1):RONDA.regreso,zonas:zonas[piso]})
  }
  function maquinita(){
   let aciertos=0,velocidad=1
@@ -851,7 +851,7 @@ const BARRIOS=(()=>{
   Centro:['comedor-4',0]
  }
  const comensales={Zulia:['gaitero','abuela'],Andes:['andino','andina'],Oriente:['abuelo','artesana'],Lara:['musico','tejedora'],Margarita:['pescador','margarita'],Costa:['tamborera','pescador'],Llano:['llanero','llanera'],Centro:['estudiante','ejecutiva'],Bolívar:['turista','cestero'],Falcón:['chivero','locero'],Amazonas:['curiarera','turista'],Delta:['curiarera','nina']}
- function restaurante(i=0,aviso='',volver=abrir){
+ function restaurante(i=0,aviso='',volver=RONDA.regreso){
   const lugar=region(),[nombre,voz,...platos]=mesas[lugar]
   const precio=[16,10,14,18][i],vida=precio+8,[hoja,parte]=comedores[lugar]
   const acciones=platos.map((p,j)=>[(i===j?'✓ ':'')+p,()=>restaurante(j,'',volver)])
@@ -891,7 +891,7 @@ const BARRIOS=(()=>{
  const panaderiaDe=()=>panaderos[aqui()]||['Lisboa','don Joaquim','tendero']
  // Las bandejas de la vitrina: dos filas de tres.
  const bandeja=(i,accion)=>[28+i%3*148,214+Math.floor(i/3)*84,140,58,accion]
- function panaderia(dulce=false,volver=abrir){
+ function panaderia(dulce=false,volver=RONDA.regreso){
   const b=estado(),coriana=dulce&&aqui()==='coro'
   const [casaPan,panadero,figura]=panaderiaDe()
   const ids=dulce?['leche-cabra','quesillo','conserva-coco','besitos','bienmesabe','torta-burrera']:['cachito','golfeado','pan-jamon']
@@ -1406,46 +1406,7 @@ const BARRIOS=(()=>{
   panaderia(letrero.startsWith('Dulcería'))
   return true
  }
- function acciones(){
-  if(!poblado(ciudad()))return []
-  const l=s.lugar,n=portal()?.rotulo||''
-  if(local())return [[n,()=>panaderia(n.startsWith('Dulcería'))]]
-  if(l.startsWith('int-arepera')){
-   if(/Heladería/.test(n))return []
-   return night()?[['La barra de madrugada',()=>arepera()]]:[['Probar el plato regional',()=>restaurante()]]
-  }
-  if(/^int-(bodega|abasto)/.test(l))return [['Pedir fiado',()=>bodega()]]
-  if(l.startsWith('int-posada'))return [['Escoger habitación',posada]]
-  if(vivienda())return [['Conocer a la familia',casa]]
-  if(!poblado())return []
-  switch(aqui()){
-   case 'caracas':return [['Subir al barrio',()=>estado().techo?azoteas():cerro()]]
-   case 'maracaibo':return [['Visitar Santa Lucía',()=>santa()]]
-   case 'coro':return [['Restaurar la casa de Mariela',()=>restaurar()]]
-   case 'barquisimeto':return [['Panadería La Acemita',()=>panaderia()]]
-   case 'valencia':return [[centroDe()[0],()=>comercial()]]
-   default:return []
-  }
- }
- function abrir(){
-  const a=acciones()
-  if(!poblado(ciudad())){
-   RONDA.mostrar({titulo:'Casas, oficios y sabores',texto:'Vuelva a un poblado para visitar las familias y sus comercios. Hay una casona que restaurar en Coro, un barrio entre los cerros de Caracas y un partido en casa de Nena, en Maracaibo.'})
-   return
-  }
-  if(!vivienda())a.push(['Casa de familia',casa])
-  if(RONDA.domingo())a.push(['Almuerzo del domingo',domingo])
-  if(!s.lugar.startsWith('int-posada'))a.push(['Posada · Habitaciones',posada])
-  if(!/^int-(bodega|abasto)/.test(s.lugar))a.push(['Bodega · La libreta',()=>bodega()])
-  if(['caracas','maracaibo','barquisimeto'].includes(aqui()))a.push([centroDe()[0],()=>comercial()])
-  if(aqui()==='coro')a.push(['Dulcería coriana',()=>panaderia(true)])
-  if(!a.some(([n])=>n.startsWith('Panadería')))a.push(['Panadería '+panaderiaDe()[0],()=>panaderia()])
-  a.push(['Mesa regional · '+region(),()=>restaurante()],['Perros calientes · Trabajar',carrito])
-  if(!night())a.push([vendedor()[0]+' · Ambulante',()=>ambulante()])
-  a.push(['Arepera 24 horas',()=>arepera()])
-  RONDA.mostrar({titulo:'Casas, oficios y sabores',subtitulo:ciudad().nombre+' · '+s.cacao+' cacaos',
-   texto:'«'+saludos[region()]+'»'+(RONDA.domingo()?' Hoy se almuerza en familia.':'')+(estado().recado===2?' ¡De noche hay que devolverle la libreta al estudiante de la arepera!':''),
-   acciones:a})
- }
- return {abrir,acciones,pintar,cosas,hablar,ambulante}
+ // Cada escena, para quien la abre desde el mapa (sitios.js).
+ const abrir={casa,domingo,barrio:()=>estado().techo?azoteas():cerro(),santa:()=>santa(),restaurar:()=>restaurar(),comercial:()=>comercial(),restaurante:()=>restaurante(),posada,arepera:()=>arepera(),carrito,bodega:()=>bodega(),panaderia:()=>panaderia()}
+ return {abrir,pintar,cosas,hablar,ambulante,vivienda,centro:()=>centroDe()[0]}
 })()

@@ -64,7 +64,7 @@ const RELOJ=(()=>{
  return {avanzar,fraccion,amanecer,tiempo}
 })()
 // Nombre de cada capa del lugar, con la de su temporada si la tiene.
-const hojaDe=(n,id=s.lugar)=>{const t=(n==='suelo'||n==='frente')&&temporadaAqui(id);return 'lugar-'+id+'-'+n+(t?'-'+t:'')}
+const hojaDe=(n,id=s.lugar)=>{if(id==='santarosalia')return 'lugar-'+id+(n!=='vida'&&BARRAGAN.medalla()?'-libre-':'-')+n;const t=(n==='suelo'||n==='frente')&&temporadaAqui(id);return 'lugar-'+id+'-'+n+(t?'-'+t:'')}
 // ---- Fiestas: capas sobre el mapa, comparsa que baila y gente de visita.
 const clavesFiesta=f=>['suelo','frente','luz'].filter(c=>f[c]).map(c=>'fiesta-'+f.lugar+'-'+c).concat(f.vida?.length?['fiesta-'+f.lugar+'-vida']:[],[...new Set((f.comparsa||[]).map(c=>'comparsa-'+c.id))])
 function capaFiesta(n,g=ctx){
