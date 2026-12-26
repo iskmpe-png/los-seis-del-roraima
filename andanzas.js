@@ -10,7 +10,9 @@ const ANDANZAS=(()=>{
   toniluz:{n:'Toniluz',agua:true,asiento:[42,29],hunde:4},manchafuego:{n:'Manchafuego',tierra:true,asiento:[44,55]},
   frontemonte:{n:'Frontemonte',tierra:true,asiento:[34,44]},araguenon:{n:'Araguenón',tierra:true,asiento:[38,53]}
  }
- const monta=()=>s.monta&&MONTURAS[s.monta]&&afuera()?MONTURAS[s.monta]:null
+ // Al volante (vehiculos.js) también se va «montado»: sin encuentros y con el dibujo del vehículo en vez del jinete.
+ const alVolante=()=>typeof VEHICULOS!=='undefined'&&VEHICULOS.enMarcha()
+ const monta=()=>alVolante()?{n:'',tierra:true,asiento:[0,0]}:s.monta&&MONTURAS[s.monta]&&afuera()?MONTURAS[s.monta]:null
  const montado=()=>!!monta()
  const nada=()=>!!monta()?.agua
  // Quien viaja con criaturas monta las suyas; quien va solo con los Seis llama a las que ya calmó alguna vez.
@@ -25,6 +27,7 @@ const ANDANZAS=(()=>{
  function bajarse(dicho){const q=MONTURAS[s.monta];s.monta=null;sound('hierba');avisar(dicho||(q?q.n+' se queda pastando cerca.':''));sync()}
  function montar(){
   if(mode!=='world'||dialogue||victory||ocupado())return
+  if(alVolante()){VEHICULOS.tipo()==='taxi'?VEHICULOS.llegoTaxi():VEHICULOS.bajar();return}
   if(montado()){if(celda(s.x,s.y)==='w'){avisar('Aquí está hondo. Primero lleguen a la orilla.');sync();return}bajarse();return}
   if(!afuera()){avisar('Aquí no cabe una criatura tan grande.');sync();return}
   const lista=establo()
@@ -34,6 +37,7 @@ const ANDANZAS=(()=>{
  }
  let mira=2
  function jinete(){
+  if(alVolante())return VEHICULOS.figuraMia()
   const q=monta(),{x,y,anda,ciclo}=posicion(),e=s.monta,agua=celda(s.x,s.y)==='w';if(s.dir===1||s.dir===2)mira=s.dir
   const izq=mira===1,salto=anda&&!motion.matches?Math.round(3*Math.abs(Math.sin(ciclo*Math.PI*2))):0,[ax,ay]=q.asiento,h=agua?q.hunde:0,Y=y-90+h-salto,X=x-48
   // Al redibujar por encima de techos y copas (solo=true) basta con quien va montado.
@@ -52,7 +56,7 @@ const ANDANZAS=(()=>{
  }
  // Lo que pasa al pisar una casilla nueva yendo montado.
  function pisar(x,y,c){
-  const q=monta();if(!q)return
+  const q=monta();if(!q||alVolante())return
   if(!q.tierra&&c!=='w'){bajarse('La tonina los deja en la orilla y da una vuelta de despedida.');return}
   if(c!=='w')return
   const l=plano(),k='botella-'+l.id
@@ -212,7 +216,7 @@ const ANDANZAS=(()=>{
   try{const a=document.createElement('a');a.download='album-roraima.png';a.href=c.toDataURL('image/png');document.body.append(a);a.click();a.remove();sound('camara');avisar('La página del álbum quedó guardada como imagen.')}catch{avisar('Este navegador no dejó guardar la imagen.')}
   return true
  }
- AMBIENTE.visto(id=>{const k='fauna-'+id;if(s.av[k])return;s.av[k]=1;marcar('fauna');avisarLuego({tonina:'¡Toninas! Saltan para mirarlos a ustedes.',garza:'Una garza. Se deja ver, no se deja tocar.',guacamaya:'¡Guacamayas! Siempre de dos en dos.',corocoro:'Una bandada de corocoras pinta el cielo de rojo.',chiguiro:'Chigüires. Los más tranquilos de todo el llano.'}[id]||'')})
+ AMBIENTE.visto(id=>{const k='fauna-'+id;if(s.lugar.startsWith('f8-recuerdos'))return false;if(s.av[k])return;s.av[k]=1;marcar('fauna');avisarLuego({tonina:'¡Toninas! Saltan para mirarlos a ustedes.',garza:'Una garza. Se deja ver, no se deja tocar.',guacamaya:'¡Guacamayas! Siempre de dos en dos.',corocoro:'Una bandada de corocoras pinta el cielo de rojo.',chiguiro:'Chigüires. Los más tranquilos de todo el llano.'}[id]||'')})
  const blandas=['ambulante','cartel','perro','secreto','metro','conuco','mirador','juego','obra']
  return {MONTURAS,montado,nada,establo,montar,jinete,pisar,etapa,parches,moverMetro,bajarDelMetro,andando,cosas,aMano,usar,tapar,gente,actores,suelo,techo,luces,llegar,nace,radioCerca,mirador,blandas,meses,dia}
 })()

@@ -187,7 +187,7 @@ const BARRIOS=(()=>{
  // Quién vive en cada casa: cómo se presenta, con quién se habla y quiénes salen en la sala.
  const hogares=[
   ['La abuela Carmen y sus dos nietos','Carmen',['abuela','nino','nina']],
-  ['Don Eusebio, su hija y un loro que opina','don Eusebio',['abuelo','tejedora']],
+  ['Don Ceferino, su hija y un loro que opina','don Ceferino',['abuelo','tejedora']],
   ['Yelitza y sus mellizos','Yelitza',['artesana','nino','nino']],
   ['Ramón y Coromoto, casados desde siempre','Coromoto',['cocinera','tendero']],
   ['La maestra Nilda y un sobrino que estudia de noche','Nilda',['ejecutiva','estudiante']],

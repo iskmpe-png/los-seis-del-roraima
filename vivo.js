@@ -113,7 +113,7 @@ function matricular(c,ids){
 }
 function poblarVias(l){
  // Durante una fiesta la calle se cierra a los carros.
- vias=afuera(l)&&!motion.matches&&!fiestaAqui()?trazarVias(l):[];coches=[]
+ vias=(afuera(l)||l.trafico?.length)&&!motion.matches&&!fiestaAqui()?trazarVias(l):[];coches=[]
  if(!vias.length)return
  const ids=l.vehiculos?.length?l.vehiculos:['carro-rojo','taxi']
  urge(...ids.map(i=>'movil-'+i))
@@ -377,5 +377,5 @@ let vivoAt=0
 function vivir(){
  const t=now(),dt=Math.min(.1,Math.max(0,(t-vivoAt)/1000));vivoAt=t
  avanzarReloj(t);mojar(dt);if(!ocupado()&&!hayDialogo())circular(dt)
- vivirCalendario();SITIOS.repasar();seguirRecuerdo();AMBIENTE.mover(dt,t);ANDANZAS.moverMetro()
+ vivirCalendario();SITIOS.repasar();seguirRecuerdo();AMBIENTE.mover(dt,t);ANDANZAS.moverMetro();FASE8.cada('vivir',dt,t)
 }

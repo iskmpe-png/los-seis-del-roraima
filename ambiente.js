@@ -426,7 +426,7 @@ const AMBIENTE=(()=>{
   }
   if(avisar&&!vistos.has(id)&&seVe(x,Y+16,0)){
    const yo=posicion()
-   if((x-yo.x)**2+(Y+16-yo.y)**2<25600){vistos.add(id);avisar(id)}
+   if((x-yo.x)**2+(Y+16-yo.y)**2<25600){if(avisar(id)!==false)vistos.add(id)}
   }
  }
  function figuras(l,t){

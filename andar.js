@@ -61,6 +61,8 @@ const RITMOS={pie:[172,264],bici:[280,390],rio:[176,236],bestia:[230,330],agua:[
 const modoDePaso=()=>embarcado()?'rio':montando()?celda(s.x,s.y)==='w'?'agua':'bestia':enBici()?'bici':'pie'
 const montando=()=>ANDANZAS.montado()
 function andar(){
+ // Al volante manda vehiculos.js (fase 08).
+ if(typeof VEHICULOS!=='undefined'&&VEHICULOS.enMarcha()){marcha.seguido=0;return}
  const t=now(),dt=t-marcha.ultimo>120?.016:Math.max(0,(t-marcha.ultimo)/1000);marcha.ultimo=t
  const [a,b]=voluntad()
  if(!a&&!b||mode!=='world'||!listo()||cine||recuerdo||postal){marcha.seguido=0;empuje=null;return}

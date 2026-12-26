@@ -7,6 +7,7 @@ const sitioDeBici=(l=plano())=>['ciudad','metropoli','ruta'].includes(l.tipo)
 const enBici=()=>s.montado===true&&!montando()&&tieneBici()&&sitioDeBici()&&'.+ed'.includes(celda(s.x,s.y))
 function alternarBici(){
  if(mode!=='world'||dialogue||victory||ocupado())return
+ if(typeof VEHICULOS!=='undefined'&&VEHICULOS.enMarcha()){avisar('Primero bájense del vehículo.');sync();return}
  if(!tieneBici()){avisar('Todavía no tienen bicicleta. En la primera ciudad grande les espera una.');sync();return}
  if(!sitioDeBici()){avisar(afuera()?'Estas calles son para caminar. La bicicleta va bien en las ciudades y en los caminos.':'Aquí adentro no se puede pedalear.');sync();return}
  if(montando()){if(celda(s.x,s.y)==='w'){avisar('En el agua no se pedalea.');sync();return}s.monta=null;s.montado=false}

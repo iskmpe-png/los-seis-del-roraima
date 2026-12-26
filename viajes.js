@@ -51,6 +51,8 @@ const VIAJES=(()=>{
   if(s.paseante?.brigadas?.includes(jornada()))lista.push('Servicio restablecido. La brigada agradece la mano que le echaron los Seis.')
   if(typeof BARRAGAN!=='undefined'&&BARRAGAN.medalla())lista.push('Santa Rosalía vuelve a transmitir las voces de los vecinos.')
   const banda=ZAMUROS.noticia();if(banda)lista.push(banda)
+  // Dos novedades distintas cada jornada, para que ninguna tape a las demás.
+  const f8=FASE8.noticias();lista.push(...f8.length<3?f8:[0,1].map(i=>f8[(jornada()*2+i)%f8.length]))
   if(s.vencidos.length)lista.push('Última hora · '+s.heroes[0].n+' y su gente vencieron a '+guardianes[s.vencidos.at(-1)]?.n+'.')
   if(evento)lista.push(evento[1]+' · Se necesitan voluntarios en '+LUGARES[evento[0]].nombre+'.')
   if(!s.vencidos.includes('roraima'))lista.push('La escuela busca a doña Aurora. La última pista apunta a '+(s.pista?'las reliquias':s.won?'Mérida':'El Samán')+'.')
@@ -586,6 +588,7 @@ const VIAJES=(()=>{
   if(u>0){c.fillStyle='#d8f4ec';for(let i=-1;i<2;i++)c.fillRect(Math.round(px)+34+i*(14+Math.floor(t/200)%8),Math.round(py)+29,10,2)}
  }
  function iguana(c,t,l){
+  if(l.tipo==='azotea'||/^f8-(centro|edificio|fiestas|colegios|hospitales|liga|infancia|roques-mar)/.test(l.id))return // ni en patios, ni en aceras, ni mar adentro
   const p=casillas(l).piedra,im=ART['estampa-viaje-mapa']
   if(!p||night()||!im)return
   const [x,y]=p,d=lejos(x,y),huye=d<=2.5,corre=huye?Math.min(3,(2.5-d)*2+1):0,lado=s.x>x?-1:1

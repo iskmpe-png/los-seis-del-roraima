@@ -3,6 +3,9 @@
 const PANDILLA=(()=>{
  const datos=()=>s.pandilla??={vinculos:{},charlas:{},decisiones:{},pruebas:[],retos:[],vueltas:0}
  const nombres=['','Chelo','Maru','Goyo','Rosi','Kaiy']
+ // Quien se marchó tras un desacuerdo no está para charlar ni sale en la fogata hasta hacer las paces.
+ const ausente=i=>typeof CONFLICTOS!=='undefined'&&!!mioFuera(i)
+ const mioFuera=i=>FASE8.de('conflictos')?.fuera?.[heroIds[i]]
  const postales=[
   ['saman','Chelo','Cuando papá me dejó las riendas no sabía ni ensillar. Yo sonreía pa’ que no se diera cuenta.','¿Le contamos que hoy te seguimos todos?','Vamos a buscarlo a Elorza.','El viejo se ríe y le presta el sombrero de los domingos.'],
   ['maracaibo','Maru','¿Vos sabéis qué me da miedo? Que se apague la luz del lago y yo con todos estos cables sin poder hacer nada.','Armemos un faro a batería.','Enseñame a mirar el lago como vos.','Maru pega el primer esquema de su faro en el cuaderno.'],
@@ -19,7 +22,7 @@ const PANDILLA=(()=>{
  }
  function fogata(){
   if(!night())return RONDA.mostrar({titulo:'A la luz del fogón',texto:'Chelo prepara la leña. Podemos esperar a que oscurezca o volver más tarde.',acciones:[['Acampar hasta la noche',()=>{esperar();fogata()}]]})
-  const acciones=postales.flatMap((f,i)=>s.heroes[i+1].unido?[[f[1]+' · conversar',()=>charlar(i)]]:[])
+  const acciones=postales.flatMap((f,i)=>s.heroes[i+1].unido&&!ausente(i+1)?[[f[1]+' · conversar',()=>charlar(i)]]:[])
   if(parejas.some(juntos))acciones.push(['Cosas entre ustedes',entreEllos])
   acciones.push(['Cocinar',()=>VIAJES.cocina('',true)],['Contar un espanto',espanto])
   // En poblado se duerme en la posada o en casa; al descampado, junto al fuego.
@@ -44,7 +47,7 @@ const PANDILLA=(()=>{
   const ovalo=(x,y,rx,ry,color)=>{c.fillStyle=color;for(let j=-par(ry);j<=ry;j+=2){const w=par(rx*Math.sqrt(Math.max(0,1-(j/ry)**2)));c.fillRect(par(x)-w,par(y)+j,w*2,2)}}
   for(const k of [1,.72,.46])ovalo(320,352,(150+pulso*8)*k,(48+pulso*3)*k,'#ff9b3c14')
   const sombraDe=(x,y)=>ovalo(x,y,24,5,'#160c2c66')
-  const todos=s.heroes.flatMap((m,i)=>m.unido?[heroe(i)]:[]),respira=i=>quieto?0:Math.round(Math.sin(t/600+i*2))
+  const todos=s.heroes.flatMap((m,i)=>m.unido&&!ausente(i)?[heroe(i)]:[]),respira=i=>quieto?0:Math.round(Math.sin(t/600+i*2))
   const sitios=[[250,334,0],[390,334,0],[170,378,2],[466,380,1],[238,412,3],[400,412,3]]
   const puesto=i=>{const [x,y,fila]=sitios[i];if(todos[i]){sombraDe(x,y);VIAJES.sentado(c,todos[i],x,y+respira(i),fila)}}
   puesto(0);puesto(1)

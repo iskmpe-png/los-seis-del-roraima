@@ -6,7 +6,8 @@ const T=32,VISTA={w:640,h:416}
 const poblado=(l=plano())=>['pueblo','ciudad','metropoli'].includes(l.tipo)
 const plano=()=>LUGARES[s.lugar],afuera=(l=plano())=>poblado(l)||l.tipo==='ruta'
 // Bajo el cielo: también los ríos y las azoteas toman la hora y el tiempo que hace.
-const alAire=(l=plano())=>afuera(l)||l.tipo==='rio'||l.tipo==='azotea'
+// Un «paraje» es monte, playa o ruina sin pueblo: tiene cielo y hora, y al salir se vuelve a donde se estaba.
+const alAire=(l=plano())=>afuera(l)||['rio','azotea','paraje'].includes(l.tipo)
 // Pueblo o ciudad en que está el grupo, aunque haya entrado en una casa.
 const aqui=()=>{if(afuera())return s.lugar;let v=s.vuelta;while(v&&!afuera(LUGARES[v.lugar]))v=v.de;return v?.lugar||'saman'}
 const celda=(x,y,l=plano())=>{const c=l.rejilla[y]?.[x]??'#';return c==='g'&&anegada(l,x,y)?'r':c}
@@ -99,22 +100,22 @@ function poblar(){
  // En los pisos altos de un edificio no se repite la gente de la planta baja. De noche aparece quien duerme en la casa.
  const casa=puerta&&(!l.ascensor||casaDe(puerta.a,LUGARES[v.lugar])===l.id)?[...(puerta.gente||[]),...enCasa(LUGARES[v.lugar],puerta)]:[],fiesta=fiestaAqui(),tapa=estorbos()
  const sitios=(l.puestos||[]).filter(([x,y])=>!l.gente.some(g=>g.x===x&&g.y===y)&&(s.x!==x||s.y!==y))
- const extra=[...AVENTURAS.gente(l),...ANDANZAS.gente(l),...CRONICAS.gente(l),...SITIOS.gente(l)]
+ const extra=[...AVENTURAS.gente(l),...ANDANZAS.gente(l),...CRONICAS.gente(l),...SITIOS.gente(l),...FASE8.vecinosDe(l)]
  vecinos=[...l.gente.filter(g=>!tapa.has(g.y*1000+g.x)),...extra,...(fiesta?.gente||[]).map(g=>({...g,deFiesta:true})),...casa.slice(0,sitios.length).map((g,i)=>({...g,x:sitios[i][0],y:sitios[i][1],visita:true,pasea:false}))].map(vecinoNuevo)
  for(const g of [...fiesta?.gente||[],...extra])pide('anda-'+g.id,'cara-'+g.id,'habla-'+g.id)
  globos=[];repartirNoche(l);poblarAnimales(l)
 }
 // Casilla libre junto a una puerta al salir de ella.
-function fuera({lugar,x,y}){
+function fuera({lugar,x,y,pie}){
  const l=LUGARES[lugar],pisa=embarcado(l)?'r':'.+gre',libre=([a,b])=>pisa.includes(celda(a,b,l))&&![...l.gente,...l.cofres,l.parada,l.teleferico].some(g=>g&&g.x===a&&g.y===b)
- return [[x,y+1],[x,y+2],[x-1,y],[x+1,y],[x,y-1],[l.entrada.x,l.entrada.y]].find(libre)||[l.entrada.x,l.entrada.y]
+ return [...pie?[pie]:[],[x,y+1],[x,y+2],[x-1,y],[x+1,y],[x,y-1],[l.entrada.x,l.entrada.y]].find(libre)||[l.entrada.x,l.entrada.y]
 }
 function colocar(id,en,dir=0){
  const l=LUGARES[id],[x,y]=en||[l.entrada.x,l.entrada.y]
  Object.assign(s,{lugar:id,x,y,dir});fijarFecha(id);huellas=[];ondas=[];recuerdo=null
  s.fieras=(l.fieras||[]).filter(f=>f.espanto?!s.calmados.includes(f.espanto):!f.jefe||!s.vencidos.includes(f.jefe)).map(f=>f.espanto?{...f,esp:f.espanto,id:espantos[f.espanto][1]}:{...f})
  stride=grassStep=ruta=empuje=null;seguidos=0;llegada=now();estela=[];rastro=[];polvo=[]
- pedirLugar(id);poblar();poblarVias(l);AMBIENTE.poblar(l);TERROR.llegar();ANDANZAS.llegar(l)
+ pedirLugar(id);poblar();poblarVias(l);AMBIENTE.poblar(l);TERROR.llegar();ANDANZAS.llegar(l);FASE8.cada('llegar',l)
 }
 function presentar(n,d){rotulo={n,d,at:now()}}
 // Hacia dentro del mapa desde una boca del borde.
@@ -155,7 +156,9 @@ function cruzar(p){
   if(!l||cerrado(p)){avisar(l?avisoCierre(p):'Está cerrado por ahora.');atras();return}
   if(afuera(l))s.vuelta=null
   else if(afuera())s.vuelta={lugar:s.lugar,x:p.x,y:p.y}
-  else if(embarcado())s.vuelta={lugar:s.lugar,x:p.x,y:p.y,de:s.vuelta}
+  // Volver andando al sitio de donde se vino es regresar, no alejarse una puerta más.
+  else if(s.vuelta?.lugar===p.a)s.vuelta=s.vuelta.de||null
+  else if(embarcado()||plano().tipo==='paraje')s.vuelta={lugar:s.lugar,x:p.x,y:p.y,de:s.vuelta}
   // Entre dos pueblos unidos por avioneta o curiara se llega a su lado, no al centro.
   const boca=afuera(l)&&!p.en&&l.puertas.find(q=>q.a===de)
   colocar(casaDe(p.a),boca?fuera({lugar:p.a,x:boca.x,y:boca.y}):p.en,3)
@@ -205,12 +208,12 @@ function cosas(){
  for(const q of AVENTURAS.secretos(l))lista.push({tipo:'secreto',x:q.x,y:q.y,n:'Mirar bien',q,lejos:1})
  lista.push(...ANDANZAS.cosas(l))
  lista.push(...BARRIOS.cosas(l))
- lista.push(...SITIOS.cosas(l))
+ lista.push(...SITIOS.cosas(l),...FASE8.cosas(l))
  // Los perros, al final: nunca le quitan el turno a nada más importante.
  for(const p of perros)if(p.estado!=='sigue')lista.push({tipo:'perro',x:p.x,y:p.y,n:'Acariciar',p,lejos:1})
  return lista
 }
-const solidas=()=>{const l=plano(),o=SITIOS.tapar(ANDANZAS.tapar(estorbos()));for(const c of cosas())if(!ANDANZAS.blandas.includes(c.tipo))o.add(c.y*1000+c.x);for(const c of l.cofres)o.add(c.y*1000+c.x);return o}
+const solidas=()=>{const l=plano(),o=FASE8.tapar(SITIOS.tapar(ANDANZAS.tapar(estorbos())),l);for(const c of cosas())if(!ANDANZAS.blandas.includes(c.tipo))o.add(c.y*1000+c.x);for(const c of l.cofres)o.add(c.y*1000+c.x);return o}
 // Casillas que se pisan según cómo se vaya: a pie, en barca o a lomo de una criatura que nada.
 const pisable=c=>embarcado()?c==='r'||c==='d':SE_PISA.includes(c)||c==='w'&&ANDANZAS.nada()
 const walkable=(x,y,o=solidas())=>pisable(celda(x,y))&&!o.has(y*1000+x)
@@ -224,7 +227,7 @@ function near(){
   const n=d-(u*a+v*b>0&&lado<22?60:0)+(c.tipo==='perro'?40:c.tipo==='recurso'?18:c.tipo==='secreto'?14:0)
   if(n<nota){nota=n;mejor=c}
  }
- return mejor||ANDANZAS.aMano()||SITIOS.aMano()
+ return mejor||ANDANZAS.aMano()||SITIOS.aMano()||FASE8.primero('aMano')
 }
 function mirar(c){
  const u=c.x-s.x,v=c.y-s.y
@@ -266,7 +269,7 @@ function posar(x,y,t=now()){
  if(s.amparo&&--s.amparo===0)avisar('Se acabó el amparo: las criaturas vuelven a acercarse.')
  if(s.calma)s.calma--
  if(c==='d'){cruzar(puertaEn(x,y));return}
- ANDANZAS.pisar(x,y,c);TERROR.pisar(x,y)
+ ANDANZAS.pisar(x,y,c);TERROR.pisar(x,y);FASE8.cada('pisar',x,y,c)
  if(poblado()||l.tipo==='ruta')for(const p of l.puertas)if(p.camino&&dist(p,s)<12&&LUGARES[p.a]&&!pedidas.has('lugar-'+p.a+'-suelo'))pedirLugar(p.a,false)
  const h=huevo()
  if(h&&h.x===x&&h.y===y){s.abiertos.push(s.lugar+':huevo');s.eggs++;sound('win');avisar('¡Un Huevo de Espíritu! Llévelo a una Criandera.')}
@@ -407,7 +410,7 @@ const reliquias=()=>Object.values(guardianes).filter(g=>g.reliquia&&COMERCIO.ten
 function hablar(v){
  if(AVENTURAS.hablar(v))return
  const g=v.g,quien=[g.dice,g.id,g.nombre]
- if(BARRIOS.hablar(v)||SITIOS.hablar(v))return
+ if(FASE8.primero('hablar',v)||BARRIOS.hablar(v)||SITIOS.hablar(v))return
  if(!g.hace&&!g.reto&&!g.vende&&CRONICAS.hablar(v))return
  if(g.vende&&!g.hace){
   // Quien vende saluda solo cuando hay algo que decir: la primera vez, tras un mes o al cliente fijo.
@@ -625,7 +628,7 @@ function vecino(v){
  return {y,x,figura(){person(v.g.id,x,y,dir,paso,false)},dibuja(){
   person(v.g.id,x,y,dir,paso)
   // Quien quiere pelear o ayudar lo anuncia con un gesto sobre la cabeza.
-  const g=v.g,llama=AVENTURAS.llama(v),seña=llama==='nuevo'?'#ff9fb0':llama==='sigue'?'#92efda':g.reto&&!s.retos.includes(claveDe(g.x,g.y))?'#ff8468':SITIOS.llama(v)||(g.hace==='tienda'||g.vende?gold:g.hace==='cura'?'#92efda':null)
+  const g=v.g,llama=AVENTURAS.llama(v),seña=llama==='nuevo'?'#ff9fb0':llama==='sigue'?'#92efda':g.reto&&!s.retos.includes(claveDe(g.x,g.y))?'#ff8468':SITIOS.llama(v)||FASE8.llama(v)||(g.hace==='tienda'||g.vende?gold:g.hace==='cura'?'#92efda':null)
   if(seña&&!dialogue)SITIOS.seña(x,y-46,seña,g.x)
  }}
 }
@@ -665,7 +668,7 @@ function vitrina(v){
 }
 // Todo lo que se dibuja de pie, de atrás hacia delante.
 function actores(){
- const l=plano(),lista=[jugador(),...sequito(),...comparsa(),...palomas(false),...ANDANZAS.actores(l),...SITIOS.figuras(l),...AVENTURAS.figuras(),...alAire(l)?AMBIENTE.figuras(l,now()):[]],e=espanto(),luz=sitioRecuerdo(l)
+ const l=plano(),lista=[jugador(),...sequito(),...comparsa(),...palomas(false),...ANDANZAS.actores(l),...SITIOS.figuras(l),...FASE8.figuras(l),...AVENTURAS.figuras(),...alAire(l)?AMBIENTE.figuras(l,now()):[]],e=espanto(),luz=sitioRecuerdo(l)
  if(recuerdo)return [aurora(),...l.parada?[bus(l.parada)]:[],...l.cofres.map(cofre)].sort((a,b)=>a.y-b.y)
  for(const p of perros)if(seVe(p.x*T,p.y*T))lista.push(perro(p))
  if(luz)lista.push(llamita(luz))
@@ -704,7 +707,7 @@ function paintWorld(){
  ctx.save();ctx.translate(-cam.x,-cam.y)
  if(l.fondo)lejanias(l)
  if(!capa('suelo'))casillas()
- AMBIENTE.pintarOrilla(l,now());ANDANZAS.suelo(l)
+ AMBIENTE.pintarOrilla(l,now());ANDANZAS.suelo(l);FASE8.cada('suelo',l)
  BARRIOS.pintar(ctx,now())
  BARRAGAN.suelo(ctx)
  VIAJES.paisaje(ctx,now(),l)
@@ -721,23 +724,24 @@ function paintWorld(){
  pintaPolvo();if(!FOTO.abierto&&!recuerdo){destellos();anillo()}
  try{
   tinte=figuras;const gente=actores();if(libre)charcos(gente);for(const a of gente)a.dibuja()
-  tinte=null;TERROR.pintarSombra();ANDANZAS.techo(l);capaFrente(claro?null:tono)
+  tinte=null;TERROR.pintarSombra();ANDANZAS.techo(l);FASE8.cada('techo',l);capaFrente(claro?null:tono)
   // Detrás de copas y techos se adivina la silueta.
   if(!recuerdo){tinte=figuras;ctx.save();ctx.globalAlpha=.6;yo.dibuja(false);ctx.restore()}
   tinte=figuras;BARRAGAN.balcon();for(const a of palomas(true))a.dibuja()
   if(libre)AMBIENTE.cielo(l,now())
+  FASE8.cada('cielo',l)
  }finally{tinte=null}
  // Luces de ventanas, faroles y hongos: plenas de noche y en las cuevas, tenues al atardecer.
  const luz=libre?L.faros:l.tipo==='mitico'?1:.55+.4*L.noche
  if(luz){ctx.save();ctx.globalCompositeOperation='screen';ctx.globalAlpha=luz*(motion.matches?1:.95+.05*Math.sin(now()/190));capa('luz');capaFiesta('luz');ctx.restore()}
  if(libre&&L.faros>.25)faros(L)
- ANDANZAS.luces(l,L.faros);AMBIENTE.pintarAire(now())
+ ANDANZAS.luces(l,L.faros);FASE8.cada('luces',l,L.faros);AMBIENTE.pintarAire(now())
  if(libre)cables()
  letrerosCierre();pintaGlobos()
  ctx.restore()
  if(l.fondo&&l.tipo!=='azotea')niebla(l.fondo,.85,cam.x*1.25)
  if(libre){ambient();drawWeather(ctx)}
- pasto();TERROR.pintarNoche()
+ FASE8.cada('encima',l);pasto();TERROR.pintarNoche()
  if(FOTO.abierto){if(!fotoLimpia)FOTO.pintar();return}
  if(!dialogue&&!recuerdo)mapHints()
  if(!dialogue&&!recuerdo&&!cine&&!victory&&!postal&&!panel()&&!rotulo&&PLANO.estado<2)pintaGrupo()

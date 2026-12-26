@@ -79,13 +79,17 @@ const SITIOS=(()=>{
  function plan(l){
   if(planes.has(l.id))return planes.get(l.id)
   const r=new Map();planes.set(l.id,r)
+  // Lo que tiene casilla propia (interiores y lugares hechos a medida) no busca hueco.
+  for(const o of [...OBJETOS,...GENTE])if(o.fijo&&o.en(l)){const q=o.fijo(l);if(q)r.set(o.k,q)}
   if(l.tipo==='interior'||!l.rejilla)return r
-  const quiere=[...OBJETOS.filter(o=>o.en(l)).map(o=>[o,o.ancho||0]),...GENTE.filter(g=>g.en(l)).map(g=>[g,0])]
+  const quiere=[...OBJETOS.filter(o=>!o.fijo&&o.en(l)).map(o=>[o,o.ancho||0]),...GENTE.filter(g=>!g.fijo&&g.en(l)).map(g=>[g,0])]
   if(!quiere.length)return r
   const fijos=[...l.gente,...l.cofres,...l.carteles||[],...l.secretos||[],...l.recursos||[],...l.fieras||[],...l.miradores||[],l.parada,l.teleferico,l.juego,l.entrada,
    ...(l.metro?.puertas||[]).map(([x,y])=>({x,y})),...Object.values(l.puntos||{}).flat().filter(p=>p.x!==undefined&&!p.w),
    ...FIESTAS.filter(f=>f.lugar===l.id).flatMap(f=>[...(f.solidas||[]).map(([x,y])=>({x,y})),...f.gente||[],...f.comparsa||[]])].filter(Boolean)
-  const lleno=new Set(fijos.map(p=>p.y*1000+p.x)),puertas=l.puertas
+  // De lo fijo se reserva toda la planta: su ancho y, en los edificios (fondo), las filas de detrás.
+  const planta=o=>{const [x,y]=r.get(o.k),a=o.ancho||0,q=[];for(let b=0;b<=(o.fondo||0);b++)for(let i=-a;i<=a;i++)q.push((y-b)*1000+x+i);return q}
+  const lleno=new Set([...fijos.map(p=>p.y*1000+p.x),...[...OBJETOS,...GENTE].filter(o=>r.has(o.k)).flatMap(planta)]),puertas=l.puertas
   const vale=(x,y)=>'.+'.includes(l.rejilla[y]?.[x]||'#')&&!(l.trafico||[]).some(v=>(v.eje==='x'?y:x)===v.fila)&&!(l.parcelas||[]).some(p=>x>=p.x-1&&x<=p.x+p.w&&y>=p.y-1&&y<=p.y+p.h)
   // Nada corta el paso: lo que rodea al sitio elegido sigue unido sin dar un rodeo largo.
   const pasa=(x,y)=>'.+gd'.includes(l.rejilla[y]?.[x]||'#')&&!lleno.has(y*1000+x)
@@ -124,18 +128,24 @@ const SITIOS=(()=>{
   return r
  }
  // Quien ya no tiene nada que hacer aquí se retira en cuanto se cierra su historia: la banda, la capataz, la abuela de diciembre.
+ let visto=0
  function repasar(){
   if(dialogue||RONDA.abierto())return
   const l=plano(),sobra=v=>v.g.sitio?.si&&!v.g.sitio.si(l)
   if(vecinos.some(sobra))vecinos=vecinos.filter(v=>!sobra(v))
+  // Y quien acaba de tener algo que hacer aquí aparece sin salir y volver a entrar.
+  if(now()-visto<700)return
+  visto=now()
+  for(const g of suya(l,plan(l)))if(!vecinos.some(v=>v.g.sitio===g.sitio)&&(s.x!==g.x||s.y!==g.y)){pide('anda-'+g.id,'cara-'+g.id,'habla-'+g.id);vecinos.push(vecinoNuevo(g))}
  }
  // Para que nadie más se coloque encima (aventuras.js y cronicas.js).
  const ocupadas=l=>[...plan(l)].map(([,[x,y]])=>({x,y}))
  function gente(l){
-  if(l.tipo==='interior'){const f=MOSTRADOR[l.id.replace(/^(int-(?:posada|lobby)).*/,'$1')],g=f?.();return g?[{...g,sitio:g}]:[]}
   const p=plan(l)
-  return GENTE.filter(g=>p.has(g.k)&&(!g.si||g.si(l))).map(g=>({id:g.id,nombre:g.nombre,dice:g.dice,x:p.get(g.k)[0],y:p.get(g.k)[1],sitio:g})).concat(BARRAGAN.gente(l))
+  if(l.tipo==='interior'){const f=MOSTRADOR[l.id.replace(/^(int-(?:posada|lobby)).*/,'$1')],g=f?.();return [...g?[{...g,sitio:g}]:[],...suya(l,p)]}
+  return suya(l,p).concat(BARRAGAN.gente(l))
  }
+ const suya=(l,p)=>GENTE.filter(g=>p.has(g.k)&&(!g.si||g.si(l))).map(g=>({id:g.id,nombre:g.nombre,dice:g.dice,x:p.get(g.k)[0],y:p.get(g.k)[1],sitio:g}))
  const presentes=l=>{const p=plan(l);return OBJETOS.filter(o=>p.has(o.k)&&(!o.si||o.si(l)))}
  const cosas=l=>presentes(l).map(o=>({tipo:'sitio',x:plan(l).get(o.k)[0],y:plan(l).get(o.k)[1],n:o.n(),o,lejos:1}))
  // Lo ancho tapa también las casillas de los lados.
@@ -143,7 +153,7 @@ const SITIOS=(()=>{
  // Mirando al agua se lanza la línea desde cualquier orilla.
  function aMano(){
   const l=plano()
-  if(l.tipo==='interior'||l.tipo==='mitico'||ANDANZAS.montado()||!VIAJES.agua())return null
+  if(l.tipo==='interior'||l.tipo==='mitico'||l.id==='f8-roques-mar'||ANDANZAS.montado()||!VIAJES.agua())return null
   const [a,b]=frente()
   return embarcado()||celda(s.x+a,s.y+b)==='w'?{tipo:'sitio',x:s.x+a,y:s.y+b,n:'Pescar',o:OBJETOS.find(o=>o.k==='pesca'),lejos:1}:null
  }
@@ -155,7 +165,7 @@ const SITIOS=(()=>{
   const g=v.g
   if(BARRAGAN.hablar(v))return true
   if(g.sitio){
-   say(g.dice,g.id,g.nombre,v);dialogue.luego=g.sitio.abre
+   say(typeof g.dice==='function'?g.dice():g.dice,g.id,g.nombre,v);dialogue.luego=g.sitio.abre
    return true
   }
   // Quien atiende un local ofrece, además de lo suyo, lo que antes estaba en el menú.
@@ -220,14 +230,16 @@ const SITIOS=(()=>{
  // ───── Dibujo.
  function figuras(l){
   const p=plan(l),r=[]
-  pide('sitios')
+  for(const h of new Set(presentes(l).map(o=>o.hoja||'sitios')))pide(h)
   for(const o of presentes(l)){
    const [x,y]=p.get(o.k),X=x*T+16,Y=pies(y)
    if(!seVe(X,Y,96))continue
    if(o.figura)pide('anda-'+o.figura[0])
    r.push({x:X,y:Y,ancho:24,dibuja(){
-    const im=ART.sitios
-    if(o.k==='eco'){
+    const im=ART[o.hoja||'sitios'],M=o.medida||64
+    // Lo que no cabe en una casilla de hoja se pinta solo: dibuja(X,Y) con los pies en (X,Y).
+    if(o.dibuja)o.dibuja(X,Y,l)
+    else if(o.k==='eco'){
      const t=motion.matches?0:now()/600
      halo(X,Y-22,2.2,.9)
      // Un rombo de luz con borde, para que se vea también de día sobre la hierba.
@@ -237,11 +249,11 @@ const SITIOS=(()=>{
     }else{
      oval(ctx,X,Y+1,o.ancho?27:16,5,'#1a113060')
      if(o.figura)person(o.figura[0],X+o.figura[1],Y-3,0,0)
-     const [col,fila]=o.vivo?.()||o.arte
+     const [col,fila]=o.vivo?.()||o.arte||[0,0]
      if(o.luz&&col)halo(X+9,Y-14,2.6,.7)
-     if(im)spr(ctx,im,col*64,fila*64,64,64,X-32,Y-60)
+     if(im)spr(ctx,im,col*M,fila*M,M,M,X-M/2,Y-M+4)
     }
-    if(o.pide?.()&&!dialogue&&o.k!=='eco')seña(X,Y-(o.ancho?62:44),NUEVO,x)
+    if(o.pide?.()&&!dialogue&&o.k!=='eco')seña(X,Y-(o.alto||(o.ancho?62:44)),NUEVO,x)
    }})
   }
   return r.concat(BARRAGAN.figuras(l))

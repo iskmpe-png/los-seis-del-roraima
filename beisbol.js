@@ -1,7 +1,8 @@
 'use strict'
 const BEISBOL=(()=>{
  const SITIOS={lanzador:[304,123],bateador:[94,166],mano:[330,139],zona:[320,259],luces:[504,60]}
- const equipos=['Turpiales del Turbio','Caimanes del Lago','Relámpagos de Valencia','Guacamayas del Ávila']
+ // Los ocho de la liga (liga.js). Los cuatro primeros son los de cada plaza: Lara, Zulia, Valencia y Caracas, como sus pizarras.
+ const equipos=['Chivos de Barquisimeto','Picures del Lago','Gallos de Valencia','Dantas del Ávila','Loros de Coro','Pargos de Porlamar','Frailejones de Mérida','Corocoras de Barinas']
  const tipos=['Recta','Curva','Cambio','Tenedor'],momentos=['Temprano','A tiempo','Tarde']
  const voces={
   Bola:['¡Ni con una escalera!','Esa iba para la tribuna.','Buen ojo, pues.'],
@@ -19,10 +20,10 @@ const BEISBOL=(()=>{
  const azar=a=>a[Math.floor(Math.random()*a.length)]
  const tope=(x,a,b)=>Math.max(a,Math.min(b,x))
  let j=null
- function abrir({equipo=equipos[0],rival=2,nivel=1}={}){
+ function abrir({equipo=equipos[0],rival=2,nivel=1,meta='Iguale o supere al rival',uniforme=api.uniforme}={}){
   pide(...['fondo','fondo-anim','lanzador','bateador','pelota'].map(k=>'beisbol-'+k))
   const [x,y]=SITIOS.zona
-  j={equipo:equipos.includes(equipo)?equipo:equipos[Number(equipo)]||equipos[0],
+  j={meta,uniforme,equipo:equipos.includes(equipo)?equipo:equipos[Number(equipo)]||equipos[0],
    rival:Math.max(0,Number(rival)||0),facil:nivel==='facil'||nivel==='Fácil'||nivel===0,
    turnos:motion.matches,x,y,bases:0,bolas:0,strikes:0,outs:0,
    r:{carreras:0,hits:0,jonrones:0,ponches:0,cacao:0},fase:'inicio',voz:'Tres outs. Cuatro bolas dan base. Tres strikes, ponche.'}
@@ -171,6 +172,9 @@ const BEISBOL=(()=>{
  }
  function jugador(k,f,w,h,z,color){
   const [x,y]=SITIOS[k]
+  // Con uniforme comprado, el bateador sale con la camisa de su equipo (assets/f8-liga-bateador.png).
+  const u=k==='bateador'&&Number.isInteger(j.uniforme)&&ART['f8-liga-bateador']
+  if(u){spr(ctx,u,f*w,j.uniforme*h,w,h,x,y,z);return}
   if(hoja(k,f,w,h,x,y,z))return
   const a=x+w*z/2,b=y+h*z,r=z===2?4:1
   oval(ctx,a,b,15*r,3*r,'#17383c')
@@ -222,7 +226,7 @@ const BEISBOL=(()=>{
   }
   box(0,0,640,44,ink)
   texto(j.equipo,105,17,1,gold)
-  texto('Iguale o supere al rival',105,34)
+  texto(j.meta,105,34)
   marcador(j.r.carreras,215)
   texto('VS',276,27)
   marcador(j.rival,292)
@@ -244,6 +248,6 @@ const BEISBOL=(()=>{
    texto('Batear',518,401,2)
   }else texto(vuelo?'Batear':pausa?j.tipo:'Final · '+j.r.cacao+' cacao · Salir',320,401,2)
  }
- const api={get abierto(){return !!j},abrir,cerrar,pintar,mover,aceptar,tocar,arrastrar,dice,tecla,alTerminar:null}
+ const api={uniforme:null,equipos,get abierto(){return !!j},abrir,cerrar,pintar,mover,aceptar,tocar,arrastrar,dice,tecla,alTerminar:null}
  return api
 })()

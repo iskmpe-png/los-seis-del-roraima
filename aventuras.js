@@ -167,7 +167,7 @@ const AVENTURAS=(()=>{
  function hablar(v){
   const g=v.g,k=clave(v)
   if(g.trio){encararTrio();return true}
-  if(g.aurora){const fin=s.lugar==='escuela'&&!s.av.fin;if(fin)s.av.fin=1;say(s.lugar==='escuela'?'1:Mis muchachos… Se fueron tres y volvieron seis.|0:El Relámpago no se apagaba por falta de luz. Se apagaba porque ya nadie lo contaba.|1:Así que cuenten. Cuéntenlo todo, y si exageran, mejor.':'1:Yo sabía que iban a leer todas mis botellas.|0:Vayan bajando. Yo los alcanzo en la escuela, que ese farol pesa.','aurora','Doña Aurora',v);if(fin&&dialogue)dialogue.luego=()=>presentar('Los Seis del Roraima','Fin del cuento. El camino sigue abierto.');else if(dialogue&&s.lugar==='escuela')dialogue.luego=()=>PANDILLA.epilogo();return true}
+  if(g.aurora){const fin=s.lugar==='escuela'&&!s.av.fin;if(fin)s.av.fin=1;say(s.lugar==='escuela'?'1:Mis muchachos… Se fueron tres y volvieron seis.|0:El Relámpago no se apagaba por falta de luz. Se apagaba porque ya nadie lo contaba.|1:Así que cuenten. Cuéntenlo todo, y si exageran, mejor.':'1:Yo sabía que iban a leer todas mis botellas.|0:Vayan bajando. Yo los alcanzo en la escuela, que ese farol pesa.','aurora','Doña Aurora',v);if(fin&&dialogue)dialogue.luego=()=>DESPEDIDA.empezar();else if(dialogue&&s.lugar==='escuela')dialogue.luego=()=>DESPEDIDA.ofrecer(()=>PANDILLA.epilogo());return true}
   for(const m of MISIONES){
    const n=paso(m.id),aqui=m.de[0]===s.lugar&&m.de[1]===g.nombre
    if(n<0){if(aqui&&(m.tipo==='grupo'||s.briefed&&puedeDarse(m))){s.misiones[m.id]=0;m.alEmpezar?.();s.sigue=m.id;say(m.pide,g.id,g.nombre,v);dialogue.luego=()=>{anunciar(m,'◆ '+m.n+': '+m.pasos[paso(m.id)]?.d);revisar();save()};return true}continue}

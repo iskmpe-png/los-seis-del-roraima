@@ -905,7 +905,7 @@ const DATOS={
    "thhhhhhhhhhhhhhtttwwtrrggg.t.gggt....hhhhhtt",
    "tttttttttttttttttttttttttttttttttttttttttttt"
   ]},
-  "escuela":{...{"id":"escuela","nombre":"Escuela del Roraima","tipo":"pueblo","w":40,"h":40,"puertas":[{"x":14,"y":11,"a":"int-aula","rotulo":"Escuela del Roraima","gente":[{"id":"estudiante","nombre":"Aprendiz Yarima","dice":"1:¡Hoy tocó repasar petroglifos! Me aprendí la espiral y la rana.|0:El Director dice que un buen aprendiz primero mira y después pregunta."}]},{"x":5,"y":11,"a":"int-posada","rotulo":"Residencia de aprendices","gente":[{"id":"nino","nombre":"Kavanayén","dice":"1:Yo duermo en el chinchorro de arriba. ¡El que ronca soy yo!|3:De noche las nubes se meten por la ventana, así que arrópese."}]},{"x":23,"y":11,"a":"int-reliquias","rotulo":"Sala de las Reliquias","gente":[{"id":"abuela","nombre":"Maestra Elvira","dice":"0:Esta es la Sala de las Reliquias: cinco pedestales, uno por cada lugar antiguo.|0:Aurora dejó el plano dibujado y un gancho para su farol.|1:Pase, pase, y lea las placas con calma."}]},{"x":4,"y":20,"a":"int-ambulatorio","rotulo":"Ambulatorio"},{"x":9,"y":20,"a":"int-bodega","rotulo":"Bodega La Nube"},{"x":19,"y":20,"a":"int-arepera","rotulo":"Comedor","gente":[{"id":"tejedora","nombre":"Doña Romelia","dice":"1:El casabe sale de la yuca amarga, rallada y bien exprimida.|0:Siéntese, mi amor, que con el estómago vacío no se aprende."}]},{"x":24,"y":20,"a":"int-taller","rotulo":"Taller de petroglifos","gente":[{"id":"artesana","nombre":"Maestra Wadaka","dice":"0:Cada figura se talla golpeando piedra contra piedra, sin apuro.|1:¿Ve la espiral? Cópiela en la arena antes de tocar la roca."}]},{"x":0,"y":21,"camino":true,"a":"ruta-guayana","rotulo":"Camino a Tucupita"},{"x":0,"y":22,"camino":true,"a":"ruta-guayana","rotulo":"Camino a Tucupita"},{"x":10,"y":39,"camino":true,"a":"gransabana","rotulo":"Camino a la Gran Sabana"},{"x":11,"y":39,"camino":true,"a":"gransabana","rotulo":"Camino a la Gran Sabana"},{"x":12,"y":39,"camino":true,"a":"gransabana","rotulo":"Camino a la Gran Sabana"}],"gente":[{"x":12,"y":12,"id":"director","nombre":"Director","dice":"0:Los otros siguen otra pista. Tomen el por puesto al Samán y busquen la entrada entre las raíces del gran samán.|3:Doña Aurora fue la última en bajar al Corazón del Samán.","hace":"director"},{"x":7,"y":13,"id":"cocinera","nombre":"Cocinera","dice":"1:¡Salud al máximo! La arepa va por la casa.","hace":"cura"},{"x":22,"y":13,"id":"criandera","nombre":"Criandera","dice":"0:Tráigame un Huevo de Espíritu y yo lo pongo a empollar.","hace":"huevo"},{"x":15,"y":22,"id":"guia-amazonas","nombre":"Guía Anaya","dice":"0:Al noreste, cruzando el puente, el monte está alto y se mueve solo.|1:Vaya con sus criaturas descansadas y con la mochila llena.","pasea":true},{"x":31,"y":21,"id":"chofer","nombre":"Chofer Wilfredo","dice":"1:¡El Samán, El Samán! Puesto hay, apuro también.|0:La manga de viento está derechita: buen día para salir."},{"x":20,"y":22,"id":"nino","nombre":"Tepui","dice":"1:Yo le pego a la diana con los ojos cerrados. Casi siempre.","pasea":true},{"x":9,"y":22,"id":"abuelo","nombre":"Don Eusebio","dice":"0:Esta plantica roja atrapa insectos en su jarrita llena de agua.|3:No la arranque, que aquí arriba crecen despacito."},{"x":31,"y":13,"id":"estudiante","nombre":"Aprendiz Ariana","dice":"4:¡Practiqué toda la semana en el monte! ¿Se atreve conmigo?","reto":{"equipo":[1,3],"cacao":30,"luego":"1:Buen combate. Desde el mirador se ve todo, asómese."}},{"x":16,"y":17,"id":"patineta","nombre":"Gabi la patinadora","dice":"1:Vine de Caracas con mi patineta. ¡Aquí no hay ni una acera lisa!|0:Pero mire ese tepuy: en la ciudad no hay balcón con esa vista.","pasea":true}],"carteles":[{"x":29,"y":20,"dice":"Plataforma del por puesto. Monte alto: cruzando el puente colgante, al noreste."},{"x":13,"y":14,"dice":"Escuela del Roraima. Abajo: ambulatorio, bodega, comedor y taller."}],"parada":{"x":33,"y":22},"entrada":{"x":14,"y":12},"fieras":[],"cofres":[{"x":37,"y":13,"da":"lazo","n":2},{"x":2,"y":21,"da":"arepa","n":2},{"x":26,"y":16,"cacao":30}],"vida":[{"x":678,"y":534,"w":40,"h":52,"ms":260,"capa":"frente","v":0},{"x":188,"y":414,"w":40,"h":30,"ms":130,"capa":"suelo","v":52},{"x":194,"y":356,"w":40,"h":52,"ms":260,"capa":"frente","v":82},{"x":72,"y":422,"w":74,"h":34,"ms":420,"capa":"frente","v":134},{"x":756,"y":402,"w":72,"h":34,"ms":280,"capa":"suelo","v":168},{"x":280,"y":520,"w":82,"h":34,"ms":300,"capa":"frente","v":202},{"x":1180,"y":578,"w":46,"h":24,"ms":200,"capa":"frente","v":236},{"x":160,"y":712,"w":66,"h":46,"ms":170,"capa":"frente","v":260},{"x":1056,"y":256,"w":66,"h":46,"ms":170,"capa":"frente","v":306},{"x":704,"y":96,"w":96,"h":44,"ms":160,"capa":"frente","v":352},{"x":352,"y":758,"w":120,"h":68,"ms":360,"capa":"suelo","v":396},{"x":171,"y":1246,"w":20,"h":34,"ms":130,"capa":"suelo","v":464},{"x":751,"y":1238,"w":20,"h":42,"ms":130,"capa":"suelo","v":498},{"x":1167,"y":1238,"w":20,"h":42,"ms":130,"capa":"suelo","v":540},{"x":1141,"y":500,"w":20,"h":96,"ms":130,"capa":"suelo","v":582},{"x":893,"y":330,"w":22,"h":20,"ms":260,"capa":"frente","v":678,"cuando":"noche"},{"x":754,"y":285,"w":22,"h":20,"ms":277,"capa":"frente","v":698,"cuando":"noche"},{"x":687,"y":318,"w":22,"h":20,"ms":294,"capa":"frente","v":718,"cuando":"noche"},{"x":721,"y":372,"w":22,"h":20,"ms":311,"capa":"frente","v":738,"cuando":"noche"},{"x":826,"y":328,"w":22,"h":20,"ms":328,"capa":"frente","v":758,"cuando":"noche"},{"x":836,"y":282,"w":22,"h":20,"ms":345,"capa":"frente","v":778,"cuando":"noche"},{"x":729,"y":343,"w":22,"h":20,"ms":362,"capa":"frente","v":798,"cuando":"noche"},{"x":810,"y":328,"w":22,"h":20,"ms":379,"capa":"frente","v":818,"cuando":"noche"},{"x":755,"y":383,"w":22,"h":20,"ms":396,"capa":"frente","v":838,"cuando":"noche"}],"secretos":[{"x":34,"y":13,"id":"escuela-catalejo","dice":"0:Por el catalejo se ve un brillo en una grieta, justo debajo.|1:Usted estira la mano… ¡cacao! Alguien lo escondió bien.","cacao":30},{"x":3,"y":30,"id":"escuela-rana","dice":"0:La rana tallada en la piedra mira hacia abajo, muy fija.|1:Debajo, envuelto en hojas, hay un lazo. Gracias, comadre rana.","da":"lazo","n":1}],"recursos":[{"x":24,"y":36,"tipo":"piedra"},{"x":3,"y":33,"tipo":"fibra"},{"x":28,"y":27,"tipo":"barro"},{"x":31,"y":19,"tipo":"madera"}],"paisaje":"amazonas","fauna":[1,3,5],"dato":"La escuela sobre el tepuy","etapas":[[{"x":448,"y":192,"w":224,"h":256,"capa":"suelo","v":0},{"x":352,"y":256,"w":64,"h":32,"capa":"suelo","v":256},{"x":320,"y":384,"w":64,"h":64,"capa":"suelo","v":288},{"x":448,"y":192,"w":128,"h":128,"capa":"frente","v":352},{"x":352,"y":256,"w":64,"h":32,"capa":"frente","v":480}],[{"x":64,"y":704,"w":288,"h":160,"capa":"suelo","v":512},{"x":160,"y":992,"w":96,"h":64,"capa":"suelo","v":672},{"x":512,"y":992,"w":96,"h":64,"capa":"suelo","v":736},{"x":160,"y":1088,"w":96,"h":32,"capa":"suelo","v":800},{"x":672,"y":1088,"w":96,"h":32,"capa":"suelo","v":832},{"x":64,"y":704,"w":224,"h":128,"capa":"frente","v":864}],[{"x":544,"y":320,"w":96,"h":64,"capa":"suelo","v":992},{"x":192,"y":832,"w":256,"h":96,"capa":"suelo","v":1056},{"x":544,"y":320,"w":96,"h":64,"capa":"frente","v":1152},{"x":192,"y":832,"w":256,"h":32,"capa":"frente","v":1216}],[{"x":800,"y":288,"w":32,"h":64,"capa":"suelo","v":1248},{"x":640,"y":320,"w":192,"h":128,"capa":"suelo","v":1312},{"x":32,"y":352,"w":64,"h":32,"capa":"suelo","v":1440},{"x":32,"y":608,"w":64,"h":32,"capa":"suelo","v":1472},{"x":384,"y":672,"w":64,"h":32,"capa":"suelo","v":1504},{"x":512,"y":672,"w":64,"h":32,"capa":"suelo","v":1536},{"x":864,"y":672,"w":32,"h":32,"capa":"suelo","v":1568},{"x":800,"y":288,"w":32,"h":64,"capa":"frente","v":1600},{"x":640,"y":320,"w":96,"h":64,"capa":"frente","v":1664},{"x":64,"y":352,"w":32,"h":32,"capa":"frente","v":1728},{"x":64,"y":608,"w":32,"h":32,"capa":"frente","v":1760},{"x":416,"y":672,"w":32,"h":32,"capa":"frente","v":1792},{"x":544,"y":672,"w":32,"h":32,"capa":"frente","v":1824},{"x":864,"y":672,"w":32,"h":32,"capa":"frente","v":1856}],[{"x":928,"y":832,"w":192,"h":256,"capa":"suelo","v":1888},{"x":928,"y":832,"w":192,"h":192,"capa":"frente","v":2144}],[{"x":96,"y":256,"w":224,"h":64,"capa":"suelo","v":2336},{"x":608,"y":256,"w":256,"h":64,"capa":"suelo","v":2400},{"x":288,"y":320,"w":352,"h":160,"capa":"suelo","v":2464},{"x":96,"y":576,"w":352,"h":64,"capa":"suelo","v":2624},{"x":544,"y":576,"w":320,"h":64,"capa":"suelo","v":2688},{"x":96,"y":256,"w":224,"h":64,"capa":"frente","v":2752},{"x":608,"y":256,"w":256,"h":64,"capa":"frente","v":2816},{"x":288,"y":320,"w":352,"h":64,"capa":"frente","v":2880},{"x":96,"y":576,"w":352,"h":64,"capa":"frente","v":2944},{"x":544,"y":576,"w":320,"h":64,"capa":"frente","v":3008}]]},rejilla:[
+  "escuela":{...{"id":"escuela","nombre":"Escuela del Roraima","tipo":"pueblo","w":40,"h":40,"puertas":[{"x":14,"y":11,"a":"int-aula","rotulo":"Escuela del Roraima","gente":[{"id":"estudiante","nombre":"Aprendiz Yarima","dice":"1:¡Hoy tocó repasar petroglifos! Me aprendí la espiral y la rana.|0:El Director dice que un buen aprendiz primero mira y después pregunta."}]},{"x":5,"y":11,"a":"int-posada","rotulo":"Residencia de aprendices","gente":[{"id":"nino","nombre":"Kavanayén","dice":"1:Yo duermo en el chinchorro de arriba. ¡El que ronca soy yo!|3:De noche las nubes se meten por la ventana, así que arrópese."}]},{"x":23,"y":11,"a":"int-reliquias","rotulo":"Sala de las Reliquias","gente":[{"id":"abuela","nombre":"Maestra Elvira","dice":"0:Esta es la Sala de las Reliquias: cinco pedestales, uno por cada lugar antiguo.|0:Aurora dejó el plano dibujado y un gancho para su farol.|1:Pase, pase, y lea las placas con calma."}]},{"x":4,"y":20,"a":"int-ambulatorio","rotulo":"Ambulatorio"},{"x":9,"y":20,"a":"int-bodega","rotulo":"Bodega La Nube"},{"x":19,"y":20,"a":"int-arepera","rotulo":"Comedor","gente":[{"id":"tejedora","nombre":"Doña Romelia","dice":"1:El casabe sale de la yuca amarga, rallada y bien exprimida.|0:Siéntese, mi amor, que con el estómago vacío no se aprende."}]},{"x":24,"y":20,"a":"int-taller","rotulo":"Taller de petroglifos","gente":[{"id":"artesana","nombre":"Maestra Wadaka","dice":"0:Cada figura se talla golpeando piedra contra piedra, sin apuro.|1:¿Ve la espiral? Cópiela en la arena antes de tocar la roca."}]},{"x":0,"y":21,"camino":true,"a":"ruta-guayana","rotulo":"Camino a Tucupita"},{"x":0,"y":22,"camino":true,"a":"ruta-guayana","rotulo":"Camino a Tucupita"},{"x":10,"y":39,"camino":true,"a":"gransabana","rotulo":"Camino a la Gran Sabana"},{"x":11,"y":39,"camino":true,"a":"gransabana","rotulo":"Camino a la Gran Sabana"},{"x":12,"y":39,"camino":true,"a":"gransabana","rotulo":"Camino a la Gran Sabana"}],"gente":[{"x":12,"y":12,"id":"director","nombre":"Director","dice":"0:Los otros siguen otra pista. Tomen el por puesto al Samán y busquen la entrada entre las raíces del gran samán.|3:Doña Aurora fue la última en bajar al Corazón del Samán.","hace":"director"},{"x":7,"y":13,"id":"cocinera","nombre":"Cocinera","dice":"1:¡Salud al máximo! La arepa va por la casa.","hace":"cura"},{"x":22,"y":13,"id":"criandera","nombre":"Criandera","dice":"0:Tráigame un Huevo de Espíritu y yo lo pongo a empollar.","hace":"huevo"},{"x":15,"y":22,"id":"guia-amazonas","nombre":"Guía Anaya","dice":"0:Al noreste, cruzando el puente, el monte está alto y se mueve solo.|1:Vaya con sus criaturas descansadas y con la mochila llena.","pasea":true},{"x":31,"y":21,"id":"chofer","nombre":"Chofer Wilfredo","dice":"1:¡El Samán, El Samán! Puesto hay, apuro también.|0:La manga de viento está derechita: buen día para salir."},{"x":20,"y":22,"id":"nino","nombre":"Tepui","dice":"1:Yo le pego a la diana con los ojos cerrados. Casi siempre.","pasea":true},{"x":9,"y":22,"id":"abuelo","nombre":"Don Saturno","dice":"0:Esta plantica roja atrapa insectos en su jarrita llena de agua.|3:No la arranque, que aquí arriba crecen despacito."},{"x":31,"y":13,"id":"estudiante","nombre":"Aprendiz Ariana","dice":"4:¡Practiqué toda la semana en el monte! ¿Se atreve conmigo?","reto":{"equipo":[1,3],"cacao":30,"luego":"1:Buen combate. Desde el mirador se ve todo, asómese."}},{"x":16,"y":17,"id":"patineta","nombre":"Gabi la patinadora","dice":"1:Vine de Caracas con mi patineta. ¡Aquí no hay ni una acera lisa!|0:Pero mire ese tepuy: en la ciudad no hay balcón con esa vista.","pasea":true}],"carteles":[{"x":29,"y":20,"dice":"Plataforma del por puesto. Monte alto: cruzando el puente colgante, al noreste."},{"x":13,"y":14,"dice":"Escuela del Roraima. Abajo: ambulatorio, bodega, comedor y taller."}],"parada":{"x":33,"y":22},"entrada":{"x":14,"y":12},"fieras":[],"cofres":[{"x":37,"y":13,"da":"lazo","n":2},{"x":2,"y":21,"da":"arepa","n":2},{"x":26,"y":16,"cacao":30}],"vida":[{"x":678,"y":534,"w":40,"h":52,"ms":260,"capa":"frente","v":0},{"x":188,"y":414,"w":40,"h":30,"ms":130,"capa":"suelo","v":52},{"x":194,"y":356,"w":40,"h":52,"ms":260,"capa":"frente","v":82},{"x":72,"y":422,"w":74,"h":34,"ms":420,"capa":"frente","v":134},{"x":756,"y":402,"w":72,"h":34,"ms":280,"capa":"suelo","v":168},{"x":280,"y":520,"w":82,"h":34,"ms":300,"capa":"frente","v":202},{"x":1180,"y":578,"w":46,"h":24,"ms":200,"capa":"frente","v":236},{"x":160,"y":712,"w":66,"h":46,"ms":170,"capa":"frente","v":260},{"x":1056,"y":256,"w":66,"h":46,"ms":170,"capa":"frente","v":306},{"x":704,"y":96,"w":96,"h":44,"ms":160,"capa":"frente","v":352},{"x":352,"y":758,"w":120,"h":68,"ms":360,"capa":"suelo","v":396},{"x":171,"y":1246,"w":20,"h":34,"ms":130,"capa":"suelo","v":464},{"x":751,"y":1238,"w":20,"h":42,"ms":130,"capa":"suelo","v":498},{"x":1167,"y":1238,"w":20,"h":42,"ms":130,"capa":"suelo","v":540},{"x":1141,"y":500,"w":20,"h":96,"ms":130,"capa":"suelo","v":582},{"x":893,"y":330,"w":22,"h":20,"ms":260,"capa":"frente","v":678,"cuando":"noche"},{"x":754,"y":285,"w":22,"h":20,"ms":277,"capa":"frente","v":698,"cuando":"noche"},{"x":687,"y":318,"w":22,"h":20,"ms":294,"capa":"frente","v":718,"cuando":"noche"},{"x":721,"y":372,"w":22,"h":20,"ms":311,"capa":"frente","v":738,"cuando":"noche"},{"x":826,"y":328,"w":22,"h":20,"ms":328,"capa":"frente","v":758,"cuando":"noche"},{"x":836,"y":282,"w":22,"h":20,"ms":345,"capa":"frente","v":778,"cuando":"noche"},{"x":729,"y":343,"w":22,"h":20,"ms":362,"capa":"frente","v":798,"cuando":"noche"},{"x":810,"y":328,"w":22,"h":20,"ms":379,"capa":"frente","v":818,"cuando":"noche"},{"x":755,"y":383,"w":22,"h":20,"ms":396,"capa":"frente","v":838,"cuando":"noche"}],"secretos":[{"x":34,"y":13,"id":"escuela-catalejo","dice":"0:Por el catalejo se ve un brillo en una grieta, justo debajo.|1:Usted estira la mano… ¡cacao! Alguien lo escondió bien.","cacao":30},{"x":3,"y":30,"id":"escuela-rana","dice":"0:La rana tallada en la piedra mira hacia abajo, muy fija.|1:Debajo, envuelto en hojas, hay un lazo. Gracias, comadre rana.","da":"lazo","n":1}],"recursos":[{"x":24,"y":36,"tipo":"piedra"},{"x":3,"y":33,"tipo":"fibra"},{"x":28,"y":27,"tipo":"barro"},{"x":31,"y":19,"tipo":"madera"}],"paisaje":"amazonas","fauna":[1,3,5],"dato":"La escuela sobre el tepuy","etapas":[[{"x":448,"y":192,"w":224,"h":256,"capa":"suelo","v":0},{"x":352,"y":256,"w":64,"h":32,"capa":"suelo","v":256},{"x":320,"y":384,"w":64,"h":64,"capa":"suelo","v":288},{"x":448,"y":192,"w":128,"h":128,"capa":"frente","v":352},{"x":352,"y":256,"w":64,"h":32,"capa":"frente","v":480}],[{"x":64,"y":704,"w":288,"h":160,"capa":"suelo","v":512},{"x":160,"y":992,"w":96,"h":64,"capa":"suelo","v":672},{"x":512,"y":992,"w":96,"h":64,"capa":"suelo","v":736},{"x":160,"y":1088,"w":96,"h":32,"capa":"suelo","v":800},{"x":672,"y":1088,"w":96,"h":32,"capa":"suelo","v":832},{"x":64,"y":704,"w":224,"h":128,"capa":"frente","v":864}],[{"x":544,"y":320,"w":96,"h":64,"capa":"suelo","v":992},{"x":192,"y":832,"w":256,"h":96,"capa":"suelo","v":1056},{"x":544,"y":320,"w":96,"h":64,"capa":"frente","v":1152},{"x":192,"y":832,"w":256,"h":32,"capa":"frente","v":1216}],[{"x":800,"y":288,"w":32,"h":64,"capa":"suelo","v":1248},{"x":640,"y":320,"w":192,"h":128,"capa":"suelo","v":1312},{"x":32,"y":352,"w":64,"h":32,"capa":"suelo","v":1440},{"x":32,"y":608,"w":64,"h":32,"capa":"suelo","v":1472},{"x":384,"y":672,"w":64,"h":32,"capa":"suelo","v":1504},{"x":512,"y":672,"w":64,"h":32,"capa":"suelo","v":1536},{"x":864,"y":672,"w":32,"h":32,"capa":"suelo","v":1568},{"x":800,"y":288,"w":32,"h":64,"capa":"frente","v":1600},{"x":640,"y":320,"w":96,"h":64,"capa":"frente","v":1664},{"x":64,"y":352,"w":32,"h":32,"capa":"frente","v":1728},{"x":64,"y":608,"w":32,"h":32,"capa":"frente","v":1760},{"x":416,"y":672,"w":32,"h":32,"capa":"frente","v":1792},{"x":544,"y":672,"w":32,"h":32,"capa":"frente","v":1824},{"x":864,"y":672,"w":32,"h":32,"capa":"frente","v":1856}],[{"x":928,"y":832,"w":192,"h":256,"capa":"suelo","v":1888},{"x":928,"y":832,"w":192,"h":192,"capa":"frente","v":2144}],[{"x":96,"y":256,"w":224,"h":64,"capa":"suelo","v":2336},{"x":608,"y":256,"w":256,"h":64,"capa":"suelo","v":2400},{"x":288,"y":320,"w":352,"h":160,"capa":"suelo","v":2464},{"x":96,"y":576,"w":352,"h":64,"capa":"suelo","v":2624},{"x":544,"y":576,"w":320,"h":64,"capa":"suelo","v":2688},{"x":96,"y":256,"w":224,"h":64,"capa":"frente","v":2752},{"x":608,"y":256,"w":256,"h":64,"capa":"frente","v":2816},{"x":288,"y":320,"w":352,"h":64,"capa":"frente","v":2880},{"x":96,"y":576,"w":352,"h":64,"capa":"frente","v":2944},{"x":544,"y":576,"w":320,"h":64,"capa":"frente","v":3008}]]},rejilla:[
    "oooooooooooooooooooooooooooooooooooooooo",
    "oooooooooooooooooooooooooooooooooooooooo",
    "oooooooooooooooooooooooooooooooooooooooo",
@@ -946,6 +946,1586 @@ const DATOS={
    "ooo...................................oo",
    "oooo..................................oo",
    "oooooooooodddooooooooooooooooooooooooooo"
+  ]},
+  "f8-abandonados-cine":{...{"id":"f8-abandonados-cine","nombre":"Cine Llano Lindo","tipo":"interior","w":20,"h":18,"puertas":[{"x":7,"y":17,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":7,"y":16},"fieras":[],"cofres":[],"vida":[],"muebles":[["cofre",18,13,1],["mostrador",1,14,2],["silla",2,10,1]],"paisaje":"llanos","dato":"La última función fue un domingo de lluvia","luz":"interior"},rejilla:[
+   "####################",
+   "####################",
+   "#..................#",
+   "#h.................#",
+   "#..................#",
+   "#..hhhhhh..hhhhhh..#",
+   "#..................#",
+   "#..hhhhhh..hhhhhh..#",
+   "#..................#",
+   "#..hhhhhh..hhhhhh..#",
+   "#.h...............h#",
+   "#.........h........#",
+   "#########..#########",
+   "#...........h#hh..h#",
+   "#hh.......h........#",
+   "#..h..h..........h.#",
+   "#h..h.....hh.#.h..h#",
+   "#######d############"
+  ]},
+  "f8-abandonados-estacion":{...{"id":"f8-abandonados-estacion","nombre":"Estación de Aregue","tipo":"interior","w":30,"h":11,"puertas":[{"x":4,"y":10,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":4,"y":9},"fieras":[],"cofres":[],"vida":[{"x":108,"y":33,"w":9,"h":12,"ms":450,"capa":"suelo","v":0},{"x":684,"y":33,"w":9,"h":12,"ms":450,"capa":"suelo","v":12},{"x":839,"y":48,"w":9,"h":10,"ms":170,"capa":"frente","v":24},{"x":877,"y":48,"w":9,"h":10,"ms":170,"capa":"frente","v":34}],"muebles":[["reloj",3,1,1],["reloj",21,1,1],["mapa",9,1,1],["cofre",6,9,1],["cofre",11,2,1],["altar",26,2,2],["cofre",22,9,1]],"paisaje":"lara","dato":"El último tren pasó antes de que naciera su abuela","luz":"interior"},rejilla:[
+   "##############################",
+   "##############################",
+   "#h.........h#h.........hh.hh.#",
+   "#...........#..............h.#",
+   "#.h..............hhh.........#",
+   "#.......h....................#",
+   "#...........###########.######",
+   "#hhh.hhh.hhh#####.h........h.#",
+   "#.........h.#####........h...#",
+   "#hhh..h.....#####.h.h.h...h.h#",
+   "####d#########################"
+  ]},
+  "f8-abandonados-fabrica":{...{"id":"f8-abandonados-fabrica","nombre":"Fábrica de Hielo El Lago","tipo":"interior","w":24,"h":14,"puertas":[{"x":11,"y":13,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":11,"y":12},"fieras":[],"cofres":[],"vida":[{"x":620,"y":33,"w":9,"h":12,"ms":450,"capa":"suelo","v":0}],"muebles":[["escritorio",15,9,1],["cofre",22,3,1],["reloj",19,1,1],["silla",20,9,1]],"paisaje":"maracaibo","dato":"Aquí se hacía el hielo de medio Cabimas","luz":"interior"},rejilla:[
+   "########################",
+   "########################",
+   "#................#.....#",
+   "#................#....h#",
+   "#hh..............#.....#",
+   "#..............h.#hhhh.#",
+   "#hh...hh..hh.....#hhhh.#",
+   "#................#.....#",
+   "###..########..###.....#",
+   "#hh............hh#..h..#",
+   "#....................h.#",
+   "#.h...........h........#",
+   "#h...hhhh.h..h..h#hh..h#",
+   "###########d############"
+  ]},
+  "f8-abandonados-hospital":{...{"id":"f8-abandonados-hospital","nombre":"Hospital del Páramo","tipo":"interior","w":26,"h":15,"puertas":[{"x":13,"y":14,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":13,"y":13},"fieras":[],"cofres":[],"vida":[{"x":236,"y":33,"w":9,"h":12,"ms":450,"capa":"suelo","v":0}],"muebles":[["camaHospital",1,4,1],["camaHospital",6,4,1],["botiquin",3,2,1],["camaHospital",9,4,1],["camaHospital",15,4,1],["suero",10,3,1],["carroCuras",11,2,1],["camilla",9,7,1],["reloj",7,1,1],["mostrador",9,12,3],["espera",2,13,3],["espera",19,11,3],["espera",19,13,3]],"paisaje":"andes","dato":"Cerrado desde hace años. Huele a alcanfor y a agua estancada","luz":"interior"},rejilla:[
+   "##########################",
+   "##########################",
+   "#..h.hh.#..h.h..#......h.#",
+   "#hh...h.#hh...hh#........#",
+   "#h....h.#h.....h#.hh....h#",
+   "#.......#.......#........#",
+   "####.#######.########.####",
+   "#........hh............h.#",
+   "#........................#",
+   "#####..###########..######",
+   "#h.......................#",
+   "#..h...............hhh...#",
+   "#....hh..hhh...h.........#",
+   "#.hhh............h.hhh..h#",
+   "#############d############"
+  ]},
+  "f8-abandonados-hotel":{...{"id":"f8-abandonados-hotel","nombre":"Hotel Bella Mar","tipo":"interior","w":22,"h":16,"puertas":[{"x":10,"y":15,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":10,"y":14},"fieras":[],"cofres":[],"vida":[],"muebles":[["cama",1,2,2],["cama",8,3,2],["cama",11,3,2],["cofre",16,4,1],["ventanaInterior",12,1,2],["cuadro",15,1,1],["lamparaPie",16,2,1],["cama",18,3,2],["lamparaPie",1,6,1],["sofa",1,14,3],["sofa",6,11,2],["cofre",13,10,1],["silla",6,3,1],["mostrador",17,13,4],["mesa",2,12,1]],"ventanas":[{"x":388,"y":15,"w":56,"h":29,"vista":"mar"}],"paisaje":"costa","dato":"Un hotel cerrado en plena temporada","luz":"interior"},rejilla:[
+   "######################",
+   "#hh###################",
+   "#hh..#h.hh#hh...h#hhh#",
+   "#.h..#h.hh#hh.h..#hhh#",
+   "#....#....#.....h#...#",
+   "###.###.#####.#####.##",
+   "#h.............hh...h#",
+   "#....................#",
+   "#....................#",
+   "##########..##########",
+   "#h...........h.......#",
+   "#.h...hh.............#",
+   "#.h..................#",
+   "#.....h..........hhhh#",
+   "#hhh....h....h.......#",
+   "##########d###########"
+  ]},
+  "f8-abandonados-mansion":{...{"id":"f8-abandonados-mansion","nombre":"Casona de los Ventanales","tipo":"interior","w":22,"h":18,"puertas":[{"x":10,"y":17,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":10,"y":16},"fieras":[],"cofres":[],"vida":[{"x":268,"y":33,"w":9,"h":12,"ms":450,"capa":"suelo","v":0},{"x":455,"y":48,"w":9,"h":10,"ms":170,"capa":"frente","v":12},{"x":493,"y":48,"w":9,"h":10,"ms":170,"capa":"frente","v":22},{"x":36,"y":314,"w":87,"h":34,"ms":420,"capa":"frente","v":32}],"muebles":[["ventanaInterior",3,1,2],["ventanaInterior",9,1,2],["ventanaInterior",18,1,2],["piano",5,2,1],["mecedora",1,3,1],["cuadro",1,1,1],["cuadro",11,1,1],["reloj",8,1,1],["altar",14,2,2],["cofre",20,2,1],["chinchorro",1,10,3],["tinaja",16,6,1],["tinaja",20,10,1],["sofa",17,11,2],["mecedora",5,11,1],["tinaja",1,15,1],["cofre",20,16,1],["mesa",8,3,2],["silla",12,3,1]],"ventanas":[{"x":100,"y":15,"w":56,"h":29,"vista":"campo"},{"x":292,"y":15,"w":56,"h":29,"vista":"campo"},{"x":580,"y":15,"w":56,"h":29,"vista":"campo"}],"paisaje":"coro","dato":"Paredes de barro, ventanas de hierro y un arrastrar de cadenas","luz":"interior"},rejilla:[
+   "######################",
+   "######################",
+   "#....hh#.....#hhhh..h#",
+   "#hh....#hh.hh#.....hh#",
+   "#......#.....#.......#",
+   "####.#####.#######.###",
+   "#...............h....#",
+   "#...h................#",
+   "#h.....h......h.....h#",
+   "#.........hh.........#",
+   "#hhh......hh........h#",
+   "#....h.h......h..hh..#",
+   "#h..............h...h#",
+   "#....................#",
+   "#########....#########",
+   "#h.....h...........h.#",
+   "#..h.........hh.h...h#",
+   "##########d###########"
+  ]},
+  "f8-angel-campamento":{...{"id":"f8-angel-campamento","nombre":"Campamento de la isla","tipo":"paraje","w":22,"h":13,"puertas":[{"x":10,"y":12,"a":"salir","rotulo":"Bajar al puerto"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":10,"y":11},"fieras":[],"cofres":[{"x":20,"y":7,"cacao":20}],"vida":[{"x":444,"y":16,"w":120,"h":46,"ms":260,"capa":"frente","v":0},{"x":8,"y":120,"w":16,"h":32,"ms":230,"capa":"suelo","v":46},{"x":32,"y":158,"w":16,"h":32,"ms":230,"capa":"suelo","v":78},{"x":56,"y":196,"w":16,"h":32,"ms":230,"capa":"suelo","v":110},{"x":8,"y":234,"w":16,"h":32,"ms":230,"capa":"suelo","v":142},{"x":32,"y":272,"w":16,"h":32,"ms":230,"capa":"suelo","v":174},{"x":56,"y":310,"w":16,"h":32,"ms":230,"capa":"suelo","v":206},{"x":8,"y":348,"w":16,"h":32,"ms":230,"capa":"suelo","v":238},{"x":560,"y":116,"w":64,"h":24,"ms":260,"capa":"suelo","v":270},{"x":482,"y":174,"w":40,"h":52,"ms":260,"capa":"frente","v":294}],"paisaje":"amazonas","fauna":[],"dato":"Esta noche se duerme en hamaca, con el río al lado"},rejilla:[
+   "######################",
+   "######################",
+   "######################",
+   "wwwwt...........twwwtt",
+   "wwww.............www.t",
+   "wwww..........oo.....t",
+   "wwww.h..h..h.h.......t",
+   "wwww.................t",
+   "wwwwt................t",
+   "wwww...............t.t",
+   "wwww.................t",
+   "wwww..t......t......tt",
+   "wwwwttttttdttttttttttt"
+  ]},
+  "f8-angel-laime":{...{"id":"f8-angel-laime","nombre":"Mirador Laime","tipo":"paraje","w":22,"h":13,"puertas":[{"x":3,"y":12,"a":"salir","rotulo":"Volver a la selva"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":3,"y":11},"fieras":[],"cofres":[{"x":20,"y":6,"cacao":30}],"vida":[{"x":355,"y":4,"w":11,"h":90,"ms":130,"capa":"suelo","v":0},{"x":444,"y":16,"w":120,"h":46,"ms":260,"capa":"frente","v":90},{"x":0,"y":118,"w":320,"h":40,"ms":620,"capa":"suelo","v":136},{"x":380,"y":134,"w":300,"h":36,"ms":620,"capa":"suelo","v":176},{"x":128,"y":256,"w":66,"h":46,"ms":170,"capa":"frente","v":212}],"paisaje":"amazonas","fauna":[],"dato":"Del otro lado de la quebrada está la pared"},rejilla:[
+   "######################",
+   "######################",
+   "######################",
+   "######################",
+   "######################",
+   "#hhhhhhhhh...hhhhhhhh#",
+   "t....................t",
+   "t.............oo.....t",
+   "t....................t",
+   "tt...................t",
+   "t....................t",
+   "t....t............t..t",
+   "tttdtttttttttttttttttt"
+  ]},
+  "f8-angel-puerto":{...{"id":"f8-angel-puerto","nombre":"Puerto de curiaras","tipo":"paraje","w":22,"h":13,"puertas":[{"x":4,"y":12,"a":"salir","rotulo":"Volver a Canaima"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":4,"y":11},"fieras":[],"cofres":[],"vida":[{"x":515,"y":18,"w":11,"h":54,"ms":130,"capa":"suelo","v":0},{"x":444,"y":16,"w":120,"h":46,"ms":260,"capa":"frente","v":54},{"x":101,"y":157,"w":64,"h":8,"ms":220,"capa":"suelo","v":100},{"x":512,"y":173,"w":64,"h":8,"ms":220,"capa":"suelo","v":108},{"x":153,"y":160,"w":64,"h":8,"ms":220,"capa":"suelo","v":116},{"x":75,"y":128,"w":64,"h":8,"ms":220,"capa":"suelo","v":124},{"x":184,"y":113,"w":64,"h":8,"ms":220,"capa":"suelo","v":132},{"x":288,"y":320,"w":66,"h":46,"ms":170,"capa":"frente","v":140}],"paisaje":"amazonas","fauna":[],"dato":"De aquí salen las curiaras para el Carrao"},rejilla:[
+   "######################",
+   "######################",
+   "######################",
+   "wwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwww....wwwww",
+   "wwwwwwwwwwwww....wwwww",
+   "t.....oo....o.......ot",
+   "thhhhh..............ot",
+   "thhhhh...............t",
+   "thhhhh.ooooooooooooo.t",
+   "t....................t",
+   "t.t.....t....t.....t.t",
+   "ttttdttttttttttttttttt"
+  ]},
+  "f8-angel-selva":{...{"id":"f8-angel-selva","nombre":"La selva del Auyantepuy","tipo":"paraje","w":30,"h":22,"puertas":[{"x":14,"y":21,"a":"salir","rotulo":"Volver al campamento"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":14,"y":20},"fieras":[],"cofres":[{"x":9,"y":18,"cacao":25},{"x":10,"y":9,"da":"cazabe","n":1}],"vida":[{"x":684,"y":536,"w":64,"h":8,"ms":220,"capa":"suelo","v":0},{"x":668,"y":541,"w":64,"h":8,"ms":220,"capa":"suelo","v":8},{"x":268,"y":521,"w":64,"h":8,"ms":220,"capa":"suelo","v":16},{"x":468,"y":525,"w":64,"h":8,"ms":220,"capa":"suelo","v":24},{"x":373,"y":540,"w":64,"h":8,"ms":220,"capa":"suelo","v":32},{"x":383,"y":542,"w":64,"h":8,"ms":220,"capa":"suelo","v":40},{"x":562,"y":533,"w":64,"h":8,"ms":220,"capa":"suelo","v":48},{"x":469,"y":371,"w":64,"h":8,"ms":220,"capa":"suelo","v":56},{"x":340,"y":373,"w":64,"h":8,"ms":220,"capa":"suelo","v":64},{"x":252,"y":376,"w":64,"h":8,"ms":220,"capa":"suelo","v":72},{"x":102,"y":366,"w":64,"h":8,"ms":220,"capa":"suelo","v":80},{"x":638,"y":364,"w":64,"h":8,"ms":220,"capa":"suelo","v":88},{"x":832,"y":368,"w":64,"h":8,"ms":220,"capa":"suelo","v":96},{"x":789,"y":368,"w":64,"h":8,"ms":220,"capa":"suelo","v":104},{"x":119,"y":204,"w":64,"h":8,"ms":220,"capa":"suelo","v":112},{"x":508,"y":225,"w":64,"h":8,"ms":220,"capa":"suelo","v":120},{"x":863,"y":234,"w":64,"h":8,"ms":220,"capa":"suelo","v":128},{"x":208,"y":206,"w":64,"h":8,"ms":220,"capa":"suelo","v":136},{"x":73,"y":224,"w":64,"h":8,"ms":220,"capa":"suelo","v":144},{"x":678,"y":238,"w":64,"h":8,"ms":220,"capa":"suelo","v":152},{"x":502,"y":209,"w":64,"h":8,"ms":220,"capa":"suelo","v":160}],"paisaje":"amazonas","fauna":[],"dato":"Aquí se camina mirando el suelo y oyendo las ranas"},rejilla:[
+   "tttttttttttttttttttttttttttttt",
+   "ttttttttt...tttttt...ttttttttt",
+   "ttttttttt...tttttt...ttttttttt",
+   "ttttttttt...tttttt...ttttttttt",
+   "ttttttttt...................tt",
+   "tttttttttttt.....ttttttttt..tt",
+   "twwwwwwwwwwwww.wwwwwwwwwww..wt",
+   "twwwwwwwwwwwww.wwwwwwwwwww..wt",
+   "ttttttttttttt...tttttttttt..tt",
+   "tttttttttt...................t",
+   "ttttttttttttt................t",
+   "twwwwwwwwwwwwwwww.wwwwwwwwwwwt",
+   "twwwwwwwwwwwwwwww.wwwwwwwwwwwt",
+   "tttttttttttttttt....tttttttttt",
+   "ttttttttttt........ttttttttttt",
+   "ttttttttttt........ttttttttttt",
+   "twwwwwwwwwww.....wwwwwwwwwwwwt",
+   "twwwwwwwwwww.....wwwwwwwwwwwwt",
+   "ttttttttt........ttttttttttttt",
+   "ttttttttt........ttttttttttttt",
+   "tttttttttttt.....ttttttttttttt",
+   "ttttttttttttttdttttttttttttttt"
+  ]},
+  "f8-artesanos-casa":{...{"id":"f8-artesanos-casa","nombre":"La sala de los Seis","tipo":"interior","w":17,"h":13,"puertas":[{"x":8,"y":12,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":8,"y":11},"fieras":[],"cofres":[],"vida":[{"x":258,"y":33,"w":9,"h":12,"ms":450,"capa":"suelo","v":0},{"x":288,"y":355,"w":32,"h":24,"ms":420,"capa":"suelo","v":12}],"muebles":[["mapa",9,1,2],["reloj",8,1,1],["ventanaInterior",1,1,1],["cofre",13,9,2],["sofa",10,11,3],["mecedora",15,11,1],["gato",9,11,1],["tinaja",8,2,1],["tinaja",15,9,1],["cesta",1,6,1],["cesta",15,6,1],["librero",6,2,2],["cofre",1,5,1],["mesa",13,11,2]],"ventanas":[{"x":36,"y":15,"w":24,"h":29,"vista":"montana"}],"paisaje":"andes","dato":"Lo que han hecho con las manos","luz":"interior"},rejilla:[
+   "#################",
+   "#################",
+   "#h....hhhh.....h#",
+   "#...............#",
+   "#.hhhhhhh.hhhhhh#",
+   "#hhhhhhh..hhhhhh#",
+   "#h.............h#",
+   "#.hhhh....hhhh..#",
+   "#...............#",
+   "#h...........hhh#",
+   "#...............#",
+   "#hhhhhhh.hhhhhhh#",
+   "########d########"
+  ]},
+  "f8-carretera-fonda-andes":{...{"id":"f8-carretera-fonda-andes","nombre":"La Posada del Frailejón","tipo":"interior","w":16,"h":12,"puertas":[{"x":7,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":7,"y":10},"fieras":[],"cofres":[],"vida":[{"x":178,"y":33,"w":9,"h":12,"ms":450,"capa":"suelo","v":0},{"x":43,"y":105,"w":22,"h":20,"ms":130,"capa":"suelo","v":12},{"x":46,"y":58,"w":18,"h":22,"ms":240,"capa":"frente","v":32},{"x":75,"y":105,"w":22,"h":20,"ms":130,"capa":"suelo","v":54},{"x":78,"y":58,"w":18,"h":22,"ms":240,"capa":"frente","v":74},{"x":109,"y":50,"w":7,"h":13,"ms":220,"capa":"frente","v":96},{"x":296,"y":30,"w":30,"h":24,"ms":300,"capa":"frente","v":109},{"x":362,"y":44,"w":42,"h":25,"ms":600,"capa":"frente","v":133},{"x":384,"y":291,"w":32,"h":24,"ms":420,"capa":"suelo","v":158},{"x":198,"y":48,"w":21,"h":21,"ms":90,"capa":"frente","v":182},{"x":427,"y":73,"w":22,"h":20,"ms":130,"capa":"suelo","v":203},{"x":430,"y":26,"w":18,"h":22,"ms":240,"capa":"frente","v":223}],"muebles":[["ventanaInterior",3,1,1],["ventanaInterior",12,1,1],["reloj",5,1,1],["cuadro",10,1,1],["fogon",1,3,1],["fogon",2,3,1],["tinajero",3,2,1],["vitrina",4,2,2],["radio",9,2,1],["televisor",11,2,1],["gato",12,9,1],["tinaja",14,2,1],["saco",1,7,1],["cesta",14,6,1],["ventilador",6,2,1],["mecedora",1,10,1],["fogon",13,2,1],["mostrador",1,5,3],["mesa",7,5,2],["silla",6,5,1],["silla",9,5,1],["mesa",11,5,2],["silla",10,5,1],["silla",13,5,1],["mesa",3,8,2],["silla",2,8,1],["silla",5,8,1],["mesa",10,8,2],["silla",9,8,1],["silla",12,8,1]],"ventanas":[{"x":100,"y":15,"w":24,"h":29,"vista":"montana"},{"x":388,"y":15,"w":24,"h":29,"vista":"montana"}],"paisaje":"andes","dato":"Pisca andina y arepa de trigo","luz":"interior","puestos":[[6,7],[9,6],[13,7],[8,9],[2,10]]},rejilla:[
+   "################",
+   "################",
+   "#..hhhh..h.hhhh#",
+   "#hhh...........#",
+   "#.............h#",
+   "#hhh..hhhhhhhh.#",
+   "#.............h#",
+   "#h.............#",
+   "#.hhhh...hhhh..#",
+   "#h..........h.h#",
+   "#h.............#",
+   "#######d########"
+  ]},
+  "f8-carretera-fonda-guayana":{...{"id":"f8-carretera-fonda-guayana","nombre":"El Caney de Guayana","tipo":"interior","w":16,"h":12,"puertas":[{"x":7,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":7,"y":10},"fieras":[],"cofres":[],"vida":[{"x":178,"y":33,"w":9,"h":12,"ms":450,"capa":"suelo","v":0},{"x":43,"y":105,"w":22,"h":20,"ms":130,"capa":"suelo","v":12},{"x":46,"y":58,"w":18,"h":22,"ms":240,"capa":"frente","v":32},{"x":75,"y":105,"w":22,"h":20,"ms":130,"capa":"suelo","v":54},{"x":78,"y":58,"w":18,"h":22,"ms":240,"capa":"frente","v":74},{"x":109,"y":50,"w":7,"h":13,"ms":220,"capa":"frente","v":96},{"x":296,"y":30,"w":30,"h":24,"ms":300,"capa":"frente","v":109},{"x":362,"y":44,"w":42,"h":25,"ms":600,"capa":"frente","v":133},{"x":384,"y":291,"w":32,"h":24,"ms":420,"capa":"suelo","v":158},{"x":198,"y":48,"w":21,"h":21,"ms":90,"capa":"frente","v":182},{"x":36,"y":314,"w":87,"h":34,"ms":420,"capa":"frente","v":203}],"muebles":[["ventanaInterior",3,1,1],["ventanaInterior",12,1,1],["reloj",5,1,1],["cuadro",10,1,1],["fogon",1,3,1],["fogon",2,3,1],["tinajero",3,2,1],["vitrina",4,2,2],["radio",9,2,1],["televisor",11,2,1],["gato",12,9,1],["tinaja",14,2,1],["saco",1,7,1],["cesta",14,6,1],["ventilador",6,2,1],["chinchorro",1,10,3],["cesta",10,10,1],["mostrador",1,5,3],["mesa",7,5,2],["silla",6,5,1],["silla",9,5,1],["mesa",11,5,2],["silla",10,5,1],["silla",13,5,1],["mesa",3,8,2],["silla",2,8,1],["silla",5,8,1],["mesa",10,8,2],["silla",9,8,1],["silla",12,8,1]],"ventanas":[{"x":100,"y":15,"w":24,"h":29,"vista":"campo"},{"x":388,"y":15,"w":24,"h":29,"vista":"campo"}],"paisaje":"amazonas","dato":"Casabe, picante y jugo de merey","luz":"interior","puestos":[[6,7],[9,6],[13,7],[8,9],[6,10]]},rejilla:[
+   "################",
+   "################",
+   "#..hhhh..h.hh.h#",
+   "#hhh...........#",
+   "#.............h#",
+   "#hhh..hhhhhhhh.#",
+   "#.............h#",
+   "#h.............#",
+   "#.hhhh...hhhh..#",
+   "#h..........h.h#",
+   "#hhh.....hh....#",
+   "#######d########"
+  ]},
+  "f8-carretera-fonda-lara":{...{"id":"f8-carretera-fonda-lara","nombre":"El Chivo Alegre","tipo":"interior","w":16,"h":12,"puertas":[{"x":7,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":7,"y":10},"fieras":[],"cofres":[],"vida":[{"x":178,"y":33,"w":9,"h":12,"ms":450,"capa":"suelo","v":0},{"x":43,"y":105,"w":22,"h":20,"ms":130,"capa":"suelo","v":12},{"x":46,"y":58,"w":18,"h":22,"ms":240,"capa":"frente","v":32},{"x":75,"y":105,"w":22,"h":20,"ms":130,"capa":"suelo","v":54},{"x":78,"y":58,"w":18,"h":22,"ms":240,"capa":"frente","v":74},{"x":109,"y":50,"w":7,"h":13,"ms":220,"capa":"frente","v":96},{"x":296,"y":30,"w":30,"h":24,"ms":300,"capa":"frente","v":109},{"x":362,"y":44,"w":42,"h":25,"ms":600,"capa":"frente","v":133},{"x":384,"y":291,"w":32,"h":24,"ms":420,"capa":"suelo","v":158},{"x":198,"y":48,"w":21,"h":21,"ms":90,"capa":"frente","v":182}],"muebles":[["ventanaInterior",3,1,1],["ventanaInterior",12,1,1],["reloj",5,1,1],["cuadro",10,1,1],["fogon",1,3,1],["fogon",2,3,1],["tinajero",3,2,1],["vitrina",4,2,2],["radio",9,2,1],["televisor",11,2,1],["gato",12,9,1],["tinaja",14,2,1],["saco",1,7,1],["cesta",14,6,1],["ventilador",6,2,1],["tinaja",9,10,1],["tinaja",10,10,1],["mostrador",1,5,3],["mesa",7,5,2],["silla",6,5,1],["silla",9,5,1],["mesa",11,5,2],["silla",10,5,1],["silla",13,5,1],["mesa",3,8,2],["silla",2,8,1],["silla",5,8,1],["mesa",10,8,2],["silla",9,8,1],["silla",12,8,1]],"ventanas":[{"x":100,"y":15,"w":24,"h":29,"vista":"campo"},{"x":388,"y":15,"w":24,"h":29,"vista":"campo"}],"paisaje":"coro","dato":"Mondongo de chivo y suero","luz":"interior","puestos":[[6,7],[9,6],[13,7],[8,9],[2,10]]},rejilla:[
+   "################",
+   "################",
+   "#..hhhh..h.hh.h#",
+   "#hhh...........#",
+   "#.............h#",
+   "#hhh..hhhhhhhh.#",
+   "#.............h#",
+   "#h.............#",
+   "#.hhhh...hhhh..#",
+   "#h..........h.h#",
+   "#........hh....#",
+   "#######d########"
+  ]},
+  "f8-carretera-fonda-llano":{...{"id":"f8-carretera-fonda-llano","nombre":"La Fonda de Ña Pastora","tipo":"interior","w":16,"h":12,"puertas":[{"x":7,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":7,"y":10},"fieras":[],"cofres":[],"vida":[{"x":178,"y":33,"w":9,"h":12,"ms":450,"capa":"suelo","v":0},{"x":43,"y":105,"w":22,"h":20,"ms":130,"capa":"suelo","v":12},{"x":46,"y":58,"w":18,"h":22,"ms":240,"capa":"frente","v":32},{"x":75,"y":105,"w":22,"h":20,"ms":130,"capa":"suelo","v":54},{"x":78,"y":58,"w":18,"h":22,"ms":240,"capa":"frente","v":74},{"x":109,"y":50,"w":7,"h":13,"ms":220,"capa":"frente","v":96},{"x":296,"y":30,"w":30,"h":24,"ms":300,"capa":"frente","v":109},{"x":362,"y":44,"w":42,"h":25,"ms":600,"capa":"frente","v":133},{"x":384,"y":291,"w":32,"h":24,"ms":420,"capa":"suelo","v":158},{"x":198,"y":48,"w":21,"h":21,"ms":90,"capa":"frente","v":182},{"x":36,"y":314,"w":87,"h":34,"ms":420,"capa":"frente","v":203}],"muebles":[["ventanaInterior",3,1,1],["ventanaInterior",12,1,1],["reloj",5,1,1],["cuadro",10,1,1],["fogon",1,3,1],["fogon",2,3,1],["tinajero",3,2,1],["vitrina",4,2,2],["radio",9,2,1],["televisor",11,2,1],["gato",12,9,1],["tinaja",14,2,1],["saco",1,7,1],["cesta",14,6,1],["ventilador",6,2,1],["arpa",14,8,1],["chinchorro",1,10,3],["mostrador",1,5,3],["mesa",7,5,2],["silla",6,5,1],["silla",9,5,1],["mesa",11,5,2],["silla",10,5,1],["silla",13,5,1],["mesa",3,8,2],["silla",2,8,1],["silla",5,8,1],["mesa",10,8,2],["silla",9,8,1],["silla",12,8,1]],"ventanas":[{"x":100,"y":15,"w":24,"h":29,"vista":"campo"},{"x":388,"y":15,"w":24,"h":29,"vista":"campo"}],"paisaje":"llanos","dato":"Ternera en vara y queso de mano","luz":"interior","puestos":[[6,7],[9,6],[13,7],[8,9],[6,10]]},rejilla:[
+   "################",
+   "################",
+   "#..hhhh..h.hh.h#",
+   "#hhh...........#",
+   "#.............h#",
+   "#hhh..hhhhhhhh.#",
+   "#.............h#",
+   "#h.............#",
+   "#.hhhh...hhhh.h#",
+   "#h..........h.h#",
+   "#hhh...........#",
+   "#######d########"
+  ]},
+  "f8-carretera-fonda-oriente":{...{"id":"f8-carretera-fonda-oriente","nombre":"La Sazón de Cheo","tipo":"interior","w":16,"h":12,"puertas":[{"x":7,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":7,"y":10},"fieras":[],"cofres":[],"vida":[{"x":178,"y":33,"w":9,"h":12,"ms":450,"capa":"suelo","v":0},{"x":43,"y":105,"w":22,"h":20,"ms":130,"capa":"suelo","v":12},{"x":46,"y":58,"w":18,"h":22,"ms":240,"capa":"frente","v":32},{"x":75,"y":105,"w":22,"h":20,"ms":130,"capa":"suelo","v":54},{"x":78,"y":58,"w":18,"h":22,"ms":240,"capa":"frente","v":74},{"x":109,"y":50,"w":7,"h":13,"ms":220,"capa":"frente","v":96},{"x":296,"y":30,"w":30,"h":24,"ms":300,"capa":"frente","v":109},{"x":362,"y":44,"w":42,"h":25,"ms":600,"capa":"frente","v":133},{"x":384,"y":291,"w":32,"h":24,"ms":420,"capa":"suelo","v":158},{"x":198,"y":48,"w":21,"h":21,"ms":90,"capa":"frente","v":182},{"x":297,"y":303,"w":46,"h":25,"ms":260,"capa":"frente","v":203},{"x":36,"y":314,"w":87,"h":34,"ms":420,"capa":"frente","v":228}],"muebles":[["ventanaInterior",3,1,1],["ventanaInterior",12,1,1],["reloj",5,1,1],["cuadro",10,1,1],["fogon",1,3,1],["fogon",2,3,1],["tinajero",3,2,1],["vitrina",4,2,2],["radio",9,2,1],["televisor",11,2,1],["gato",12,9,1],["tinaja",14,2,1],["saco",1,7,1],["cesta",14,6,1],["ventilador",6,2,1],["pecera",9,10,1],["chinchorro",1,10,3],["mostrador",1,5,3],["mesa",7,5,2],["silla",6,5,1],["silla",9,5,1],["mesa",11,5,2],["silla",10,5,1],["silla",13,5,1],["mesa",3,8,2],["silla",2,8,1],["silla",5,8,1],["mesa",10,8,2],["silla",9,8,1],["silla",12,8,1]],"ventanas":[{"x":100,"y":15,"w":24,"h":29,"vista":"mar"},{"x":388,"y":15,"w":24,"h":29,"vista":"mar"}],"paisaje":"costa","dato":"Pescado frito y casabe","luz":"interior","puestos":[[6,7],[9,6],[13,7],[8,9],[6,10]]},rejilla:[
+   "################",
+   "################",
+   "#..hhhh..h.hh.h#",
+   "#hhh...........#",
+   "#.............h#",
+   "#hhh..hhhhhhhh.#",
+   "#.............h#",
+   "#h.............#",
+   "#.hhhh...hhhh..#",
+   "#h..........h.h#",
+   "#hhh.....hh....#",
+   "#######d########"
+  ]},
+  "f8-carretera-fonda-yaracuy":{...{"id":"f8-carretera-fonda-yaracuy","nombre":"Cachapas La Yaracuyana","tipo":"interior","w":16,"h":12,"puertas":[{"x":7,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":7,"y":10},"fieras":[],"cofres":[],"vida":[{"x":178,"y":33,"w":9,"h":12,"ms":450,"capa":"suelo","v":0},{"x":43,"y":105,"w":22,"h":20,"ms":130,"capa":"suelo","v":12},{"x":46,"y":58,"w":18,"h":22,"ms":240,"capa":"frente","v":32},{"x":75,"y":105,"w":22,"h":20,"ms":130,"capa":"suelo","v":54},{"x":78,"y":58,"w":18,"h":22,"ms":240,"capa":"frente","v":74},{"x":109,"y":50,"w":7,"h":13,"ms":220,"capa":"frente","v":96},{"x":296,"y":30,"w":30,"h":24,"ms":300,"capa":"frente","v":109},{"x":362,"y":44,"w":42,"h":25,"ms":600,"capa":"frente","v":133},{"x":384,"y":291,"w":32,"h":24,"ms":420,"capa":"suelo","v":158},{"x":198,"y":48,"w":21,"h":21,"ms":90,"capa":"frente","v":182}],"muebles":[["ventanaInterior",3,1,1],["ventanaInterior",12,1,1],["reloj",5,1,1],["cuadro",10,1,1],["fogon",1,3,1],["fogon",2,3,1],["tinajero",3,2,1],["vitrina",4,2,2],["radio",9,2,1],["televisor",11,2,1],["gato",12,9,1],["tinaja",14,2,1],["saco",1,7,1],["cesta",14,6,1],["ventilador",6,2,1],["saco",9,10,1],["saco",10,10,1],["mostrador",1,5,3],["mesa",7,5,2],["silla",6,5,1],["silla",9,5,1],["mesa",11,5,2],["silla",10,5,1],["silla",13,5,1],["mesa",3,8,2],["silla",2,8,1],["silla",5,8,1],["mesa",10,8,2],["silla",9,8,1],["silla",12,8,1]],"ventanas":[{"x":100,"y":15,"w":24,"h":29,"vista":"campo"},{"x":388,"y":15,"w":24,"h":29,"vista":"campo"}],"paisaje":"llanos","dato":"Cachapas con queso de mano","luz":"interior","puestos":[[6,7],[9,6],[13,7],[8,9],[6,10]]},rejilla:[
+   "################",
+   "################",
+   "#..hhhh..h.hh.h#",
+   "#hhh...........#",
+   "#.............h#",
+   "#hhh..hhhhhhhh.#",
+   "#.............h#",
+   "#h.............#",
+   "#.hhhh...hhhh..#",
+   "#h..........h.h#",
+   "#........hh....#",
+   "#######d########"
+  ]},
+  "f8-carretera-neblinosa":{...{"id":"f8-carretera-neblinosa","nombre":"La Neblinosa","tipo":"paraje","w":30,"h":20,"puertas":[{"x":4,"y":6,"a":"int-andina","rotulo":"Casa de Doña Eloína","gente":[]},{"x":14,"y":5,"a":"int-andina","rotulo":"Casa de los Dávila","gente":[{"id":"andina","nombre":"Señora Dávila","dice":"0:Pase, que se me enfría la pisca. La Eloína no prende la luz hace dos meses.|3:El hijo se fue a trabajar lejos. Ella espera carta, y aquí no suben cartas."}]},{"x":23,"y":6,"a":"int-andina","rotulo":"Telar de Don Rómulo","gente":[{"id":"tejedora","nombre":"Hilandera Flor","dice":"1:Ruanas, chino, de lana de aquí. Pican, pero abrigan hasta los pensamientos."}]},{"x":21,"y":15,"a":"int-bodega","rotulo":"Bodega El Frío","gente":[]},{"x":9,"y":19,"a":"salir","rotulo":"Volver al camino"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":9,"y":18},"fieras":[],"cofres":[],"vida":[{"x":454,"y":64,"w":40,"h":52,"ms":260,"capa":"frente","v":0},{"x":134,"y":96,"w":40,"h":52,"ms":260,"capa":"frente","v":52},{"x":512,"y":320,"w":72,"h":34,"ms":280,"capa":"suelo","v":104},{"x":256,"y":227,"w":32,"h":24,"ms":420,"capa":"suelo","v":138}],"paisaje":"andes","dato":"Un caserío de páramo entre la niebla"},rejilla:[
+   "tttttttttttttttttttttttttttttt",
+   "tttttttttttttttttttttttttttttt",
+   "tt..........................tt",
+   "tt..........................tt",
+   "tt...........hhh.hhh........tt",
+   "tt.hhh.......hdh.hhh..hhh...tt",
+   "tt.hdh................hdh...tt",
+   "tt......h...................tt",
+   "tt..........................tt",
+   "tt..........t...............tt",
+   "tt........t.................tt",
+   "tt...t..................t...tt",
+   "tt..........................tt",
+   "tt..........................tt",
+   "tt....t.............hhh.....tt",
+   "tt..........hhhhhh..hdh.....tt",
+   "tt....t.....................tt",
+   "tt..t......hh...............tt",
+   "tttttttt...ttttttttttttttttttt",
+   "tttttttttdtttttttttttttttttttt"
+  ]},
+  "f8-carretera-salinas":{...{"id":"f8-carretera-salinas","nombre":"Salinas del Chivo","tipo":"paraje","w":30,"h":20,"puertas":[{"x":4,"y":7,"a":"int-colonial","rotulo":"Casa de Doña Chayo","gente":[]},{"x":11,"y":6,"a":"int-costa","rotulo":"Casa del salinero","gente":[{"id":"pescador","nombre":"Salinero Justo","dice":"0:Sal, viento y cují. Con eso se vive, si se sabe cuándo callarse."}]},{"x":19,"y":6,"a":"int-humilde","rotulo":"Casa de Nacho","gente":[{"id":"estudiante","nombre":"Nacho","dice":"1:Estudio por correspondencia. La correspondencia llega cada tres meses."}]},{"x":24,"y":8,"a":"int-colonial","rotulo":"Capillita de la sal","gente":[]},{"x":14,"y":19,"a":"salir","rotulo":"Volver al camino"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":14,"y":18},"fieras":[],"cofres":[],"vida":[{"x":384,"y":259,"w":32,"h":24,"ms":420,"capa":"suelo","v":0}],"paisaje":"coro","dato":"Sal, viento y chivos: solo se llega en rústico"},rejilla:[
+   "tttttttttttttttttttttttttttttt",
+   "tttttttttttttttttttttttttttttt",
+   "tt..........................tt",
+   "tt..........................tt",
+   "tt......t.......t...........tt",
+   "tt........hhh.....hhh......ttt",
+   "tt.hhh....hdh.....hdh.......tt",
+   "tt.hdh.................hhh..tt",
+   "tt..........h..........hdh..tt",
+   "tt.......t..................tt",
+   "tt..........................tt",
+   "tt.hhhhh....................tt",
+   "tt....................hh....tt",
+   "tt.t...............hh...hh..tt",
+   "tt..........................tt",
+   "tt.................wwwwww...tt",
+   "tt.hhhhh..........wwwwwwww..tt",
+   "tt........t.....hhwwwwwwww..tt",
+   "ttttttttttttt...tttttttttttttt",
+   "ttttttttttttttdttttttttttttttt"
+  ]},
+  "f8-carretera-totumo":{...{"id":"f8-carretera-totumo","nombre":"Paraje El Totumo","tipo":"paraje","w":30,"h":20,"puertas":[{"x":4,"y":9,"a":"int-humilde","rotulo":"Casa de Misia Eufemia","gente":[]},{"x":9,"y":6,"a":"int-humilde","rotulo":"Casa de los Pérez","gente":[{"id":"nino","nombre":"Juancho","dice":"1:¡Camarita! ¿Usted sabe por qué el totumo no da sombra? Porque le da pena."}]},{"x":20,"y":6,"a":"int-bodega","rotulo":"Bodega La Fe","gente":[]},{"x":25,"y":9,"a":"int-humilde","rotulo":"Casa del Caporal","gente":[{"id":"llanero","nombre":"Caporal Tiburcio","dice":"0:Una res sin agua no muge: reclama. Y aquí reclaman de noche, todas juntas."}]},{"x":24,"y":16,"a":"int-taller","rotulo":"Taller de Chicho","gente":[]},{"x":15,"y":19,"a":"salir","rotulo":"Volver al camino"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":15,"y":18},"fieras":[],"cofres":[],"vida":[{"x":320,"y":448,"w":72,"h":34,"ms":280,"capa":"suelo","v":0},{"x":144,"y":198,"w":40,"h":52,"ms":260,"capa":"frente","v":34},{"x":384,"y":291,"w":32,"h":24,"ms":420,"capa":"suelo","v":86}],"paisaje":"llanos","dato":"Cinco casas, un molino y ningún cartel oficial"},rejilla:[
+   "tttttttttttttttttttttttttttttt",
+   "tttttttttttttttttttttttttttttt",
+   "tt..........................tt",
+   "tt..........................tt",
+   "tt.t........................tt",
+   "tt......hhh........hhh......tt",
+   "tt......hdh...hhhhhhdh......tt",
+   "tt..........................tt",
+   "tt.hhh..................hhh.tt",
+   "tt.hdh......h...........hdh.tt",
+   "tt..........................tt",
+   "tt..........................tt",
+   "tt..........................tt",
+   "tt....hhhhhh................tt",
+   "tt..........................tt",
+   "tt..t..................hhh..tt",
+   "tt.......t.............hdh..tt",
+   "tt..............hh..........tt",
+   "tttttttttttttt...ttttttttttttt",
+   "tttttttttttttttdtttttttttttttt"
+  ]},
+  "f8-centro-avenida":{...{"id":"f8-centro-avenida","nombre":"Las avenidas","tipo":"paraje","w":30,"h":22,"puertas":[{"x":4,"y":7,"a":"f8-centro-oficina","rotulo":"Oficina de atención"},{"x":11,"y":7,"a":"f8-centro-galeria","rotulo":"Galería Orinoco"},{"x":29,"y":7,"a":"f8-centro-cerro","rotulo":"Subir al cerro"},{"x":0,"y":15,"a":"f8-centro-casco","rotulo":"Al casco histórico"},{"x":14,"y":21,"a":"salir","rotulo":"Volver"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":14,"y":20},"fieras":[],"cofres":[{"x":28,"y":17,"cacao":15}],"vida":[{"x":438,"y":275,"w":8,"h":22,"ms":900,"capa":"frente","v":0},{"x":534,"y":371,"w":8,"h":22,"ms":900,"capa":"frente","v":22}],"paisaje":"costa","fauna":[],"dato":"Torres de vidrio, cornetas y apuro","trafico":[{"eje":"x","fila":11,"sentido":-1},{"eje":"x","fila":12,"sentido":1}],"vehiculos":["autobus","buseta","camioneta","taxi","carro-rojo","carro-azul","carro-crema","moto","moto-reparto"]},rejilla:[
+   "##############################",
+   "##############################",
+   "################hhhhhh########",
+   "hhhhhhh.........hhhhhh.......h",
+   "hhhhhhh.hhhhhh..hhhhhh.hhhhh.h",
+   "hhhhhhh.hhhhhh..hhhhhh.hhhhh.h",
+   "hhhhhhh.hhhhhh..hhhhhh.hhhhh.h",
+   "hhhhdhh.hhhdhh..hhhhhh.hhhhhed",
+   "h...........................e#",
+   "h..t......t........t......t..h",
+   "h............h...............h",
+   "#++++++++++++++++++++++++++++#",
+   "#++++++++++++++++++++++++++++#",
+   "h...............h............h",
+   "h...t...hhht.......t.....t...h",
+   "d.......hhh............hhh...h",
+   "h.....hh.............hh......h",
+   "hhhhhh.hhhhh.h..h.hhhhh.hhhhhh",
+   "hhhhhh.hhhhh......hhhhh.hhhhhh",
+   "h............................h",
+   "h..hhh...hhh......hhh...hhh..h",
+   "hhhhhhhhhhhhhhdhhhhhhhhhhhhhhh"
+  ]},
+  "f8-centro-cafe":{...{"id":"f8-centro-cafe","nombre":"Café La Esquina","tipo":"interior","w":18,"h":12,"puertas":[{"x":8,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[{"x":4,"y":3,"id":"tendero","nombre":"Mesonero Fausto","dice":"1:¿Guayoyo, marrón o con leche? Siéntese donde quiera, menos en aquella.","lejos":2}],"carteles":[],"parada":null,"entrada":{"x":8,"y":10},"fieras":[],"cofres":[],"vida":[{"x":268,"y":33,"w":9,"h":12,"ms":450,"capa":"suelo","v":0},{"x":520,"y":30,"w":30,"h":24,"ms":300,"capa":"frente","v":12},{"x":326,"y":48,"w":21,"h":21,"ms":90,"capa":"frente","v":36},{"x":512,"y":195,"w":32,"h":24,"ms":420,"capa":"suelo","v":57}],"muebles":[["ventanaInterior",13,1,3],["reloj",8,1,1],["cuadro",10,1,1],["radio",16,2,1],["ventilador",10,2,1],["gato",16,6,1],["mostrador",2,4,5],["taburete",2,5,1],["taburete",4,5,1],["taburete",6,5,1],["silla",12,4,1],["silla",15,4,1],["silla",13,3,1],["silla",14,5,1],["silla",2,8,1],["silla",4,8,1],["silla",6,8,1],["silla",8,8,1],["silla",10,8,1],["silla",12,8,1],["silla",14,8,1],["silla",16,8,1]],"ventanas":[{"x":420,"y":15,"w":88,"h":29,"vista":"campo"}],"paisaje":"costa","dato":"La mesa de siempre no se ocupa: se hereda","luz":"interior"},rejilla:[
+   "##################",
+   "##################",
+   "#.........h.....h#",
+   "#............h...#",
+   "#.hhhhh.....hhhh.#",
+   "#.h.h.h.......h..#",
+   "#h..............h#",
+   "#................#",
+   "#.hhh.hhh.hhh.hhh#",
+   "#................#",
+   "#h..............h#",
+   "########d#########"
+  ]},
+  "f8-centro-casco":{...{"id":"f8-centro-casco","nombre":"El casco histórico","tipo":"paraje","w":30,"h":22,"puertas":[{"x":3,"y":5,"a":"f8-centro-libreria","rotulo":"Librería La Pajarita"},{"x":9,"y":5,"a":"f8-centro-cafe","rotulo":"Café La Esquina"},{"x":14,"y":21,"a":"salir","rotulo":"Volver"},{"x":29,"y":19,"a":"f8-centro-avenida","rotulo":"A las avenidas"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":14,"y":20},"fieras":[],"cofres":[{"x":28,"y":20,"cacao":20}],"vida":[{"x":392,"y":410,"w":80,"h":64,"ms":150,"capa":"frente","v":0},{"x":352,"y":480,"w":84,"h":34,"ms":300,"capa":"suelo","v":64},{"x":512,"y":384,"w":84,"h":34,"ms":300,"capa":"suelo","v":98}],"paisaje":"costa","fauna":[],"dato":"Aleros, rejas y campanas en el centro de Caracas"},rejilla:[
+   "##############################",
+   "#############hhhhh############",
+   "#############hhhhh############",
+   "hhhhhh.hhhhh.hhhhh.hhhh.hhhhhh",
+   "hhhhhh.hhhhh.hhhhh.hhhh.hhhhhh",
+   "hhhdhh.hhdhh.hhhhh.hhhh.hhhhhh",
+   "h......h..h..................h",
+   "h.....h.....h.....h....h.....h",
+   "h............................h",
+   "h.....................hh...hhh",
+   "h......h.hhhh.......h.h..hh.hh",
+   "h.hhh....hh....hh.....h.....hh",
+   "h.hhh.................h.....hh",
+   "h...........hhh.......h.....hh",
+   "h.......t...hhh...t...h.....hh",
+   "h.....................h.....hh",
+   "h.........hh...hh.....hh...hhh",
+   "h..hh...t........ht...h.....hh",
+   "h......h............h........h",
+   "hhhhh..hhhhh.....hhhhh..hhhh.d",
+   "hhhhh..hhhhh.....hhhhh..hhhh.h",
+   "hhhhhhhhhhhhhhdhhhhhhhhhhhhhhh"
+  ]},
+  "f8-centro-cerro":{...{"id":"f8-centro-cerro","nombre":"El barrio del cerro","tipo":"paraje","w":30,"h":32,"puertas":[{"x":13,"y":31,"a":"salir","rotulo":"Bajar"},{"x":14,"y":31,"a":"salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":13,"y":30},"fieras":[],"cofres":[{"x":28,"y":7,"cacao":25}],"vida":[{"x":96,"y":540,"w":72,"h":34,"ms":280,"capa":"suelo","v":0},{"x":352,"y":184,"w":84,"h":34,"ms":300,"capa":"suelo","v":34},{"x":296,"y":722,"w":82,"h":34,"ms":300,"capa":"frente","v":68}],"paisaje":"costa","fauna":[],"dato":"Escaleras, platabandas y toda Caracas abajo"},rejilla:[
+   "##############################",
+   "##############################",
+   "##############################",
+   "##############################",
+   "##############################",
+   "h..hh.........hh............oh",
+   "h............................h",
+   "hhhhhhheehhhhhhhhhhhhheehhhhhh",
+   "hhhhhhheehhhhhhhhhhhhheehhhhhh",
+   "hhhhhhheehhhhhhhhhhhhheehhhhhh",
+   "h............................h",
+   "ht.h.......h......h........h.h",
+   "hbbbbbbbbbbbbeebbbbbbbbbbeebbh",
+   "hhhhhhhhhhhhheehhhhhhhhhheehhh",
+   "hhhhhhhhhhhhheehhhhhhhhhheehhh",
+   "hhhhhhhhhhhhheehhhhhhhhhheehhh",
+   "h............................h",
+   "h.......h........h........h..h",
+   "hbbbbbeebbbbbbbbbbbbbeebbbbbbh",
+   "hhhhhheehhhhhhhhhhhhheehhhhhhh",
+   "hhhhhheehhhhhhhhhhhhheehhhhhhh",
+   "hhhhhheehhhhhhhhhhhhheehhhhhhh",
+   "h............................h",
+   "h.h............h...o....h....h",
+   "hbbbbbbbbbbbbeebbbbbbbbbbbbbbh",
+   "hhhhhhhhhhhhheehhhhhhhhhhhhhhh",
+   "hhhhhhhhhhhhheehhhhhhhhhhhhhhh",
+   "hhhhhhhhhhhhheehhhhhhhhhhhhhhh",
+   "h............................h",
+   "h....h....h.........h.......th",
+   "h............................h",
+   "hhhhhhhhhhhhhddhhhhhhhhhhhhhhh"
+  ]},
+  "f8-centro-galeria":{...{"id":"f8-centro-galeria","nombre":"Galería Orinoco","tipo":"interior","w":18,"h":12,"puertas":[{"x":8,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[{"x":9,"y":4,"id":"ejecutiva","nombre":"Curadora Inés","dice":"0:Inauguro y la pared sigue pelada. ¿Me ayuda a colgar?"},{"x":5,"y":9,"id":"musico","nombre":"Pintor Baudilio","dice":"3:El tercero es mío. No diga nada todavía, que me pongo nervioso."}],"carteles":[],"parada":null,"entrada":{"x":8,"y":10},"fieras":[],"cofres":[],"vida":[],"muebles":[["sofa",7,8,4],["escritorio",13,7,1]],"paisaje":"costa","dato":"Cinco cuadros, un orden y una inauguración","luz":"interior"},rejilla:[
+   "##################",
+   "##################",
+   "#................#",
+   "#................#",
+   "#..h..........h..#",
+   "#................#",
+   "#................#",
+   "#.hh.........hh..#",
+   "#......hhhh....h.#",
+   "#................#",
+   "#h..............h#",
+   "########d#########"
+  ]},
+  "f8-centro-libreria":{...{"id":"f8-centro-libreria","nombre":"Librería La Pajarita","tipo":"interior","w":16,"h":12,"puertas":[{"x":7,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[{"x":7,"y":3,"id":"abuelo","nombre":"Don Aurelio","dice":"1:¿Buscaba algo? Si no sabe el título, mejor: eso es lo divertido.","lejos":2},{"x":4,"y":7,"id":"estudiante","nombre":"Lectora","dice":"0:Vengo a leer el final y si me gusta compro el principio."}],"carteles":[],"parada":null,"entrada":{"x":7,"y":10},"fieras":[],"cofres":[],"vida":[{"x":204,"y":33,"w":9,"h":12,"ms":450,"capa":"suelo","v":0},{"x":320,"y":291,"w":32,"h":24,"ms":420,"capa":"suelo","v":12}],"muebles":[["ventanaInterior",9,1,1],["reloj",6,1,1],["cajaRegistradora",9,4,1],["librero",1,6,3],["librero",1,9,3],["librero",12,6,3],["librero",12,9,3],["mecedora",5,9,1],["lamparaPie",4,8,1],["gato",10,9,1],["mostrador",6,4,4],["mesa",7,7,2]],"ventanas":[{"x":292,"y":15,"w":24,"h":29,"vista":"campo"}],"paisaje":"costa","dato":"Aquí se busca un libro por lo que uno se acuerda","luz":"interior"},rejilla:[
+   "################",
+   "################",
+   "#..............#",
+   "#..............#",
+   "#...h.hhhh.h...#",
+   "#..............#",
+   "#hhh........hhh#",
+   "#......hh......#",
+   "#...h..........#",
+   "#hhh.h....h.hhh#",
+   "#..............#",
+   "#######d########"
+  ]},
+  "f8-centro-oficina":{...{"id":"f8-centro-oficina","nombre":"Oficina de atención","tipo":"interior","w":18,"h":12,"puertas":[{"x":8,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[{"x":4,"y":3,"id":"ejecutiva","nombre":"Taquillera Zuly","dice":"1:Pagos, aquí. Efectivo, punto o pago móvil.","lejos":2},{"x":8,"y":3,"id":"tendero","nombre":"Taquillero Pedro","dice":"1:Carnet: dos fotos, fondo blanco y sin reírse mucho.","lejos":2},{"x":12,"y":3,"id":"enfermera","nombre":"Taquillera Coro","dice":"3:Reclamos. Respire hondo antes de empezar, yo también.","lejos":2},{"x":14,"y":6,"id":"ejecutiva","nombre":"Licenciada Marta","dice":"0:Si me ayuda a ordenar esta cola, almorzamos hoy todos."},{"x":3,"y":8,"id":"abuela","nombre":"Señora del turno 40","dice":"3:Yo vine ayer. Me dijeron que viniera hoy. Hoy me dicen que ayer."}],"carteles":[],"parada":null,"entrada":{"x":8,"y":10},"fieras":[],"cofres":[],"vida":[{"x":268,"y":33,"w":9,"h":12,"ms":450,"capa":"suelo","v":0},{"x":176,"y":111,"w":21,"h":14,"ms":500,"capa":"frente","v":12},{"x":304,"y":111,"w":21,"h":14,"ms":500,"capa":"frente","v":26},{"x":432,"y":111,"w":21,"h":14,"ms":500,"capa":"frente","v":40},{"x":518,"y":112,"w":21,"h":21,"ms":90,"capa":"frente","v":54}],"muebles":[["ventanaInterior",14,1,3],["reloj",8,1,1],["cartelera",1,1,3],["computadora",5,4,1],["computadora",9,4,1],["computadora",13,4,1],["ventilador",16,4,1],["escritorio",15,7,1],["mostrador",4,4,2],["mostrador",8,4,2],["mostrador",12,4,2],["espera",2,9,4],["espera",11,9,4]],"ventanas":[{"x":452,"y":15,"w":88,"h":29,"vista":"campo"}],"paisaje":"costa","dato":"Tres taquillas y una cola que no perdona","luz":"interior"},rejilla:[
+   "##################",
+   "##################",
+   "#................#",
+   "#................#",
+   "#...hh..hh..hh..h#",
+   "#................#",
+   "#h...............#",
+   "#...h..h..h..h.hh#",
+   "#................#",
+   "#.hhhh.....hhhh..#",
+   "#h..............h#",
+   "########d#########"
+  ]},
+  "f8-cielo-mirador":{...{"id":"f8-cielo-mirador","nombre":"El mirador de Aurora","tipo":"paraje","w":24,"h":16,"puertas":[{"x":11,"y":15,"a":"salir","rotulo":"Bajar a la escuela"},{"x":12,"y":15,"a":"salir","rotulo":"Bajar a la escuela"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":11,"y":13},"fieras":[],"cofres":[{"x":5,"y":9,"cacao":60}],"vida":[{"x":160,"y":288,"w":66,"h":46,"ms":170,"capa":"frente","v":0},{"x":480,"y":64,"w":96,"h":44,"ms":160,"capa":"frente","v":46}],"paisaje":"amazonas","fauna":[],"dato":"Aquí arriba anotaba lo que no le cabía en la escuela"},rejilla:[
+   "oooooooooooooooooooooooo",
+   "oooooooooooooooooooooooo",
+   "oooooooooooooooooooooooo",
+   "oooooooooooooooooooooooo",
+   "o...............h......o",
+   "o.......h.............ho",
+   "o.t...............h....o",
+   "o.....h..............t.o",
+   "oh.....................o",
+   "o......................o",
+   "o......................o",
+   "o..t...................o",
+   "o...................t..o",
+   "o....t............t...ho",
+   "o..h....h..............o",
+   "oooooooooooddooooooooooo"
+  ]},
+  "f8-coleccionista-alta":{...{"id":"f8-coleccionista-alta","nombre":"Galería alta","tipo":"interior","w":20,"h":13,"puertas":[{"x":17,"y":11,"a":"f8-coleccionista-biblioteca","rotulo":"Bajar","en":[16,4]}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":16,"y":10},"fieras":[],"cofres":[],"vida":[],"muebles":[["cuadro",9,1,1],["cuadro",11,1,1]],"dato":"Desde aquí el suelo de abajo dice otra cosa"},rejilla:[
+   "####################",
+   "####################",
+   "#..................#",
+   "#h..h..............#",
+   "#...oooooooooooo..h#",
+   "#...oooooooooooo...#",
+   "#hh.oooooooooooo...#",
+   "#...oooooooooooo...#",
+   "#...oooooooooooo...#",
+   "#...oooooooooooo...#",
+   "#..................#",
+   "#h.....hh..hh....d.#",
+   "####################"
+  ]},
+  "f8-coleccionista-biblioteca":{...{"id":"f8-coleccionista-biblioteca","nombre":"Biblioteca de La Memoria","tipo":"interior","w":20,"h":13,"puertas":[{"x":10,"y":12,"a":"salir","rotulo":"Salir"},{"x":17,"y":3,"a":"f8-coleccionista-alta","rotulo":"Subir a la galería","en":[16,10]}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":10,"y":11},"fieras":[],"cofres":[],"vida":[{"x":192,"y":323,"w":32,"h":24,"ms":420,"capa":"suelo","v":0}],"muebles":[["gato",6,10,1],["mesa",2,6,2],["mesa",2,9,2],["mesa",16,6,2],["mesa",16,9,2],["silla",4,6,1],["silla",15,9,1],["silla",2,7,1],["silla",17,7,1]],"dato":"Dos pisos y ningún libro fuera de sitio"},rejilla:[
+   "####################",
+   "####################",
+   "#oooooooooooooooooo#",
+   "#................do#",
+   "#h...h........h....#",
+   "#..................#",
+   "#.hhh...........hh.#",
+   "#.h..............h.#",
+   "#..................#",
+   "#.hh...........hhh.#",
+   "#.....h............#",
+   "#h................h#",
+   "##########d#########"
+  ]},
+  "f8-coleccionista-boveda":{...{"id":"f8-coleccionista-boveda","nombre":"Bóveda","tipo":"interior","w":18,"h":12,"puertas":[{"x":9,"y":11,"a":"f8-coleccionista-despacho","rotulo":"Subir al despacho","en":[12,3]}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":9,"y":10},"fieras":[],"cofres":[],"vida":[{"x":56,"y":12,"w":18,"h":22,"ms":130,"capa":"frente","v":0},{"x":240,"y":12,"w":18,"h":22,"ms":130,"capa":"frente","v":22},{"x":384,"y":12,"w":18,"h":22,"ms":130,"capa":"frente","v":44},{"x":504,"y":12,"w":18,"h":22,"ms":130,"capa":"frente","v":66}],"dato":"Lo que no enseña a nadie","luz":0.5},rejilla:[
+   "##################",
+   "##################",
+   "#hhhhhhhhhhhhhhhh#",
+   "#hh.............h#",
+   "#................#",
+   "#...h....h...h...#",
+   "#................#",
+   "#................#",
+   "#...h............#",
+   "#................#",
+   "#h.............h.#",
+   "#########d########"
+  ]},
+  "f8-coleccionista-camino":{...{"id":"f8-coleccionista-camino","nombre":"Hacienda La Memoria","tipo":"paraje","w":34,"h":26,"puertas":[{"x":11,"y":8,"a":"f8-coleccionista-biblioteca","rotulo":"Biblioteca"},{"x":16,"y":8,"a":"f8-coleccionista-comedor","rotulo":"Gran comedor"},{"x":22,"y":8,"a":"f8-coleccionista-museo","rotulo":"Museo privado"},{"x":4,"y":11,"a":"f8-coleccionista-jardin","rotulo":"Jardín de esculturas"},{"x":16,"y":25,"a":"salir","rotulo":"Bajar a Mérida"},{"x":17,"y":25,"a":"salir","rotulo":"Bajar a Mérida"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":16,"y":23},"fieras":[],"cofres":[{"x":30,"y":24,"cacao":25}],"vida":[{"x":352,"y":400,"w":64,"h":32,"ms":320,"capa":"suelo","v":0},{"x":888,"y":234,"w":94,"h":34,"ms":300,"capa":"frente","v":32},{"x":736,"y":326,"w":72,"h":34,"ms":280,"capa":"suelo","v":66},{"x":736,"y":608,"w":66,"h":46,"ms":170,"capa":"frente","v":100},{"x":744,"y":54,"w":40,"h":52,"ms":260,"capa":"frente","v":146}],"paisaje":"andes","fauna":[],"dato":"Arriba, donde la niebla guarda la llave"},rejilla:[
+   "oooooooooooooooooooooooooooooooooo",
+   "oooooooooooooooooooooooooooooooooo",
+   "ttttttttthhhhhhhhhhhhhhhhttttttttt",
+   "tttttttthhhhhhhhhhhhhhhhhttttttttt",
+   "tttttttth................tthhhtttt",
+   "tttttttthhhhhhhhhhhhhhhhhtthhhtttt",
+   "tttttttthhhhhhhhhhhhhhhhhtt......t",
+   "tttttttthhhhhhhhhhhhhhhhhtt.....tt",
+   "tttttttthhhdhhhhdhhhhhdhhtthhhhhht",
+   "tttttttth....h......h....hthhhhhht",
+   "tttt.ttthhh..........hh..tthhhhhht",
+   "ttttdttth................t.......t",
+   "ttt........hhh................t.tt",
+   "tt.hh......hhh........hhh.hhh...tt",
+   "tt......h.....h....h..........t.tt",
+   "tt....hhh...............hhh.....tt",
+   "t##############....##############t",
+   "t...h...h...h.........h..h...h...t",
+   "t.hhhhhhhhh...........hhhhhhhh...t",
+   "t..h......h...............h....h.t",
+   "t....whww...h.........h......h...t",
+   "twwwwwwwwwwwwww....ww........wwwwt",
+   "t...........www....wwwwwwwwwwwwwwt",
+   "t.h....h.........................t",
+   "t..hhhhhhh.h.........h.hhhhhhhhh.t",
+   "ttttttttttttttttddtttttttttttttttt"
+  ]},
+  "f8-coleccionista-cochera":{...{"id":"f8-coleccionista-cochera","nombre":"Cochera","tipo":"interior","w":20,"h":13,"puertas":[{"x":10,"y":12,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":10,"y":11},"fieras":[],"cofres":[],"vida":[],"muebles":[["ventanaInterior",3,1,2],["ventanaInterior",15,1,2]],"ventanas":[{"x":100,"y":15,"w":56,"h":29,"vista":"montana"},{"x":484,"y":15,"w":56,"h":29,"vista":"montana"}],"dato":"Ninguno ha rodado desde que llegó"},rejilla:[
+   "####################",
+   "####################",
+   "#hh..h..hhhh.h...h.#",
+   "#..................#",
+   "#.hhhhh......hhhhh.#",
+   "#.hhhhh......hhhhh.#",
+   "#..................#",
+   "#h................h#",
+   "#.hhhhh......hhhhh.#",
+   "#.hhhhh......hhhhh.#",
+   "#..................#",
+   "#h................h#",
+   "##########d#########"
+  ]},
+  "f8-coleccionista-comedor":{...{"id":"f8-coleccionista-comedor","nombre":"Gran comedor","tipo":"interior","w":20,"h":11,"puertas":[{"x":10,"y":10,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":10,"y":9},"fieras":[],"cofres":[],"vida":[{"x":428,"y":33,"w":9,"h":12,"ms":450,"capa":"suelo","v":0},{"x":294,"y":56,"w":52,"h":30,"ms":130,"capa":"suelo","v":12}],"muebles":[["ventanaInterior",2,1,2],["ventanaInterior",16,1,2],["cuadro",5,1,1],["cuadro",14,1,1],["reloj",13,1,1],["aparador",6,2,2],["aparador",12,2,2],["silla",5,5,1],["silla",7,5,1],["silla",9,5,1],["silla",11,5,1],["silla",13,5,1],["silla",6,7,1],["silla",8,7,1],["silla",10,7,1],["silla",12,7,1],["silla",14,7,1],["silla",3,6,1],["silla",16,6,1]],"ventanas":[{"x":68,"y":15,"w":56,"h":29,"vista":"montana"},{"x":516,"y":15,"w":56,"h":29,"vista":"montana"}],"dato":"Mesa para veinte; puesta para tres"},rejilla:[
+   "####################",
+   "####################",
+   "#.....hhhhhhhh.....#",
+   "#h................h#",
+   "#..................#",
+   "#....h.h.h.h.h.....#",
+   "#..hhhhhhhhhhhhhh..#",
+   "#.....h.h.h.h.h....#",
+   "#..................#",
+   "#h................h#",
+   "##########d#########"
+  ]},
+  "f8-coleccionista-despacho":{...{"id":"f8-coleccionista-despacho","nombre":"Despacho","tipo":"interior","w":16,"h":11,"puertas":[{"x":8,"y":10,"a":"f8-coleccionista-alta","rotulo":"A la galería","en":[10,3]}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":8,"y":9},"fieras":[],"cofres":[],"vida":[{"x":168,"y":6,"w":18,"h":20,"ms":120,"capa":"frente","v":0},{"x":328,"y":6,"w":18,"h":20,"ms":120,"capa":"frente","v":20}],"muebles":[["librero",1,4,2],["librero",13,4,2],["lamparaPie",1,9,1],["silla",7,4,1],["silla",8,7,1]],"dato":"Huele a tabaco frío y a cera"},rejilla:[
+   "################",
+   "################",
+   "#..............#",
+   "#..............#",
+   "#hh....h.....hh#",
+   "#.....hhhh.....#",
+   "#..............#",
+   "#h......h.....h#",
+   "#..............#",
+   "#h............h#",
+   "########d#######"
+  ]},
+  "f8-coleccionista-jardin":{...{"id":"f8-coleccionista-jardin","nombre":"Jardín de esculturas","tipo":"paraje","w":30,"h":22,"puertas":[{"x":15,"y":21,"a":"salir","rotulo":"Volver al patio"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":15,"y":19},"fieras":[],"cofres":[{"x":2,"y":20,"da":"agua-coco","n":1}],"vida":[{"x":466,"y":298,"w":60,"h":60,"ms":150,"capa":"frente","v":0},{"x":288,"y":288,"w":66,"h":46,"ms":170,"capa":"frente","v":60},{"x":608,"y":448,"w":66,"h":46,"ms":170,"capa":"frente","v":106}],"paisaje":"andes","fauna":[],"dato":"Cuatro que miran y no dicen nada"},rejilla:[
+   "tttttttttttttttttttttttttttttt",
+   "tttttttttttttttttttttttttttttt",
+   "tttttttttttttttttttttttttttttt",
+   "tt.....t.hhhh.....hhhh.t....tt",
+   "tt.t.h...hhhhh...hhhhh...ht.tt",
+   "tt..........................tt",
+   "tt.....h..............h.....tt",
+   "tt..........................tt",
+   "tt.......hhhh.....hhhh......tt",
+   "tt.t......................t.tt",
+   "tt............hhh...........tt",
+   "tt............hhh...........tt",
+   "tt..........................tt",
+   "tt.......hhhh.....hhhh......tt",
+   "tt.t......................t.tt",
+   "tt.....h..............h.....tt",
+   "tt.........hh.....hh........tt",
+   "tt...........h...h..........tt",
+   "tt...h...hhhh.....hhhh...h..tt",
+   "tt.t...t.hhhhh...hhhhh.t..t.tt",
+   "tt..........................tt",
+   "tttttttttttttttdtttttttttttttt"
+  ]},
+  "f8-coleccionista-museo":{...{"id":"f8-coleccionista-museo","nombre":"Museo privado","tipo":"interior","w":20,"h":13,"puertas":[{"x":10,"y":12,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":10,"y":11},"fieras":[],"cofres":[],"vida":[],"muebles":[["cuadro",2,1,1],["cuadro",5,1,1],["cuadro",9,1,1],["cuadro",11,1,1],["cuadro",14,1,1],["cuadro",17,1,1]],"dato":"Cada ficha dice de quién la tuvo, nunca de quién era"},rejilla:[
+   "####################",
+   "####################",
+   "#h................h#",
+   "#..................#",
+   "#..h...h....h...h..#",
+   "#.........h........#",
+   "#..................#",
+   "#..................#",
+   "#..h...h....h...h..#",
+   "#..................#",
+   "#.hhhhhhh...hhhhhh.#",
+   "#h..hh........hh..h#",
+   "##########d#########"
+  ]},
+  "f8-colegios-elorza-direccion":{...{"id":"f8-colegios-elorza-direccion","nombre":"Dirección","tipo":"interior","w":12,"h":10,"puertas":[{"x":6,"y":9,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":6,"y":8},"fieras":[],"cofres":[],"vida":[{"x":140,"y":33,"w":9,"h":12,"ms":450,"capa":"suelo","v":0},{"x":230,"y":80,"w":21,"h":21,"ms":90,"capa":"frente","v":12}],"muebles":[["cuadro",2,1,1],["reloj",4,1,1],["ventanaInterior",7,1,2],["escritorio",3,4,1],["librero",9,3,2],["librero",1,3,1],["cofre",10,7,1],["ventilador",7,3,1],["silla",3,3,1],["silla",2,6,1],["silla",5,6,1]],"ventanas":[{"x":228,"y":15,"w":56,"h":29,"vista":"campo"}],"paisaje":"llanos","dato":"Actas, trofeos y el café de la directora","luz":"interior"},rejilla:[
+   "############",
+   "############",
+   "#..........#",
+   "#h.h...h.hh#",
+   "#..hh......#",
+   "#..........#",
+   "#.h..h.....#",
+   "#h........h#",
+   "#.........h#",
+   "######d#####"
+  ]},
+  "f8-colegios-elorza-patio":{...{"id":"f8-colegios-elorza-patio","nombre":"Escuela La Corocora","tipo":"paraje","w":24,"h":15,"puertas":[{"x":4,"y":3,"a":"f8-colegios-elorza-salon","rotulo":"Salón"},{"x":19,"y":3,"a":"f8-colegios-elorza-direccion","rotulo":"Dirección"},{"x":11,"y":14,"a":"salir","rotulo":"Salir a la calle"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":11,"y":13},"fieras":[],"cofres":[],"vida":[{"x":416,"y":160,"w":84,"h":34,"ms":300,"capa":"suelo","v":0},{"x":64,"y":344,"w":72,"h":34,"ms":280,"capa":"suelo","v":34},{"x":128,"y":20,"w":96,"h":44,"ms":160,"capa":"frente","v":68},{"x":480,"y":192,"w":66,"h":46,"ms":170,"capa":"frente","v":112},{"x":394,"y":18,"w":40,"h":52,"ms":260,"capa":"frente","v":158}],"paisaje":"llanos","fauna":[],"dato":"Escuela llanera de bahareque y mango"},rejilla:[
+   "########################",
+   "########################",
+   "########################",
+   "####d##############d####",
+   "#.....hh.hhhhh.........#",
+   "#h......h......hhh..h.h#",
+   "#......................#",
+   "#t.....................#",
+   "#......................#",
+   "#......................#",
+   "#hhh...................#",
+   "#......................#",
+   "#hh..................th#",
+   "#.hh..hh.........hh.hhh#",
+   "###########d############"
+  ]},
+  "f8-colegios-elorza-salon":{...{"id":"f8-colegios-elorza-salon","nombre":"Salón de La Corocora","tipo":"interior","w":16,"h":12,"puertas":[{"x":8,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":8,"y":10},"fieras":[],"cofres":[],"vida":[{"x":304,"y":33,"w":9,"h":12,"ms":450,"capa":"suelo","v":0},{"x":38,"y":176,"w":21,"h":21,"ms":90,"capa":"frente","v":12},{"x":38,"y":240,"w":21,"h":21,"ms":90,"capa":"frente","v":33}],"muebles":[["mapa",1,1,3],["pizarron",5,1,4],["ventanaInterior",10,1,1],["cartelera",11,1,2],["reloj",9,1,1],["ventanaInterior",13,1,2],["escritorio",7,3,1],["pupitre",2,5,1],["pupitre",3,5,1],["pupitre",5,5,1],["pupitre",6,5,1],["pupitre",10,5,1],["pupitre",11,5,1],["pupitre",13,5,1],["pupitre",14,5,1],["pupitre",2,7,1],["pupitre",3,7,1],["pupitre",5,7,1],["pupitre",6,7,1],["pupitre",10,7,1],["pupitre",11,7,1],["pupitre",13,7,1],["pupitre",14,7,1],["pupitre",2,9,1],["pupitre",3,9,1],["pupitre",5,9,1],["pupitre",6,9,1],["pupitre",10,9,1],["pupitre",11,9,1],["pupitre",13,9,1],["pupitre",14,9,1],["librero",1,3,2],["globo",13,3,1],["ventilador",1,6,1],["ventilador",1,8,1],["cofre",14,10,1],["cofre",2,10,2],["silla",7,2,1]],"ventanas":[{"x":324,"y":15,"w":24,"h":29,"vista":"campo"},{"x":420,"y":15,"w":56,"h":29,"vista":"campo"}],"paisaje":"llanos","dato":"Pupitres rayados por tres generaciones","luz":"interior"},rejilla:[
+   "################",
+   "################",
+   "#......h.......#",
+   "#hh....hh....hh#",
+   "#..............#",
+   "#.hh.hh...hh.hh#",
+   "#h.............#",
+   "#.hh.hh...hh.hh#",
+   "#h.............#",
+   "#.hh.hh...hh.hh#",
+   "#hhh..........h#",
+   "########d#######"
+  ]},
+  "f8-colegios-mcbo-direccion":{...{"id":"f8-colegios-mcbo-direccion","nombre":"Dirección","tipo":"interior","w":12,"h":10,"puertas":[{"x":6,"y":9,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":6,"y":8},"fieras":[],"cofres":[],"vida":[{"x":140,"y":33,"w":9,"h":12,"ms":450,"capa":"suelo","v":0},{"x":230,"y":80,"w":21,"h":21,"ms":90,"capa":"frente","v":12}],"muebles":[["cuadro",2,1,1],["reloj",4,1,1],["ventanaInterior",7,1,2],["escritorio",3,4,1],["librero",9,3,2],["librero",1,3,1],["cofre",10,7,1],["ventilador",7,3,1],["silla",3,3,1],["silla",2,6,1],["silla",5,6,1]],"ventanas":[{"x":228,"y":15,"w":56,"h":29,"vista":"campo"}],"paisaje":"maracaibo","dato":"Actas, trofeos y el café de la directora","luz":"interior"},rejilla:[
+   "############",
+   "############",
+   "#..........#",
+   "#h.h...h.hh#",
+   "#..hh......#",
+   "#..........#",
+   "#.h..h.....#",
+   "#h........h#",
+   "#.........h#",
+   "######d#####"
+  ]},
+  "f8-colegios-mcbo-patio":{...{"id":"f8-colegios-mcbo-patio","nombre":"Escuela Santa Lucía","tipo":"paraje","w":24,"h":15,"puertas":[{"x":4,"y":3,"a":"f8-colegios-mcbo-salon","rotulo":"Salón"},{"x":19,"y":3,"a":"f8-colegios-mcbo-direccion","rotulo":"Dirección"},{"x":11,"y":14,"a":"salir","rotulo":"Salir a la calle"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":11,"y":13},"fieras":[],"cofres":[],"vida":[{"x":416,"y":160,"w":84,"h":34,"ms":300,"capa":"suelo","v":0},{"x":128,"y":24,"w":96,"h":44,"ms":160,"capa":"frente","v":34},{"x":64,"y":160,"w":66,"h":46,"ms":170,"capa":"frente","v":78},{"x":394,"y":18,"w":40,"h":52,"ms":260,"capa":"frente","v":124}],"paisaje":"maracaibo","fauna":[],"dato":"Patio con cancha, cantina y mucho calor"},rejilla:[
+   "########################",
+   "########################",
+   "########################",
+   "####d##############d####",
+   "#.....hh.hhhhh.........#",
+   "#h......h......hhh..h.h#",
+   "#......................#",
+   "#t.....................#",
+   "#......................#",
+   "#......................#",
+   "#hhh.................th#",
+   "#......................#",
+   "#hh..................hh#",
+   "#.hh..hh.........hh.hh.#",
+   "###########d############"
+  ]},
+  "f8-colegios-mcbo-salon":{...{"id":"f8-colegios-mcbo-salon","nombre":"Salón de Santa Lucía","tipo":"interior","w":16,"h":12,"puertas":[{"x":8,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":8,"y":10},"fieras":[],"cofres":[],"vida":[{"x":304,"y":33,"w":9,"h":12,"ms":450,"capa":"suelo","v":0},{"x":38,"y":176,"w":21,"h":21,"ms":90,"capa":"frente","v":12},{"x":38,"y":240,"w":21,"h":21,"ms":90,"capa":"frente","v":33}],"muebles":[["mapa",1,1,3],["pizarron",5,1,4],["ventanaInterior",10,1,1],["cartelera",11,1,2],["reloj",9,1,1],["ventanaInterior",13,1,2],["escritorio",7,3,1],["pupitre",2,5,1],["pupitre",3,5,1],["pupitre",5,5,1],["pupitre",6,5,1],["pupitre",10,5,1],["pupitre",11,5,1],["pupitre",13,5,1],["pupitre",14,5,1],["pupitre",2,7,1],["pupitre",3,7,1],["pupitre",5,7,1],["pupitre",6,7,1],["pupitre",10,7,1],["pupitre",11,7,1],["pupitre",13,7,1],["pupitre",14,7,1],["pupitre",2,9,1],["pupitre",3,9,1],["pupitre",5,9,1],["pupitre",6,9,1],["pupitre",10,9,1],["pupitre",11,9,1],["pupitre",13,9,1],["pupitre",14,9,1],["librero",1,3,2],["globo",13,3,1],["ventilador",1,6,1],["ventilador",1,8,1],["cofre",14,10,1],["cofre",2,10,2],["silla",7,2,1]],"ventanas":[{"x":324,"y":15,"w":24,"h":29,"vista":"ciudad"},{"x":420,"y":15,"w":56,"h":29,"vista":"campo"}],"paisaje":"maracaibo","dato":"Pupitres rayados por tres generaciones","luz":"interior"},rejilla:[
+   "################",
+   "################",
+   "#......h.......#",
+   "#hh....hh....hh#",
+   "#..............#",
+   "#.hh.hh...hh.hh#",
+   "#h.............#",
+   "#.hh.hh...hh.hh#",
+   "#h.............#",
+   "#.hh.hh...hh.hh#",
+   "#hhh..........h#",
+   "########d#######"
+  ]},
+  "f8-conflictos-rio":{...{"id":"f8-conflictos-rio","nombre":"El paso del caño","tipo":"paraje","w":22,"h":13,"puertas":[{"x":10,"y":12,"a":"salir","rotulo":"Volver al camino"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":10,"y":11},"fieras":[],"cofres":[],"vida":[{"x":160,"y":192,"w":384,"h":64,"ms":320,"capa":"suelo","v":0}],"paisaje":"llanos","fauna":[],"dato":"El agua baja color café y trae palos"},rejilla:[
+   "tttttttttttttthhhhtttt",
+   "t.............hhhhtttt",
+   "tt....t.......hhhhtttt",
+   "t.................hhht",
+   "t.ee....t............t",
+   "wweewwwwwwwewwwwwwwwww",
+   "wweewwwwwwwewwwwwwwwww",
+   "wweewwwwwwwewwwwwwwwww",
+   "t.eewwwww..e..wwwwwwwt",
+   "t.......t.......t....t",
+   "t.................t.tt",
+   "t...t..........t.....t",
+   "ttttttttttdttttttttttt"
+  ]},
+  "f8-edificio-azotea":{...{"id":"f8-edificio-azotea","nombre":"Azotea de La Guacamaya","tipo":"paraje","w":18,"h":11,"puertas":[{"x":2,"y":10,"a":"salir","rotulo":"Bajar al piso 8"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":2,"y":9},"fieras":[],"cofres":[],"vida":[],"paisaje":"costa","fauna":[],"dato":"El Ávila se ve completico"},rejilla:[
+   "##################",
+   "##################",
+   "##################",
+   "##################",
+   "#.....h.........h#",
+   "#hhhh........hhh.#",
+   "#............hhh.#",
+   "#.....h...h......#",
+   "#....h.....hhhh..#",
+   "#...........h...h#",
+   "##d###############"
+  ]},
+  "f8-edificio-cerrado":{...{"id":"f8-edificio-cerrado","nombre":"7B · Cerrado","tipo":"interior","w":14,"h":10,"puertas":[{"x":6,"y":9,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":6,"y":8},"fieras":[],"cofres":[],"vida":[{"x":236,"y":33,"w":9,"h":12,"ms":450,"capa":"suelo","v":0}],"muebles":[["ventanaInterior",2,1,2],["cuadro",5,1,1],["reloj",7,1,1],["maquinaCoser",2,4,1],["cama",10,4,2],["silla",3,4,1],["mesa",8,3,1]],"ventanas":[{"x":71,"y":15,"w":50,"h":29,"vista":"ciudad"}],"paisaje":"costa","dato":"Huele a encierro, a alcanfor y a algo dulce","luz":"interior"},rejilla:[
+   "##############",
+   "##############",
+   "#h...........#",
+   "#.......h.hh.#",
+   "#.hh......hhh#",
+   "#.....hh.....#",
+   "#............#",
+   "#.hhh.....hh.#",
+   "#h..........h#",
+   "######d#######"
+  ]},
+  "f8-edificio-estudiante":{...{"id":"f8-edificio-estudiante","nombre":"2B · Gabriela","tipo":"interior","w":14,"h":10,"puertas":[{"x":6,"y":9,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":6,"y":8},"fieras":[],"cofres":[],"vida":[{"x":368,"y":79,"w":21,"h":14,"ms":500,"capa":"frente","v":0}],"muebles":[["mapa",1,1,2],["cartelera",4,1,2],["ventanaInterior",7,1,2],["escritorio",9,3,1],["computadora",11,3,1],["lamparaPie",12,3,1],["librero",1,3,2],["librero",3,3,2],["cama",1,7,2],["silla",10,4,1],["mesa",7,6,2],["mesa",4,7,1]],"ventanas":[{"x":228,"y":15,"w":56,"h":29,"vista":"ciudad"}],"paisaje":"costa","dato":"La tesis se defiende el viernes","luz":"interior"},rejilla:[
+   "##############",
+   "##############",
+   "#.....h......#",
+   "#hhhh....hh.h#",
+   "#...h.....h..#",
+   "#............#",
+   "#hh....hh....#",
+   "#hh.h......hh#",
+   "#h...........#",
+   "######d#######"
+  ]},
+  "f8-edificio-familia":{...{"id":"f8-edificio-familia","nombre":"3A · Los Ramírez Ochoa","tipo":"interior","w":14,"h":10,"puertas":[{"x":6,"y":9,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":6,"y":8},"fieras":[],"cofres":[],"vida":[{"x":65,"y":24,"w":18,"h":22,"ms":240,"capa":"frente","v":0},{"x":298,"y":236,"w":42,"h":25,"ms":600,"capa":"frente","v":22},{"x":128,"y":259,"w":32,"h":24,"ms":420,"capa":"suelo","v":47}],"muebles":[["ventanaInterior",7,1,2],["cama",10,3,2],["cama",10,5,2],["cofre",12,3,1],["nevera",4,2,1],["cocina",2,2,1],["sofa",8,6,3],["televisor",9,8,1],["pupitre",12,6,1],["gato",4,8,1],["cesta",1,7,1],["mesa",2,5,2],["silla",1,5,1],["silla",4,5,1],["silla",2,6,1]],"ventanas":[{"x":228,"y":15,"w":56,"h":29,"vista":"ciudad"}],"paisaje":"costa","dato":"Tres chamos, un solo baño","luz":"interior"},rejilla:[
+   "##############",
+   "##############",
+   "#hh.h.h...hh.#",
+   "#.........hhh#",
+   "#.........hh.#",
+   "#hhhh.....hh.#",
+   "#.h.....hhh.h#",
+   "#h...........#",
+   "#h..h....hh.h#",
+   "######d#######"
+  ]},
+  "f8-edificio-jubilados":{...{"id":"f8-edificio-jubilados","nombre":"6A · Los Camacaro","tipo":"interior","w":14,"h":10,"puertas":[{"x":6,"y":9,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":6,"y":8},"fieras":[],"cofres":[],"vida":[{"x":140,"y":33,"w":9,"h":12,"ms":450,"capa":"suelo","v":0},{"x":264,"y":30,"w":30,"h":24,"ms":300,"capa":"frente","v":12},{"x":321,"y":24,"w":18,"h":22,"ms":240,"capa":"frente","v":36},{"x":32,"y":259,"w":32,"h":24,"ms":420,"capa":"suelo","v":58}],"muebles":[["cuadro",1,1,1],["cuadro",2,1,1],["cuadro",3,1,1],["reloj",4,1,1],["ventanaInterior",5,1,2],["sofa",2,4,3],["mecedora",1,6,1],["mecedora",6,6,1],["cama",9,4,2],["cofre",11,4,1],["radio",8,2,1],["lamparaPie",12,4,1],["cocina",10,2,1],["tinaja",12,2,1],["gato",1,8,1],["mesa",3,7,2],["silla",2,7,1],["silla",5,7,1],["mesa",9,6,2],["silla",8,6,1],["silla",11,6,1]],"ventanas":[{"x":164,"y":15,"w":56,"h":29,"vista":"ciudad"}],"paisaje":"costa","dato":"Sesenta años juntos y el dominó todavía reñido","luz":"interior"},rejilla:[
+   "##############",
+   "##############",
+   "#h......h.h.h#",
+   "#........hh..#",
+   "#.hhh....hhhh#",
+   "#............#",
+   "#h....h.hhhh.#",
+   "#.hhhh.......#",
+   "#h.......h..h#",
+   "######d#######"
+  ]},
+  "f8-edificio-musico":{...{"id":"f8-edificio-musico","nombre":"5C · Jhonatan","tipo":"interior","w":14,"h":10,"puertas":[{"x":6,"y":9,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":6,"y":8},"fieras":[],"cofres":[],"vida":[{"x":136,"y":30,"w":30,"h":24,"ms":300,"capa":"frente","v":0}],"muebles":[["ventanaInterior",9,1,1],["piano",2,3,1],["radio",4,2,1],["cama",10,4,2],["lamparaPie",12,4,1],["silla",3,4,1],["silla",5,5,1],["mesa",9,7,2]],"ventanas":[{"x":292,"y":15,"w":24,"h":29,"vista":"noche"}],"paisaje":"costa","dato":"Aquí se ensaya (a veces muy tarde)","luz":"interior"},rejilla:[
+   "##############",
+   "##############",
+   "#...h........#",
+   "#.hh......hh.#",
+   "#..h......hhh#",
+   "#hh..h.......#",
+   "#......h....h#",
+   "#........hh..#",
+   "#h...........#",
+   "######d#######"
+  ]},
+  "f8-edificio-pb":{...{"id":"f8-edificio-pb","nombre":"Residencias La Guacamaya","tipo":"interior","w":18,"h":11,"puertas":[{"x":8,"y":10,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":8,"y":9},"fieras":[],"cofres":[],"vida":[{"x":366,"y":33,"w":9,"h":12,"ms":450,"capa":"suelo","v":0},{"x":456,"y":30,"w":30,"h":24,"ms":300,"capa":"frente","v":12}],"muebles":[["cartelera",9,1,2],["reloj",11,1,1],["radio",14,2,1],["lamparaPie",16,6,1],["mostrador",12,4,3],["silla",2,6,1],["silla",4,6,1],["silla",2,8,1],["silla",4,8,1],["mesa",3,7,1],["espera",12,8,3]],"paisaje":"costa","dato":"Ocho pisos y un ascensor con carácter","luz":"interior"},rejilla:[
+   "##################",
+   "###############hh#",
+   "#h..h......h..hhh#",
+   "#................#",
+   "#...........hhh.h#",
+   "#................#",
+   "#.h.h...........h#",
+   "#..h.............#",
+   "#hh.h.......hhh.h#",
+   "#................#",
+   "########d#########"
+  ]},
+  "f8-edificio-piso-p1":{...{"id":"f8-edificio-piso-p1","nombre":"Piso 1 · La Guacamaya","tipo":"interior","w":16,"h":9,"puertas":[],"gente":[],"carteles":[],"parada":null,"entrada":{"x":7,"y":5},"fieras":[],"cofres":[],"vida":[],"paisaje":"costa","dato":"Cada puerta, un mundo","luz":"interior","base":"f8-edificio-piso"},rejilla:[
+   "################",
+   "#############hh#",
+   "#..h..h...h..hh#",
+   "#..............#",
+   "#..............#",
+   "#..............#",
+   "#h.............#",
+   "#h............h#",
+   "################"
+  ]},
+  "f8-edificio-piso-p2":{...{"id":"f8-edificio-piso-p2","nombre":"Piso 2 · La Guacamaya","tipo":"interior","w":16,"h":9,"puertas":[],"gente":[],"carteles":[],"parada":null,"entrada":{"x":7,"y":5},"fieras":[],"cofres":[],"vida":[],"paisaje":"costa","dato":"Cada puerta, un mundo","luz":"interior","base":"f8-edificio-piso"},rejilla:[
+   "################",
+   "#############hh#",
+   "#.....h..h...hh#",
+   "#..............#",
+   "#..............#",
+   "#..............#",
+   "#h.............#",
+   "#..............#",
+   "################"
+  ]},
+  "f8-edificio-piso-p3":{...{"id":"f8-edificio-piso-p3","nombre":"Piso 3 · La Guacamaya","tipo":"interior","w":16,"h":9,"puertas":[],"gente":[],"carteles":[],"parada":null,"entrada":{"x":7,"y":5},"fieras":[],"cofres":[],"vida":[],"muebles":[["cesta",10,2,1]],"paisaje":"costa","dato":"Cada puerta, un mundo","luz":"interior","base":"f8-edificio-piso"},rejilla:[
+   "################",
+   "#############hh#",
+   "#.....h...h..hh#",
+   "#..............#",
+   "#..............#",
+   "#..............#",
+   "#.h............#",
+   "#..............#",
+   "################"
+  ]},
+  "f8-edificio-piso-p4":{...{"id":"f8-edificio-piso-p4","nombre":"Piso 4 · La Guacamaya","tipo":"interior","w":16,"h":9,"puertas":[],"gente":[],"carteles":[],"parada":null,"entrada":{"x":7,"y":5},"fieras":[],"cofres":[],"vida":[{"x":448,"y":195,"w":32,"h":24,"ms":420,"capa":"suelo","v":0}],"muebles":[["gato",14,6,1],["silla",9,2,1]],"paisaje":"costa","dato":"Cada puerta, un mundo","luz":"interior","base":"f8-edificio-piso"},rejilla:[
+   "################",
+   "#############hh#",
+   "#.....h..h...hh#",
+   "#..............#",
+   "#..............#",
+   "#..............#",
+   "#.............h#",
+   "#..............#",
+   "################"
+  ]},
+  "f8-edificio-piso-p5":{...{"id":"f8-edificio-piso-p5","nombre":"Piso 5 · La Guacamaya","tipo":"interior","w":16,"h":9,"puertas":[],"gente":[],"carteles":[],"parada":null,"entrada":{"x":7,"y":5},"fieras":[],"cofres":[],"vida":[],"paisaje":"costa","dato":"Cada puerta, un mundo","luz":"interior","base":"f8-edificio-piso"},rejilla:[
+   "################",
+   "#############hh#",
+   "#.....h......hh#",
+   "#............h.#",
+   "#..............#",
+   "#..............#",
+   "#..............#",
+   "#h.............#",
+   "################"
+  ]},
+  "f8-edificio-piso-p6":{...{"id":"f8-edificio-piso-p6","nombre":"Piso 6 · La Guacamaya","tipo":"interior","w":16,"h":9,"puertas":[],"gente":[],"carteles":[],"parada":null,"entrada":{"x":7,"y":5},"fieras":[],"cofres":[],"vida":[],"muebles":[["mecedora",6,2,1]],"paisaje":"costa","dato":"Cada puerta, un mundo","luz":"interior","base":"f8-edificio-piso"},rejilla:[
+   "################",
+   "#############hh#",
+   "#..h..h...h..hh#",
+   "#..............#",
+   "#..............#",
+   "#..............#",
+   "#..............#",
+   "#..............#",
+   "################"
+  ]},
+  "f8-edificio-piso-p7":{...{"id":"f8-edificio-piso-p7","nombre":"Piso 7 · La Guacamaya","tipo":"interior","w":16,"h":9,"puertas":[],"gente":[],"carteles":[],"parada":null,"entrada":{"x":7,"y":5},"fieras":[],"cofres":[],"vida":[],"paisaje":"costa","dato":"Cada puerta, un mundo","luz":"interior","base":"f8-edificio-piso"},rejilla:[
+   "################",
+   "#############hh#",
+   "#.....h..h...hh#",
+   "#..............#",
+   "#..............#",
+   "#..............#",
+   "#..............#",
+   "#..............#",
+   "################"
+  ]},
+  "f8-edificio-piso-p8":{...{"id":"f8-edificio-piso-p8","nombre":"Piso 8 · La Guacamaya","tipo":"interior","w":16,"h":9,"puertas":[],"gente":[],"carteles":[],"parada":null,"entrada":{"x":7,"y":5},"fieras":[],"cofres":[],"vida":[],"muebles":[["tinaja",10,7,1]],"paisaje":"costa","dato":"Cada puerta, un mundo","luz":"interior","base":"f8-edificio-piso"},rejilla:[
+   "################",
+   "#############hh#",
+   "#..h..h...h..hh#",
+   "#..............#",
+   "#..............#",
+   "#..............#",
+   "#h............h#",
+   "#h........h...h#",
+   "################"
+  ]},
+  "f8-edificio-piso":{...{"id":"f8-edificio-piso","nombre":"Pasillo de La Guacamaya","tipo":"interior","w":16,"h":9,"puertas":[],"gente":[],"carteles":[],"parada":null,"entrada":{"x":7,"y":5},"fieras":[],"cofres":[],"vida":[],"paisaje":"costa","dato":"Cada puerta, un mundo","luz":"interior"},rejilla:[
+   "################",
+   "#############hh#",
+   "#..h..h...h..hh#",
+   "#..............#",
+   "#..............#",
+   "#..............#",
+   "#h.............#",
+   "#h............h#",
+   "################"
+  ]},
+  "f8-edificio-senora":{...{"id":"f8-edificio-senora","nombre":"8A · Señora Eufemia","tipo":"interior","w":14,"h":10,"puertas":[{"x":6,"y":9,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":6,"y":8},"fieras":[],"cofres":[],"vida":[{"x":295,"y":48,"w":9,"h":10,"ms":170,"capa":"frente","v":0},{"x":333,"y":48,"w":9,"h":10,"ms":170,"capa":"frente","v":10},{"x":321,"y":88,"w":18,"h":22,"ms":240,"capa":"frente","v":20},{"x":384,"y":259,"w":32,"h":24,"ms":420,"capa":"suelo","v":42}],"muebles":[["ventanaInterior",2,1,2],["ventanaInterior",9,1,2],["altar",9,2,2],["maquinaCoser",3,5,1],["mecedora",5,5,1],["cama",10,6,2],["cocina",10,4,1],["tinaja",12,6,1],["cesta",4,8,1],["gato",12,8,1],["lamparaPie",4,2,1],["silla",3,6,1],["mesa",7,7,2],["silla",6,7,1],["silla",9,7,1]],"ventanas":[{"x":68,"y":15,"w":56,"h":29,"vista":"montana"},{"x":292,"y":15,"w":56,"h":29,"vista":"ciudad"}],"paisaje":"costa","dato":"Las matas del edificio duermen aquí cuando se enferman","luz":"interior"},rejilla:[
+   "##############",
+   "##############",
+   "#h..hh..hhh.h#",
+   "#h..........h#",
+   "#h........h.h#",
+   "#h.h.h....hh.#",
+   "#..h......hhh#",
+   "#.....hhhh...#",
+   "#hhhh....hhhh#",
+   "######d#######"
+  ]},
+  "f8-farol-aljibe":{...{"id":"f8-farol-aljibe","nombre":"Aljibe de los Cardones","tipo":"paraje","w":22,"h":13,"puertas":[{"x":10,"y":12,"a":"salir","rotulo":"Volver a Coro"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":10,"y":11},"fieras":[],"cofres":[{"x":17,"y":9,"cacao":30}],"vida":[{"x":320,"y":160,"w":64,"h":20,"ms":320,"capa":"suelo","v":0},{"x":416,"y":256,"w":66,"h":46,"ms":170,"capa":"frente","v":20}],"paisaje":"coro","fauna":[],"dato":"El agua vieja sabe a piedra fresca"},rejilla:[
+   "tttttttttttttttttttttt",
+   "tttttttttttttttttttttt",
+   "tt..................tt",
+   "tt..t..h.......t....tt",
+   "tt.......hhhh....h..tt",
+   "tt...hh..hhhh.......tt",
+   "tt.......hhhh.......tt",
+   "tt..................tt",
+   "tt..............h...tt",
+   "tt..h...............tt",
+   "tt..................tt",
+   "tt.............h....tt",
+   "ttttttttttdttttttttttt"
+  ]},
+  "f8-farol-caleta":{...{"id":"f8-farol-caleta","nombre":"Caleta de los Botes","tipo":"paraje","w":22,"h":13,"puertas":[{"x":10,"y":12,"a":"salir","rotulo":"Volver a Porlamar"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":10,"y":11},"fieras":[],"cofres":[{"x":18,"y":7,"cacao":30}],"vida":[{"x":0,"y":90,"w":704,"h":26,"ms":420,"capa":"suelo","v":0},{"x":0,"y":0,"w":704,"h":128,"ms":320,"capa":"suelo","v":26}],"paisaje":"costa","fauna":[],"dato":"Aquí el mar entra pidiendo permiso"},rejilla:[
+   "wwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwww",
+   "ttwwww........wwwwwwtt",
+   "tt..................tt",
+   "ttt..........hhh....tt",
+   "tt...h.......hhh....tt",
+   "tt..................tt",
+   "tt.hhhh..........t..tt",
+   "tt................t.tt",
+   "tt..................tt",
+   "ttttttttttdttttttttttt"
+  ]},
+  "f8-farol-garzas":{...{"id":"f8-farol-garzas","nombre":"Garcero de Camoruco","tipo":"paraje","w":22,"h":13,"puertas":[{"x":10,"y":12,"a":"salir","rotulo":"Volver al Camino"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":10,"y":11},"fieras":[],"cofres":[{"x":3,"y":10,"cacao":25}],"vida":[{"x":128,"y":64,"w":448,"h":96,"ms":320,"capa":"suelo","v":0},{"x":160,"y":256,"w":66,"h":46,"ms":170,"capa":"frente","v":96}],"paisaje":"llanos","fauna":[],"dato":"Al atardecer los árboles se ponen blancos"},rejilla:[
+   "tttttttttttttttttttttt",
+   "ttwwwwwwwwwwwwwwwwwwtt",
+   "ttwwwwwwwwwwwwwwwwwwtt",
+   "ttwwwwwwwwwwwwwwwwwwtt",
+   "tt.wwwwwww..wwwwwww.tt",
+   "tt..wwwwww..wwwwww..tt",
+   "tt......ww..ww......tt",
+   "tt................t.tt",
+   "tt.t................tt",
+   "tt............hhhh..tt",
+   "tt....t.......hhhh..tt",
+   "tt..................tt",
+   "ttttttttttdttttttttttt"
+  ]},
+  "f8-farol-pozo":{...{"id":"f8-farol-pozo","nombre":"Pozo Encantado","tipo":"paraje","w":22,"h":13,"puertas":[{"x":10,"y":12,"a":"salir","rotulo":"Volver a Boconó"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":10,"y":11},"fieras":[],"cofres":[{"x":6,"y":8,"cacao":25}],"vida":[{"x":320,"y":8,"w":64,"h":96,"ms":130,"capa":"suelo","v":0},{"x":224,"y":128,"w":256,"h":64,"ms":320,"capa":"suelo","v":96},{"x":192,"y":224,"w":66,"h":46,"ms":170,"capa":"frente","v":160}],"paisaje":"andes","fauna":[],"dato":"Agua tan quieta que se oye pensar"},rejilla:[
+   "tttttttttttttttttttttt",
+   "tttthhhhhhhhhhhhhhtttt",
+   "tttthhhhhhhhhhhhhhtttt",
+   "tttttttwwwwwwww...tttt",
+   "tttt.twwwwwwwwwwt.tttt",
+   "tttt..wwwwwwwwww..tttt",
+   "tttt...wwwwwwww...tttt",
+   "ttttt....wwww....ttttt",
+   "tttt..........hh..tttt",
+   "tttt............t.tttt",
+   "tttt.t............tttt",
+   "tttt...t.....t...ttttt",
+   "ttttttttttdttttttttttt"
+  ]},
+  "f8-fiestas-bocono":{...{"id":"f8-fiestas-bocono","nombre":"Patio de Don Ramón","tipo":"paraje","w":20,"h":11,"puertas":[{"x":10,"y":10,"a":"salir","rotulo":"Salir a la calle"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":10,"y":9},"fieras":[],"cofres":[],"vida":[],"paisaje":"andes","fauna":[],"dato":"Huele a café recién colado"},rejilla:[
+   "####################",
+   "####################",
+   "####################",
+   "####################",
+   "#.......hhhh...hhhh#",
+   "#hh.....hhhh......h#",
+   "#............hhhh..#",
+   "#.hhhh............h#",
+   "#h.................#",
+   "#hh.........h....hh#",
+   "##########d#########"
+  ]},
+  "f8-fiestas-caracas":{...{"id":"f8-fiestas-caracas","nombre":"Platabanda de Wilmer","tipo":"paraje","w":20,"h":11,"puertas":[{"x":10,"y":10,"a":"salir","rotulo":"Salir a la calle"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":10,"y":9},"fieras":[],"cofres":[],"vida":[],"paisaje":"costa","fauna":[],"dato":"El cerro lleno de bombillitos"},rejilla:[
+   "####################",
+   "####################",
+   "####################",
+   "####################",
+   "#.......hhhh.......#",
+   "#h......hhhh......h#",
+   "#............hhhh..#",
+   "#.hhhh............h#",
+   "#h.................#",
+   "#h..........h..hhhh#",
+   "##########d#########"
+  ]},
+  "f8-fiestas-carora":{...{"id":"f8-fiestas-carora","nombre":"Solar de Doña Eufemia","tipo":"paraje","w":20,"h":11,"puertas":[{"x":10,"y":10,"a":"salir","rotulo":"Salir a la calle"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":10,"y":9},"fieras":[],"cofres":[],"vida":[],"paisaje":"coro","fauna":[],"dato":"¡Na guará de solazo!"},rejilla:[
+   "####################",
+   "####################",
+   "####################",
+   "####################",
+   "#.......hhhh...hhhh#",
+   "#hh.....hhhh......h#",
+   "#............hhhh..#",
+   "#.hhhh............h#",
+   "#h.................#",
+   "#hh.........h..hhhh#",
+   "##########d#########"
+  ]},
+  "f8-fiestas-elorza":{...{"id":"f8-fiestas-elorza","nombre":"Patio de Florentino","tipo":"paraje","w":20,"h":11,"puertas":[{"x":10,"y":10,"a":"salir","rotulo":"Salir a la calle"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":10,"y":9},"fieras":[],"cofres":[],"vida":[],"paisaje":"llanos","fauna":[],"dato":"El arpa suena hasta que cante el gallo"},rejilla:[
+   "####################",
+   "####################",
+   "####################",
+   "####################",
+   "#.......hhhh.......#",
+   "#h......hhhh.......#",
+   "#hh..........hhhh..#",
+   "#hhhhh............h#",
+   "#h.................#",
+   "#...........h..hhhh#",
+   "##########d#########"
+  ]},
+  "f8-fiestas-maracaibo":{...{"id":"f8-fiestas-maracaibo","nombre":"Patio de Yelitza","tipo":"paraje","w":20,"h":11,"puertas":[{"x":10,"y":10,"a":"salir","rotulo":"Salir a la calle"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":10,"y":9},"fieras":[],"cofres":[],"vida":[],"paisaje":"maracaibo","fauna":[],"dato":"Aquí la gaita empieza en agosto"},rejilla:[
+   "####################",
+   "####################",
+   "####################",
+   "####################",
+   "#.......hhhh.......#",
+   "#h......hhhh......h#",
+   "#............hhhh..#",
+   "#.hhhh............h#",
+   "#h.................#",
+   "#h..........h...hhh#",
+   "##########d#########"
+  ]},
+  "f8-fiestas-porlamar":{...{"id":"f8-fiestas-porlamar","nombre":"Enramada de la Chica","tipo":"paraje","w":20,"h":11,"puertas":[{"x":10,"y":10,"a":"salir","rotulo":"Salir a la calle"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":10,"y":9},"fieras":[],"cofres":[],"vida":[],"paisaje":"costa","fauna":[],"dato":"La brisa trae olor a pescado frito"},rejilla:[
+   "####################",
+   "####################",
+   "####################",
+   "####################",
+   "#.......hhhh.......#",
+   "#h......hhhh......h#",
+   "#............hhhh..#",
+   "#.hhhh............h#",
+   "#h.................#",
+   "#h..........h..hhh.#",
+   "##########d#########"
+  ]},
+  "f8-finca-casa":{...{"id":"f8-finca-casa","nombre":"La casa de la finca","tipo":"interior","w":17,"h":12,"puertas":[{"x":7,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":7,"y":10},"fieras":[],"cofres":[],"vida":[{"x":44,"y":33,"w":9,"h":12,"ms":450,"capa":"suelo","v":0},{"x":43,"y":297,"w":22,"h":20,"ms":130,"capa":"suelo","v":12},{"x":46,"y":250,"w":18,"h":22,"ms":240,"capa":"frente","v":32},{"x":356,"y":282,"w":87,"h":34,"ms":420,"capa":"frente","v":54}],"muebles":[["cuadro",2,1,1],["cuadro",4,1,1],["cuadro",6,1,1],["cuadro",8,1,1],["cuadro",10,1,1],["ventanaInterior",12,1,1],["reloj",1,1,1],["escritorio",2,5,1],["mecedora",6,5,1],["arpa",15,6,1],["fogon",1,9,1],["tinaja",2,9,1],["chinchorro",11,9,3],["cesta",4,10,1],["saco",15,9,1],["silla",2,6,1],["mesa",9,6,2]],"ventanas":[{"x":388,"y":15,"w":24,"h":29,"vista":"campo"}],"paisaje":"llanos","dato":"Huele a café recalentado","luz":"interior"},rejilla:[
+   "#################",
+   "#################",
+   "#...............#",
+   "#...........h...#",
+   "#h..........h...#",
+   "#.hh..h.....h...#",
+   "#.h......hh.h..h#",
+   "#...............#",
+   "#...............#",
+   "#hh........hhh.h#",
+   "#...h..........h#",
+   "#######d#########"
+  ]},
+  "f8-finca-patio":{...{"id":"f8-finca-patio","nombre":"La finca","tipo":"paraje","w":22,"h":16,"puertas":[{"x":10,"y":5,"a":"f8-finca-casa","rotulo":"La casa"},{"x":10,"y":15,"a":"salir","rotulo":"Volver al pueblo"},{"x":11,"y":15,"a":"salir","rotulo":"Volver al pueblo"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":10,"y":14},"fieras":[],"cofres":[],"vida":[{"x":96,"y":360,"w":72,"h":34,"ms":280,"capa":"suelo","v":0},{"x":378,"y":18,"w":40,"h":52,"ms":260,"capa":"frente","v":34}],"paisaje":"llanos","fauna":[],"dato":"Un gallo, un tanque y nadie de guardia"},rejilla:[
+   "tttttttttttttttttttttt",
+   "t....................t",
+   "t....................t",
+   "t..t...hhhhhhh....t..t",
+   "t......hhhhhhh.......t",
+   "t....h.hhhdhhh.......t",
+   "t.t............hhhh..t",
+   "t..................t.t",
+   "t.....h..............t",
+   "thhhhhh.......hhhhhhht",
+   "t.h...........hhhhhhht",
+   "t.............hhhhhhht",
+   "t......h......hhhhhhht",
+   "t......ht.....hhhhhhht",
+   "thhhhhh............ttt",
+   "ttttttttttddtttttttttt"
+  ]},
+  "f8-hospitales-consulta":{...{"id":"f8-hospitales-consulta","nombre":"Consultorios y laboratorio","tipo":"interior","w":18,"h":11,"puertas":[{"x":8,"y":1,"a":"f8-hospitales-pb","rotulo":"ENTRADA","en":[4,2]}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":8,"y":2},"fieras":[],"cofres":[],"vida":[],"muebles":[["ventanaInterior",1,1,1],["ventanaInterior",16,1,1],["escritorio",2,4,1],["camilla",4,3,1],["escritorio",2,8,1],["camilla",4,8,1],["nevera",16,3,1],["botiquin",16,5,1],["silla",2,3,1],["silla",2,6,1],["mostrador",11,4,3],["mostrador",14,8,3],["silla",12,6,1]],"ventanas":[{"x":36,"y":15,"w":24,"h":29,"vista":"ciudad"},{"x":516,"y":15,"w":24,"h":29,"vista":"ciudad"}],"paisaje":"llanos","dato":"Dos consultorios y el laboratorio","luz":"interior"},rejilla:[
+   "##################",
+   "########d#########",
+   "#.........h......#",
+   "#.h.hh..........h#",
+   "#.hh.......hhh...#",
+   "#...............h#",
+   "#hh.........h....#",
+   "#hhhh............#",
+   "#.hhhhh.......hhh#",
+   "#...............h#",
+   "##################"
+  ]},
+  "f8-hospitales-cuartos":{...{"id":"f8-hospitales-cuartos","nombre":"Hospitalización","tipo":"interior","w":18,"h":11,"puertas":[{"x":8,"y":1,"a":"f8-hospitales-pb","rotulo":"ENTRADA","en":[17,2]}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":8,"y":2},"fieras":[],"cofres":[],"vida":[{"x":332,"y":33,"w":9,"h":12,"ms":450,"capa":"suelo","v":0},{"x":432,"y":239,"w":21,"h":14,"ms":500,"capa":"frente","v":12}],"muebles":[["ventanaInterior",1,1,1],["ventanaInterior",5,1,1],["ventanaInterior",11,1,1],["reloj",10,1,1],["ventanaInterior",16,1,1],["camaHospital",2,3,1],["suero",3,3,1],["camaHospital",5,3,1],["camaHospital",14,3,1],["suero",15,3,1],["computadora",13,8,1],["carroCuras",9,8,1],["sofa",1,9,3],["cofre",16,9,1],["silla",1,4,1],["silla",6,4,1],["silla",13,4,1],["mostrador",10,8,3]],"ventanas":[{"x":36,"y":15,"w":24,"h":29,"vista":"ciudad"},{"x":164,"y":15,"w":24,"h":29,"vista":"ciudad"},{"x":356,"y":15,"w":24,"h":29,"vista":"ciudad"},{"x":516,"y":15,"w":24,"h":29,"vista":"ciudad"}],"paisaje":"llanos","dato":"Tres camas, el puesto de enfermería y la noche larga","luz":"interior"},rejilla:[
+   "##################",
+   "########d#########",
+   "#.h..h........h..#",
+   "#.hh.h........hh.#",
+   "#h....h......h..h#",
+   "#................#",
+   "#...............h#",
+   "#................#",
+   "#........hhhh....#",
+   "#hhh.h..........h#",
+   "##################"
+  ]},
+  "f8-hospitales-pb":{...{"id":"f8-hospitales-pb","nombre":"Hospital Central · Planta baja","tipo":"interior","w":22,"h":13,"puertas":[{"x":10,"y":12,"a":"salir","rotulo":"Salir"},{"x":4,"y":1,"a":"f8-hospitales-consulta","rotulo":"CONSULTAS","en":[8,2]},{"x":17,"y":1,"a":"f8-hospitales-cuartos","rotulo":"CUARTOS","en":[8,2]}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":10,"y":11},"fieras":[],"cofres":[],"vida":[{"x":400,"y":33,"w":9,"h":12,"ms":450,"capa":"suelo","v":0},{"x":400,"y":79,"w":21,"h":14,"ms":500,"capa":"frente","v":12},{"x":73,"y":47,"w":46,"h":25,"ms":260,"capa":"frente","v":26}],"muebles":[["reloj",12,1,1],["ventanaInterior",1,1,2],["ventanaInterior",19,1,2],["cartelera",14,1,2],["computadora",12,3,1],["librero",6,3,1],["pecera",2,2,1],["nevera",20,3,1],["mostrador",8,3,3],["espera",1,5,3],["espera",1,8,3],["espera",5,8,3],["mostrador",18,5,3],["mesa",13,9,2],["silla",13,8,1],["silla",14,10,1],["mesa",17,9,2],["silla",17,8,1],["silla",18,10,1]],"ventanas":[{"x":36,"y":15,"w":56,"h":29,"vista":"ciudad"},{"x":612,"y":15,"w":56,"h":29,"vista":"ciudad"}],"paisaje":"llanos","dato":"Recepción, sala de espera y cafetería","luz":"interior"},rejilla:[
+   "######################",
+   "####d############d####",
+   "#.hh.................#",
+   "#h....h.hhh.........h#",
+   "#....................#",
+   "#hhh..h...........hhh#",
+   "#....................#",
+   "#....................#",
+   "#hhh.hhh.....h...h..h#",
+   "#............hh..hh..#",
+   "#.............h...h..#",
+   "#h.....h............h#",
+   "##########d###########"
+  ]},
+  "f8-hospitales-quibor":{...{"id":"f8-hospitales-quibor","nombre":"Ambulatorio de Quíbor","tipo":"interior","w":20,"h":13,"puertas":[{"x":9,"y":12,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":9,"y":11},"fieras":[],"cofres":[],"vida":[{"x":338,"y":33,"w":9,"h":12,"ms":450,"capa":"suelo","v":0},{"x":137,"y":47,"w":46,"h":25,"ms":260,"capa":"frente","v":12}],"muebles":[["ventanaInterior",1,1,1],["ventanaInterior",14,1,1],["reloj",10,1,1],["escritorio",2,4,1],["camilla",1,6,1],["camaHospital",11,3,1],["camaHospital",13,3,1],["librero",14,5,1],["pecera",4,2,1],["silla",2,3,1],["mostrador",6,3,3],["silla",12,4,1],["mostrador",16,4,3],["mesa",16,8,2],["silla",16,7,1],["silla",17,9,1],["mostrador",6,8,3],["espera",1,9,4],["espera",12,10,3]],"ventanas":[{"x":36,"y":15,"w":24,"h":29,"vista":"campo"},{"x":452,"y":15,"w":24,"h":29,"vista":"montana"}],"paisaje":"llanos","dato":"Ampliado a pulso: consulta, laboratorio, camas y cafetín","luz":"interior"},rejilla:[
+   "####################",
+   "####################",
+   "#...hh.....h.h.....#",
+   "#.h...hhh..h.h....h#",
+   "#.hh........h...hhh#",
+   "#.............h....#",
+   "#hhh...............#",
+   "#...............h..#",
+   "#.....hhh.......hh.#",
+   "#hhhh............h.#",
+   "#...........hhh....#",
+   "#h...h............h#",
+   "#########d##########"
+  ]},
+  "f8-medanos-casa":{...{"id":"f8-medanos-casa","nombre":"La casa bajo la arena","tipo":"interior","w":16,"h":11,"puertas":[{"x":8,"y":10,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":8,"y":9},"fieras":[],"cofres":[],"vida":[{"x":300,"y":33,"w":9,"h":12,"ms":450,"capa":"suelo","v":0},{"x":75,"y":105,"w":22,"h":20,"ms":130,"capa":"suelo","v":12},{"x":78,"y":58,"w":18,"h":22,"ms":240,"capa":"frente","v":32},{"x":231,"y":48,"w":9,"h":10,"ms":170,"capa":"frente","v":54},{"x":269,"y":48,"w":9,"h":10,"ms":170,"capa":"frente","v":64}],"muebles":[["ventanaInterior",4,1,1],["cuadro",7,1,1],["reloj",9,1,1],["ventanaInterior",11,1,2],["fogon",2,3,1],["tinaja",1,3,1],["saco",3,3,1],["altar",7,2,2],["cama",12,3,2],["cofre",12,5,2],["mecedora",10,6,1],["cesta",14,3,1],["tinaja",14,7,1],["mesa",6,6,2],["silla",5,6,1],["silla",8,6,1]],"ventanas":[{"x":132,"y":15,"w":24,"h":29,"vista":"campo"},{"x":356,"y":15,"w":56,"h":29,"vista":"campo"}],"paisaje":"coro","dato":"Aquí nadie ha barrido en cuarenta años","luz":"interior"},rejilla:[
+   "################",
+   "################",
+   "#......hh...hh.#",
+   "#hhh........hhh#",
+   "#..............#",
+   "#...........hh.#",
+   "#....hhhh.h....#",
+   "#.............h#",
+   "#..............#",
+   "#..............#",
+   "########d#######"
+  ]},
+  "f8-medanos-dunas":{...{"id":"f8-medanos-dunas","nombre":"Médanos de Coro adentro","tipo":"paraje","w":40,"h":28,"puertas":[{"x":5,"y":7,"a":"int-humilde","rotulo":"Rancho de Toña"},{"x":19,"y":27,"a":"salir","rotulo":"Volver a Coro"},{"x":20,"y":27,"a":"salir","rotulo":"Volver a Coro"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":19,"y":25},"fieras":[],"cofres":[{"x":36,"y":10,"cacao":30},{"x":4,"y":15,"da":"agua-coco","n":2}],"vida":[{"x":288,"y":124,"w":160,"h":116,"ms":460,"capa":"suelo","v":0},{"x":96,"y":306,"w":100,"h":34,"ms":300,"capa":"frente","v":116},{"x":202,"y":72,"w":40,"h":52,"ms":260,"capa":"frente","v":150},{"x":224,"y":296,"w":72,"h":34,"ms":280,"capa":"suelo","v":202}],"paisaje":"coro","fauna":[],"dato":"La arena no se queda quieta ni de noche"},rejilla:[
+   "oooooooooooooooooooooooooooooooooooooooo",
+   "oooooooooooooooooooooooooooooooooooooooo",
+   "oooooooooooooooooooooooooooooooooooooooo",
+   "oot.....t.......t............oo.....oooo",
+   "oo.......hhhhh.........t.....oo.....oooo",
+   "oo.hhhhh.hhhhht.....h........oo.....oooo",
+   "oo.hhhhh.hhhhh...............oo.....oooo",
+   "oo.hhdhhh...........................oooo",
+   "oo.h.....hhhhh......................oooo",
+   "oo....................................oo",
+   "oo....................................oo",
+   "oo............................t.......oo",
+   "oot...............................h..too",
+   "oo....t....h..........................oo",
+   "oo....................................oo",
+   "oo................................t...oo",
+   "oo....................................oo",
+   "oo...................h.......h........oo",
+   "oo....................................oo",
+   "oot...................................oo",
+   "oo................h...................oo",
+   "oo....................................oo",
+   "oo..t................................too",
+   "oo....h................h..............oo",
+   "oo..........................hhhh...t..oo",
+   "oo.t..................................oo",
+   "oo......t..t.....h.........t........t.oo",
+   "oooooooooooooooooooddooooooooooooooooooo"
+  ]},
+  "f8-montana-casa":{...{"id":"f8-montana-casa","nombre":"La casa de Rufina","tipo":"interior","w":16,"h":11,"puertas":[{"x":8,"y":10,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":8,"y":9},"fieras":[],"cofres":[],"vida":[{"x":300,"y":33,"w":9,"h":12,"ms":450,"capa":"suelo","v":0},{"x":75,"y":105,"w":22,"h":20,"ms":130,"capa":"suelo","v":12},{"x":78,"y":58,"w":18,"h":22,"ms":240,"capa":"frente","v":32},{"x":141,"y":50,"w":7,"h":13,"ms":220,"capa":"frente","v":54},{"x":231,"y":48,"w":9,"h":10,"ms":170,"capa":"frente","v":67},{"x":269,"y":48,"w":9,"h":10,"ms":170,"capa":"frente","v":77},{"x":128,"y":131,"w":32,"h":24,"ms":420,"capa":"suelo","v":87}],"muebles":[["ventanaInterior",5,1,1],["cuadro",8,1,1],["reloj",9,1,1],["ventanaInterior",13,1,1],["fogon",2,3,1],["saco",1,3,1],["saco",3,3,1],["tinajero",4,2,1],["cesta",14,3,1],["cama",13,6,2],["cofre",1,8,1],["altar",7,2,2],["mecedora",3,6,1],["gato",4,4,1],["mesa",7,6,2],["silla",6,6,1],["silla",9,6,1]],"ventanas":[{"x":164,"y":15,"w":24,"h":29,"vista":"montana"},{"x":420,"y":15,"w":24,"h":29,"vista":"montana"}],"paisaje":"andes","dato":"El fogón no se ha apagado desde Semana Santa","luz":"interior"},rejilla:[
+   "################",
+   "################",
+   "#...h..hh......#",
+   "#hhh........hhh#",
+   "#...h..........#",
+   "#............hh#",
+   "#..h..hhhh...hh#",
+   "#..............#",
+   "#h.............#",
+   "#..............#",
+   "########d#######"
+  ]},
+  "f8-montana-cumbre":{...{"id":"f8-montana-cumbre","nombre":"El paso de la nieve","tipo":"paraje","w":28,"h":18,"puertas":[{"x":13,"y":17,"a":"salir","rotulo":"Bajar a la laguna"},{"x":14,"y":17,"a":"salir","rotulo":"Bajar a la laguna"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":13,"y":15},"fieras":[],"cofres":[{"x":24,"y":14,"cacao":40}],"vida":[{"x":192,"y":96,"w":96,"h":44,"ms":160,"capa":"frente","v":0}],"paisaje":"andes","fauna":[],"dato":"Desde aquí se ven tres estados y ningún techo"},rejilla:[
+   "oooooooooooooooooooooooooooo",
+   "oooooooooooooooooooooooooooo",
+   "oooooooooooooooooooooooooooo",
+   "oooooooooooooooooooooooooooo",
+   "oooooooooooooooooooooooooooo",
+   "o...............hhhhhhhhhhho",
+   "o....h.....................o",
+   "o........h.................o",
+   "o.......................t..o",
+   "o..t.......................o",
+   "o......................h...o",
+   "oh........................ho",
+   "o................h.........o",
+   "o...t.................t....o",
+   "o.....h....................o",
+   "o.......t..........t.......o",
+   "o.h...................h....o",
+   "oooooooooooooddooooooooooooo"
+  ]},
+  "f8-montana-laguna":{...{"id":"f8-montana-laguna","nombre":"La laguna y los frailejones","tipo":"paraje","w":32,"h":22,"puertas":[{"x":25,"y":9,"a":"f8-montana-refugio","rotulo":"Refugio"},{"x":15,"y":21,"a":"salir","rotulo":"Bajar al valle"},{"x":16,"y":21,"a":"salir","rotulo":"Bajar al valle"},{"x":6,"y":0,"a":"f8-montana-cumbre","rotulo":"Subir al pico"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":15,"y":19},"fieras":[],"cofres":[{"x":3,"y":19,"da":"miel","n":2}],"vida":[{"x":874,"y":136,"w":40,"h":52,"ms":260,"capa":"frente","v":0},{"x":192,"y":288,"w":256,"h":128,"ms":320,"capa":"suelo","v":52}],"paisaje":"andes","fauna":[],"dato":"Un frailejón crece un dedo por año. Saque la cuenta"},rejilla:[
+   "oooooodooooooooooooooooooooooooo",
+   "ooooo...oooooooooooooooooooooooo",
+   "ooooo...oooooooooooooooooooooooo",
+   "tt..........t.................tt",
+   "tt.t.....t.....t....hh...t..t.tt",
+   "tt..................hh........tt",
+   "tt..h...........h.............tt",
+   "tt......wwww...........hhhhhh.tt",
+   "tt.t..wwwwwwwwt........hhhhhh.tt",
+   "tt...wwwwwwwwww......h.hhdhhh.tt",
+   "tt...wwwwwwwwww.t.............tt",
+   "tt...wwwwwwwwww...............tt",
+   "ttt..wwwwwwwwww..............ttt",
+   "tt....wwwwwwww............hh..tt",
+   "tt......wwww....t.............tt",
+   "tt...................t......t.tt",
+   "tt.t...........h..............tt",
+   "tt.....................t......tt",
+   "tt...t......t.......t......t..tt",
+   "tt.......t....................tt",
+   "ttttttthtttttt....tttttttthttttt",
+   "tttttttttttttttddttttttttttttttt"
+  ]},
+  "f8-montana-refugio":{...{"id":"f8-montana-refugio","nombre":"El refugio de la laguna","tipo":"interior","w":16,"h":11,"puertas":[{"x":8,"y":10,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":8,"y":9},"fieras":[],"cofres":[],"vida":[{"x":300,"y":33,"w":9,"h":12,"ms":450,"capa":"suelo","v":0},{"x":75,"y":105,"w":22,"h":20,"ms":130,"capa":"suelo","v":12},{"x":78,"y":58,"w":18,"h":22,"ms":240,"capa":"frente","v":32},{"x":356,"y":218,"w":87,"h":34,"ms":420,"capa":"frente","v":54}],"muebles":[["ventanaInterior",4,1,1],["mapa",7,1,3],["reloj",9,1,1],["ventanaInterior",10,1,2],["fogon",2,3,1],["saco",1,3,1],["cama",12,3,2],["cama",14,3,2],["chinchorro",11,7,3],["cofre",1,8,1],["mostrador",4,4,3],["mesa",6,7,2],["silla",5,7,1],["silla",8,7,1]],"ventanas":[{"x":132,"y":15,"w":24,"h":29,"vista":"montana"},{"x":324,"y":15,"w":56,"h":29,"vista":"montana"}],"paisaje":"andes","dato":"Se prohíbe tener frío puertas adentro","luz":"interior"},rejilla:[
+   "################",
+   "################",
+   "#...........hhhh",
+   "#hhh........hhhh",
+   "#...hhh........#",
+   "#..............#",
+   "#..............#",
+   "#....hhhh..hhh.#",
+   "#h............h#",
+   "#..............#",
+   "########d#######"
+  ]},
+  "f8-montana-valle":{...{"id":"f8-montana-valle","nombre":"El camino de piedra","tipo":"paraje","w":34,"h":24,"puertas":[{"x":5,"y":6,"a":"f8-montana-casa","rotulo":"Casa de Rufina"},{"x":24,"y":0,"a":"f8-montana-laguna","rotulo":"Subir a la laguna"},{"x":16,"y":23,"a":"salir","rotulo":"Bajar a Mérida"},{"x":17,"y":23,"a":"salir","rotulo":"Bajar a Mérida"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":16,"y":21},"fieras":[],"cofres":[{"x":31,"y":5,"cacao":25}],"vida":[{"x":202,"y":40,"w":40,"h":52,"ms":260,"capa":"frente","v":0},{"x":320,"y":200,"w":72,"h":34,"ms":280,"capa":"suelo","v":52},{"x":352,"y":312,"w":100,"h":34,"ms":300,"capa":"frente","v":86},{"x":704,"y":352,"w":66,"h":46,"ms":170,"capa":"frente","v":120}],"paisaje":"andes","fauna":[],"dato":"Aquí las papas se siembran cuesta arriba"},rejilla:[
+   "oooooooooooooooooooooooodooooooooo",
+   "ooooooooooooooooooooooo...oooooooo",
+   "ooooooooooooooooooooooo...oooooooo",
+   "tt.............t....t........t..tt",
+   "tthhhhhh.....t..................tt",
+   "tt.hhhhh........................tt",
+   "tt.hhdhh..........h....t........tt",
+   "tt..............................tt",
+   "ttbbbbbbeebbbbbbbbbbbbbbbbbbbbbbtt",
+   "tt..............................tt",
+   "tt........................hh....tt",
+   "tt.t...........h......t...hh..t.tt",
+   "tt..............................tt",
+   "tt...........t..................tt",
+   "tt.t........h......t....h.....t.tt",
+   "tt..............................tt",
+   "ttbbbbbbbbbbbbbbeebbbbbbbbbbbbbbtt",
+   "tt.................h............tt",
+   "tt..............................tt",
+   "tt.............................htt",
+   "tt..............................tt",
+   "tthhhhhhh.....t.......hhhhhhhh..tt",
+   "ttttttttttttttt....ttttttttttttttt",
+   "ttttttttttttttttddtttttttttttttttt"
+  ]},
+  "f8-objetos-cuarto":{...{"id":"f8-objetos-cuarto","nombre":"El cuarto de Abigaíl","tipo":"interior","w":12,"h":9,"puertas":[{"x":5,"y":8,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":5,"y":7},"fieras":[],"cofres":[],"vida":[],"muebles":[["cuadro",3,1,1],["ventanaInterior",5,1,2],["cuadro",8,1,1],["cuadro",10,1,1],["escritorio",2,3,1],["librero",1,2,1],["cama",9,4,2],["lamparaPie",10,2,1],["cofre",10,6,1],["mecedora",1,6,1],["cesta",1,7,1],["silla",2,4,1]],"ventanas":[{"x":167,"y":15,"w":50,"h":29,"vista":"montana"}],"paisaje":"andes","dato":"Cerrado desde que ella se fue a enseñar a Caracas","luz":"interior"},rejilla:[
+   "############",
+   "############",
+   "#hhhh.....h#",
+   "#.hh...h.hh#",
+   "#.h......hh#",
+   "#..........#",
+   "#h........h#",
+   "#h.......hh#",
+   "#####d######"
+  ]},
+  "f8-recuerdos-cocuyos":{...{"id":"f8-recuerdos-cocuyos","nombre":"Detrás de la escuela, hace años","tipo":"paraje","w":20,"h":13,"puertas":[{"x":10,"y":12,"a":"salir","rotulo":"Dejar el recuerdo"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":10,"y":11},"fieras":[],"cofres":[],"vida":[{"x":448,"y":288,"w":128,"h":64,"ms":320,"capa":"suelo","v":0}],"paisaje":"gransabana","fauna":[],"dato":"La noche huele a tierra mojada"},rejilla:[
+   "thhhhttttttttttttttt",
+   "thhhh..............t",
+   "thhhhhhht......t...t",
+   "t.............h...tt",
+   "t..........t.......t",
+   "t..................t",
+   "t........h......t..t",
+   "t...h.............tt",
+   "t..t............wwww",
+   "t............twwwwtt",
+   "t...hhh.......wtthtt",
+   "t.t..t......hwwttttt",
+   "ttttttttttdttttttttt"
+  ]},
+  "f8-recuerdos-hato":{...{"id":"f8-recuerdos-hato","nombre":"El hato, de madrugada","tipo":"paraje","w":22,"h":13,"puertas":[{"x":10,"y":12,"a":"salir","rotulo":"Dejar el recuerdo"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":10,"y":11},"fieras":[],"cofres":[],"vida":[{"x":224,"y":104,"w":72,"h":34,"ms":280,"capa":"suelo","v":0},{"x":58,"y":-14,"w":40,"h":52,"ms":260,"capa":"frente","v":34}],"paisaje":"llanos","fauna":[],"dato":"Huele a leche, a humo y a bosta"},rejilla:[
+   "thhhhttttttttttttttttt",
+   "thhhh................t",
+   "thhhh...t..t.......t.t",
+   "t.............hhhhhh.t",
+   "t....h........h.....ht",
+   "t.....h.............ht",
+   "t...................ht",
+   "t...................ht",
+   "t.............h.....ht",
+   "t..wwww........hhhhh.t",
+   "t..wwww..............t",
+   "t.t..............t..tt",
+   "ttttttttttdttttttttttt"
+  ]},
+  "f8-recuerdos-lago":{...{"id":"f8-recuerdos-lago","nombre":"El palafito, hace años","tipo":"paraje","w":20,"h":12,"puertas":[{"x":10,"y":10,"a":"salir","rotulo":"Dejar el recuerdo"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":10,"y":9},"fieras":[],"cofres":[],"vida":[{"x":384,"y":86,"w":64,"h":34,"ms":300,"capa":"frente","v":0},{"x":384,"y":256,"w":192,"h":96,"ms":320,"capa":"suelo","v":34},{"x":32,"y":64,"w":64,"h":128,"ms":320,"capa":"suelo","v":130}],"paisaje":"maracaibo","fauna":[],"dato":"El lago de noche no se calla"},rejilla:[
+   "wwwwhhhhwwwwwwwwwwww",
+   "wwwwhhhhwwwwwwwwwwww",
+   "wwwwhhhhwwwwwwwwwwww",
+   "wwweeeeeeewwwwweeeww",
+   "wwweeeeeeewwwwweeeww",
+   "wwweeeeeeewwwwweeeww",
+   "wwwweeeeeeeeeeeeewww",
+   "wwwweeeeeeeeeeeeewww",
+   "wweeewwwweewwwwwwwww",
+   "wwhhewwwweewwwwwwwww",
+   "wwwwwwwwwedwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwww"
+  ]},
+  "f8-recuerdos-paramo":{...{"id":"f8-recuerdos-paramo","nombre":"El páramo, aquella tarde","tipo":"paraje","w":24,"h":14,"puertas":[{"x":12,"y":13,"a":"salir","rotulo":"Dejar el recuerdo"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":12,"y":12},"fieras":[],"cofres":[],"vida":[{"x":448,"y":96,"w":160,"h":64,"ms":320,"capa":"suelo","v":0}],"paisaje":"andes","fauna":[],"dato":"La neblina sube sin avisar"},rejilla:[
+   "hhhhhhhhhhhhhhhhhhhhhhhh",
+   "h......................h",
+   "h.t...t....h.wwwwww.t..h",
+   "h........t.hwwwwwwww..th",
+   "h..t.......h.wwwwww....h",
+   "h..........h...ww.t....h",
+   "h........t...t......h..h",
+   "h.....t.......hhhhh....h",
+   "ht.....hhhhh...........h",
+   "h..t.................t.h",
+   "h..............h.......h",
+   "h.t.....t....t.h...t...h",
+   "h....t...........t...t.h",
+   "hhhhhhhhhhttdthhhhhhhhhh"
+  ]},
+  "f8-recuerdos-sabana":{...{"id":"f8-recuerdos-sabana","nombre":"La orilla, aquel invierno","tipo":"paraje","w":22,"h":14,"puertas":[{"x":10,"y":13,"a":"salir","rotulo":"Dejar el recuerdo"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":10,"y":12},"fieras":[],"cofres":[],"vida":[{"x":242,"y":174,"w":40,"h":52,"ms":260,"capa":"frente","v":0},{"x":416,"y":128,"w":128,"h":256,"ms":320,"capa":"suelo","v":52}],"paisaje":"gransabana","fauna":[],"dato":"El río suena distinto cuando viene crecido"},rejilla:[
+   "hhhhhhhhhhhhhhhhhhhhhh",
+   "hhhhhhhhhhhhwwhhhhhhhh",
+   "hhhhhhhhhhhhwwwhhhhhhh",
+   "tthhh..hhh.t.ww...hhht",
+   "t.hhh..hhh...www....ht",
+   "t.............ww.....t",
+   "t.............www.h..t",
+   "t......hh....eeeee...t",
+   "t......t.....eeeee...t",
+   "t............eeeee..tt",
+   "tt..hhh.......ww.....t",
+   "t...hhh.......www....t",
+   "t...........t..ww..t.t",
+   "ttttttttttdttttwwttttt"
+  ]},
+  "f8-recuerdos-tambor":{...{"id":"f8-recuerdos-tambor","nombre":"El patio de la abuela","tipo":"paraje","w":20,"h":13,"puertas":[{"x":9,"y":12,"a":"salir","rotulo":"Dejar el recuerdo"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":9,"y":10},"fieras":[],"cofres":[],"vida":[{"x":392,"y":268,"w":84,"h":34,"ms":300,"capa":"frente","v":0},{"x":128,"y":288,"w":72,"h":34,"ms":280,"capa":"suelo","v":34}],"paisaje":"costa","fauna":[],"dato":"Huele a coco rallado y a cuero al sol"},rejilla:[
+   "tttttthththttttttttt",
+   "t....hhhhhh........t",
+   "tt...hhhhhh..t.....t",
+   "t..t........t...t..t",
+   "t..................t",
+   "t............h....tt",
+   "t..................t",
+   "t.hhh...........t..t",
+   "t..................t",
+   "tt.............t...t",
+   "t.................tt",
+   "t....t.......t.....t",
+   "tttttttttdtttttttttt"
+  ]},
+  "f8-roques-cayoagua":{...{"id":"f8-roques-cayoagua","nombre":"Cayo de Agua","tipo":"paraje","w":22,"h":13,"puertas":[{"x":10,"y":11,"a":"salir","rotulo":"Volver a la lancha"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":10,"y":10},"fieras":[],"cofres":[{"x":2,"y":6,"cacao":30}],"vida":[{"x":39,"y":358,"w":56,"h":8,"ms":280,"capa":"suelo","v":0},{"x":469,"y":375,"w":56,"h":8,"ms":320,"capa":"suelo","v":8},{"x":23,"y":354,"w":56,"h":8,"ms":280,"capa":"suelo","v":16},{"x":478,"y":388,"w":56,"h":8,"ms":240,"capa":"suelo","v":24},{"x":320,"y":127,"w":56,"h":8,"ms":320,"capa":"suelo","v":32},{"x":371,"y":151,"w":56,"h":8,"ms":320,"capa":"suelo","v":40},{"x":91,"y":361,"w":56,"h":8,"ms":240,"capa":"suelo","v":48},{"x":358,"y":52,"w":56,"h":8,"ms":320,"capa":"suelo","v":56},{"x":429,"y":350,"w":56,"h":8,"ms":280,"capa":"suelo","v":64},{"x":315,"y":116,"w":56,"h":8,"ms":280,"capa":"suelo","v":72},{"x":295,"y":84,"w":56,"h":8,"ms":320,"capa":"suelo","v":80},{"x":611,"y":329,"w":56,"h":8,"ms":240,"capa":"suelo","v":88},{"x":79,"y":334,"w":56,"h":8,"ms":320,"capa":"suelo","v":96},{"x":129,"y":369,"w":56,"h":8,"ms":280,"capa":"suelo","v":104}],"paisaje":"costa","fauna":[],"dato":"Dos mares y una sola franja de arena"},rejilla:[
+   "wwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwww..www",
+   "wwwwwwwwwwwwww.......w",
+   "w......wwwwwww...t.t.w",
+   "w.t..t..wwwwww.......w",
+   "w..t....wwwwww......tw",
+   "w.................h..w",
+   "w.t.oo...............w",
+   "w..............wwwwwww",
+   "wwwwwwwww.....wwwwwwww",
+   "wwwwwwwwww..wwwwwwwwww",
+   "wwwwwwwwwwd.wwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwww"
+  ]},
+  "f8-roques-crasqui":{...{"id":"f8-roques-crasqui","nombre":"Cayo Crasquí","tipo":"paraje","w":22,"h":13,"puertas":[{"x":10,"y":11,"a":"salir","rotulo":"Volver a la lancha"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":10,"y":10},"fieras":[],"cofres":[{"x":19,"y":8,"cacao":20}],"vida":[{"x":218,"y":33,"w":40,"h":52,"ms":260,"capa":"frente","v":0},{"x":534,"y":52,"w":56,"h":8,"ms":280,"capa":"suelo","v":52},{"x":39,"y":358,"w":56,"h":8,"ms":280,"capa":"suelo","v":60},{"x":469,"y":375,"w":56,"h":8,"ms":320,"capa":"suelo","v":68},{"x":23,"y":354,"w":56,"h":8,"ms":280,"capa":"suelo","v":76},{"x":478,"y":388,"w":56,"h":8,"ms":240,"capa":"suelo","v":84},{"x":581,"y":23,"w":56,"h":8,"ms":280,"capa":"suelo","v":92},{"x":91,"y":361,"w":56,"h":8,"ms":240,"capa":"suelo","v":100},{"x":611,"y":329,"w":56,"h":8,"ms":240,"capa":"suelo","v":108},{"x":79,"y":334,"w":56,"h":8,"ms":320,"capa":"suelo","v":116},{"x":129,"y":369,"w":56,"h":8,"ms":280,"capa":"suelo","v":124},{"x":591,"y":29,"w":56,"h":8,"ms":320,"capa":"suelo","v":132},{"x":256,"y":19,"w":56,"h":8,"ms":320,"capa":"suelo","v":140},{"x":380,"y":367,"w":56,"h":8,"ms":240,"capa":"suelo","v":148},{"x":81,"y":357,"w":56,"h":8,"ms":280,"capa":"suelo","v":156}],"paisaje":"costa","fauna":[],"dato":"Playa larga, pradera submarina y pescado frito"},rejilla:[
+   "wwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwww.ww....wwwwwwww",
+   "wwww......t.......wwww",
+   "wwhhh.hhh..t......t..w",
+   "wwhhh.hhh...........ww",
+   "wt...........hhh....tw",
+   "w................ooo.w",
+   "wwt................www",
+   "wwwww...........wwwwww",
+   "wwwwwwwwww..wwwwwwwwww",
+   "wwwwwwwwwwd.wwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwww"
+  ]},
+  "f8-roques-estacion":{...{"id":"f8-roques-estacion","nombre":"Estación marina","tipo":"interior","w":16,"h":11,"puertas":[{"x":7,"y":10,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":7,"y":9},"fieras":[],"cofres":[{"x":5,"y":9,"cacao":15}],"vida":[{"x":236,"y":33,"w":9,"h":12,"ms":450,"capa":"suelo","v":0},{"x":73,"y":79,"w":46,"h":25,"ms":260,"capa":"frente","v":12},{"x":105,"y":79,"w":46,"h":25,"ms":260,"capa":"frente","v":37},{"x":296,"y":62,"w":30,"h":24,"ms":300,"capa":"frente","v":62},{"x":324,"y":282,"w":87,"h":34,"ms":420,"capa":"frente","v":86},{"x":128,"y":259,"w":32,"h":24,"ms":420,"capa":"suelo","v":120},{"x":454,"y":112,"w":21,"h":21,"ms":90,"capa":"frente","v":144}],"muebles":[["ventanaInterior",2,1,1],["mapa",4,1,3],["reloj",7,1,1],["cartelera",8,1,2],["ventanaInterior",11,1,1],["pecera",2,3,1],["pecera",3,3,1],["librero",13,3,2],["escritorio",6,4,1],["radio",9,3,1],["nevera",1,3,1],["chinchorro",10,9,3],["gato",4,8,1],["cofre",2,9,2],["cesta",14,8,1],["ventilador",14,4,1],["silla",7,4,1],["mesa",10,6,2],["silla",9,6,1]],"ventanas":[{"x":68,"y":15,"w":24,"h":29,"vista":"mar"},{"x":356,"y":15,"w":24,"h":29,"vista":"mar"}],"paisaje":"costa","dato":"Huele a sal, a neopreno y a café recalentado","luz":"interior"},rejilla:[
+   "################",
+   "################",
+   "#..............#",
+   "#hhhh....h...hh#",
+   "#.....hh......h#",
+   "#..............#",
+   "#hh......hhh.hh#",
+   "#..............#",
+   "#...h.........h#",
+   "#hhh......hhh.h#",
+   "#######d########"
+  ]},
+  "f8-roques-francisqui":{...{"id":"f8-roques-francisqui","nombre":"Cayo Francisquí","tipo":"paraje","w":22,"h":13,"puertas":[{"x":10,"y":11,"a":"salir","rotulo":"Volver a la lancha"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":10,"y":10},"fieras":[],"cofres":[{"x":17,"y":6,"cacao":20}],"vida":[{"x":610,"y":288,"w":56,"h":8,"ms":240,"capa":"suelo","v":0},{"x":39,"y":358,"w":56,"h":8,"ms":280,"capa":"suelo","v":8},{"x":469,"y":375,"w":56,"h":8,"ms":320,"capa":"suelo","v":16},{"x":23,"y":354,"w":56,"h":8,"ms":280,"capa":"suelo","v":24},{"x":478,"y":388,"w":56,"h":8,"ms":240,"capa":"suelo","v":32},{"x":581,"y":23,"w":56,"h":8,"ms":280,"capa":"suelo","v":40},{"x":582,"y":305,"w":56,"h":8,"ms":240,"capa":"suelo","v":48},{"x":91,"y":361,"w":56,"h":8,"ms":240,"capa":"suelo","v":56},{"x":429,"y":350,"w":56,"h":8,"ms":280,"capa":"suelo","v":64},{"x":611,"y":329,"w":56,"h":8,"ms":240,"capa":"suelo","v":72},{"x":129,"y":369,"w":56,"h":8,"ms":280,"capa":"suelo","v":80},{"x":591,"y":29,"w":56,"h":8,"ms":320,"capa":"suelo","v":88},{"x":256,"y":19,"w":56,"h":8,"ms":320,"capa":"suelo","v":96},{"x":380,"y":367,"w":56,"h":8,"ms":240,"capa":"suelo","v":104}],"paisaje":"costa","fauna":[],"dato":"Manglar, pelícanos y arrecife a diez brazadas"},rejilla:[
+   "wwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwww",
+   "wwwwww..ww.w....tt.www",
+   "wwwwt.t....t....ttttww",
+   "ww.t.wwwww....t...tt.w",
+   "wwtt.wwwww.........ttw",
+   "w.tt.wwwww.........ttw",
+   "w..tt...........twwwww",
+   "wwwtt........t.wwwwwww",
+   "wwww..........wwwwwwww",
+   "wwwwwww.ww..wwwwwwwwww",
+   "wwwwwwwwwwd.wwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwww"
+  ]},
+  "f8-roques-gran":{...{"id":"f8-roques-gran","nombre":"El Gran Roque","tipo":"paraje","w":30,"h":19,"puertas":[{"x":3,"y":7,"a":"int-posada","rotulo":"Posada Cardón"},{"x":8,"y":7,"a":"int-bodega","rotulo":"Bodega La Gaviota"},{"x":13,"y":7,"a":"int-posada","rotulo":"Posada La Tortuga","gente":[{"id":"turista","nombre":"Huésped Irene","dice":"1:Me levanto, desayuno arepa y me monto en un peñero. Todos los días."}]},{"x":17,"y":7,"a":"int-ambulatorio","rotulo":"Ambulatorio"},{"x":22,"y":8,"a":"f8-roques-estacion","rotulo":"Estación marina"},{"x":3,"y":13,"a":"int-arepera","rotulo":"Arepera La Ola"},{"x":7,"y":13,"a":"int-posada","rotulo":"Posada Los Peñeros"},{"x":21,"y":13,"a":"int-posada","rotulo":"Posada Sal y Sol"},{"x":25,"y":13,"a":"int-humilde","rotulo":"Casa de Chuchú"},{"x":14,"y":17,"a":"salir","rotulo":"Lancha a tierra firme"}],"gente":[{"x":11,"y":10,"id":"pescador","nombre":"Señor Chuchú","dice":"1:¡Muchacho e’ la cará, qué calma! Hoy el mar está como un plato.|0:Si va a los cayos, mire el agua: clarita es arena, oscura es coral.","pasea":true},{"x":18,"y":9,"id":"nina","nombre":"Mariana Chica","dice":"1:Los pelícanos se tiran de cabeza y no les duele. A mí sí me dolió.","pasea":true},{"x":5,"y":8,"id":"bodeguera","nombre":"Posadera Nilda","dice":"0:Aquí el agua dulce se cuida, mijo: el baño es cortico.|1:Y la basura vuelve a tierra firme en la misma lancha que la trajo."},{"x":23,"y":9,"id":"abuelo","nombre":"Viejo Fulgencio","dice":"0:Mi compadre perdió una goleta por Cayo de Agua, con todo y libreta.|0:Ahí está todavía. El que baje, que mire sin llevarse nada."}],"carteles":[],"parada":null,"entrada":{"x":14,"y":15},"fieras":[],"cofres":[{"x":27,"y":12,"cacao":25}],"vida":[{"x":46,"y":531,"w":56,"h":8,"ms":280,"capa":"suelo","v":0},{"x":662,"y":557,"w":56,"h":8,"ms":320,"capa":"suelo","v":8},{"x":25,"y":524,"w":56,"h":8,"ms":280,"capa":"suelo","v":16},{"x":675,"y":575,"w":56,"h":8,"ms":240,"capa":"suelo","v":24},{"x":823,"y":29,"w":56,"h":8,"ms":280,"capa":"suelo","v":32},{"x":121,"y":536,"w":56,"h":8,"ms":240,"capa":"suelo","v":40},{"x":176,"y":548,"w":56,"h":8,"ms":280,"capa":"suelo","v":48},{"x":837,"y":39,"w":56,"h":8,"ms":320,"capa":"suelo","v":56},{"x":358,"y":23,"w":56,"h":8,"ms":320,"capa":"suelo","v":64},{"x":535,"y":545,"w":56,"h":8,"ms":240,"capa":"suelo","v":72},{"x":107,"y":530,"w":56,"h":8,"ms":280,"capa":"suelo","v":80},{"x":92,"y":511,"w":56,"h":8,"ms":320,"capa":"suelo","v":88},{"x":531,"y":541,"w":56,"h":8,"ms":280,"capa":"suelo","v":96},{"x":826,"y":579,"w":56,"h":8,"ms":280,"capa":"suelo","v":104},{"x":535,"y":574,"w":56,"h":8,"ms":240,"capa":"suelo","v":112},{"x":704,"y":551,"w":56,"h":8,"ms":280,"capa":"suelo","v":120},{"x":365,"y":53,"w":56,"h":8,"ms":240,"capa":"suelo","v":128},{"x":299,"y":535,"w":56,"h":8,"ms":320,"capa":"suelo","v":136}],"paisaje":"costa","fauna":[],"dato":"Calles de arena, puertas de colores y ni un carro"},rejilla:[
+   "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   "w............................w",
+   "w............................w",
+   "w.hhhh.hhh.hhhh.hhh..........w",
+   "w.hdhh.hdh.hhdh.hdh.hhhhh....w",
+   "w...................hhdhh....w",
+   "wt.........................t.w",
+   "w..hht.hhh..........oo..hhh..w",
+   "w..............o..t..........w",
+   "w.hhh.hhhh.........hhhh.hhh.tw",
+   "wthdh.hdhh.t.......hhdh.hdh..w",
+   "wo..........................tw",
+   "wwwwwwwwwwwww...wwwwwwwwwwwwww",
+   "wwwwwwwwwwwww...wwwwwwwwwwwwww",
+   "wwwwwwwwwwwww.d.wwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
+  ]},
+  "f8-roques-mar":{...{"id":"f8-roques-mar","nombre":"Aguas de Los Roques","tipo":"rio","w":32,"h":22,"puertas":[{"x":15,"y":18,"a":"salir","rotulo":"Atracar en el Gran Roque"},{"x":6,"y":7,"a":"f8-roques-francisqui","rotulo":"Bajar en Francisquí"},{"x":24,"y":6,"a":"f8-roques-cayoagua","rotulo":"Bajar en Cayo de Agua"},{"x":10,"y":14,"a":"f8-roques-crasqui","rotulo":"Bajar en Crasquí"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":15,"y":16},"fieras":[],"cofres":[{"x":29,"y":20,"cacao":40}],"vida":[{"x":893,"y":300,"w":56,"h":8,"ms":320,"capa":"suelo","v":0},{"x":928,"y":496,"w":56,"h":8,"ms":240,"capa":"suelo","v":8},{"x":48,"y":618,"w":56,"h":8,"ms":280,"capa":"suelo","v":16},{"x":702,"y":402,"w":56,"h":8,"ms":280,"capa":"suelo","v":24},{"x":25,"y":610,"w":56,"h":8,"ms":280,"capa":"suelo","v":32},{"x":481,"y":214,"w":56,"h":8,"ms":320,"capa":"suelo","v":40},{"x":376,"y":188,"w":56,"h":8,"ms":240,"capa":"suelo","v":48},{"x":883,"y":32,"w":56,"h":8,"ms":280,"capa":"suelo","v":56},{"x":885,"y":525,"w":56,"h":8,"ms":240,"capa":"suelo","v":64},{"x":848,"y":375,"w":56,"h":8,"ms":280,"capa":"suelo","v":72},{"x":561,"y":256,"w":56,"h":8,"ms":320,"capa":"suelo","v":80},{"x":129,"y":624,"w":56,"h":8,"ms":240,"capa":"suelo","v":88},{"x":645,"y":479,"w":56,"h":8,"ms":280,"capa":"suelo","v":96},{"x":540,"y":83,"w":56,"h":8,"ms":320,"capa":"suelo","v":104},{"x":555,"y":311,"w":56,"h":8,"ms":240,"capa":"suelo","v":112},{"x":473,"y":195,"w":56,"h":8,"ms":280,"capa":"suelo","v":120},{"x":443,"y":139,"w":56,"h":8,"ms":320,"capa":"suelo","v":128},{"x":929,"y":566,"w":56,"h":8,"ms":240,"capa":"suelo","v":136},{"x":89,"y":265,"w":56,"h":8,"ms":280,"capa":"suelo","v":144},{"x":861,"y":251,"w":56,"h":8,"ms":320,"capa":"suelo","v":152},{"x":28,"y":541,"w":56,"h":8,"ms":240,"capa":"suelo","v":160},{"x":111,"y":576,"w":56,"h":8,"ms":320,"capa":"suelo","v":168},{"x":337,"y":122,"w":56,"h":8,"ms":240,"capa":"suelo","v":176},{"x":899,"y":44,"w":56,"h":8,"ms":320,"capa":"suelo","v":184},{"x":558,"y":147,"w":56,"h":8,"ms":240,"capa":"suelo","v":192},{"x":488,"y":313,"w":56,"h":8,"ms":280,"capa":"suelo","v":200},{"x":375,"y":307,"w":56,"h":8,"ms":320,"capa":"suelo","v":208},{"x":804,"y":323,"w":56,"h":8,"ms":240,"capa":"suelo","v":216},{"x":508,"y":331,"w":56,"h":8,"ms":280,"capa":"suelo","v":224},{"x":644,"y":501,"w":56,"h":8,"ms":280,"capa":"suelo","v":232},{"x":708,"y":276,"w":56,"h":8,"ms":240,"capa":"suelo","v":240},{"x":900,"y":328,"w":56,"h":8,"ms":320,"capa":"suelo","v":248},{"x":491,"y":346,"w":56,"h":8,"ms":240,"capa":"suelo","v":256},{"x":67,"y":312,"w":56,"h":8,"ms":280,"capa":"suelo","v":264}],"paisaje":"costa","fauna":[],"dato":"Agua oscura es hondo; agua clarita, arrecife","navega":"f8-roques"},rejilla:[
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrw",
+   "wrrrwwwwwrrrwwrrrrrrwwwwwwwwwrrw",
+   "wrwwwwwwwwrrwwrrrrrwwwwwwwwwwwww",
+   "wwwwwwwwwwwrrrrrrrrwwwwwwwwwwwww",
+   "wrwwwwwwwwrrrrrrrrrrwwwwwwwwwwww",
+   "wrwwwwwwwwrrrrrrrrrrrrrwdwwwrrrw",
+   "wrrwwwdwwwrrrrrrrrrrrrrrrrrrrrrw",
+   "wrrrrrrrrrrrrwwwwrrrrrrrrrrrrrrw",
+   "wrrrrrrrrrrrrwwwwrrrrrrrrrrrrrrw",
+   "wrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrw",
+   "wrrrwwwwwrrrrrrrrrrwwrrrrrrrrrrw",
+   "wrrwwwwwwwwrrrrrrrwwwwrrrrrrrrrw",
+   "wrwwwwwwwwwrrrrrrrwwwwrrrrrrrrrw",
+   "wrwwwwwwwrdrrrrrrrrwwrrrrrrrrrrw",
+   "wrwwwwwwwwwrrrrrrrrrrrrrwwwwrrrw",
+   "wrrwwwwwwrrrrrrrrrrrrrrrwwwwrrrw",
+   "wrrrrrrrrrrrrrrrrrwrrrrrrrrrrrrw",
+   "wrrrrrrrrrwwwwwdwwwwwwwrrrrrrrrw",
+   "wrrrrrrwwwwwwwwwwwwwwwwwrrrrrrrw",
+   "wrrrrrwwwwwwwwwwwwwwwwwwwrrrrrrw",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
+  ]},
+  "f8-tele-estudio":{...{"id":"f8-tele-estudio","nombre":"Canal del Cerro · Estudio","tipo":"interior","w":20,"h":13,"puertas":[{"x":10,"y":12,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":10,"y":11},"fieras":[],"cofres":[],"vida":[{"x":486,"y":272,"w":21,"h":21,"ms":90,"capa":"frente","v":0},{"x":547,"y":335,"w":18,"h":22,"ms":240,"capa":"frente","v":21},{"x":456,"y":318,"w":30,"h":24,"ms":300,"capa":"frente","v":43}],"muebles":[["sofa",1,8,3],["mecedora",4,4,1],["lamparaPie",6,2,1],["cesta",3,2,1],["cofre",1,10,1],["sofa",16,9,3],["ventilador",15,9,1],["cesta",18,11,1],["radio",14,11,1],["escritorio",3,11,1],["cofre",6,11,2],["cesta",5,11,1],["saco",8,11,1],["mesa",5,8,2],["silla",18,5,1],["mesa",16,11,2]],"paisaje":"costa","dato":"Aquí se graba de día lo que el país llora de noche","luz":"interior"},rejilla:[
+   "####################",
+   "####################",
+   "#..h..hh......hhhhh#",
+   "#h...........h.....#",
+   "#...h......h.....hh#",
+   "#.................h#",
+   "#h.......h...h.....#",
+   "#..................#",
+   "#hhh.hh............#",
+   "#........h.h...hhhh#",
+   "#h......h..........#",
+   "#h.hhhhhh.....h.hhh#",
+   "##########d#########"
+  ]},
+  "f8-turnos-comedor":{...{"id":"f8-turnos-comedor","nombre":"Enramada de Chepina","tipo":"interior","w":18,"h":13,"puertas":[{"x":8,"y":12,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":8,"y":11},"fieras":[],"cofres":[],"vida":[{"x":43,"y":105,"w":22,"h":20,"ms":130,"capa":"suelo","v":0},{"x":46,"y":58,"w":18,"h":22,"ms":240,"capa":"frente","v":20},{"x":520,"y":30,"w":30,"h":24,"ms":300,"capa":"frente","v":42},{"x":68,"y":346,"w":87,"h":34,"ms":420,"capa":"frente","v":66},{"x":416,"y":355,"w":32,"h":24,"ms":420,"capa":"suelo","v":100}],"muebles":[["ventanaInterior",1,1,2],["ventanaInterior",14,1,2],["cuadro",16,1,1],["fogon",1,3,1],["nevera",3,3,1],["tinaja",4,2,1],["tinaja",12,2,1],["radio",16,2,1],["saco",5,2,1],["saco",6,2,1],["chinchorro",2,11,3],["cesta",6,10,1],["tinaja",11,10,1],["cesta",5,11,1],["cofre",11,11,2],["gato",13,11,1],["tinaja",14,11,1],["mostrador",7,3,4],["mesa",4,5,2],["silla",3,5,1],["silla",6,5,1],["mesa",13,5,2],["silla",12,5,1],["silla",15,5,1],["mesa",4,8,2],["silla",3,8,1],["silla",6,8,1],["mesa",13,8,2],["silla",12,8,1],["silla",15,8,1]],"ventanas":[{"x":36,"y":15,"w":56,"h":29,"vista":"mar"},{"x":452,"y":15,"w":56,"h":29,"vista":"mar"}],"paisaje":"costa","dato":"Pescado fresco y mesas compartidas","luz":"interior"},rejilla:[
+   "##################",
+   "##################",
+   "#hhhhhh.....h...h#",
+   "#hhh...hhhh......#",
+   "#h..........h...h#",
+   "#..hhhh.....hhhhh#",
+   "#h..............h#",
+   "#.......hh.......#",
+   "#..hhhh.....hhhh.#",
+   "#h..............h#",
+   "#.....h....h.....#",
+   "#hhhhh.....hhhhhh#",
+   "########d#########"
+  ]},
+  "f8-vehiculos-danta":{...{"id":"f8-vehiculos-danta","nombre":"El Paso de la Danta","tipo":"paraje","w":24,"h":16,"puertas":[{"x":12,"y":15,"a":"salir","rotulo":"Volver al camino"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":12,"y":14},"fieras":[],"cofres":[{"x":19,"y":9,"cacao":45},{"x":3,"y":9,"da":"arepa","n":2}],"vida":[{"x":308,"y":14,"w":152,"h":172,"ms":120,"capa":"suelo","v":0},{"x":192,"y":320,"w":66,"h":46,"ms":170,"capa":"frente","v":172}],"paisaje":"amazonas","dato":"Una quebrada a la que solo se llega en rústico"},rejilla:[
+   "tttttttttttttttttttttttt",
+   "tttttttttttttttttttttttt",
+   "tt.........ww.........tt",
+   "tt.........ww.........tt",
+   "tt.t.......ww.........tt",
+   "tt......wwwwwwww....t.tt",
+   "tt....wwwwwwwwwwww....tt",
+   "tt.t..wwwwwwwwwwww....tt",
+   "tt......wwwwwwww......tt",
+   "tt....................tt",
+   "tt....................tt",
+   "tt..t.................tt",
+   "tt.................t..tt",
+   "tt....t.......hh.t....tt",
+   "ttttttttttt...tttttttttt",
+   "ttttttttttttdttttttttttt"
+  ]},
+  "f8-vehiculos-laguna":{...{"id":"f8-vehiculos-laguna","nombre":"La Laguna Callada","tipo":"paraje","w":24,"h":16,"puertas":[{"x":12,"y":15,"a":"salir","rotulo":"Volver al camino"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":12,"y":14},"fieras":[],"cofres":[{"x":20,"y":11,"cacao":40}],"vida":[{"x":320,"y":128,"w":224,"h":96,"ms":320,"capa":"suelo","v":0}],"paisaje":"andes","dato":"Un mirador de neblina al final de la trocha"},rejilla:[
+   "tttttttttttttttttttttttt",
+   "tttttttttttttttttttttttt",
+   "tt....................tt",
+   "tt.........wwwwww.....tt",
+   "tt.......wwwwwwwwww...tt",
+   "tt......wwwwwwwwwwww..tt",
+   "tt......wwwwwwwwwwww..tt",
+   "tt.......wwwwwwwwww...tt",
+   "tt.........wwwwww.....tt",
+   "tt.....hh.......t.....tt",
+   "tt................t...tt",
+   "tt.t.....t......tt..t.tt",
+   "tt.t.....t....hh.t....tt",
+   "tt..t.................tt",
+   "ttttttttttt...tttttttttt",
+   "ttttttttttttdttttttttttt"
   ]},
   "gransabana":{...{"id":"gransabana","nombre":"La Gran Sabana","tipo":"pueblo","w":62,"h":44,"puertas":[{"x":30,"y":18,"a":"int-churuata","rotulo":"Fogón comunal","gente":[{"id":"abuela","nombre":"Abuela Arauta","dice":"0:El casabe se hace de yuca amarga, bien exprimida.|1:Siéntese: aquí los cuentos se oyen comiendo."},{"id":"cocinera","nombre":"Yamilé","dice":"1:Hay cachiri, hay kumachí y hay sopa. ¿Aguanta el picante?|3:El kumachí pica de verdad, mi amor."}]},{"x":22,"y":18,"a":"int-taller","rotulo":"Tejidos y cestas","gente":[{"id":"artesana","nombre":"Maestra Kamá","dice":"0:Este guayare se carga con la frente, y aguanta lo que sea.|1:Tejerlo me toma tres tardes... si no llega visita."}]},{"x":38,"y":18,"a":"int-humilde","rotulo":"Casa de Arauta","gente":[{"id":"nina","nombre":"Sororopá","dice":"1:Desde mi chinchorro se ve el Roraima.|3:Si amanece tapado, mi abuela dice que está durmiendo."}]},{"x":15,"y":23,"a":"int-aula","rotulo":"Escuela","gente":[{"id":"director","nombre":"Maestro Leonel","dice":"0:Aquí se escribe en pemón y en castellano.|1:Hoy toca la palabra «merú». El que la sepa, sale primero."}]},{"x":22,"y":34,"a":"int-ambulatorio","rotulo":"Ambulatorio"},{"x":35,"y":34,"a":"int-bodega","rotulo":"Bodega La Sabana","gente":[{"id":"bodeguera","nombre":"Doña Merci","dice":"0:Hay pilas, sal, café y repelente para el puri-puri.|1:El repelente es lo que más sale. Por algo será."}]},{"x":42,"y":35,"a":"int-posada","rotulo":"Parador La Loma","gente":[{"id":"tendero","nombre":"Señor Abelardo","dice":"0:Aquí duerme el que viene del Roraima y el que va.|1:Se distinguen: el que vuelve no puede quitarse las botas."}]},{"x":43,"y":24,"a":"int-iglesia","rotulo":"Capilla de piedra","gente":[{"id":"abuela","nombre":"Doña Rosaura","dice":"1:Estas piedras las cargaron una por una desde el río.|0:Adentro se está fresquito aunque el sol parta las lajas."}]},{"x":52,"y":29,"a":"canaima","rotulo":"Avioneta a Canaima"},{"x":31,"y":11,"a":"roraima-1","rotulo":"Sendero al Roraima"},{"x":0,"y":37,"camino":true,"a":"escuela","rotulo":"Camino a la escuela"},{"x":0,"y":38,"camino":true,"a":"escuela","rotulo":"Camino a la escuela"},{"x":0,"y":39,"camino":true,"a":"escuela","rotulo":"Camino a la escuela"}],"gente":[{"x":30,"y":20,"id":"tejedora","nombre":"Doña Irumá","dice":"1:Ese venado viene todas las tardes a saludar.|3:Yo le digo «primo». Todavía no me contesta."},{"x":33,"y":12,"id":"abuelo","nombre":"Don Aurelio","dice":"0:Tepuy es la montaña de paredes rectas; merú, el salto.|0:Arriba se saluda primero. La montaña oye.|1:Y no se trae nada: ni una piedrita."},{"x":27,"y":24,"id":"nina","nombre":"Waira","dice":"1:¡Vi un oso hormiguero con la cría montada en el lomo!|3:Caminaba como quien no le debe nada a nadie.","pasea":true},{"x":31,"y":27,"id":"nino","nombre":"Kuyuwi","dice":"1:Mi papagayo de diciembre se fue volando...|3:Debe estar enredado en algún moriche.","pasea":true},{"x":53,"y":31,"id":"chofer","nombre":"Capitán Olmedo","dice":"0:La avioneta a Canaima sale cuando se abre la neblina.|1:Y si no se abre, sale un café."},{"x":25,"y":36,"id":"enfermera","nombre":"Enfermera Yeli","dice":"0:Si va a subir: agua, medias secas y algo para la plaga.|1:Las ampollas no respetan a nadie.","pasea":true},{"x":44,"y":28,"id":"musico","nombre":"Wilmer","dice":"0:Le compuse una canción a la lluvia de allá lejos.|3:No llega nunca. Creo que no le gustó.","pasea":true},{"x":35,"y":14,"id":"turista","nombre":"Mochilera Sofía","dice":"1:Bajé del Roraima ayer. Allá arriba no se oye nada.|3:Ni mis pensamientos. Al principio asusta."},{"x":14,"y":25,"id":"llanero","nombre":"Don Cruz","dice":"0:Vine del llano de paseo. Aquí el horizonte tiene escalones.|1:Mi caballo no quiso venir: dice que mucha subida.","pasea":true},{"x":45,"y":19,"id":"curiarera","nombre":"Curiarera Nélida","dice":"4:¡Aquí nadie pasa sin un duelo! Es la costumbre del pozo.","reto":{"equipo":[0,1,9],"cacao":40,"luego":"1:Bien peleado. El pozo y yo quedamos conformes."}}],"carteles":[{"x":29,"y":11,"dice":"0:Sendero al Roraima. Regístrese y suba con guía.|3:La montaña es sagrada: se sube pidiendo permiso."},{"x":49,"y":22,"dice":"0:Salto Kamá. El agua es color té por las hojas, no por sucia.|1:La foto, desde aquí. El chapuzón, con cuidado."},{"x":12,"y":16,"dice":"0:Quebrada de jaspe: piedra roja bajo dos dedos de agua.|3:Se camina en medias y sin llevarse ni una piedrita."},{"x":21,"y":30,"dice":"0:Loma del viento. Terreno plano, vista a dos tepuyes.|1:Se entrega con brisa incluida."},{"x":2,"y":36,"dice":"0:← Escuela del Roraima.|1:Camine por la sombra... cuando consiga una."}],"parada":{"x":28,"y":37},"entrada":{"x":28,"y":38},"fieras":[],"cofres":[{"x":9,"y":15,"da":"cazabe","n":2},{"x":2,"y":29,"cacao":45},{"x":59,"y":33,"da":"cazabe","n":1}],"vida":[{"x":318,"y":120,"w":132,"h":180,"ms":150,"capa":"suelo","v":0},{"x":420,"y":150,"w":67,"h":150,"ms":150,"capa":"suelo","v":180},{"x":623,"y":166,"w":11,"h":90,"ms":130,"capa":"suelo","v":330},{"x":1613,"y":140,"w":11,"h":90,"ms":130,"capa":"suelo","v":420},{"x":1884,"y":120,"w":42,"h":180,"ms":150,"capa":"suelo","v":510},{"x":1040,"y":262,"w":420,"h":46,"ms":620,"capa":"suelo","v":690},{"x":1420,"y":254,"w":380,"h":48,"ms":700,"capa":"suelo","v":736},{"x":470,"y":268,"w":330,"h":40,"ms":560,"capa":"suelo","v":784},{"x":40,"y":254,"w":260,"h":40,"ms":800,"capa":"suelo","v":824},{"x":884,"y":150,"w":120,"h":46,"ms":260,"capa":"frente","v":864},{"x":1480,"y":92,"w":120,"h":46,"ms":260,"capa":"frente","v":910},{"x":300,"y":60,"w":120,"h":46,"ms":260,"capa":"frente","v":956},{"x":81,"y":365,"w":30,"h":43,"ms":110,"capa":"suelo","v":1002},{"x":69,"y":384,"w":55,"h":40,"ms":170,"capa":"frente","v":1045},{"x":99,"y":365,"w":32,"h":43,"ms":110,"capa":"suelo","v":1085},{"x":132,"y":372,"w":44,"h":36,"ms":110,"capa":"suelo","v":1128},{"x":186,"y":371,"w":21,"h":37,"ms":110,"capa":"suelo","v":1164},{"x":207,"y":368,"w":29,"h":40,"ms":110,"capa":"suelo","v":1201},{"x":196,"y":384,"w":52,"h":40,"ms":170,"capa":"frente","v":1241},{"x":225,"y":367,"w":26,"h":41,"ms":110,"capa":"suelo","v":1281},{"x":50,"y":415,"w":33,"h":29,"ms":110,"capa":"suelo","v":1322},{"x":38,"y":420,"w":57,"h":40,"ms":170,"capa":"frente","v":1351},{"x":85,"y":406,"w":34,"h":38,"ms":110,"capa":"suelo","v":1391},{"x":120,"y":406,"w":34,"h":38,"ms":110,"capa":"suelo","v":1429},{"x":143,"y":405,"w":34,"h":39,"ms":110,"capa":"suelo","v":1467},{"x":131,"y":420,"w":58,"h":40,"ms":170,"capa":"frente","v":1506},{"x":170,"y":402,"w":25,"h":42,"ms":110,"capa":"suelo","v":1546},{"x":198,"y":409,"w":26,"h":35,"ms":110,"capa":"suelo","v":1588},{"x":252,"y":402,"w":32,"h":42,"ms":110,"capa":"suelo","v":1623},{"x":45,"y":447,"w":29,"h":35,"ms":110,"capa":"suelo","v":1665},{"x":34,"y":458,"w":52,"h":40,"ms":170,"capa":"frente","v":1700},{"x":69,"y":441,"w":21,"h":41,"ms":110,"capa":"suelo","v":1740},{"x":113,"y":447,"w":29,"h":35,"ms":110,"capa":"suelo","v":1781},{"x":139,"y":442,"w":35,"h":40,"ms":110,"capa":"suelo","v":1816},{"x":127,"y":458,"w":59,"h":40,"ms":170,"capa":"frente","v":1856},{"x":205,"y":446,"w":44,"h":36,"ms":110,"capa":"suelo","v":1896},{"x":140,"y":490,"w":90,"h":56,"ms":240,"capa":"suelo","v":1932},{"x":170,"y":570,"w":100,"h":56,"ms":240,"capa":"suelo","v":1988},{"x":214,"y":660,"w":96,"h":56,"ms":240,"capa":"suelo","v":2044},{"x":196,"y":750,"w":100,"h":56,"ms":240,"capa":"suelo","v":2100},{"x":150,"y":840,"w":90,"h":56,"ms":240,"capa":"suelo","v":2156},{"x":30,"y":1020,"w":150,"h":60,"ms":320,"capa":"suelo","v":2212},{"x":1610,"y":330,"w":130,"h":76,"ms":200,"capa":"suelo","v":2272},{"x":1678,"y":400,"w":73,"h":166,"ms":110,"capa":"suelo","v":2348},{"x":1647,"y":523,"w":136,"h":59,"ms":170,"capa":"frente","v":2514},{"x":1600,"y":590,"w":220,"h":66,"ms":220,"capa":"suelo","v":2573},{"x":944,"y":394,"w":40,"h":46,"ms":300,"capa":"frente","v":2639},{"x":672,"y":688,"w":40,"h":46,"ms":300,"capa":"frente","v":2685},{"x":776,"y":752,"w":16,"h":14,"ms":110,"capa":"suelo","v":2731},{"x":770,"y":692,"w":40,"h":52,"ms":260,"capa":"frente","v":2745},{"x":590,"y":674,"w":48,"h":40,"ms":170,"capa":"frente","v":2797},{"x":1442,"y":1110,"w":70,"h":34,"ms":420,"capa":"frente","v":2837},{"x":1598,"y":897,"w":22,"h":60,"ms":80,"capa":"frente","v":2871},{"x":1868,"y":845,"w":44,"h":30,"ms":200,"capa":"frente","v":2931},{"x":412,"y":870,"w":22,"h":16,"ms":180,"capa":"frente","v":2961},{"x":644,"y":870,"w":22,"h":16,"ms":180,"capa":"frente","v":2977},{"x":412,"y":1026,"w":22,"h":16,"ms":180,"capa":"frente","v":2993},{"x":644,"y":1026,"w":22,"h":16,"ms":180,"capa":"frente","v":3009},{"x":1724,"y":1290,"w":200,"h":60,"ms":340,"capa":"suelo","v":3025},{"x":1270,"y":450,"w":52,"h":30,"ms":380,"capa":"suelo","v":3085},{"x":1532,"y":482,"w":30,"h":40,"ms":280,"capa":"frente","v":3115},{"x":772,"y":456,"w":46,"h":40,"ms":420,"capa":"suelo","v":3155},{"x":832,"y":482,"w":46,"h":40,"ms":420,"capa":"suelo","v":3195},{"x":224,"y":1144,"w":46,"h":40,"ms":420,"capa":"suelo","v":3235},{"x":736,"y":988,"w":76,"h":40,"ms":260,"capa":"suelo","v":3275},{"x":192,"y":576,"w":96,"h":44,"ms":160,"capa":"frente","v":3315},{"x":1664,"y":736,"w":96,"h":44,"ms":160,"capa":"frente","v":3359},{"x":384,"y":1184,"w":66,"h":46,"ms":170,"capa":"frente","v":3403},{"x":1440,"y":544,"w":66,"h":46,"ms":170,"capa":"frente","v":3449},{"x":1056,"y":960,"w":66,"h":46,"ms":170,"capa":"frente","v":3495},{"x":512,"y":774,"w":72,"h":34,"ms":280,"capa":"suelo","v":3541},{"x":774,"y":846,"w":84,"h":34,"ms":300,"capa":"frente","v":3575},{"x":40,"y":1090,"w":280,"h":110,"ms":260,"capa":"frente","v":3609,"cuando":"noche"},{"x":1640,"y":1210,"w":260,"h":90,"ms":260,"capa":"frente","v":3719,"cuando":"noche"},{"x":1480,"y":560,"w":160,"h":90,"ms":260,"capa":"frente","v":3809,"cuando":"noche"},{"x":330,"y":700,"w":200,"h":120,"ms":260,"capa":"frente","v":3899,"cuando":"noche"}],"secretos":[{"x":40,"y":14,"id":"gransabana-manoa","dice":"0:Un charco devuelve el sol... y adentro parece haber torres de oro.|3:¿Manoa? Los mapas viejos la buscaban por aquí.|1:En la orilla quedaron unas pepas de cacao. De oro, no.","cacao":60},{"x":48,"y":17,"id":"gransabana-papagayo","mes":12,"dice":"0:Un papagayo enredado en el monte, con un papelito amarrado.|1:«Que en enero llueva parejo». Lo firma un tal Kuyuwi.","cacao":30}],"recursos":[{"x":10,"y":33,"tipo":"palma"},{"x":1,"y":34,"tipo":"barro"},{"x":12,"y":12,"tipo":"piedra"},{"x":25,"y":40,"tipo":"madera"},{"x":53,"y":40,"tipo":"palma"}],"parcelas":[{"x":13,"y":28,"w":7,"h":5,"id":"loma-del-viento","nombre":"Loma del viento"}],"paisaje":"gransabana","musica":"escuela","fauna":[0,1,6,9],"dato":"En pemón, «tepuy» es la montaña de paredes rectas; «merú», el salto de agua."},rejilla:[
    "t#############################################################",
@@ -1073,7 +2653,7 @@ const DATOS={
    "##############.###################",
    "##################################"
   ]},
-  "int-abasto-amazonas":{...{"id":"int-abasto-amazonas","nombre":"Abasto del puerto","tipo":"interior","w":20,"h":13,"puertas":[{"x":10,"y":12,"a":"salir","rotulo":"Salir"}],"gente":[{"x":5,"y":8,"id":"tendero","nombre":"Tendero","dice":"1:¡Bienvenidos! Tenemos de todo y un poquito más.","hace":"tienda","clase":"abasto","lejos":2},{"x":13,"y":8,"id":"morocho","nombre":"Ferretero","dice":"1:Clavos, tablas, ladrillos y planos. Si va a levantar casa, empiece por aquí.","vende":"ferreteria"}],"carteles":[],"parada":null,"entrada":{"x":10,"y":11},"fieras":[],"cofres":[],"vida":[],"ventanas":[{"x":228,"y":18,"w":88,"h":28,"vista":"campo"}],"paisaje":"amazonas","dato":"Casabe, túpiro y cestas que llegan por el río","luz":"interior","puestos":[[4,4],[9,6],[17,4],[8,10],[14,7]],"base":"int-abasto"},rejilla:[
+  "int-abasto-amazonas":{...{"id":"int-abasto-amazonas","nombre":"Abasto del puerto","tipo":"interior","w":20,"h":13,"puertas":[{"x":10,"y":12,"a":"salir","rotulo":"Salir"}],"gente":[{"x":5,"y":8,"id":"tendero","nombre":"Tendero","dice":"1:¡Bienvenidos! Tenemos de todo y un poquito más.","hace":"tienda","clase":"abasto","lejos":2},{"x":13,"y":8,"id":"morocho","nombre":"Ferretero","dice":"1:Clavos, tablas, ladrillos y planos. Si va a levantar casa, empiece por aquí.","vende":"ferreteria"}],"carteles":[],"parada":null,"entrada":{"x":10,"y":11},"fieras":[],"cofres":[],"vida":[],"muebles":[["cofre",9,2,1],["neveraVidrio",10,2,2],["neveraVidrio",12,2,2],["gondola",5,6,4],["gondola",11,6,4],["cajaRegistradora",15,9,1],["mesa",14,3,2],["mesa",18,3,1],["mostrador",4,9,3],["mostrador",13,9,3]],"ventanas":[{"x":228,"y":18,"w":88,"h":28,"vista":"campo"}],"paisaje":"amazonas","dato":"Casabe, túpiro y cestas que llegan por el río","luz":"interior","puestos":[[4,4],[9,6],[17,4],[8,10],[14,7]],"base":"int-abasto"},rejilla:[
    "####################",
    "####################",
    "#hhh.....hhhhhhhhhh#",
@@ -1088,7 +2668,7 @@ const DATOS={
    "#.hhh..hh...hhh.hhh#",
    "##########d#########"
   ]},
-  "int-abasto-andes":{...{"id":"int-abasto-andes","nombre":"Bodegón andino","tipo":"interior","w":20,"h":13,"puertas":[{"x":10,"y":12,"a":"salir","rotulo":"Salir"}],"gente":[{"x":5,"y":8,"id":"tendero","nombre":"Tendero","dice":"1:¡Bienvenidos! Tenemos de todo y un poquito más.","hace":"tienda","clase":"abasto","lejos":2},{"x":13,"y":8,"id":"morocho","nombre":"Ferretero","dice":"1:Clavos, tablas, ladrillos y planos. Si va a levantar casa, empiece por aquí.","vende":"ferreteria"}],"carteles":[],"parada":null,"entrada":{"x":10,"y":11},"fieras":[],"cofres":[],"vida":[],"ventanas":[{"x":232,"y":18,"w":80,"h":28,"vista":"montana"}],"paisaje":"andes","dato":"Papas, fresas y mermelada de la montaña","luz":"interior","puestos":[[4,4],[9,6],[17,4],[8,10],[14,7]],"base":"int-abasto"},rejilla:[
+  "int-abasto-andes":{...{"id":"int-abasto-andes","nombre":"Bodegón andino","tipo":"interior","w":20,"h":13,"puertas":[{"x":10,"y":12,"a":"salir","rotulo":"Salir"}],"gente":[{"x":5,"y":8,"id":"tendero","nombre":"Tendero","dice":"1:¡Bienvenidos! Tenemos de todo y un poquito más.","hace":"tienda","clase":"abasto","lejos":2},{"x":13,"y":8,"id":"morocho","nombre":"Ferretero","dice":"1:Clavos, tablas, ladrillos y planos. Si va a levantar casa, empiece por aquí.","vende":"ferreteria"}],"carteles":[],"parada":null,"entrada":{"x":10,"y":11},"fieras":[],"cofres":[],"vida":[],"muebles":[["cofre",9,2,1],["neveraVidrio",10,2,2],["neveraVidrio",12,2,2],["gondola",5,6,4],["gondola",11,6,4],["cajaRegistradora",15,9,1],["mostrador",4,9,3],["mostrador",13,9,3]],"ventanas":[{"x":232,"y":18,"w":80,"h":28,"vista":"montana"}],"paisaje":"andes","dato":"Papas, fresas y mermelada de la montaña","luz":"interior","puestos":[[4,4],[9,6],[17,4],[8,10],[14,7]],"base":"int-abasto"},rejilla:[
    "####################",
    "####################",
    "#hhh.....hhhhhhhhhh#",
@@ -1103,7 +2683,7 @@ const DATOS={
    "#.hhh..hh...hhh.hhh#",
    "##########d#########"
   ]},
-  "int-abasto-coro":{...{"id":"int-abasto-coro","nombre":"Abasto falconiano","tipo":"interior","w":20,"h":13,"puertas":[{"x":10,"y":12,"a":"salir","rotulo":"Salir"}],"gente":[{"x":5,"y":8,"id":"tendero","nombre":"Tendero","dice":"1:¡Bienvenidos! Tenemos de todo y un poquito más.","hace":"tienda","clase":"abasto","lejos":2},{"x":13,"y":8,"id":"morocho","nombre":"Ferretero","dice":"1:Clavos, tablas, ladrillos y planos. Si va a levantar casa, empiece por aquí.","vende":"ferreteria"}],"carteles":[],"parada":null,"entrada":{"x":10,"y":11},"fieras":[],"cofres":[],"vida":[],"ventanas":[{"x":232,"y":18,"w":80,"h":28,"vista":"campo"}],"paisaje":"coro","dato":"Queso de cabra, dulce de leche y tunas","luz":"interior","puestos":[[4,4],[9,6],[17,4],[8,10],[14,7]],"base":"int-abasto"},rejilla:[
+  "int-abasto-coro":{...{"id":"int-abasto-coro","nombre":"Abasto falconiano","tipo":"interior","w":20,"h":13,"puertas":[{"x":10,"y":12,"a":"salir","rotulo":"Salir"}],"gente":[{"x":5,"y":8,"id":"tendero","nombre":"Tendero","dice":"1:¡Bienvenidos! Tenemos de todo y un poquito más.","hace":"tienda","clase":"abasto","lejos":2},{"x":13,"y":8,"id":"morocho","nombre":"Ferretero","dice":"1:Clavos, tablas, ladrillos y planos. Si va a levantar casa, empiece por aquí.","vende":"ferreteria"}],"carteles":[],"parada":null,"entrada":{"x":10,"y":11},"fieras":[],"cofres":[],"vida":[],"muebles":[["cofre",9,2,1],["neveraVidrio",10,2,2],["neveraVidrio",12,2,2],["gondola",5,6,4],["gondola",11,6,4],["cajaRegistradora",15,9,1],["helados",18,9,1],["mesa",14,3,2],["mesa",18,3,1],["mostrador",4,9,3],["mostrador",13,9,3]],"ventanas":[{"x":232,"y":18,"w":80,"h":28,"vista":"campo"}],"paisaje":"coro","dato":"Queso de cabra, dulce de leche y tunas","luz":"interior","puestos":[[4,4],[9,6],[17,4],[8,10],[14,7]],"base":"int-abasto"},rejilla:[
    "####################",
    "####################",
    "#hhh.....hhhhhhhhhh#",
@@ -1118,7 +2698,7 @@ const DATOS={
    "#.hhh..hh...hhh.hhh#",
    "##########d#########"
   ]},
-  "int-abasto-costa":{...{"id":"int-abasto-costa","nombre":"Abasto de la costa","tipo":"interior","w":20,"h":13,"puertas":[{"x":10,"y":12,"a":"salir","rotulo":"Salir"}],"gente":[{"x":5,"y":8,"id":"tendero","nombre":"Tendero","dice":"1:¡Bienvenidos! Tenemos de todo y un poquito más.","hace":"tienda","clase":"abasto","lejos":2},{"x":13,"y":8,"id":"morocho","nombre":"Ferretero","dice":"1:Clavos, tablas, ladrillos y planos. Si va a levantar casa, empiece por aquí.","vende":"ferreteria"}],"carteles":[],"parada":null,"entrada":{"x":10,"y":11},"fieras":[],"cofres":[],"vida":[],"paisaje":"costa","dato":"Pescado fresco, coco y limón","luz":"interior","puestos":[[4,4],[9,6],[17,4],[8,10],[14,7]],"base":"int-abasto"},rejilla:[
+  "int-abasto-costa":{...{"id":"int-abasto-costa","nombre":"Abasto de la costa","tipo":"interior","w":20,"h":13,"puertas":[{"x":10,"y":12,"a":"salir","rotulo":"Salir"}],"gente":[{"x":5,"y":8,"id":"tendero","nombre":"Tendero","dice":"1:¡Bienvenidos! Tenemos de todo y un poquito más.","hace":"tienda","clase":"abasto","lejos":2},{"x":13,"y":8,"id":"morocho","nombre":"Ferretero","dice":"1:Clavos, tablas, ladrillos y planos. Si va a levantar casa, empiece por aquí.","vende":"ferreteria"}],"carteles":[],"parada":null,"entrada":{"x":10,"y":11},"fieras":[],"cofres":[],"vida":[],"muebles":[["cofre",9,2,1],["neveraVidrio",10,2,2],["neveraVidrio",12,2,2],["gondola",5,6,4],["gondola",11,6,4],["cajaRegistradora",15,9,1],["helados",18,9,1],["mesa",14,3,2],["mesa",18,3,1],["mostrador",4,9,3],["mostrador",13,9,3]],"paisaje":"costa","dato":"Pescado fresco, coco y limón","luz":"interior","puestos":[[4,4],[9,6],[17,4],[8,10],[14,7]],"base":"int-abasto"},rejilla:[
    "####################",
    "####################",
    "#hhh.....hhhhhhhhhh#",
@@ -1133,7 +2713,7 @@ const DATOS={
    "#.hhh..hh...hhh.hhh#",
    "##########d#########"
   ]},
-  "int-abasto-llanos":{...{"id":"int-abasto-llanos","nombre":"Abasto llanero","tipo":"interior","w":20,"h":13,"puertas":[{"x":10,"y":12,"a":"salir","rotulo":"Salir"}],"gente":[{"x":5,"y":8,"id":"tendero","nombre":"Tendero","dice":"1:¡Bienvenidos! Tenemos de todo y un poquito más.","hace":"tienda","clase":"abasto","lejos":2},{"x":13,"y":8,"id":"morocho","nombre":"Ferretero","dice":"1:Clavos, tablas, ladrillos y planos. Si va a levantar casa, empiece por aquí.","vende":"ferreteria"}],"carteles":[],"parada":null,"entrada":{"x":10,"y":11},"fieras":[],"cofres":[],"vida":[],"paisaje":"llanos","dato":"Queso, carne y cambures del llano","luz":"interior","puestos":[[4,4],[9,6],[17,4],[8,10],[14,7]],"base":"int-abasto"},rejilla:[
+  "int-abasto-llanos":{...{"id":"int-abasto-llanos","nombre":"Abasto llanero","tipo":"interior","w":20,"h":13,"puertas":[{"x":10,"y":12,"a":"salir","rotulo":"Salir"}],"gente":[{"x":5,"y":8,"id":"tendero","nombre":"Tendero","dice":"1:¡Bienvenidos! Tenemos de todo y un poquito más.","hace":"tienda","clase":"abasto","lejos":2},{"x":13,"y":8,"id":"morocho","nombre":"Ferretero","dice":"1:Clavos, tablas, ladrillos y planos. Si va a levantar casa, empiece por aquí.","vende":"ferreteria"}],"carteles":[],"parada":null,"entrada":{"x":10,"y":11},"fieras":[],"cofres":[],"vida":[],"muebles":[["cofre",9,2,1],["neveraVidrio",10,2,2],["neveraVidrio",12,2,2],["gondola",5,6,4],["gondola",11,6,4],["cajaRegistradora",15,9,1],["arpa",16,11,1],["helados",18,9,1],["mostrador",4,9,3],["mostrador",13,9,3]],"paisaje":"llanos","dato":"Queso, carne y cambures del llano","luz":"interior","puestos":[[4,4],[9,6],[17,4],[8,10],[14,7]],"base":"int-abasto"},rejilla:[
    "####################",
    "####################",
    "#hhh.....hhhhhhhhhh#",
@@ -1148,7 +2728,7 @@ const DATOS={
    "#.hhh..hh...hhh.hhh#",
    "##########d#########"
   ]},
-  "int-abasto":{...{"id":"int-abasto","nombre":"Abasto","tipo":"interior","w":20,"h":13,"puertas":[{"x":10,"y":12,"a":"salir","rotulo":"Salir"}],"gente":[{"x":5,"y":8,"id":"tendero","nombre":"Tendero","dice":"1:¡Bienvenidos! Tenemos de todo y un poquito más.","hace":"tienda","clase":"abasto","lejos":2},{"x":13,"y":8,"id":"morocho","nombre":"Ferretero","dice":"1:Clavos, tablas, ladrillos y planos. Si va a levantar casa, empiece por aquí.","vende":"ferreteria"}],"carteles":[],"parada":null,"entrada":{"x":10,"y":11},"fieras":[],"cofres":[],"vida":[{"x":38,"y":336,"w":21,"h":21,"ms":90,"capa":"frente","v":0},{"x":54,"y":266,"w":22,"h":12,"ms":380,"capa":"frente","v":21},{"x":140,"y":269,"w":9,"h":5,"ms":500,"capa":"suelo","v":33}],"paisaje":"maracaibo","dato":"El abasto grande del centro","luz":"interior","puestos":[[4,4],[9,6],[17,4],[8,10],[14,7]]},rejilla:[
+  "int-abasto":{...{"id":"int-abasto","nombre":"Abasto","tipo":"interior","w":20,"h":13,"puertas":[{"x":10,"y":12,"a":"salir","rotulo":"Salir"}],"gente":[{"x":5,"y":8,"id":"tendero","nombre":"Tendero","dice":"1:¡Bienvenidos! Tenemos de todo y un poquito más.","hace":"tienda","clase":"abasto","lejos":2},{"x":13,"y":8,"id":"morocho","nombre":"Ferretero","dice":"1:Clavos, tablas, ladrillos y planos. Si va a levantar casa, empiece por aquí.","vende":"ferreteria"}],"carteles":[],"parada":null,"entrada":{"x":10,"y":11},"fieras":[],"cofres":[],"vida":[{"x":38,"y":336,"w":21,"h":21,"ms":90,"capa":"frente","v":0},{"x":54,"y":266,"w":22,"h":12,"ms":380,"capa":"frente","v":21},{"x":140,"y":269,"w":9,"h":5,"ms":500,"capa":"suelo","v":33}],"muebles":[["neveraVidrio",10,2,2],["neveraVidrio",12,2,2],["gondola",5,6,4],["gondola",11,6,4],["cajaRegistradora",15,9,1],["vitrina",16,11,2],["helados",18,9,1],["ventilador",1,11,1],["mostrador",4,9,3],["mostrador",13,9,3]],"paisaje":"maracaibo","dato":"El abasto grande del centro","luz":"interior","puestos":[[4,4],[9,6],[17,4],[8,10],[14,7]]},rejilla:[
    "####################",
    "####################",
    "#hhh......hhhhhhhhh#",
@@ -1163,7 +2743,7 @@ const DATOS={
    "#hhhh..hh...hhh.hhh#",
    "##########d#########"
   ]},
-  "int-ambulatorio-amazonas":{...{"id":"int-ambulatorio-amazonas","nombre":"Ambulatorio del río","tipo":"interior","w":15,"h":11,"puertas":[{"x":7,"y":10,"a":"salir","rotulo":"Salir"}],"gente":[{"x":7,"y":3,"id":"enfermera","nombre":"Enfermera","dice":"1:Respire hondo… ¡Listo! Todos como nuevos.","hace":"cura","lejos":2}],"carteles":[],"parada":null,"entrada":{"x":7,"y":9},"fieras":[],"cofres":[],"vida":[{"x":132,"y":12,"w":72,"h":24,"ms":110,"capa":"frente","v":0},{"x":356,"y":186,"w":87,"h":34,"ms":420,"capa":"frente","v":24},{"x":68,"y":282,"w":87,"h":34,"ms":420,"capa":"frente","v":58}],"ventanas":[{"x":68,"y":18,"w":56,"h":28,"vista":"campo"},{"x":356,"y":18,"w":56,"h":28,"vista":"campo"}],"paisaje":"amazonas","dato":"Aquí se espera en chinchorro y se llega en curiara","luz":"interior","puestos":[[4,6],[10,4],[2,8],[9,7],[5,4]],"base":"int-ambulatorio"},rejilla:[
+  "int-ambulatorio-amazonas":{...{"id":"int-ambulatorio-amazonas","nombre":"Ambulatorio del río","tipo":"interior","w":15,"h":11,"puertas":[{"x":7,"y":10,"a":"salir","rotulo":"Salir"}],"gente":[{"x":7,"y":3,"id":"enfermera","nombre":"Enfermera","dice":"1:Respire hondo… ¡Listo! Todos como nuevos.","hace":"cura","lejos":2}],"carteles":[],"parada":null,"entrada":{"x":7,"y":9},"fieras":[],"cofres":[],"vida":[{"x":132,"y":12,"w":72,"h":24,"ms":110,"capa":"frente","v":0},{"x":356,"y":186,"w":87,"h":34,"ms":420,"capa":"frente","v":24},{"x":68,"y":282,"w":87,"h":34,"ms":420,"capa":"frente","v":58}],"muebles":[["camilla",1,3,1],["suero",3,3,1],["escritorio",6,4,1],["escritorio",8,4,1],["chinchorro",11,6,3],["chinchorro",2,9,3],["carroCuras",1,7,1],["silla",1,6,1],["silla",13,3,1]],"ventanas":[{"x":68,"y":18,"w":56,"h":28,"vista":"campo"},{"x":356,"y":18,"w":56,"h":28,"vista":"campo"}],"paisaje":"amazonas","dato":"Aquí se espera en chinchorro y se llega en curiara","luz":"interior","puestos":[[4,6],[10,4],[2,8],[9,7],[5,4]],"base":"int-ambulatorio"},rejilla:[
    "###############",
    "###############",
    "#hhhhhhhhh..hh#",
@@ -1176,7 +2756,7 @@ const DATOS={
    "#hhhh.....hhhh#",
    "#######d#######"
   ]},
-  "int-ambulatorio-andes":{...{"id":"int-ambulatorio-andes","nombre":"Ambulatorio del páramo","tipo":"interior","w":15,"h":11,"puertas":[{"x":7,"y":10,"a":"salir","rotulo":"Salir"}],"gente":[{"x":7,"y":3,"id":"enfermera","nombre":"Enfermera","dice":"1:Respire hondo… ¡Listo! Todos como nuevos.","hace":"cura","lejos":2}],"carteles":[],"parada":null,"entrada":{"x":7,"y":9},"fieras":[],"cofres":[],"vida":[{"x":132,"y":12,"w":72,"h":24,"ms":110,"capa":"frente","v":0}],"ventanas":[{"x":72,"y":18,"w":48,"h":28,"vista":"montana"},{"x":360,"y":18,"w":48,"h":28,"vista":"montana"}],"paisaje":"andes","dato":"Cobijas de lana y agua de manzanilla para el frío","luz":"interior","puestos":[[4,6],[10,4],[2,8],[9,7],[5,4]],"base":"int-ambulatorio"},rejilla:[
+  "int-ambulatorio-andes":{...{"id":"int-ambulatorio-andes","nombre":"Ambulatorio del páramo","tipo":"interior","w":15,"h":11,"puertas":[{"x":7,"y":10,"a":"salir","rotulo":"Salir"}],"gente":[{"x":7,"y":3,"id":"enfermera","nombre":"Enfermera","dice":"1:Respire hondo… ¡Listo! Todos como nuevos.","hace":"cura","lejos":2}],"carteles":[],"parada":null,"entrada":{"x":7,"y":9},"fieras":[],"cofres":[],"vida":[{"x":132,"y":12,"w":72,"h":24,"ms":110,"capa":"frente","v":0}],"muebles":[["camilla",1,3,1],["suero",3,3,1],["escritorio",6,4,1],["escritorio",8,4,1],["mecedora",2,9,1],["mecedora",3,9,1],["mecedora",4,9,1],["mecedora",5,9,1],["carroCuras",1,7,1],["silla",1,6,1],["silla",13,3,1],["espera",11,6,3]],"ventanas":[{"x":72,"y":18,"w":48,"h":28,"vista":"montana"},{"x":360,"y":18,"w":48,"h":28,"vista":"montana"}],"paisaje":"andes","dato":"Cobijas de lana y agua de manzanilla para el frío","luz":"interior","puestos":[[4,6],[10,4],[2,8],[9,7],[5,4]],"base":"int-ambulatorio"},rejilla:[
    "###############",
    "###############",
    "#hhhhhhhhh..hh#",
@@ -1189,7 +2769,7 @@ const DATOS={
    "#hhhhh....hhhh#",
    "#######d#######"
   ]},
-  "int-ambulatorio-coro":{...{"id":"int-ambulatorio-coro","nombre":"Ambulatorio falconiano","tipo":"interior","w":15,"h":11,"puertas":[{"x":7,"y":10,"a":"salir","rotulo":"Salir"}],"gente":[{"x":7,"y":3,"id":"enfermera","nombre":"Enfermera","dice":"1:Respire hondo… ¡Listo! Todos como nuevos.","hace":"cura","lejos":2}],"carteles":[],"parada":null,"entrada":{"x":7,"y":9},"fieras":[],"cofres":[],"vida":[{"x":132,"y":12,"w":72,"h":24,"ms":110,"capa":"frente","v":0},{"x":68,"y":282,"w":87,"h":34,"ms":420,"capa":"frente","v":24}],"ventanas":[{"x":72,"y":18,"w":48,"h":28,"vista":"campo"},{"x":360,"y":18,"w":48,"h":28,"vista":"campo"}],"paisaje":"coro","dato":"Paredes de adobe que guardan el fresco","luz":"interior","puestos":[[4,6],[10,4],[2,8],[9,7],[5,4]],"base":"int-ambulatorio"},rejilla:[
+  "int-ambulatorio-coro":{...{"id":"int-ambulatorio-coro","nombre":"Ambulatorio falconiano","tipo":"interior","w":15,"h":11,"puertas":[{"x":7,"y":10,"a":"salir","rotulo":"Salir"}],"gente":[{"x":7,"y":3,"id":"enfermera","nombre":"Enfermera","dice":"1:Respire hondo… ¡Listo! Todos como nuevos.","hace":"cura","lejos":2}],"carteles":[],"parada":null,"entrada":{"x":7,"y":9},"fieras":[],"cofres":[],"vida":[{"x":132,"y":12,"w":72,"h":24,"ms":110,"capa":"frente","v":0},{"x":68,"y":282,"w":87,"h":34,"ms":420,"capa":"frente","v":24}],"muebles":[["camilla",1,3,1],["suero",3,3,1],["escritorio",6,4,1],["escritorio",8,4,1],["mecedora",11,6,1],["mecedora",12,6,1],["mecedora",13,6,1],["chinchorro",2,9,3],["carroCuras",1,7,1],["silla",1,6,1],["silla",13,3,1]],"ventanas":[{"x":72,"y":18,"w":48,"h":28,"vista":"campo"},{"x":360,"y":18,"w":48,"h":28,"vista":"campo"}],"paisaje":"coro","dato":"Paredes de adobe que guardan el fresco","luz":"interior","puestos":[[4,6],[10,4],[2,8],[9,7],[5,4]],"base":"int-ambulatorio"},rejilla:[
    "###############",
    "###############",
    "#hhhhhhhhh..hh#",
@@ -1202,7 +2782,7 @@ const DATOS={
    "#hhhh.....hhhh#",
    "#######d#######"
   ]},
-  "int-ambulatorio-costa":{...{"id":"int-ambulatorio-costa","nombre":"Ambulatorio del puerto","tipo":"interior","w":15,"h":11,"puertas":[{"x":7,"y":10,"a":"salir","rotulo":"Salir"}],"gente":[{"x":7,"y":3,"id":"enfermera","nombre":"Enfermera","dice":"1:Respire hondo… ¡Listo! Todos como nuevos.","hace":"cura","lejos":2}],"carteles":[],"parada":null,"entrada":{"x":7,"y":9},"fieras":[],"cofres":[],"vida":[{"x":132,"y":12,"w":72,"h":24,"ms":110,"capa":"frente","v":0}],"ventanas":[{"x":72,"y":18,"w":48,"h":28,"vista":"mar"},{"x":360,"y":18,"w":48,"h":28,"vista":"mar"}],"paisaje":"costa","dato":"Brisa de mar y paredes blancas","luz":"interior","puestos":[[4,6],[10,4],[2,8],[9,7],[5,4]],"base":"int-ambulatorio"},rejilla:[
+  "int-ambulatorio-costa":{...{"id":"int-ambulatorio-costa","nombre":"Ambulatorio del puerto","tipo":"interior","w":15,"h":11,"puertas":[{"x":7,"y":10,"a":"salir","rotulo":"Salir"}],"gente":[{"x":7,"y":3,"id":"enfermera","nombre":"Enfermera","dice":"1:Respire hondo… ¡Listo! Todos como nuevos.","hace":"cura","lejos":2}],"carteles":[],"parada":null,"entrada":{"x":7,"y":9},"fieras":[],"cofres":[],"vida":[{"x":132,"y":12,"w":72,"h":24,"ms":110,"capa":"frente","v":0}],"muebles":[["camilla",1,3,1],["suero",3,3,1],["escritorio",6,4,1],["escritorio",8,4,1],["carroCuras",1,7,1],["silla",1,6,1],["silla",13,3,1],["espera",11,6,3],["espera",2,9,4]],"ventanas":[{"x":72,"y":18,"w":48,"h":28,"vista":"mar"},{"x":360,"y":18,"w":48,"h":28,"vista":"mar"}],"paisaje":"costa","dato":"Brisa de mar y paredes blancas","luz":"interior","puestos":[[4,6],[10,4],[2,8],[9,7],[5,4]],"base":"int-ambulatorio"},rejilla:[
    "###############",
    "###############",
    "#hhhhhhhhh..hh#",
@@ -1215,7 +2795,7 @@ const DATOS={
    "#hhhhh....hhhh#",
    "#######d#######"
   ]},
-  "int-ambulatorio-maracaibo":{...{"id":"int-ambulatorio-maracaibo","nombre":"Ambulatorio del lago","tipo":"interior","w":15,"h":11,"puertas":[{"x":7,"y":10,"a":"salir","rotulo":"Salir"}],"gente":[{"x":7,"y":3,"id":"enfermera","nombre":"Enfermera","dice":"1:Respire hondo… ¡Listo! Todos como nuevos.","hace":"cura","lejos":2}],"carteles":[],"parada":null,"entrada":{"x":7,"y":9},"fieras":[],"cofres":[],"vida":[{"x":132,"y":12,"w":72,"h":24,"ms":110,"capa":"frente","v":0}],"ventanas":[{"x":72,"y":19,"w":48,"h":27,"vista":"mar"},{"x":360,"y":19,"w":48,"h":27,"vista":"mar"}],"paisaje":"maracaibo","dato":"Ventiladores prendidos y colores por todos lados","luz":"interior","puestos":[[4,6],[10,4],[2,8],[9,7],[5,4]],"base":"int-ambulatorio"},rejilla:[
+  "int-ambulatorio-maracaibo":{...{"id":"int-ambulatorio-maracaibo","nombre":"Ambulatorio del lago","tipo":"interior","w":15,"h":11,"puertas":[{"x":7,"y":10,"a":"salir","rotulo":"Salir"}],"gente":[{"x":7,"y":3,"id":"enfermera","nombre":"Enfermera","dice":"1:Respire hondo… ¡Listo! Todos como nuevos.","hace":"cura","lejos":2}],"carteles":[],"parada":null,"entrada":{"x":7,"y":9},"fieras":[],"cofres":[],"vida":[{"x":132,"y":12,"w":72,"h":24,"ms":110,"capa":"frente","v":0}],"muebles":[["camilla",1,3,1],["suero",3,3,1],["escritorio",6,4,1],["escritorio",8,4,1],["sofa",2,9,3],["carroCuras",1,7,1],["silla",1,6,1],["silla",13,3,1],["espera",11,6,3]],"ventanas":[{"x":72,"y":19,"w":48,"h":27,"vista":"mar"},{"x":360,"y":19,"w":48,"h":27,"vista":"mar"}],"paisaje":"maracaibo","dato":"Ventiladores prendidos y colores por todos lados","luz":"interior","puestos":[[4,6],[10,4],[2,8],[9,7],[5,4]],"base":"int-ambulatorio"},rejilla:[
    "###############",
    "###############",
    "#hhhhhhhhh..hh#",
@@ -1228,7 +2808,7 @@ const DATOS={
    "#hhhh.....hhhh#",
    "#######d#######"
   ]},
-  "int-ambulatorio":{...{"id":"int-ambulatorio","nombre":"Ambulatorio","tipo":"interior","w":15,"h":11,"puertas":[{"x":7,"y":10,"a":"salir","rotulo":"Salir"}],"gente":[{"x":7,"y":3,"id":"enfermera","nombre":"Enfermera","dice":"1:Respire hondo… ¡Listo! Todos como nuevos.","hace":"cura","lejos":2}],"carteles":[],"parada":null,"entrada":{"x":7,"y":9},"fieras":[],"cofres":[],"vida":[{"x":430,"y":33,"w":9,"h":12,"ms":450,"capa":"suelo","v":0},{"x":132,"y":12,"w":72,"h":24,"ms":110,"capa":"frente","v":12},{"x":393,"y":47,"w":46,"h":25,"ms":260,"capa":"frente","v":36}],"ventanas":[{"x":68,"y":15,"w":56,"h":29,"vista":"campo"},{"x":356,"y":15,"w":56,"h":29,"vista":"montana"}],"paisaje":"llanos","dato":"Salud para todo el pueblo","luz":"interior","puestos":[[4,6],[10,4],[2,8],[9,7],[5,4]]},rejilla:[
+  "int-ambulatorio":{...{"id":"int-ambulatorio","nombre":"Ambulatorio","tipo":"interior","w":15,"h":11,"puertas":[{"x":7,"y":10,"a":"salir","rotulo":"Salir"}],"gente":[{"x":7,"y":3,"id":"enfermera","nombre":"Enfermera","dice":"1:Respire hondo… ¡Listo! Todos como nuevos.","hace":"cura","lejos":2}],"carteles":[],"parada":null,"entrada":{"x":7,"y":9},"fieras":[],"cofres":[],"vida":[{"x":430,"y":33,"w":9,"h":12,"ms":450,"capa":"suelo","v":0},{"x":132,"y":12,"w":72,"h":24,"ms":110,"capa":"frente","v":12},{"x":393,"y":47,"w":46,"h":25,"ms":260,"capa":"frente","v":36}],"muebles":[["ventanaInterior",2,1,2],["reloj",13,1,1],["ventanaInterior",11,1,2],["camilla",1,3,1],["suero",3,3,1],["escritorio",6,4,1],["escritorio",8,4,1],["pecera",12,2,1],["carroCuras",1,7,1],["espera",11,6,3],["espera",10,9,4],["espera",2,9,4],["silla",1,6,1],["silla",13,3,1]],"ventanas":[{"x":68,"y":15,"w":56,"h":29,"vista":"campo"},{"x":356,"y":15,"w":56,"h":29,"vista":"montana"}],"paisaje":"llanos","dato":"Salud para todo el pueblo","luz":"interior","puestos":[[4,6],[10,4],[2,8],[9,7],[5,4]]},rejilla:[
    "###############",
    "###############",
    "#hhhhhhhhh..hh#",
@@ -1241,7 +2821,7 @@ const DATOS={
    "#hhhhh....hhhh#",
    "#######d#######"
   ]},
-  "int-andina-llanos":{...{"id":"int-andina-llanos","nombre":"Casa de hato","tipo":"interior","w":15,"h":11,"puertas":[{"x":7,"y":10,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":7,"y":9},"fieras":[],"cofres":[],"vida":[{"x":43,"y":73,"w":22,"h":20,"ms":130,"capa":"suelo","v":0},{"x":46,"y":26,"w":18,"h":22,"ms":240,"capa":"frente","v":20},{"x":269,"y":50,"w":7,"h":13,"ms":220,"capa":"frente","v":42},{"x":356,"y":90,"w":87,"h":34,"ms":420,"capa":"frente","v":55},{"x":288,"y":227,"w":32,"h":24,"ms":420,"capa":"suelo","v":89},{"x":104,"y":212,"w":72,"h":34,"ms":280,"capa":"suelo","v":113}],"ventanas":[{"x":200,"y":18,"w":80,"h":28,"vista":"campo"},{"x":424,"y":18,"w":16,"h":28,"vista":"campo"}],"paisaje":"llanos","dato":"Bahareque, arpa y sombreros pelo e' guama","luz":"interior","puestos":[[3,4],[9,3],[2,6],[11,6],[9,8]],"base":"int-andina"},rejilla:[
+  "int-andina-llanos":{...{"id":"int-andina-llanos","nombre":"Casa de hato","tipo":"interior","w":15,"h":11,"puertas":[{"x":7,"y":10,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":7,"y":9},"fieras":[],"cofres":[],"vida":[{"x":43,"y":73,"w":22,"h":20,"ms":130,"capa":"suelo","v":0},{"x":46,"y":26,"w":18,"h":22,"ms":240,"capa":"frente","v":20},{"x":269,"y":50,"w":7,"h":13,"ms":220,"capa":"frente","v":42},{"x":356,"y":90,"w":87,"h":34,"ms":420,"capa":"frente","v":55},{"x":288,"y":227,"w":32,"h":24,"ms":420,"capa":"suelo","v":89},{"x":104,"y":212,"w":72,"h":34,"ms":280,"capa":"suelo","v":113}],"muebles":[["fogon",1,2,1],["saco",4,2,1],["tinajero",8,2,1],["chinchorro",11,3,3],["mecedora",13,8,1],["arpa",1,8,1],["saco",1,9,1],["saco",2,9,1],["gato",9,7,1],["cesta",3,9,1],["mesa",5,5,3],["silla",4,5,1],["silla",8,5,1],["silla",6,6,1],["silla",3,8,1]],"ventanas":[{"x":200,"y":18,"w":80,"h":28,"vista":"campo"},{"x":424,"y":18,"w":16,"h":28,"vista":"campo"}],"paisaje":"llanos","dato":"Bahareque, arpa y sombreros pelo e' guama","luz":"interior","puestos":[[3,4],[9,3],[2,6],[11,6],[9,8]],"base":"int-andina"},rejilla:[
    "###############",
    "###############",
    "#hhhh...hh.hhh#",
@@ -1254,7 +2834,7 @@ const DATOS={
    "#hhh.h....hh.h#",
    "#######d#######"
   ]},
-  "int-andina":{...{"id":"int-andina","nombre":"Casa andina","tipo":"interior","w":15,"h":11,"puertas":[{"x":7,"y":10,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":7,"y":9},"fieras":[],"cofres":[],"vida":[{"x":43,"y":73,"w":22,"h":20,"ms":130,"capa":"suelo","v":0},{"x":46,"y":26,"w":18,"h":22,"ms":240,"capa":"frente","v":20},{"x":211,"y":143,"w":18,"h":22,"ms":240,"capa":"frente","v":42},{"x":288,"y":227,"w":32,"h":24,"ms":420,"capa":"suelo","v":64},{"x":360,"y":254,"w":30,"h":24,"ms":300,"capa":"frente","v":88}],"ventanas":[{"x":167,"y":15,"w":50,"h":29,"vista":"montana"},{"x":420,"y":15,"w":24,"h":29,"vista":"montana"}],"paisaje":"andes","dato":"Casa de páramo con fogón de piedra","luz":"interior","puestos":[[3,4],[9,3],[2,6],[11,6],[9,8]]},rejilla:[
+  "int-andina":{...{"id":"int-andina","nombre":"Casa andina","tipo":"interior","w":15,"h":11,"puertas":[{"x":7,"y":10,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":7,"y":9},"fieras":[],"cofres":[],"vida":[{"x":43,"y":73,"w":22,"h":20,"ms":130,"capa":"suelo","v":0},{"x":46,"y":26,"w":18,"h":22,"ms":240,"capa":"frente","v":20},{"x":211,"y":143,"w":18,"h":22,"ms":240,"capa":"frente","v":42},{"x":288,"y":227,"w":32,"h":24,"ms":420,"capa":"suelo","v":64},{"x":360,"y":254,"w":30,"h":24,"ms":300,"capa":"frente","v":88}],"muebles":[["ventanaInterior",5,1,2],["ventanaInterior",13,1,1],["fogon",1,2,1],["saco",3,2,1],["saco",4,2,1],["tinaja",8,2,1],["cesta",9,2,1],["cama",11,3,2],["mecedora",13,6,1],["cofre",13,9,1],["saco",1,9,1],["saco",2,9,1],["lamparaPie",1,4,1],["gato",9,7,1],["cesta",3,9,1],["radio",11,9,1],["mesa",5,5,3],["silla",4,5,1],["silla",8,5,1],["silla",6,6,1]],"ventanas":[{"x":167,"y":15,"w":50,"h":29,"vista":"montana"},{"x":420,"y":15,"w":24,"h":29,"vista":"montana"}],"paisaje":"andes","dato":"Casa de páramo con fogón de piedra","luz":"interior","puestos":[[3,4],[9,3],[2,6],[11,6],[9,8]]},rejilla:[
    "###############",
    "###############",
    "#hhhh...hh.hhh#",
@@ -1267,7 +2847,7 @@ const DATOS={
    "#hhh.h....hh.h#",
    "#######d#######"
   ]},
-  "int-apto-andes":{...{"id":"int-apto-andes","nombre":"Apartamento en Mérida","tipo":"interior","w":16,"h":11,"puertas":[{"x":7,"y":10,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":7,"y":9},"fieras":[],"cofres":[],"vida":[{"x":65,"y":24,"w":18,"h":22,"ms":240,"capa":"frente","v":0},{"x":202,"y":44,"w":42,"h":25,"ms":600,"capa":"frente","v":22},{"x":423,"y":47,"w":18,"h":22,"ms":240,"capa":"frente","v":47},{"x":151,"y":271,"w":18,"h":22,"ms":240,"capa":"frente","v":69},{"x":288,"y":291,"w":32,"h":24,"ms":420,"capa":"suelo","v":91}],"ventanas":[{"x":355,"y":9,"w":122,"h":35,"vista":"montana"}],"paisaje":"andes","dato":"Desde el balcón se ve la sierra nevada","luz":"interior","puestos":[[2,6],[9,3],[5,7],[10,8],[13,6]],"base":"int-apto","ascensor":[{"x":10,"y":1}]},rejilla:[
+  "int-apto-andes":{...{"id":"int-apto-andes","nombre":"Apartamento en Mérida","tipo":"interior","w":16,"h":11,"puertas":[{"x":7,"y":10,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":7,"y":9},"fieras":[],"cofres":[],"vida":[{"x":65,"y":24,"w":18,"h":22,"ms":240,"capa":"frente","v":0},{"x":202,"y":44,"w":42,"h":25,"ms":600,"capa":"frente","v":22},{"x":423,"y":47,"w":18,"h":22,"ms":240,"capa":"frente","v":47},{"x":151,"y":271,"w":18,"h":22,"ms":240,"capa":"frente","v":69},{"x":288,"y":291,"w":32,"h":24,"ms":420,"capa":"suelo","v":91}],"muebles":[["nevera",1,2,1],["cocina",2,2,1],["nevera",3,2,1],["televisor",6,2,1],["lamparaPie",9,2,1],["sofa",6,5,3],["mecedora",14,9,1],["gato",9,9,1],["mostrador",1,5,3],["silla",1,6,1],["silla",12,2,1],["mesa",13,2,1],["mesa",4,9,2],["silla",3,9,1],["silla",6,9,1]],"ventanas":[{"x":355,"y":9,"w":122,"h":35,"vista":"montana"}],"paisaje":"andes","dato":"Desde el balcón se ve la sierra nevada","luz":"interior","puestos":[[2,6],[9,3],[5,7],[10,8],[13,6]],"base":"int-apto","ascensor":[{"x":10,"y":1}]},rejilla:[
    "################",
    "################",
    "#hhh.hhhhh.hhhh#",
@@ -1280,7 +2860,7 @@ const DATOS={
    "#h.hhhh..hhhhhh#",
    "#######d########"
   ]},
-  "int-apto-llanos":{...{"id":"int-apto-llanos","nombre":"Apartamento llanero","tipo":"interior","w":16,"h":11,"puertas":[{"x":7,"y":10,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":7,"y":9},"fieras":[],"cofres":[],"vida":[{"x":65,"y":24,"w":18,"h":22,"ms":240,"capa":"frente","v":0},{"x":202,"y":44,"w":42,"h":25,"ms":600,"capa":"frente","v":22},{"x":356,"y":282,"w":119,"h":34,"ms":420,"capa":"frente","v":47},{"x":288,"y":291,"w":32,"h":24,"ms":420,"capa":"suelo","v":81}],"ventanas":[{"x":355,"y":9,"w":122,"h":35,"vista":"ciudad"}],"paisaje":"llanos","dato":"Chinchorro en la sala y atardecer en el balcón","luz":"interior","puestos":[[2,6],[9,3],[5,7],[10,8],[13,6]],"base":"int-apto","ascensor":[{"x":10,"y":1}]},rejilla:[
+  "int-apto-llanos":{...{"id":"int-apto-llanos","nombre":"Apartamento llanero","tipo":"interior","w":16,"h":11,"puertas":[{"x":7,"y":10,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":7,"y":9},"fieras":[],"cofres":[],"vida":[{"x":65,"y":24,"w":18,"h":22,"ms":240,"capa":"frente","v":0},{"x":202,"y":44,"w":42,"h":25,"ms":600,"capa":"frente","v":22},{"x":356,"y":282,"w":119,"h":34,"ms":420,"capa":"frente","v":47},{"x":288,"y":291,"w":32,"h":24,"ms":420,"capa":"suelo","v":81}],"muebles":[["nevera",1,2,1],["cocina",2,2,1],["nevera",3,2,1],["televisor",6,2,1],["lamparaPie",9,2,1],["sofa",6,5,3],["chinchorro",11,9,4],["gato",9,9,1],["mostrador",1,5,3],["silla",1,6,1],["silla",12,2,1],["mesa",13,2,1],["mesa",4,9,2],["silla",3,9,1],["silla",6,9,1]],"ventanas":[{"x":355,"y":9,"w":122,"h":35,"vista":"ciudad"}],"paisaje":"llanos","dato":"Chinchorro en la sala y atardecer en el balcón","luz":"interior","puestos":[[2,6],[9,3],[5,7],[10,8],[13,6]],"base":"int-apto","ascensor":[{"x":10,"y":1}]},rejilla:[
    "################",
    "################",
    "#hhh.hhhhh.hhhh#",
@@ -1293,7 +2873,7 @@ const DATOS={
    "#h.hhhh..hhhhhh#",
    "#######d########"
   ]},
-  "int-apto-maracaibo":{...{"id":"int-apto-maracaibo","nombre":"Apartamento con vista al lago","tipo":"interior","w":16,"h":11,"puertas":[{"x":7,"y":10,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":7,"y":9},"fieras":[],"cofres":[],"vida":[{"x":65,"y":24,"w":18,"h":22,"ms":240,"capa":"frente","v":0},{"x":202,"y":44,"w":42,"h":25,"ms":600,"capa":"frente","v":22},{"x":454,"y":208,"w":21,"h":21,"ms":90,"capa":"frente","v":47},{"x":288,"y":291,"w":32,"h":24,"ms":420,"capa":"suelo","v":68}],"ventanas":[{"x":355,"y":9,"w":122,"h":35,"vista":"ciudad"}],"paisaje":"maracaibo","dato":"Mosaico, gaita y el puente al fondo","luz":"interior","puestos":[[2,6],[9,3],[5,7],[10,8],[13,6]],"base":"int-apto","ascensor":[{"x":10,"y":1}]},rejilla:[
+  "int-apto-maracaibo":{...{"id":"int-apto-maracaibo","nombre":"Apartamento con vista al lago","tipo":"interior","w":16,"h":11,"puertas":[{"x":7,"y":10,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":7,"y":9},"fieras":[],"cofres":[],"vida":[{"x":65,"y":24,"w":18,"h":22,"ms":240,"capa":"frente","v":0},{"x":202,"y":44,"w":42,"h":25,"ms":600,"capa":"frente","v":22},{"x":454,"y":208,"w":21,"h":21,"ms":90,"capa":"frente","v":47},{"x":288,"y":291,"w":32,"h":24,"ms":420,"capa":"suelo","v":68}],"muebles":[["nevera",1,2,1],["cocina",2,2,1],["nevera",3,2,1],["televisor",6,2,1],["lamparaPie",9,2,1],["sofa",6,5,3],["ventilador",14,7,1],["gato",9,9,1],["mostrador",1,5,3],["silla",1,6,1],["silla",12,2,1],["mesa",13,2,1],["mesa",4,9,2],["silla",3,9,1],["silla",6,9,1]],"ventanas":[{"x":355,"y":9,"w":122,"h":35,"vista":"ciudad"}],"paisaje":"maracaibo","dato":"Mosaico, gaita y el puente al fondo","luz":"interior","puestos":[[2,6],[9,3],[5,7],[10,8],[13,6]],"base":"int-apto","ascensor":[{"x":10,"y":1}]},rejilla:[
    "################",
    "################",
    "#hhh.hhhhh.hhhh#",
@@ -1306,7 +2886,7 @@ const DATOS={
    "#h.hhhh..hhhhhh#",
    "#######d########"
   ]},
-  "int-apto":{...{"id":"int-apto","nombre":"Apartamento","tipo":"interior","w":16,"h":11,"puertas":[{"x":7,"y":10,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":7,"y":9},"fieras":[],"cofres":[],"vida":[{"x":356,"y":10,"w":56,"h":10,"ms":900,"capa":"suelo","v":0},{"x":65,"y":24,"w":18,"h":22,"ms":240,"capa":"frente","v":10},{"x":202,"y":44,"w":42,"h":25,"ms":600,"capa":"frente","v":32},{"x":400,"y":271,"w":21,"h":14,"ms":500,"capa":"frente","v":57},{"x":454,"y":208,"w":21,"h":21,"ms":90,"capa":"frente","v":71},{"x":288,"y":291,"w":32,"h":24,"ms":420,"capa":"suelo","v":92},{"x":41,"y":271,"w":46,"h":25,"ms":260,"capa":"frente","v":116}],"ventanas":[{"x":355,"y":9,"w":122,"h":34,"vista":"ciudad"}],"paisaje":"costa","dato":"Apartamento con balcón a la ciudad","luz":"interior","puestos":[[2,6],[9,3],[5,7],[10,8],[13,6]],"ascensor":[{"x":10,"y":1}]},rejilla:[
+  "int-apto":{...{"id":"int-apto","nombre":"Apartamento","tipo":"interior","w":16,"h":11,"puertas":[{"x":7,"y":10,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":7,"y":9},"fieras":[],"cofres":[],"vida":[{"x":356,"y":10,"w":56,"h":10,"ms":900,"capa":"suelo","v":0},{"x":65,"y":24,"w":18,"h":22,"ms":240,"capa":"frente","v":10},{"x":202,"y":44,"w":42,"h":25,"ms":600,"capa":"frente","v":32},{"x":400,"y":271,"w":21,"h":14,"ms":500,"capa":"frente","v":57},{"x":454,"y":208,"w":21,"h":21,"ms":90,"capa":"frente","v":71},{"x":288,"y":291,"w":32,"h":24,"ms":420,"capa":"suelo","v":92},{"x":41,"y":271,"w":46,"h":25,"ms":260,"capa":"frente","v":116}],"muebles":[["cuadro",5,1,1],["cuadro",8,1,1],["nevera",1,2,1],["cocina",2,2,1],["televisor",6,2,1],["librero",8,2,1],["lamparaPie",9,2,1],["sofa",6,5,3],["escritorio",12,9,1],["librero",14,9,1],["ventilador",14,7,1],["gato",9,9,1],["pecera",1,9,1],["mostrador",1,5,3],["silla",1,6,1],["silla",12,2,1],["mesa",13,2,1],["silla",12,8,1],["mesa",4,9,2],["silla",3,9,1],["silla",6,9,1]],"ventanas":[{"x":355,"y":9,"w":122,"h":34,"vista":"ciudad"}],"paisaje":"costa","dato":"Apartamento con balcón a la ciudad","luz":"interior","puestos":[[2,6],[9,3],[5,7],[10,8],[13,6]],"ascensor":[{"x":10,"y":1}]},rejilla:[
    "################",
    "################",
    "#hhh.hhhhh.hhhh#",
@@ -1319,7 +2899,7 @@ const DATOS={
    "#hhhhhh..hh.hhh#",
    "#######d########"
   ]},
-  "int-arepera-amazonas":{...{"id":"int-arepera-amazonas","nombre":"Comedor del puerto","tipo":"interior","w":16,"h":11,"puertas":[{"x":7,"y":10,"a":"salir","rotulo":"Salir"}],"gente":[{"x":6,"y":3,"id":"cocinera","nombre":"Arepera","dice":"1:¿Reina pepiada o de queso? ¡La primera va por la casa!","hace":"cura","lejos":2}],"carteles":[],"parada":null,"entrada":{"x":7,"y":9},"fieras":[],"cofres":[],"vida":[{"x":36,"y":250,"w":119,"h":34,"ms":420,"capa":"frente","v":0},{"x":456,"y":126,"w":30,"h":24,"ms":300,"capa":"frente","v":34}],"ventanas":[{"x":356,"y":18,"w":88,"h":28,"vista":"campo"}],"paisaje":"amazonas","dato":"Casabe, ajicero y jugo de túpiro","luz":"interior","puestos":[[2,6],[7,5],[13,3],[9,8],[5,9]],"base":"int-arepera"},rejilla:[
+  "int-arepera-amazonas":{...{"id":"int-arepera-amazonas","nombre":"Comedor del puerto","tipo":"interior","w":16,"h":11,"puertas":[{"x":7,"y":10,"a":"salir","rotulo":"Salir"}],"gente":[{"x":6,"y":3,"id":"cocinera","nombre":"Arepera","dice":"1:¿Reina pepiada o de queso? ¡La primera va por la casa!","hace":"cura","lejos":2}],"carteles":[],"parada":null,"entrada":{"x":7,"y":9},"fieras":[],"cofres":[],"vida":[{"x":36,"y":250,"w":119,"h":34,"ms":420,"capa":"frente","v":0},{"x":456,"y":126,"w":30,"h":24,"ms":300,"capa":"frente","v":34}],"muebles":[["saco",9,2,1],["saco",8,2,1],["nevera",10,2,1],["cajaRegistradora",10,4,1],["neveraVidrio",13,2,1],["chinchorro",1,8,4],["radio",14,5,1],["saco",1,6,1],["mostrador",1,4,10],["mesa",2,4,3],["mesa",7,4,3],["taburete",2,5,1],["taburete",3,5,1],["taburete",4,5,1],["taburete",8,5,1],["taburete",9,5,1],["taburete",10,5,1],["mesa",12,7,2],["silla",11,7,1],["silla",14,7,1]],"ventanas":[{"x":356,"y":18,"w":88,"h":28,"vista":"campo"}],"paisaje":"amazonas","dato":"Casabe, ajicero y jugo de túpiro","luz":"interior","puestos":[[2,6],[7,5],[13,3],[9,8],[5,9]],"base":"int-arepera"},rejilla:[
    "################",
    "################",
    "#hhhhhhhhhh.hhh#",
@@ -1332,7 +2912,7 @@ const DATOS={
    "#hh......h.hhhh#",
    "#######d########"
   ]},
-  "int-arepera-andes":{...{"id":"int-arepera-andes","nombre":"Arepera andina","tipo":"interior","w":16,"h":11,"puertas":[{"x":7,"y":10,"a":"salir","rotulo":"Salir"}],"gente":[{"x":6,"y":3,"id":"cocinera","nombre":"Arepera","dice":"1:¿Reina pepiada o de queso? ¡La primera va por la casa!","hace":"cura","lejos":2}],"carteles":[],"parada":null,"entrada":{"x":7,"y":9},"fieras":[],"cofres":[],"vida":[{"x":75,"y":73,"w":22,"h":20,"ms":130,"capa":"suelo","v":0},{"x":78,"y":26,"w":18,"h":22,"ms":240,"capa":"frente","v":20},{"x":103,"y":111,"w":18,"h":22,"ms":240,"capa":"frente","v":42},{"x":263,"y":111,"w":18,"h":22,"ms":240,"capa":"frente","v":64},{"x":87,"y":239,"w":18,"h":22,"ms":240,"capa":"frente","v":86},{"x":407,"y":207,"w":18,"h":22,"ms":240,"capa":"frente","v":108},{"x":456,"y":126,"w":30,"h":24,"ms":300,"capa":"frente","v":130}],"ventanas":[{"x":360,"y":18,"w":80,"h":28,"vista":"montana"}],"paisaje":"andes","dato":"Arepas de trigo y pisca para el frío","luz":"interior","puestos":[[2,6],[7,5],[13,3],[9,8],[5,9]],"base":"int-arepera"},rejilla:[
+  "int-arepera-andes":{...{"id":"int-arepera-andes","nombre":"Arepera andina","tipo":"interior","w":16,"h":11,"puertas":[{"x":7,"y":10,"a":"salir","rotulo":"Salir"}],"gente":[{"x":6,"y":3,"id":"cocinera","nombre":"Arepera","dice":"1:¿Reina pepiada o de queso? ¡La primera va por la casa!","hace":"cura","lejos":2}],"carteles":[],"parada":null,"entrada":{"x":7,"y":9},"fieras":[],"cofres":[],"vida":[{"x":75,"y":73,"w":22,"h":20,"ms":130,"capa":"suelo","v":0},{"x":78,"y":26,"w":18,"h":22,"ms":240,"capa":"frente","v":20},{"x":103,"y":111,"w":18,"h":22,"ms":240,"capa":"frente","v":42},{"x":263,"y":111,"w":18,"h":22,"ms":240,"capa":"frente","v":64},{"x":87,"y":239,"w":18,"h":22,"ms":240,"capa":"frente","v":86},{"x":407,"y":207,"w":18,"h":22,"ms":240,"capa":"frente","v":108},{"x":456,"y":126,"w":30,"h":24,"ms":300,"capa":"frente","v":130}],"muebles":[["fogon",2,2,1],["saco",9,2,1],["saco",8,2,1],["nevera",10,2,1],["cajaRegistradora",10,4,1],["neveraVidrio",13,2,1],["radio",14,5,1],["saco",1,6,1],["mostrador",1,4,10],["mesa",2,4,3],["mesa",7,4,3],["taburete",2,5,1],["taburete",3,5,1],["taburete",4,5,1],["taburete",8,5,1],["taburete",9,5,1],["taburete",10,5,1],["mesa",2,8,2],["silla",1,8,1],["silla",4,8,1],["mesa",12,7,2],["silla",11,7,1],["silla",14,7,1]],"ventanas":[{"x":360,"y":18,"w":80,"h":28,"vista":"montana"}],"paisaje":"andes","dato":"Arepas de trigo y pisca para el frío","luz":"interior","puestos":[[2,6],[7,5],[13,3],[9,8],[5,9]],"base":"int-arepera"},rejilla:[
    "################",
    "################",
    "#hhhhhhhhhh.hhh#",
@@ -1345,7 +2925,7 @@ const DATOS={
    "#hh......h.hhhh#",
    "#######d########"
   ]},
-  "int-arepera-costa":{...{"id":"int-arepera-costa","nombre":"Empanadas de la playa","tipo":"interior","w":16,"h":11,"puertas":[{"x":7,"y":10,"a":"salir","rotulo":"Salir"}],"gente":[{"x":6,"y":3,"id":"cocinera","nombre":"Arepera","dice":"1:¿Reina pepiada o de queso? ¡La primera va por la casa!","hace":"cura","lejos":2}],"carteles":[],"parada":null,"entrada":{"x":7,"y":9},"fieras":[],"cofres":[],"vida":[{"x":65,"y":24,"w":18,"h":22,"ms":240,"capa":"frente","v":0},{"x":97,"y":24,"w":18,"h":22,"ms":240,"capa":"frente","v":22},{"x":456,"y":126,"w":30,"h":24,"ms":300,"capa":"frente","v":44}],"ventanas":[{"x":360,"y":18,"w":80,"h":28,"vista":"mar"}],"paisaje":"costa","dato":"Empanadas de cazón frente al mar","luz":"interior","puestos":[[2,6],[7,5],[13,3],[9,8],[5,9]],"base":"int-arepera"},rejilla:[
+  "int-arepera-costa":{...{"id":"int-arepera-costa","nombre":"Empanadas de la playa","tipo":"interior","w":16,"h":11,"puertas":[{"x":7,"y":10,"a":"salir","rotulo":"Salir"}],"gente":[{"x":6,"y":3,"id":"cocinera","nombre":"Arepera","dice":"1:¿Reina pepiada o de queso? ¡La primera va por la casa!","hace":"cura","lejos":2}],"carteles":[],"parada":null,"entrada":{"x":7,"y":9},"fieras":[],"cofres":[],"vida":[{"x":65,"y":24,"w":18,"h":22,"ms":240,"capa":"frente","v":0},{"x":97,"y":24,"w":18,"h":22,"ms":240,"capa":"frente","v":22},{"x":456,"y":126,"w":30,"h":24,"ms":300,"capa":"frente","v":44}],"muebles":[["cocina",2,2,1],["cocina",3,2,1],["saco",9,2,1],["saco",8,2,1],["nevera",10,2,1],["cajaRegistradora",10,4,1],["neveraVidrio",13,2,1],["radio",14,5,1],["saco",1,6,1],["mostrador",1,4,10],["mesa",2,4,3],["mesa",7,4,3],["taburete",2,5,1],["taburete",3,5,1],["taburete",4,5,1],["taburete",8,5,1],["taburete",9,5,1],["taburete",10,5,1],["mesa",2,8,2],["silla",1,8,1],["silla",4,8,1],["mesa",12,7,2],["silla",11,7,1],["silla",14,7,1]],"ventanas":[{"x":360,"y":18,"w":80,"h":28,"vista":"mar"}],"paisaje":"costa","dato":"Empanadas de cazón frente al mar","luz":"interior","puestos":[[2,6],[7,5],[13,3],[9,8],[5,9]],"base":"int-arepera"},rejilla:[
    "################",
    "################",
    "#hhhhhhhhhh.hhh#",
@@ -1358,7 +2938,7 @@ const DATOS={
    "#hh......h.hhhh#",
    "#######d########"
   ]},
-  "int-arepera-llanos":{...{"id":"int-arepera-llanos","nombre":"Arepera llanera","tipo":"interior","w":16,"h":11,"puertas":[{"x":7,"y":10,"a":"salir","rotulo":"Salir"}],"gente":[{"x":6,"y":3,"id":"cocinera","nombre":"Arepera","dice":"1:¿Reina pepiada o de queso? ¡La primera va por la casa!","hace":"cura","lejos":2}],"carteles":[],"parada":null,"entrada":{"x":7,"y":9},"fieras":[],"cofres":[],"vida":[{"x":75,"y":73,"w":22,"h":20,"ms":130,"capa":"suelo","v":0},{"x":78,"y":26,"w":18,"h":22,"ms":240,"capa":"frente","v":20},{"x":141,"y":50,"w":7,"h":13,"ms":220,"capa":"frente","v":42},{"x":356,"y":218,"w":119,"h":34,"ms":420,"capa":"frente","v":55},{"x":456,"y":126,"w":30,"h":24,"ms":300,"capa":"frente","v":89}],"ventanas":[{"x":360,"y":18,"w":80,"h":28,"vista":"campo"}],"paisaje":"llanos","dato":"Carne mechada y queso de mano","luz":"interior","puestos":[[2,6],[7,5],[13,3],[9,8],[5,9]],"base":"int-arepera"},rejilla:[
+  "int-arepera-llanos":{...{"id":"int-arepera-llanos","nombre":"Arepera llanera","tipo":"interior","w":16,"h":11,"puertas":[{"x":7,"y":10,"a":"salir","rotulo":"Salir"}],"gente":[{"x":6,"y":3,"id":"cocinera","nombre":"Arepera","dice":"1:¿Reina pepiada o de queso? ¡La primera va por la casa!","hace":"cura","lejos":2}],"carteles":[],"parada":null,"entrada":{"x":7,"y":9},"fieras":[],"cofres":[],"vida":[{"x":75,"y":73,"w":22,"h":20,"ms":130,"capa":"suelo","v":0},{"x":78,"y":26,"w":18,"h":22,"ms":240,"capa":"frente","v":20},{"x":141,"y":50,"w":7,"h":13,"ms":220,"capa":"frente","v":42},{"x":356,"y":218,"w":119,"h":34,"ms":420,"capa":"frente","v":55},{"x":456,"y":126,"w":30,"h":24,"ms":300,"capa":"frente","v":89}],"muebles":[["fogon",2,2,1],["tinajero",4,2,1],["saco",9,2,1],["saco",8,2,1],["nevera",10,2,1],["cajaRegistradora",10,4,1],["neveraVidrio",13,2,1],["chinchorro",11,7,4],["radio",14,5,1],["saco",1,6,1],["mostrador",1,4,10],["mesa",2,4,3],["mesa",7,4,3],["taburete",2,5,1],["taburete",3,5,1],["taburete",4,5,1],["taburete",8,5,1],["taburete",9,5,1],["taburete",10,5,1],["mesa",2,8,2],["silla",1,8,1],["silla",4,8,1]],"ventanas":[{"x":360,"y":18,"w":80,"h":28,"vista":"campo"}],"paisaje":"llanos","dato":"Carne mechada y queso de mano","luz":"interior","puestos":[[2,6],[7,5],[13,3],[9,8],[5,9]],"base":"int-arepera"},rejilla:[
    "################",
    "################",
    "#hhhhhhhhhh.hhh#",
@@ -1371,7 +2951,7 @@ const DATOS={
    "#hh......h....h#",
    "#######d########"
   ]},
-  "int-arepera-maracaibo":{...{"id":"int-arepera-maracaibo","nombre":"Patacones maracuchos","tipo":"interior","w":16,"h":11,"puertas":[{"x":7,"y":10,"a":"salir","rotulo":"Salir"}],"gente":[{"x":6,"y":3,"id":"cocinera","nombre":"Arepera","dice":"1:¿Reina pepiada o de queso? ¡La primera va por la casa!","hace":"cura","lejos":2}],"carteles":[],"parada":null,"entrada":{"x":7,"y":9},"fieras":[],"cofres":[],"vida":[{"x":65,"y":24,"w":18,"h":22,"ms":240,"capa":"frente","v":0},{"x":97,"y":24,"w":18,"h":22,"ms":240,"capa":"frente","v":22},{"x":456,"y":126,"w":30,"h":24,"ms":300,"capa":"frente","v":44}],"ventanas":[{"x":360,"y":19,"w":80,"h":27,"vista":"mar"}],"paisaje":"maracaibo","dato":"Patacón, cepillados y mucho color","luz":"interior","puestos":[[2,6],[7,5],[13,3],[9,8],[5,9]],"base":"int-arepera"},rejilla:[
+  "int-arepera-maracaibo":{...{"id":"int-arepera-maracaibo","nombre":"Patacones maracuchos","tipo":"interior","w":16,"h":11,"puertas":[{"x":7,"y":10,"a":"salir","rotulo":"Salir"}],"gente":[{"x":6,"y":3,"id":"cocinera","nombre":"Arepera","dice":"1:¿Reina pepiada o de queso? ¡La primera va por la casa!","hace":"cura","lejos":2}],"carteles":[],"parada":null,"entrada":{"x":7,"y":9},"fieras":[],"cofres":[],"vida":[{"x":65,"y":24,"w":18,"h":22,"ms":240,"capa":"frente","v":0},{"x":97,"y":24,"w":18,"h":22,"ms":240,"capa":"frente","v":22},{"x":456,"y":126,"w":30,"h":24,"ms":300,"capa":"frente","v":44}],"muebles":[["cocina",2,2,1],["cocina",3,2,1],["saco",9,2,1],["saco",8,2,1],["nevera",10,2,1],["cajaRegistradora",10,4,1],["neveraVidrio",13,2,1],["radio",14,5,1],["saco",1,6,1],["mostrador",1,4,10],["mesa",2,4,3],["mesa",7,4,3],["taburete",2,5,1],["taburete",3,5,1],["taburete",4,5,1],["taburete",8,5,1],["taburete",9,5,1],["taburete",10,5,1],["mesa",2,8,2],["silla",1,8,1],["silla",4,8,1],["mesa",12,7,2],["silla",11,7,1],["silla",14,7,1]],"ventanas":[{"x":360,"y":19,"w":80,"h":27,"vista":"mar"}],"paisaje":"maracaibo","dato":"Patacón, cepillados y mucho color","luz":"interior","puestos":[[2,6],[7,5],[13,3],[9,8],[5,9]],"base":"int-arepera"},rejilla:[
    "################",
    "################",
    "#hhhhhhhhhh.hhh#",
@@ -1384,7 +2964,7 @@ const DATOS={
    "#hh......h....h#",
    "#######d########"
   ]},
-  "int-arepera":{...{"id":"int-arepera","nombre":"Arepera","tipo":"interior","w":16,"h":11,"puertas":[{"x":7,"y":10,"a":"salir","rotulo":"Salir"}],"gente":[{"x":6,"y":3,"id":"cocinera","nombre":"Arepera","dice":"1:¿Reina pepiada o de queso? ¡La primera va por la casa!","hace":"cura","lejos":2}],"carteles":[],"parada":null,"entrada":{"x":7,"y":9},"fieras":[],"cofres":[],"vida":[{"x":71,"y":31,"w":80,"h":34,"ms":240,"capa":"frente","v":0},{"x":75,"y":81,"w":72,"h":12,"ms":130,"capa":"suelo","v":34},{"x":456,"y":126,"w":30,"h":24,"ms":300,"capa":"frente","v":46}],"ventanas":[{"x":356,"y":15,"w":56,"h":29,"vista":"montana"}],"paisaje":"coro","dato":"Arepas calientes a toda hora","luz":"interior","puestos":[[2,6],[7,5],[13,3],[9,8],[5,9]]},rejilla:[
+  "int-arepera":{...{"id":"int-arepera","nombre":"Arepera","tipo":"interior","w":16,"h":11,"puertas":[{"x":7,"y":10,"a":"salir","rotulo":"Salir"}],"gente":[{"x":6,"y":3,"id":"cocinera","nombre":"Arepera","dice":"1:¿Reina pepiada o de queso? ¡La primera va por la casa!","hace":"cura","lejos":2}],"carteles":[],"parada":null,"entrada":{"x":7,"y":9},"fieras":[],"cofres":[],"vida":[{"x":71,"y":31,"w":80,"h":34,"ms":240,"capa":"frente","v":0},{"x":75,"y":81,"w":72,"h":12,"ms":130,"capa":"suelo","v":34},{"x":456,"y":126,"w":30,"h":24,"ms":300,"capa":"frente","v":46}],"muebles":[["ventanaInterior",11,1,2],["saco",9,2,1],["tinaja",8,2,1],["nevera",10,2,1],["cajaRegistradora",10,4,1],["neveraVidrio",13,2,1],["radio",14,5,1],["saco",1,6,1],["mostrador",1,4,10],["taburete",2,5,1],["taburete",3,5,1],["taburete",4,5,1],["taburete",8,5,1],["taburete",9,5,1],["taburete",10,5,1],["mesa",2,8,2],["silla",1,8,1],["silla",4,8,1],["mesa",12,7,2],["silla",11,7,1],["silla",14,7,1]],"ventanas":[{"x":356,"y":15,"w":56,"h":29,"vista":"montana"}],"paisaje":"coro","dato":"Arepas calientes a toda hora","luz":"interior","puestos":[[2,6],[7,5],[13,3],[9,8],[5,9]]},rejilla:[
    "################",
    "################",
    "#hhhhhhhhhh.hhh#",
@@ -1397,7 +2977,7 @@ const DATOS={
    "#hhh.....h....h#",
    "#######d########"
   ]},
-  "int-aula-amazonas":{...{"id":"int-aula-amazonas","nombre":"Salón del río","tipo":"interior","w":16,"h":12,"puertas":[{"x":7,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":7,"y":10},"fieras":[],"cofres":[],"vida":[{"x":38,"y":112,"w":21,"h":21,"ms":90,"capa":"frente","v":0},{"x":256,"y":291,"w":32,"h":24,"ms":420,"capa":"suelo","v":21}],"ventanas":[{"x":132,"y":18,"w":56,"h":28,"vista":"campo"},{"x":420,"y":18,"w":56,"h":28,"vista":"campo"}],"paisaje":"amazonas","dato":"Cestería, toninas pintadas y mucho verde","luz":"interior","puestos":[[4,3],[10,3],[7,6],[2,8],[13,8]],"base":"int-aula"},rejilla:[
+  "int-aula-amazonas":{...{"id":"int-aula-amazonas","nombre":"Salón del río","tipo":"interior","w":16,"h":12,"puertas":[{"x":7,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":7,"y":10},"fieras":[],"cofres":[],"vida":[{"x":38,"y":112,"w":21,"h":21,"ms":90,"capa":"frente","v":0},{"x":256,"y":291,"w":32,"h":24,"ms":420,"capa":"suelo","v":21}],"muebles":[["mapa",1,1,3],["pizarron",6,1,4],["escritorio",7,3,1],["cofre",1,2,2],["cesta",13,2,1],["pupitre",3,5,1],["pupitre",4,5,1],["pupitre",11,5,1],["pupitre",12,5,1],["pupitre",3,6,1],["pupitre",4,6,1],["pupitre",11,6,1],["pupitre",12,6,1],["pupitre",7,8,1],["pupitre",8,8,1],["ventilador",1,4,1],["globo",14,7,1],["gato",8,9,1],["silla",7,2,1]],"ventanas":[{"x":132,"y":18,"w":56,"h":28,"vista":"campo"},{"x":420,"y":18,"w":56,"h":28,"vista":"campo"}],"paisaje":"amazonas","dato":"Cestería, toninas pintadas y mucho verde","luz":"interior","puestos":[[4,3],[10,3],[7,6],[2,8],[13,8]],"base":"int-aula"},rejilla:[
    "################",
    "################",
    "#hh..h.h..h..h.#",
@@ -1411,7 +2991,7 @@ const DATOS={
    "#hh..........hh#",
    "#######d########"
   ]},
-  "int-aula-andes":{...{"id":"int-aula-andes","nombre":"Salón del páramo","tipo":"interior","w":16,"h":12,"puertas":[{"x":7,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":7,"y":10},"fieras":[],"cofres":[],"vida":[{"x":38,"y":112,"w":21,"h":21,"ms":90,"capa":"frente","v":0},{"x":256,"y":291,"w":32,"h":24,"ms":420,"capa":"suelo","v":21}],"ventanas":[{"x":136,"y":18,"w":48,"h":28,"vista":"montana"},{"x":424,"y":18,"w":48,"h":28,"vista":"montana"}],"paisaje":"andes","dato":"Ruanas puestas y la sierra por la ventana","luz":"interior","puestos":[[4,3],[10,3],[7,6],[2,8],[13,8]],"base":"int-aula"},rejilla:[
+  "int-aula-andes":{...{"id":"int-aula-andes","nombre":"Salón del páramo","tipo":"interior","w":16,"h":12,"puertas":[{"x":7,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":7,"y":10},"fieras":[],"cofres":[],"vida":[{"x":38,"y":112,"w":21,"h":21,"ms":90,"capa":"frente","v":0},{"x":256,"y":291,"w":32,"h":24,"ms":420,"capa":"suelo","v":21}],"muebles":[["mapa",1,1,3],["pizarron",6,1,4],["escritorio",7,3,1],["cofre",1,2,2],["cesta",13,2,1],["pupitre",3,5,1],["pupitre",3,8,1],["pupitre",4,5,1],["pupitre",4,8,1],["pupitre",5,5,1],["pupitre",5,8,1],["pupitre",6,5,1],["pupitre",6,8,1],["pupitre",9,5,1],["pupitre",9,8,1],["pupitre",10,5,1],["pupitre",10,8,1],["pupitre",11,5,1],["pupitre",11,8,1],["pupitre",12,5,1],["pupitre",12,8,1],["ventilador",1,4,1],["globo",14,7,1],["gato",8,9,1],["silla",7,2,1]],"ventanas":[{"x":136,"y":18,"w":48,"h":28,"vista":"montana"},{"x":424,"y":18,"w":48,"h":28,"vista":"montana"}],"paisaje":"andes","dato":"Ruanas puestas y la sierra por la ventana","luz":"interior","puestos":[[4,3],[10,3],[7,6],[2,8],[13,8]],"base":"int-aula"},rejilla:[
    "################",
    "################",
    "#hh..h.h..h..h.#",
@@ -1425,7 +3005,7 @@ const DATOS={
    "#hh..........hh#",
    "#######d########"
   ]},
-  "int-aula-costa":{...{"id":"int-aula-costa","nombre":"Salón frente al mar","tipo":"interior","w":16,"h":12,"puertas":[{"x":7,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":7,"y":10},"fieras":[],"cofres":[],"vida":[{"x":38,"y":112,"w":21,"h":21,"ms":90,"capa":"frente","v":0},{"x":256,"y":291,"w":32,"h":24,"ms":420,"capa":"suelo","v":21}],"ventanas":[{"x":136,"y":18,"w":48,"h":28,"vista":"mar"},{"x":424,"y":18,"w":48,"h":28,"vista":"mar"}],"paisaje":"costa","dato":"Se oyen las olas en plena clase","luz":"interior","puestos":[[4,3],[10,3],[7,6],[2,8],[13,8]],"base":"int-aula"},rejilla:[
+  "int-aula-costa":{...{"id":"int-aula-costa","nombre":"Salón frente al mar","tipo":"interior","w":16,"h":12,"puertas":[{"x":7,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":7,"y":10},"fieras":[],"cofres":[],"vida":[{"x":38,"y":112,"w":21,"h":21,"ms":90,"capa":"frente","v":0},{"x":256,"y":291,"w":32,"h":24,"ms":420,"capa":"suelo","v":21}],"muebles":[["mapa",1,1,3],["pizarron",6,1,4],["escritorio",7,3,1],["cofre",1,2,2],["cesta",13,2,1],["pupitre",3,8,1],["pupitre",4,8,1],["pupitre",7,8,1],["pupitre",8,8,1],["pupitre",11,8,1],["pupitre",12,8,1],["pupitre",5,5,1],["pupitre",6,5,1],["pupitre",9,5,1],["pupitre",10,5,1],["ventilador",1,4,1],["globo",14,7,1],["gato",8,9,1],["silla",7,2,1]],"ventanas":[{"x":136,"y":18,"w":48,"h":28,"vista":"mar"},{"x":424,"y":18,"w":48,"h":28,"vista":"mar"}],"paisaje":"costa","dato":"Se oyen las olas en plena clase","luz":"interior","puestos":[[4,3],[10,3],[7,6],[2,8],[13,8]],"base":"int-aula"},rejilla:[
    "################",
    "################",
    "#hh..h.h..h..h.#",
@@ -1439,7 +3019,7 @@ const DATOS={
    "#hh..........hh#",
    "#######d########"
   ]},
-  "int-aula-maracaibo":{...{"id":"int-aula-maracaibo","nombre":"Salón maracucho","tipo":"interior","w":16,"h":12,"puertas":[{"x":7,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":7,"y":10},"fieras":[],"cofres":[],"vida":[{"x":38,"y":112,"w":21,"h":21,"ms":90,"capa":"frente","v":0},{"x":256,"y":291,"w":32,"h":24,"ms":420,"capa":"suelo","v":21}],"ventanas":[{"x":136,"y":19,"w":48,"h":27,"vista":"mar"},{"x":424,"y":19,"w":48,"h":27,"vista":"mar"}],"paisaje":"maracaibo","dato":"Aquí hasta la tabla se canta con gaita","luz":"interior","puestos":[[4,3],[10,3],[7,6],[2,8],[13,8]],"base":"int-aula"},rejilla:[
+  "int-aula-maracaibo":{...{"id":"int-aula-maracaibo","nombre":"Salón maracucho","tipo":"interior","w":16,"h":12,"puertas":[{"x":7,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":7,"y":10},"fieras":[],"cofres":[],"vida":[{"x":38,"y":112,"w":21,"h":21,"ms":90,"capa":"frente","v":0},{"x":256,"y":291,"w":32,"h":24,"ms":420,"capa":"suelo","v":21}],"muebles":[["mapa",1,1,3],["pizarron",6,1,4],["escritorio",7,3,1],["cofre",1,2,2],["cesta",13,2,1],["pupitre",3,5,1],["pupitre",4,5,1],["pupitre",7,5,1],["pupitre",8,5,1],["pupitre",11,5,1],["pupitre",12,5,1],["pupitre",3,8,1],["pupitre",4,8,1],["pupitre",7,8,1],["pupitre",8,8,1],["pupitre",11,8,1],["pupitre",12,8,1],["ventilador",1,4,1],["globo",14,7,1],["gato",8,9,1],["silla",7,2,1]],"ventanas":[{"x":136,"y":19,"w":48,"h":27,"vista":"mar"},{"x":424,"y":19,"w":48,"h":27,"vista":"mar"}],"paisaje":"maracaibo","dato":"Aquí hasta la tabla se canta con gaita","luz":"interior","puestos":[[4,3],[10,3],[7,6],[2,8],[13,8]],"base":"int-aula"},rejilla:[
    "################",
    "################",
    "#hh..h.h..h..h.#",
@@ -1453,7 +3033,7 @@ const DATOS={
    "#hh..........hh#",
    "#######d########"
   ]},
-  "int-aula":{...{"id":"int-aula","nombre":"Aula","tipo":"interior","w":16,"h":12,"puertas":[{"x":7,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":7,"y":10},"fieras":[],"cofres":[],"vida":[{"x":332,"y":33,"w":9,"h":12,"ms":450,"capa":"suelo","v":0},{"x":38,"y":112,"w":21,"h":21,"ms":90,"capa":"frente","v":12},{"x":425,"y":303,"w":46,"h":25,"ms":260,"capa":"frente","v":33},{"x":256,"y":291,"w":32,"h":24,"ms":420,"capa":"suelo","v":58},{"x":454,"y":112,"w":21,"h":21,"ms":90,"capa":"frente","v":82}],"ventanas":[{"x":135,"y":15,"w":18,"h":29,"vista":"campo"},{"x":423,"y":15,"w":50,"h":29,"vista":"montana"}],"paisaje":"llanos","dato":"Salón de clases","luz":"interior","puestos":[[4,3],[10,3],[7,6],[2,8],[13,8]]},rejilla:[
+  "int-aula":{...{"id":"int-aula","nombre":"Aula","tipo":"interior","w":16,"h":12,"puertas":[{"x":7,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":7,"y":10},"fieras":[],"cofres":[],"vida":[{"x":332,"y":33,"w":9,"h":12,"ms":450,"capa":"suelo","v":0},{"x":38,"y":112,"w":21,"h":21,"ms":90,"capa":"frente","v":12},{"x":425,"y":303,"w":46,"h":25,"ms":260,"capa":"frente","v":33},{"x":256,"y":291,"w":32,"h":24,"ms":420,"capa":"suelo","v":58},{"x":454,"y":112,"w":21,"h":21,"ms":90,"capa":"frente","v":82}],"muebles":[["mapa",1,1,3],["ventanaInterior",4,1,1],["pizarron",6,1,4],["reloj",10,1,1],["cartelera",11,1,2],["ventanaInterior",13,1,2],["escritorio",7,3,1],["cofre",1,2,2],["cesta",13,2,1],["librero",1,7,1],["pupitre",3,5,1],["pupitre",4,5,1],["pupitre",7,5,1],["pupitre",8,5,1],["pupitre",11,5,1],["pupitre",12,5,1],["pupitre",3,8,1],["pupitre",4,8,1],["pupitre",7,8,1],["pupitre",8,8,1],["pupitre",11,8,1],["pupitre",12,8,1],["cofre",1,10,1],["ventilador",1,4,1],["pecera",13,10,1],["gato",8,9,1],["globo",14,7,1],["ventilador",14,4,1],["silla",7,2,1]],"ventanas":[{"x":135,"y":15,"w":18,"h":29,"vista":"campo"},{"x":423,"y":15,"w":50,"h":29,"vista":"montana"}],"paisaje":"llanos","dato":"Salón de clases","luz":"interior","puestos":[[4,3],[10,3],[7,6],[2,8],[13,8]]},rejilla:[
    "################",
    "################",
    "#hh..h.h..h..h.#",
@@ -1511,7 +3091,7 @@ const DATOS={
    "###hh............h.###",
    "##########dd##########"
   ]},
-  "int-bodega-amazonas":{...{"id":"int-bodega-amazonas","nombre":"Bodega del río","tipo":"interior","w":14,"h":11,"puertas":[{"x":6,"y":10,"a":"salir","rotulo":"Salir"}],"gente":[{"x":5,"y":3,"id":"bodeguera","nombre":"Bodeguera","dice":"1:¡A la orden! ¿Qué va a llevar?","hace":"tienda","clase":"bodega","lejos":2}],"carteles":[],"parada":null,"entrada":{"x":6,"y":9},"fieras":[],"cofres":[],"vida":[{"x":296,"y":30,"w":30,"h":24,"ms":300,"capa":"frente","v":0},{"x":292,"y":186,"w":119,"h":34,"ms":420,"capa":"frente","v":24},{"x":256,"y":291,"w":32,"h":24,"ms":420,"capa":"suelo","v":58},{"x":390,"y":112,"w":21,"h":21,"ms":90,"capa":"frente","v":82}],"ventanas":[{"x":356,"y":18,"w":56,"h":28,"vista":"campo"}],"paisaje":"amazonas","dato":"Casabe, túpiro y cestas tejidas","luz":"interior","puestos":[[3,6],[7,6],[10,4],[6,8],[9,8]],"base":"int-bodega"},rejilla:[
+  "int-bodega-amazonas":{...{"id":"int-bodega-amazonas","nombre":"Bodega del río","tipo":"interior","w":14,"h":11,"puertas":[{"x":6,"y":10,"a":"salir","rotulo":"Salir"}],"gente":[{"x":5,"y":3,"id":"bodeguera","nombre":"Bodeguera","dice":"1:¡A la orden! ¿Qué va a llevar?","hace":"tienda","clase":"bodega","lejos":2}],"carteles":[],"parada":null,"entrada":{"x":6,"y":9},"fieras":[],"cofres":[],"vida":[{"x":296,"y":30,"w":30,"h":24,"ms":300,"capa":"frente","v":0},{"x":292,"y":186,"w":119,"h":34,"ms":420,"capa":"frente","v":24},{"x":256,"y":291,"w":32,"h":24,"ms":420,"capa":"suelo","v":58},{"x":390,"y":112,"w":21,"h":21,"ms":90,"capa":"frente","v":82}],"muebles":[["cajaRegistradora",2,4,1],["saco",1,2,1],["saco",8,2,1],["neveraVidrio",10,2,2],["radio",9,2,1],["chinchorro",9,6,4],["cesta",12,7,1],["gato",8,9,1],["ventilador",12,4,1],["mostrador",1,4,8]],"ventanas":[{"x":356,"y":18,"w":56,"h":28,"vista":"campo"}],"paisaje":"amazonas","dato":"Casabe, túpiro y cestas tejidas","luz":"interior","puestos":[[3,6],[7,6],[10,4],[6,8],[9,8]],"base":"int-bodega"},rejilla:[
    "##############",
    "##############",
    "#hhhhhhhhhhhh#",
@@ -1524,7 +3104,7 @@ const DATOS={
    "#hhhhh..hhhh.#",
    "######d#######"
   ]},
-  "int-bodega-andes":{...{"id":"int-bodega-andes","nombre":"Bodega del páramo","tipo":"interior","w":14,"h":11,"puertas":[{"x":6,"y":10,"a":"salir","rotulo":"Salir"}],"gente":[{"x":5,"y":3,"id":"bodeguera","nombre":"Bodeguera","dice":"1:¡A la orden! ¿Qué va a llevar?","hace":"tienda","clase":"bodega","lejos":2}],"carteles":[],"parada":null,"entrada":{"x":6,"y":9},"fieras":[],"cofres":[],"vida":[{"x":296,"y":30,"w":30,"h":24,"ms":300,"capa":"frente","v":0},{"x":343,"y":175,"w":18,"h":22,"ms":240,"capa":"frente","v":24},{"x":256,"y":291,"w":32,"h":24,"ms":420,"capa":"suelo","v":46},{"x":390,"y":112,"w":21,"h":21,"ms":90,"capa":"frente","v":70}],"ventanas":[{"x":360,"y":18,"w":48,"h":28,"vista":"montana"}],"paisaje":"andes","dato":"Queso ahumado, leña y chocolate caliente","luz":"interior","puestos":[[3,6],[7,6],[10,4],[6,8],[9,8]],"base":"int-bodega"},rejilla:[
+  "int-bodega-andes":{...{"id":"int-bodega-andes","nombre":"Bodega del páramo","tipo":"interior","w":14,"h":11,"puertas":[{"x":6,"y":10,"a":"salir","rotulo":"Salir"}],"gente":[{"x":5,"y":3,"id":"bodeguera","nombre":"Bodeguera","dice":"1:¡A la orden! ¿Qué va a llevar?","hace":"tienda","clase":"bodega","lejos":2}],"carteles":[],"parada":null,"entrada":{"x":6,"y":9},"fieras":[],"cofres":[],"vida":[{"x":296,"y":30,"w":30,"h":24,"ms":300,"capa":"frente","v":0},{"x":343,"y":175,"w":18,"h":22,"ms":240,"capa":"frente","v":24},{"x":256,"y":291,"w":32,"h":24,"ms":420,"capa":"suelo","v":46},{"x":390,"y":112,"w":21,"h":21,"ms":90,"capa":"frente","v":70}],"muebles":[["cajaRegistradora",2,4,1],["saco",1,2,1],["saco",8,2,1],["neveraVidrio",10,2,2],["radio",9,2,1],["gato",8,9,1],["ventilador",12,4,1],["mostrador",1,4,8],["mesa",10,6,2],["silla",9,6,1],["silla",12,6,1],["silla",10,7,1]],"ventanas":[{"x":360,"y":18,"w":48,"h":28,"vista":"montana"}],"paisaje":"andes","dato":"Queso ahumado, leña y chocolate caliente","luz":"interior","puestos":[[3,6],[7,6],[10,4],[6,8],[9,8]],"base":"int-bodega"},rejilla:[
    "##############",
    "##############",
    "#hhhhhhhhhhhh#",
@@ -1537,7 +3117,7 @@ const DATOS={
    "#hhhhh..hhhhh#",
    "######d#######"
   ]},
-  "int-bodega-coro":{...{"id":"int-bodega-coro","nombre":"Bodega de adobe","tipo":"interior","w":14,"h":11,"puertas":[{"x":6,"y":10,"a":"salir","rotulo":"Salir"}],"gente":[{"x":5,"y":3,"id":"bodeguera","nombre":"Bodeguera","dice":"1:¡A la orden! ¿Qué va a llevar?","hace":"tienda","clase":"bodega","lejos":2}],"carteles":[],"parada":null,"entrada":{"x":6,"y":9},"fieras":[],"cofres":[],"vida":[{"x":296,"y":30,"w":30,"h":24,"ms":300,"capa":"frente","v":0},{"x":256,"y":291,"w":32,"h":24,"ms":420,"capa":"suelo","v":24},{"x":390,"y":112,"w":21,"h":21,"ms":90,"capa":"frente","v":48}],"ventanas":[{"x":360,"y":18,"w":48,"h":28,"vista":"campo"}],"paisaje":"coro","dato":"Queso de cabra y dulce de leche coriano","luz":"interior","puestos":[[3,6],[7,6],[10,4],[6,8],[9,8]],"base":"int-bodega"},rejilla:[
+  "int-bodega-coro":{...{"id":"int-bodega-coro","nombre":"Bodega de adobe","tipo":"interior","w":14,"h":11,"puertas":[{"x":6,"y":10,"a":"salir","rotulo":"Salir"}],"gente":[{"x":5,"y":3,"id":"bodeguera","nombre":"Bodeguera","dice":"1:¡A la orden! ¿Qué va a llevar?","hace":"tienda","clase":"bodega","lejos":2}],"carteles":[],"parada":null,"entrada":{"x":6,"y":9},"fieras":[],"cofres":[],"vida":[{"x":296,"y":30,"w":30,"h":24,"ms":300,"capa":"frente","v":0},{"x":256,"y":291,"w":32,"h":24,"ms":420,"capa":"suelo","v":24},{"x":390,"y":112,"w":21,"h":21,"ms":90,"capa":"frente","v":48}],"muebles":[["cajaRegistradora",2,4,1],["saco",1,2,1],["saco",8,2,1],["neveraVidrio",10,2,2],["radio",9,2,1],["mecedora",10,7,1],["gato",8,9,1],["ventilador",12,4,1],["mostrador",1,4,8]],"ventanas":[{"x":360,"y":18,"w":48,"h":28,"vista":"campo"}],"paisaje":"coro","dato":"Queso de cabra y dulce de leche coriano","luz":"interior","puestos":[[3,6],[7,6],[10,4],[6,8],[9,8]],"base":"int-bodega"},rejilla:[
    "##############",
    "##############",
    "#hhhhhhhhhhhh#",
@@ -1550,7 +3130,7 @@ const DATOS={
    "#hhhhh..hh.hh#",
    "######d#######"
   ]},
-  "int-bodega-costa":{...{"id":"int-bodega-costa","nombre":"Bodega del puerto","tipo":"interior","w":14,"h":11,"puertas":[{"x":6,"y":10,"a":"salir","rotulo":"Salir"}],"gente":[{"x":5,"y":3,"id":"bodeguera","nombre":"Bodeguera","dice":"1:¡A la orden! ¿Qué va a llevar?","hace":"tienda","clase":"bodega","lejos":2}],"carteles":[],"parada":null,"entrada":{"x":6,"y":9},"fieras":[],"cofres":[],"vida":[{"x":296,"y":30,"w":30,"h":24,"ms":300,"capa":"frente","v":0},{"x":256,"y":291,"w":32,"h":24,"ms":420,"capa":"suelo","v":24},{"x":390,"y":112,"w":21,"h":21,"ms":90,"capa":"frente","v":48}],"ventanas":[{"x":360,"y":18,"w":48,"h":28,"vista":"mar"}],"paisaje":"costa","dato":"Pescado, coco y redes colgadas","luz":"interior","puestos":[[3,6],[7,6],[10,4],[6,8],[9,8]],"base":"int-bodega"},rejilla:[
+  "int-bodega-costa":{...{"id":"int-bodega-costa","nombre":"Bodega del puerto","tipo":"interior","w":14,"h":11,"puertas":[{"x":6,"y":10,"a":"salir","rotulo":"Salir"}],"gente":[{"x":5,"y":3,"id":"bodeguera","nombre":"Bodeguera","dice":"1:¡A la orden! ¿Qué va a llevar?","hace":"tienda","clase":"bodega","lejos":2}],"carteles":[],"parada":null,"entrada":{"x":6,"y":9},"fieras":[],"cofres":[],"vida":[{"x":296,"y":30,"w":30,"h":24,"ms":300,"capa":"frente","v":0},{"x":256,"y":291,"w":32,"h":24,"ms":420,"capa":"suelo","v":24},{"x":390,"y":112,"w":21,"h":21,"ms":90,"capa":"frente","v":48}],"muebles":[["cajaRegistradora",2,4,1],["saco",1,2,1],["saco",8,2,1],["neveraVidrio",10,2,2],["radio",9,2,1],["gato",8,9,1],["ventilador",12,4,1],["mostrador",1,4,8],["mesa",10,6,2],["silla",9,6,1],["silla",12,6,1]],"ventanas":[{"x":360,"y":18,"w":48,"h":28,"vista":"mar"}],"paisaje":"costa","dato":"Pescado, coco y redes colgadas","luz":"interior","puestos":[[3,6],[7,6],[10,4],[6,8],[9,8]],"base":"int-bodega"},rejilla:[
    "##############",
    "##############",
    "#hhhhhhhhhhhh#",
@@ -1563,7 +3143,7 @@ const DATOS={
    "#hhhhh..hhhh.#",
    "######d#######"
   ]},
-  "int-bodega-maracaibo":{...{"id":"int-bodega-maracaibo","nombre":"Bodega maracucha","tipo":"interior","w":14,"h":11,"puertas":[{"x":6,"y":10,"a":"salir","rotulo":"Salir"}],"gente":[{"x":5,"y":3,"id":"bodeguera","nombre":"Bodeguera","dice":"1:¡A la orden! ¿Qué va a llevar?","hace":"tienda","clase":"bodega","lejos":2}],"carteles":[],"parada":null,"entrada":{"x":6,"y":9},"fieras":[],"cofres":[],"vida":[{"x":296,"y":30,"w":30,"h":24,"ms":300,"capa":"frente","v":0},{"x":256,"y":291,"w":32,"h":24,"ms":420,"capa":"suelo","v":24},{"x":390,"y":112,"w":21,"h":21,"ms":90,"capa":"frente","v":48}],"ventanas":[{"x":360,"y":19,"w":48,"h":27,"vista":"mar"}],"paisaje":"maracaibo","dato":"Dominó, cepillados y conversa a gritos","luz":"interior","puestos":[[3,6],[7,6],[10,4],[6,8],[9,8]],"base":"int-bodega"},rejilla:[
+  "int-bodega-maracaibo":{...{"id":"int-bodega-maracaibo","nombre":"Bodega maracucha","tipo":"interior","w":14,"h":11,"puertas":[{"x":6,"y":10,"a":"salir","rotulo":"Salir"}],"gente":[{"x":5,"y":3,"id":"bodeguera","nombre":"Bodeguera","dice":"1:¡A la orden! ¿Qué va a llevar?","hace":"tienda","clase":"bodega","lejos":2}],"carteles":[],"parada":null,"entrada":{"x":6,"y":9},"fieras":[],"cofres":[],"vida":[{"x":296,"y":30,"w":30,"h":24,"ms":300,"capa":"frente","v":0},{"x":256,"y":291,"w":32,"h":24,"ms":420,"capa":"suelo","v":24},{"x":390,"y":112,"w":21,"h":21,"ms":90,"capa":"frente","v":48}],"muebles":[["cajaRegistradora",2,4,1],["saco",1,2,1],["saco",8,2,1],["neveraVidrio",10,2,2],["radio",9,2,1],["gato",8,9,1],["ventilador",12,4,1],["mostrador",1,4,8],["mesa",10,6,2],["silla",9,6,1],["silla",12,6,1],["silla",10,7,1]],"ventanas":[{"x":360,"y":19,"w":48,"h":27,"vista":"mar"}],"paisaje":"maracaibo","dato":"Dominó, cepillados y conversa a gritos","luz":"interior","puestos":[[3,6],[7,6],[10,4],[6,8],[9,8]],"base":"int-bodega"},rejilla:[
    "##############",
    "##############",
    "#hhhhhhhhhhhh#",
@@ -1576,7 +3156,7 @@ const DATOS={
    "#hhhhh..hhhh.#",
    "######d#######"
   ]},
-  "int-bodega":{...{"id":"int-bodega","nombre":"Bodega","tipo":"interior","w":14,"h":11,"puertas":[{"x":6,"y":10,"a":"salir","rotulo":"Salir"}],"gente":[{"x":5,"y":3,"id":"bodeguera","nombre":"Bodeguera","dice":"1:¡A la orden! ¿Qué va a llevar?","hace":"tienda","clase":"bodega","lejos":2}],"carteles":[],"parada":null,"entrada":{"x":6,"y":9},"fieras":[],"cofres":[],"vida":[{"x":136,"y":33,"w":9,"h":12,"ms":450,"capa":"suelo","v":0},{"x":296,"y":30,"w":30,"h":24,"ms":300,"capa":"frente","v":12},{"x":320,"y":291,"w":32,"h":24,"ms":420,"capa":"suelo","v":36},{"x":390,"y":112,"w":21,"h":21,"ms":90,"capa":"frente","v":60}],"ventanas":[{"x":391,"y":15,"w":18,"h":29,"vista":"campo"}],"paisaje":"llanos","dato":"La bodega de la esquina","luz":"interior","puestos":[[3,6],[7,6],[10,4],[6,8],[9,8]]},rejilla:[
+  "int-bodega":{...{"id":"int-bodega","nombre":"Bodega","tipo":"interior","w":14,"h":11,"puertas":[{"x":6,"y":10,"a":"salir","rotulo":"Salir"}],"gente":[{"x":5,"y":3,"id":"bodeguera","nombre":"Bodeguera","dice":"1:¡A la orden! ¿Qué va a llevar?","hace":"tienda","clase":"bodega","lejos":2}],"carteles":[],"parada":null,"entrada":{"x":6,"y":9},"fieras":[],"cofres":[],"vida":[{"x":136,"y":33,"w":9,"h":12,"ms":450,"capa":"suelo","v":0},{"x":296,"y":30,"w":30,"h":24,"ms":300,"capa":"frente","v":12},{"x":320,"y":291,"w":32,"h":24,"ms":420,"capa":"suelo","v":36},{"x":390,"y":112,"w":21,"h":21,"ms":90,"capa":"frente","v":60}],"muebles":[["reloj",4,1,1],["ventanaInterior",12,1,1],["cajaRegistradora",2,4,1],["saco",1,2,1],["saco",8,2,1],["tinaja",7,2,1],["neveraVidrio",10,2,2],["radio",9,2,1],["cesta",12,9,1],["cesta",12,7,1],["gato",10,9,1],["ventilador",12,4,1],["helados",12,8,1],["mostrador",1,4,8],["mesa",10,6,2],["silla",9,6,1],["silla",12,6,1],["silla",10,7,1]],"ventanas":[{"x":391,"y":15,"w":18,"h":29,"vista":"campo"}],"paisaje":"llanos","dato":"La bodega de la esquina","luz":"interior","puestos":[[3,6],[7,6],[10,4],[6,8],[9,8]]},rejilla:[
    "##############",
    "##############",
    "#hhhhhhhhhhhh#",
@@ -1589,7 +3169,7 @@ const DATOS={
    "#hhhhh....hhh#",
    "######d#######"
   ]},
-  "int-caney":{...{"id":"int-caney","nombre":"Caney llanero","tipo":"interior","w":20,"h":13,"puertas":[{"x":9,"y":12,"a":"salir","rotulo":"Salir"},{"x":10,"y":12,"a":"salir","rotulo":"Salir"}],"gente":[{"x":12,"y":6,"id":"llanera","nombre":"Doña Ramona","dice":"1:Carne en vara: clavada al lado de la brasa, sin llama encima.|0:Se hace despacio. El apurado come suela.","vende":"comida"},{"x":17,"y":6,"id":"arpista","nombre":"Arpista","dice":"1:Arpa, cuatro y maracas. Con eso el llano no necesita más nada.|0:Cante usted. Aquí el ganado ya ha oído cosas peores."},{"x":6,"y":6,"id":"llanero","nombre":"Llanero","dice":"0:El chinchorro se cuelga flojo y uno se acuesta atravesado.|1:Derechito solo duermen los forasteros."},{"x":8,"y":8,"id":"nino","nombre":"Becerrero","dice":"1:El perro dice que él cuida la carne. Por eso yo lo cuido a él.","pasea":true},{"x":11,"y":9,"id":"abuelo","nombre":"Viejo coplero","dice":"1:Al que llega sin avisar, café, chinchorro y lugar.|0:Y si no trae hambre, se le busca.","pasea":true}],"carteles":[{"x":10,"y":4,"dice":"0:Talanquera y sabana hasta donde da la vista. Las garzas vuelven a dormir."}],"parada":null,"entrada":{"x":9,"y":11},"fieras":[],"cofres":[],"vida":[{"x":68,"y":186,"w":119,"h":34,"ms":420,"capa":"frente","v":0},{"x":68,"y":282,"w":119,"h":34,"ms":420,"capa":"frente","v":34},{"x":474,"y":176,"w":44,"h":36,"ms":150,"capa":"suelo","v":68},{"x":470,"y":116,"w":52,"h":56,"ms":260,"capa":"frente","v":104},{"x":64,"y":36,"w":288,"h":40,"ms":240,"capa":"suelo","v":160},{"x":180,"y":96,"w":120,"h":16,"ms":300,"capa":"suelo","v":200},{"x":224,"y":192,"w":70,"h":46,"ms":320,"capa":"frente","v":216},{"x":352,"y":144,"w":70,"h":46,"ms":320,"capa":"frente","v":262},{"x":224,"y":323,"w":32,"h":24,"ms":420,"capa":"suelo","v":308}],"secretos":[{"x":1,"y":11,"id":"caney-totuma","dice":"0:Una totuma boca abajo, medio enterrada. Suena.|1:Los reales del que no confía en bancos. Ni en bolsillos.","cacao":20}],"paisaje":"llanos","dato":"Caney: techo de palma, horcones y ninguna pared, para que corra la brisa","luz":"interior","puestos":[[5,8],[10,7],[14,10]]},rejilla:[
+  "int-caney":{...{"id":"int-caney","nombre":"Caney llanero","tipo":"interior","w":20,"h":13,"puertas":[{"x":9,"y":12,"a":"salir","rotulo":"Salir"},{"x":10,"y":12,"a":"salir","rotulo":"Salir"}],"gente":[{"x":12,"y":6,"id":"llanera","nombre":"Doña Ramona","dice":"1:Carne en vara: clavada al lado de la brasa, sin llama encima.|0:Se hace despacio. El apurado come suela.","vende":"comida"},{"x":17,"y":6,"id":"arpista","nombre":"Arpista","dice":"1:Arpa, cuatro y maracas. Con eso el llano no necesita más nada.|0:Cante usted. Aquí el ganado ya ha oído cosas peores."},{"x":6,"y":6,"id":"llanero","nombre":"Llanero","dice":"0:El chinchorro se cuelga flojo y uno se acuesta atravesado.|1:Derechito solo duermen los forasteros."},{"x":8,"y":8,"id":"nino","nombre":"Becerrero","dice":"1:El perro dice que él cuida la carne. Por eso yo lo cuido a él.","pasea":true},{"x":11,"y":9,"id":"abuelo","nombre":"Viejo coplero","dice":"1:Al que llega sin avisar, café, chinchorro y lugar.|0:Y si no trae hambre, se le busca.","pasea":true}],"carteles":[{"x":10,"y":4,"dice":"0:Talanquera y sabana hasta donde da la vista. Las garzas vuelven a dormir."}],"parada":null,"entrada":{"x":9,"y":11},"fieras":[],"cofres":[],"vida":[{"x":68,"y":186,"w":119,"h":34,"ms":420,"capa":"frente","v":0},{"x":68,"y":282,"w":119,"h":34,"ms":420,"capa":"frente","v":34},{"x":474,"y":176,"w":44,"h":36,"ms":150,"capa":"suelo","v":68},{"x":470,"y":116,"w":52,"h":56,"ms":260,"capa":"frente","v":104},{"x":64,"y":36,"w":288,"h":40,"ms":240,"capa":"suelo","v":160},{"x":180,"y":96,"w":120,"h":16,"ms":300,"capa":"suelo","v":200},{"x":224,"y":192,"w":70,"h":46,"ms":320,"capa":"frente","v":216},{"x":352,"y":144,"w":70,"h":46,"ms":320,"capa":"frente","v":262},{"x":224,"y":323,"w":32,"h":24,"ms":420,"capa":"suelo","v":308}],"muebles":[["chinchorro",2,6,4],["chinchorro",2,9,4],["cofre",1,4,2],["tinaja",3,4,1],["arpa",17,4,1],["gato",7,10,1],["mesa",13,9,3]],"secretos":[{"x":1,"y":11,"id":"caney-totuma","dice":"0:Una totuma boca abajo, medio enterrada. Suena.|1:Los reales del que no confía en bancos. Ni en bolsillos.","cacao":20}],"paisaje":"llanos","dato":"Caney: techo de palma, horcones y ninguna pared, para que corra la brisa","luz":"interior","puestos":[[5,8],[10,7],[14,10]]},rejilla:[
    "####################",
    "####################",
    "####################",
@@ -1684,7 +3264,7 @@ const DATOS={
    "##h...hhhhh....hhhhh...h##",
    "############dd############"
   ]},
-  "int-catedral-merida":{...{"id":"int-catedral-merida","nombre":"Catedral de Mérida","tipo":"interior","w":28,"h":20,"puertas":[{"x":13,"y":19,"a":"salir","rotulo":"Salir"},{"x":14,"y":19,"a":"salir","rotulo":"Salir"}],"gente":[{"x":5,"y":8,"id":"abuela","nombre":"Doña Ofelia","dice":"0:La Virgen de la Manzana es una talla en piedra del siglo catorce.|1:Más vieja que la ciudad, y ahí la ve, enterita."},{"x":12,"y":9,"id":"abuelo","nombre":"Don Eusebio","dice":"0:En la cruz latina el altar es la cabeza y los brazos, el crucero.|0:Yo me siento en el brazo izquierdo: pega menos el frío."},{"x":16,"y":9,"id":"estudiante","nombre":"Estudiante Mariela","dice":"0:Vine a contar naves para un trabajo. Me salen cinco.|1:Las conté otra vez: cinco. ¡Aprobada!","pasea":true},{"x":23,"y":9,"id":"director","nombre":"Sacristán Ramiro","dice":"0:Esta es la capilla del Santísimo. La lámpara roja siempre está encendida.|0:Aquí se habla bajito, por favor."},{"x":6,"y":14,"id":"artesana","nombre":"Restauradora Elvia","dice":"0:Cuido las pinturas de Iván Belsky. Se mira con los ojos, no con los dedos.","pasea":true},{"x":21,"y":14,"id":"turista","nombre":"Visitante Paula","dice":"1:¡Los cupulines! Vine por uno y me llevé seis.","pasea":true},{"x":13,"y":14,"id":"nina","nombre":"Anabel","dice":"0:El piso es un tablero. Yo solo piso los cuadros claros.","pasea":true}],"carteles":[],"parada":null,"entrada":{"x":13,"y":18},"fieras":[],"cofres":[],"vida":[{"x":835,"y":116,"w":11,"h":13,"ms":160,"capa":"frente","v":0},{"x":420,"y":174,"w":56,"h":13,"ms":160,"capa":"frente","v":13},{"x":322,"y":199,"w":29,"h":18,"ms":160,"capa":"frente","v":26},{"x":546,"y":199,"w":29,"h":18,"ms":160,"capa":"frente","v":44},{"x":342,"y":24,"w":203,"h":79,"ms":520,"capa":"suelo","v":62},{"x":234,"y":40,"w":41,"h":47,"ms":660,"capa":"suelo","v":141},{"x":408,"y":230,"w":80,"h":90,"ms":420,"capa":"frente","v":188}],"secretos":[{"x":3,"y":6,"id":"merida-manzana","dice":"0:Usted mira la talla de cerca: la manzana tiene una marquita de tanto quererla.|1:Una señora de ruana le regala una arepa: «Para el frío, {mijo|mija}».","da":"arepa","n":2}],"ventanas":[{"x":388,"y":24,"w":121,"h":27},{"x":230,"y":42,"w":46,"h":46},{"x":622,"y":42,"w":46,"h":46},{"x":71,"y":427,"w":51,"h":51},{"x":75,"y":529,"w":43,"h":43},{"x":775,"y":427,"w":51,"h":51},{"x":779,"y":529,"w":43,"h":43}],"paisaje":"andes","dato":"Cinco naves y una cúpula de colores","luz":"interior"},rejilla:[
+  "int-catedral-merida":{...{"id":"int-catedral-merida","nombre":"Catedral de Mérida","tipo":"interior","w":28,"h":20,"puertas":[{"x":13,"y":19,"a":"salir","rotulo":"Salir"},{"x":14,"y":19,"a":"salir","rotulo":"Salir"}],"gente":[{"x":5,"y":8,"id":"abuela","nombre":"Doña Ofelia","dice":"0:La Virgen de la Manzana es una talla en piedra del siglo catorce.|1:Más vieja que la ciudad, y ahí la ve, enterita."},{"x":12,"y":9,"id":"abuelo","nombre":"Don Crispín","dice":"0:En la cruz latina el altar es la cabeza y los brazos, el crucero.|0:Yo me siento en el brazo izquierdo: pega menos el frío."},{"x":16,"y":9,"id":"estudiante","nombre":"Estudiante Mariela","dice":"0:Vine a contar naves para un trabajo. Me salen cinco.|1:Las conté otra vez: cinco. ¡Aprobada!","pasea":true},{"x":23,"y":9,"id":"director","nombre":"Sacristán Ramiro","dice":"0:Esta es la capilla del Santísimo. La lámpara roja siempre está encendida.|0:Aquí se habla bajito, por favor."},{"x":6,"y":14,"id":"artesana","nombre":"Restauradora Elvia","dice":"0:Cuido las pinturas de Iván Belsky. Se mira con los ojos, no con los dedos.","pasea":true},{"x":21,"y":14,"id":"turista","nombre":"Visitante Paula","dice":"1:¡Los cupulines! Vine por uno y me llevé seis.","pasea":true},{"x":13,"y":14,"id":"nina","nombre":"Anabel","dice":"0:El piso es un tablero. Yo solo piso los cuadros claros.","pasea":true}],"carteles":[],"parada":null,"entrada":{"x":13,"y":18},"fieras":[],"cofres":[],"vida":[{"x":835,"y":116,"w":11,"h":13,"ms":160,"capa":"frente","v":0},{"x":420,"y":174,"w":56,"h":13,"ms":160,"capa":"frente","v":13},{"x":322,"y":199,"w":29,"h":18,"ms":160,"capa":"frente","v":26},{"x":546,"y":199,"w":29,"h":18,"ms":160,"capa":"frente","v":44},{"x":342,"y":24,"w":203,"h":79,"ms":520,"capa":"suelo","v":62},{"x":234,"y":40,"w":41,"h":47,"ms":660,"capa":"suelo","v":141},{"x":408,"y":230,"w":80,"h":90,"ms":420,"capa":"frente","v":188}],"secretos":[{"x":3,"y":6,"id":"merida-manzana","dice":"0:Usted mira la talla de cerca: la manzana tiene una marquita de tanto quererla.|1:Una señora de ruana le regala una arepa: «Para el frío, {mijo|mija}».","da":"arepa","n":2}],"ventanas":[{"x":388,"y":24,"w":121,"h":27},{"x":230,"y":42,"w":46,"h":46},{"x":622,"y":42,"w":46,"h":46},{"x":71,"y":427,"w":51,"h":51},{"x":75,"y":529,"w":43,"h":43},{"x":775,"y":427,"w":51,"h":51},{"x":779,"y":529,"w":43,"h":43}],"paisaje":"andes","dato":"Cinco naves y una cúpula de colores","luz":"interior"},rejilla:[
    "############################",
    "############################",
    "############################",
@@ -1728,7 +3308,7 @@ const DATOS={
    "##.....hhhh....hhhh.....##",
    "############dd############"
   ]},
-  "int-churuata":{...{"id":"int-churuata","nombre":"Churuata comunitaria","tipo":"interior","w":18,"h":14,"puertas":[{"x":8,"y":13,"a":"salir","rotulo":"Salir"},{"x":9,"y":13,"a":"salir","rotulo":"Salir"}],"gente":[{"x":5,"y":7,"id":"criandera","nombre":"Señora del casabe","dice":"0:La yuca se ralla, se exprime en el sebucán y va al budare.|1:Lo que escurre no se bota: también se cocina."},{"x":12,"y":7,"id":"cestero","nombre":"Maestro cestero","dice":"0:La wapa sale de una sola fibra paciente. El dibujo ya lo trae uno en la mano.","vende":"artesania"},{"x":6,"y":10,"id":"abuela","nombre":"Abuela","dice":"0:El Salto Ángel nosotros lo llamamos Kerepakupai Merú.|1:Dígalo despacio. Así mismo. Ya va aprendiendo."},{"x":11,"y":10,"id":"curiarera","nombre":"Muchacha","dice":"1:«Tepuy» es palabra de nosotros. Usted ya habla pemón y no sabía.","pasea":true},{"x":10,"y":5,"id":"nino","nombre":"Niño","dice":"1:Desde la puerta se ve el tepuy. Yo lo cuido para que no se mueva.","pasea":true}],"carteles":[{"x":8,"y":7,"dice":"0:En la churuata se cocina, se teje, se conversa y se decide entre todos.|0:Se entra saludando y se pregunta antes de sacar fotos."}],"parada":null,"entrada":{"x":8,"y":12},"fieras":[],"cofres":[],"vida":[{"x":301,"y":56,"w":6,"h":32,"ms":140,"capa":"suelo","v":0},{"x":94,"y":206,"w":18,"h":22,"ms":240,"capa":"frente","v":32},{"x":118,"y":208,"w":18,"h":22,"ms":240,"capa":"frente","v":54},{"x":94,"y":238,"w":36,"h":12,"ms":150,"capa":"suelo","v":76},{"x":68,"y":314,"w":119,"h":34,"ms":420,"capa":"frente","v":88},{"x":388,"y":314,"w":119,"h":34,"ms":420,"capa":"frente","v":122},{"x":416,"y":355,"w":32,"h":24,"ms":420,"capa":"suelo","v":156},{"x":244,"y":128,"w":44,"h":60,"ms":380,"capa":"frente","v":180},{"x":304,"y":128,"w":44,"h":60,"ms":380,"capa":"frente","v":240}],"secretos":[{"x":3,"y":11,"id":"churuata-totuma","dice":"0:Una totuma guardada bajo el chinchorro. La abuela hace señas de que sí.|1:Semillas para sembrar. Se llevan dos y se devuelve con cosecha.","da":"semilla","n":2}],"ventanas":[{"x":234,"y":46,"w":108,"h":66,"vista":"campo"}],"paisaje":"amazonas","dato":"«Tepuy» es una palabra pemón","luz":"interior","puestos":[[6,8],[11,8],[8,11]]},rejilla:[
+  "int-churuata":{...{"id":"int-churuata","nombre":"Churuata comunitaria","tipo":"interior","w":18,"h":14,"puertas":[{"x":8,"y":13,"a":"salir","rotulo":"Salir"},{"x":9,"y":13,"a":"salir","rotulo":"Salir"}],"gente":[{"x":5,"y":7,"id":"criandera","nombre":"Señora del casabe","dice":"0:La yuca se ralla, se exprime en el sebucán y va al budare.|1:Lo que escurre no se bota: también se cocina."},{"x":12,"y":7,"id":"cestero","nombre":"Maestro cestero","dice":"0:La wapa sale de una sola fibra paciente. El dibujo ya lo trae uno en la mano.","vende":"artesania"},{"x":6,"y":10,"id":"abuela","nombre":"Abuela","dice":"0:El Salto Ángel nosotros lo llamamos Kerepakupai Merú.|1:Dígalo despacio. Así mismo. Ya va aprendiendo."},{"x":11,"y":10,"id":"curiarera","nombre":"Muchacha","dice":"1:«Tepuy» es palabra de nosotros. Usted ya habla pemón y no sabía.","pasea":true},{"x":10,"y":5,"id":"nino","nombre":"Niño","dice":"1:Desde la puerta se ve el tepuy. Yo lo cuido para que no se mueva.","pasea":true}],"carteles":[{"x":8,"y":7,"dice":"0:En la churuata se cocina, se teje, se conversa y se decide entre todos.|0:Se entra saludando y se pregunta antes de sacar fotos."}],"parada":null,"entrada":{"x":8,"y":12},"fieras":[],"cofres":[],"vida":[{"x":301,"y":56,"w":6,"h":32,"ms":140,"capa":"suelo","v":0},{"x":94,"y":206,"w":18,"h":22,"ms":240,"capa":"frente","v":32},{"x":118,"y":208,"w":18,"h":22,"ms":240,"capa":"frente","v":54},{"x":94,"y":238,"w":36,"h":12,"ms":150,"capa":"suelo","v":76},{"x":68,"y":314,"w":119,"h":34,"ms":420,"capa":"frente","v":88},{"x":388,"y":314,"w":119,"h":34,"ms":420,"capa":"frente","v":122},{"x":416,"y":355,"w":32,"h":24,"ms":420,"capa":"suelo","v":156},{"x":244,"y":128,"w":44,"h":60,"ms":380,"capa":"frente","v":180},{"x":304,"y":128,"w":44,"h":60,"ms":380,"capa":"frente","v":240}],"muebles":[["chinchorro",2,10,4],["chinchorro",12,10,4],["gato",13,11,1]],"secretos":[{"x":3,"y":11,"id":"churuata-totuma","dice":"0:Una totuma guardada bajo el chinchorro. La abuela hace señas de que sí.|1:Semillas para sembrar. Se llevan dos y se devuelve con cosecha.","da":"semilla","n":2}],"ventanas":[{"x":234,"y":46,"w":108,"h":66,"vista":"campo"}],"paisaje":"amazonas","dato":"«Tepuy» es una palabra pemón","luz":"interior","puestos":[[6,8],[11,8],[8,11]]},rejilla:[
    "##################",
    "##################",
    "##################",
@@ -1744,7 +3324,7 @@ const DATOS={
    "####..........####",
    "########dd########"
   ]},
-  "int-colonial-amazonas":{...{"id":"int-colonial-amazonas","nombre":"Casa grande del río","tipo":"interior","w":17,"h":12,"puertas":[{"x":8,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":8,"y":10},"fieras":[],"cofres":[],"vida":[{"x":189,"y":30,"w":10,"h":19,"ms":420,"capa":"suelo","v":0},{"x":173,"y":50,"w":7,"h":13,"ms":220,"capa":"frente","v":19},{"x":388,"y":122,"w":87,"h":34,"ms":420,"capa":"frente","v":32},{"x":388,"y":282,"w":87,"h":34,"ms":420,"capa":"frente","v":66},{"x":480,"y":227,"w":32,"h":24,"ms":420,"capa":"suelo","v":100}],"ventanas":[{"x":36,"y":18,"w":56,"h":28,"vista":"campo"},{"x":356,"y":18,"w":56,"h":28,"vista":"campo"}],"paisaje":"amazonas","dato":"Una curiara descansa en el patio","luz":"interior","puestos":[[4,3],[12,3],[4,8],[12,7],[10,10]],"base":"int-colonial"},rejilla:[
+  "int-colonial-amazonas":{...{"id":"int-colonial-amazonas","nombre":"Casa grande del río","tipo":"interior","w":17,"h":12,"puertas":[{"x":8,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":8,"y":10},"fieras":[],"cofres":[],"vida":[{"x":189,"y":30,"w":10,"h":19,"ms":420,"capa":"suelo","v":0},{"x":173,"y":50,"w":7,"h":13,"ms":220,"capa":"frente","v":19},{"x":388,"y":122,"w":87,"h":34,"ms":420,"capa":"frente","v":32},{"x":388,"y":282,"w":87,"h":34,"ms":420,"capa":"frente","v":66},{"x":480,"y":227,"w":32,"h":24,"ms":420,"capa":"suelo","v":100}],"muebles":[["tinajero",5,2,1],["cofre",1,8,2],["chinchorro",12,4,3],["chinchorro",12,9,3],["gato",15,7,1],["mesa",2,5,2],["silla",1,5,1],["silla",4,5,1],["silla",2,6,1],["silla",3,6,1],["mesa",15,6,1]],"ventanas":[{"x":36,"y":18,"w":56,"h":28,"vista":"campo"},{"x":356,"y":18,"w":56,"h":28,"vista":"campo"}],"paisaje":"amazonas","dato":"Una curiara descansa en el patio","luz":"interior","puestos":[[4,3],[12,3],[4,8],[12,7],[10,10]],"base":"int-colonial"},rejilla:[
    "#################",
    "#################",
    "#h...hh...hhhhhh#",
@@ -1758,7 +3338,7 @@ const DATOS={
    "#hhhhh.........h#",
    "########d########"
   ]},
-  "int-colonial-andes":{...{"id":"int-colonial-andes","nombre":"Casona andina","tipo":"interior","w":17,"h":12,"puertas":[{"x":8,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":8,"y":10},"fieras":[],"cofres":[],"vida":[{"x":189,"y":30,"w":10,"h":19,"ms":420,"capa":"suelo","v":0},{"x":173,"y":50,"w":7,"h":13,"ms":220,"capa":"frente","v":19},{"x":87,"y":143,"w":18,"h":22,"ms":240,"capa":"frente","v":32},{"x":487,"y":175,"w":18,"h":22,"ms":240,"capa":"frente","v":54},{"x":232,"y":198,"w":48,"h":46,"ms":160,"capa":"frente","v":76},{"x":480,"y":227,"w":32,"h":24,"ms":420,"capa":"suelo","v":122}],"ventanas":[{"x":40,"y":18,"w":48,"h":28,"vista":"montana"},{"x":360,"y":18,"w":48,"h":28,"vista":"montana"}],"paisaje":"andes","dato":"Patio de laja con frailejones y ruanas","luz":"interior","puestos":[[4,3],[12,3],[4,8],[12,7],[10,10]],"base":"int-colonial"},rejilla:[
+  "int-colonial-andes":{...{"id":"int-colonial-andes","nombre":"Casona andina","tipo":"interior","w":17,"h":12,"puertas":[{"x":8,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":8,"y":10},"fieras":[],"cofres":[],"vida":[{"x":189,"y":30,"w":10,"h":19,"ms":420,"capa":"suelo","v":0},{"x":173,"y":50,"w":7,"h":13,"ms":220,"capa":"frente","v":19},{"x":87,"y":143,"w":18,"h":22,"ms":240,"capa":"frente","v":32},{"x":487,"y":175,"w":18,"h":22,"ms":240,"capa":"frente","v":54},{"x":232,"y":198,"w":48,"h":46,"ms":160,"capa":"frente","v":76},{"x":480,"y":227,"w":32,"h":24,"ms":420,"capa":"suelo","v":122}],"muebles":[["tinajero",5,2,1],["cofre",1,8,2],["mecedora",13,4,1],["mecedora",15,5,1],["sofa",12,9,3],["gato",15,7,1],["mesa",2,5,2],["silla",1,5,1],["silla",4,5,1],["silla",2,6,1],["silla",3,6,1],["mesa",15,6,1]],"ventanas":[{"x":40,"y":18,"w":48,"h":28,"vista":"montana"},{"x":360,"y":18,"w":48,"h":28,"vista":"montana"}],"paisaje":"andes","dato":"Patio de laja con frailejones y ruanas","luz":"interior","puestos":[[4,3],[12,3],[4,8],[12,7],[10,10]],"base":"int-colonial"},rejilla:[
    "#################",
    "#################",
    "#h...hh...hhhhhh#",
@@ -1772,7 +3352,7 @@ const DATOS={
    "#hhhhh.........h#",
    "########d########"
   ]},
-  "int-colonial-costa":{...{"id":"int-colonial-costa","nombre":"Casona de puerto","tipo":"interior","w":17,"h":12,"puertas":[{"x":8,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":8,"y":10},"fieras":[],"cofres":[],"vida":[{"x":189,"y":30,"w":10,"h":19,"ms":420,"capa":"suelo","v":0},{"x":173,"y":50,"w":7,"h":13,"ms":220,"capa":"frente","v":19},{"x":232,"y":198,"w":48,"h":46,"ms":160,"capa":"frente","v":32},{"x":480,"y":227,"w":32,"h":24,"ms":420,"capa":"suelo","v":78}],"ventanas":[{"x":40,"y":18,"w":48,"h":28,"vista":"mar"},{"x":360,"y":18,"w":48,"h":28,"vista":"mar"}],"paisaje":"costa","dato":"Corredores blancos y azules con brisa","luz":"interior","puestos":[[4,3],[12,3],[4,8],[12,7],[10,10]],"base":"int-colonial"},rejilla:[
+  "int-colonial-costa":{...{"id":"int-colonial-costa","nombre":"Casona de puerto","tipo":"interior","w":17,"h":12,"puertas":[{"x":8,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":8,"y":10},"fieras":[],"cofres":[],"vida":[{"x":189,"y":30,"w":10,"h":19,"ms":420,"capa":"suelo","v":0},{"x":173,"y":50,"w":7,"h":13,"ms":220,"capa":"frente","v":19},{"x":232,"y":198,"w":48,"h":46,"ms":160,"capa":"frente","v":32},{"x":480,"y":227,"w":32,"h":24,"ms":420,"capa":"suelo","v":78}],"muebles":[["tinajero",5,2,1],["cofre",1,8,2],["mecedora",13,4,1],["mecedora",15,5,1],["gato",15,7,1],["mesa",2,5,2],["silla",1,5,1],["silla",4,5,1],["silla",2,6,1],["silla",3,6,1],["mesa",15,6,1]],"ventanas":[{"x":40,"y":18,"w":48,"h":28,"vista":"mar"},{"x":360,"y":18,"w":48,"h":28,"vista":"mar"}],"paisaje":"costa","dato":"Corredores blancos y azules con brisa","luz":"interior","puestos":[[4,3],[12,3],[4,8],[12,7],[10,10]],"base":"int-colonial"},rejilla:[
    "#################",
    "#################",
    "#h...hh...hhhhhh#",
@@ -1786,7 +3366,7 @@ const DATOS={
    "#hhhhh.........h#",
    "########d########"
   ]},
-  "int-colonial-llanos":{...{"id":"int-colonial-llanos","nombre":"Casona llanera","tipo":"interior","w":17,"h":12,"puertas":[{"x":8,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":8,"y":10},"fieras":[],"cofres":[],"vida":[{"x":189,"y":30,"w":10,"h":19,"ms":420,"capa":"suelo","v":0},{"x":173,"y":50,"w":7,"h":13,"ms":220,"capa":"frente","v":19},{"x":388,"y":122,"w":87,"h":34,"ms":420,"capa":"frente","v":32},{"x":388,"y":282,"w":87,"h":34,"ms":420,"capa":"frente","v":66},{"x":480,"y":227,"w":32,"h":24,"ms":420,"capa":"suelo","v":100}],"ventanas":[{"x":40,"y":18,"w":48,"h":28,"vista":"campo"},{"x":360,"y":18,"w":48,"h":28,"vista":"campo"}],"paisaje":"llanos","dato":"Patio de tierra, arpa y chinchorros","luz":"interior","puestos":[[4,3],[12,3],[4,8],[12,7],[10,10]],"base":"int-colonial"},rejilla:[
+  "int-colonial-llanos":{...{"id":"int-colonial-llanos","nombre":"Casona llanera","tipo":"interior","w":17,"h":12,"puertas":[{"x":8,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":8,"y":10},"fieras":[],"cofres":[],"vida":[{"x":189,"y":30,"w":10,"h":19,"ms":420,"capa":"suelo","v":0},{"x":173,"y":50,"w":7,"h":13,"ms":220,"capa":"frente","v":19},{"x":388,"y":122,"w":87,"h":34,"ms":420,"capa":"frente","v":32},{"x":388,"y":282,"w":87,"h":34,"ms":420,"capa":"frente","v":66},{"x":480,"y":227,"w":32,"h":24,"ms":420,"capa":"suelo","v":100}],"muebles":[["tinajero",5,2,1],["arpa",12,2,1],["cofre",1,8,2],["arpa",1,10,1],["chinchorro",12,4,3],["chinchorro",12,9,3],["tinaja",7,7,1],["arpa",8,7,1],["gato",15,7,1],["mesa",2,5,2],["silla",1,5,1],["silla",4,5,1],["silla",2,6,1],["silla",3,6,1],["mesa",15,6,1]],"ventanas":[{"x":40,"y":18,"w":48,"h":28,"vista":"campo"},{"x":360,"y":18,"w":48,"h":28,"vista":"campo"}],"paisaje":"llanos","dato":"Patio de tierra, arpa y chinchorros","luz":"interior","puestos":[[4,3],[12,3],[4,8],[12,7],[10,10]],"base":"int-colonial"},rejilla:[
    "#################",
    "#################",
    "#h...hh...hhhhhh#",
@@ -1800,7 +3380,7 @@ const DATOS={
    "#hhhhh.........h#",
    "########d########"
   ]},
-  "int-colonial-maracaibo":{...{"id":"int-colonial-maracaibo","nombre":"Casona de Santa Lucía","tipo":"interior","w":17,"h":12,"puertas":[{"x":8,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":8,"y":10},"fieras":[],"cofres":[],"vida":[{"x":189,"y":30,"w":10,"h":19,"ms":420,"capa":"suelo","v":0},{"x":173,"y":50,"w":7,"h":13,"ms":220,"capa":"frente","v":19},{"x":486,"y":80,"w":21,"h":21,"ms":90,"capa":"frente","v":32},{"x":232,"y":198,"w":48,"h":46,"ms":160,"capa":"frente","v":53},{"x":480,"y":227,"w":32,"h":24,"ms":420,"capa":"suelo","v":99}],"ventanas":[{"x":40,"y":19,"w":48,"h":27,"vista":"mar"},{"x":360,"y":19,"w":48,"h":27,"vista":"mar"}],"paisaje":"maracaibo","dato":"Patio de mosaico y colores encendidos","luz":"interior","puestos":[[4,3],[12,3],[4,8],[12,7],[10,10]],"base":"int-colonial"},rejilla:[
+  "int-colonial-maracaibo":{...{"id":"int-colonial-maracaibo","nombre":"Casona de Santa Lucía","tipo":"interior","w":17,"h":12,"puertas":[{"x":8,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":8,"y":10},"fieras":[],"cofres":[],"vida":[{"x":189,"y":30,"w":10,"h":19,"ms":420,"capa":"suelo","v":0},{"x":173,"y":50,"w":7,"h":13,"ms":220,"capa":"frente","v":19},{"x":486,"y":80,"w":21,"h":21,"ms":90,"capa":"frente","v":32},{"x":232,"y":198,"w":48,"h":46,"ms":160,"capa":"frente","v":53},{"x":480,"y":227,"w":32,"h":24,"ms":420,"capa":"suelo","v":99}],"muebles":[["tinajero",5,2,1],["cofre",1,8,2],["mecedora",13,4,1],["mecedora",15,5,1],["sofa",12,9,3],["ventilador",15,3,1],["gato",15,7,1],["mesa",2,5,2],["silla",1,5,1],["silla",4,5,1],["silla",2,6,1],["silla",3,6,1],["mesa",15,6,1]],"ventanas":[{"x":40,"y":19,"w":48,"h":27,"vista":"mar"},{"x":360,"y":19,"w":48,"h":27,"vista":"mar"}],"paisaje":"maracaibo","dato":"Patio de mosaico y colores encendidos","luz":"interior","puestos":[[4,3],[12,3],[4,8],[12,7],[10,10]],"base":"int-colonial"},rejilla:[
    "#################",
    "#################",
    "#h...hh...hhhhhh#",
@@ -1814,7 +3394,7 @@ const DATOS={
    "#hhhhh.........h#",
    "########d########"
   ]},
-  "int-colonial":{...{"id":"int-colonial","nombre":"Casa colonial","tipo":"interior","w":17,"h":12,"puertas":[{"x":8,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":8,"y":10},"fieras":[],"cofres":[],"vida":[{"x":189,"y":30,"w":10,"h":19,"ms":420,"capa":"suelo","v":0},{"x":173,"y":50,"w":7,"h":13,"ms":220,"capa":"frente","v":19},{"x":39,"y":304,"w":9,"h":10,"ms":170,"capa":"frente","v":32},{"x":77,"y":304,"w":9,"h":10,"ms":170,"capa":"frente","v":42},{"x":232,"y":198,"w":48,"h":46,"ms":160,"capa":"frente","v":52},{"x":480,"y":227,"w":32,"h":24,"ms":420,"capa":"suelo","v":98}],"ventanas":[{"x":71,"y":15,"w":50,"h":29,"vista":"campo"},{"x":359,"y":15,"w":50,"h":29,"vista":"montana"}],"paisaje":"coro","dato":"Casona con patio central","luz":"interior","puestos":[[4,3],[12,3],[4,8],[12,7],[10,10]]},rejilla:[
+  "int-colonial":{...{"id":"int-colonial","nombre":"Casa colonial","tipo":"interior","w":17,"h":12,"puertas":[{"x":8,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":8,"y":10},"fieras":[],"cofres":[],"vida":[{"x":189,"y":30,"w":10,"h":19,"ms":420,"capa":"suelo","v":0},{"x":173,"y":50,"w":7,"h":13,"ms":220,"capa":"frente","v":19},{"x":39,"y":304,"w":9,"h":10,"ms":170,"capa":"frente","v":32},{"x":77,"y":304,"w":9,"h":10,"ms":170,"capa":"frente","v":42},{"x":232,"y":198,"w":48,"h":46,"ms":160,"capa":"frente","v":52},{"x":480,"y":227,"w":32,"h":24,"ms":420,"capa":"suelo","v":98}],"muebles":[["ventanaInterior",2,1,2],["cuadro",7,1,1],["ventanaInterior",11,1,2],["cuadro",13,1,1],["librero",1,2,1],["tinajero",5,2,1],["tinaja",10,2,1],["piano",13,2,1],["cofre",1,8,2],["altar",1,10,2],["tinaja",4,10,1],["mecedora",13,4,1],["mecedora",15,5,1],["arpa",15,8,1],["lamparaPie",15,3,1],["sofa",12,9,3],["gato",15,7,1],["cesta",1,3,1],["mesa",2,5,2],["silla",1,5,1],["silla",4,5,1],["silla",2,6,1],["silla",3,6,1],["mesa",15,6,1]],"ventanas":[{"x":71,"y":15,"w":50,"h":29,"vista":"campo"},{"x":359,"y":15,"w":50,"h":29,"vista":"montana"}],"paisaje":"coro","dato":"Casona con patio central","luz":"interior","puestos":[[4,3],[12,3],[4,8],[12,7],[10,10]]},rejilla:[
    "#################",
    "#################",
    "#h...hh...hh.hhh#",
@@ -1828,7 +3408,7 @@ const DATOS={
    "#hh.hh.........h#",
    "########d########"
   ]},
-  "int-costa-amazonas":{...{"id":"int-costa-amazonas","nombre":"Casa a orillas del río","tipo":"interior","w":15,"h":11,"puertas":[{"x":7,"y":10,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":7,"y":9},"fieras":[],"cofres":[],"vida":[{"x":36,"y":154,"w":87,"h":34,"ms":420,"capa":"frente","v":0},{"x":324,"y":154,"w":119,"h":34,"ms":420,"capa":"frente","v":34},{"x":288,"y":227,"w":32,"h":24,"ms":420,"capa":"suelo","v":68}],"ventanas":[{"x":132,"y":18,"w":88,"h":28,"vista":"campo"},{"x":324,"y":18,"w":88,"h":28,"vista":"campo"}],"paisaje":"amazonas","dato":"La curiara espera dentro cuando crece el agua","luz":"interior","puestos":[[3,4],[9,4],[3,7],[10,7],[9,8]],"base":"int-costa"},rejilla:[
+  "int-costa-amazonas":{...{"id":"int-costa-amazonas","nombre":"Casa a orillas del río","tipo":"interior","w":15,"h":11,"puertas":[{"x":7,"y":10,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":7,"y":9},"fieras":[],"cofres":[],"vida":[{"x":36,"y":154,"w":87,"h":34,"ms":420,"capa":"frente","v":0},{"x":324,"y":154,"w":119,"h":34,"ms":420,"capa":"frente","v":34},{"x":288,"y":227,"w":32,"h":24,"ms":420,"capa":"suelo","v":68}],"muebles":[["tinaja",5,2,1],["chinchorro",1,5,3],["chinchorro",10,5,4],["cesta",5,9,1],["gato",9,7,1],["mesa",5,5,3]],"ventanas":[{"x":132,"y":18,"w":88,"h":28,"vista":"campo"},{"x":324,"y":18,"w":88,"h":28,"vista":"campo"}],"paisaje":"amazonas","dato":"La curiara espera dentro cuando crece el agua","luz":"interior","puestos":[[3,4],[9,4],[3,7],[10,7],[9,8]],"base":"int-costa"},rejilla:[
    "###############",
    "###############",
    "#hhh.h...h...h#",
@@ -1841,7 +3421,7 @@ const DATOS={
    "#hh.hh...hhhhh#",
    "#######d#######"
   ]},
-  "int-costa-maracaibo":{...{"id":"int-costa-maracaibo","nombre":"Casa frente al lago","tipo":"interior","w":15,"h":11,"puertas":[{"x":7,"y":10,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":7,"y":9},"fieras":[],"cofres":[],"vida":[{"x":33,"y":24,"w":18,"h":22,"ms":240,"capa":"frente","v":0},{"x":298,"y":44,"w":42,"h":25,"ms":600,"capa":"frente","v":22},{"x":422,"y":80,"w":21,"h":21,"ms":90,"capa":"frente","v":47},{"x":324,"y":154,"w":119,"h":34,"ms":420,"capa":"frente","v":68},{"x":328,"y":254,"w":30,"h":24,"ms":300,"capa":"frente","v":102},{"x":288,"y":227,"w":32,"h":24,"ms":420,"capa":"suelo","v":126}],"ventanas":[{"x":40,"y":19,"w":80,"h":27,"vista":"mar"},{"x":392,"y":19,"w":48,"h":27,"vista":"mar"}],"paisaje":"maracaibo","dato":"Palafitos y el puente por la ventana","luz":"interior","puestos":[[3,4],[9,4],[3,7],[10,7],[9,8]],"base":"int-costa"},rejilla:[
+  "int-costa-maracaibo":{...{"id":"int-costa-maracaibo","nombre":"Casa frente al lago","tipo":"interior","w":15,"h":11,"puertas":[{"x":7,"y":10,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":7,"y":9},"fieras":[],"cofres":[],"vida":[{"x":33,"y":24,"w":18,"h":22,"ms":240,"capa":"frente","v":0},{"x":298,"y":44,"w":42,"h":25,"ms":600,"capa":"frente","v":22},{"x":422,"y":80,"w":21,"h":21,"ms":90,"capa":"frente","v":47},{"x":324,"y":154,"w":119,"h":34,"ms":420,"capa":"frente","v":68},{"x":328,"y":254,"w":30,"h":24,"ms":300,"capa":"frente","v":102},{"x":288,"y":227,"w":32,"h":24,"ms":420,"capa":"suelo","v":126}],"muebles":[["cocina",1,2,1],["nevera",2,2,1],["televisor",9,2,1],["ventilador",13,3,1],["chinchorro",10,5,4],["sofa",11,9,3],["mecedora",13,7,1],["radio",10,9,1],["gato",9,7,1],["mesa",5,5,3],["silla",4,5,1],["silla",8,5,1],["silla",6,6,1]],"ventanas":[{"x":40,"y":19,"w":80,"h":27,"vista":"mar"},{"x":392,"y":19,"w":48,"h":27,"vista":"mar"}],"paisaje":"maracaibo","dato":"Palafitos y el puente por la ventana","luz":"interior","puestos":[[3,4],[9,4],[3,7],[10,7],[9,8]],"base":"int-costa"},rejilla:[
    "###############",
    "###############",
    "#hhh.h...hh...#",
@@ -1854,7 +3434,7 @@ const DATOS={
    "#hh.hh....hhhh#",
    "#######d#######"
   ]},
-  "int-costa":{...{"id":"int-costa","nombre":"Casa de la costa","tipo":"interior","w":15,"h":11,"puertas":[{"x":7,"y":10,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":7,"y":9},"fieras":[],"cofres":[],"vida":[{"x":198,"y":24,"w":84,"h":20,"ms":700,"capa":"suelo","v":0},{"x":33,"y":24,"w":18,"h":22,"ms":240,"capa":"frente","v":20},{"x":324,"y":154,"w":119,"h":34,"ms":420,"capa":"frente","v":42},{"x":392,"y":254,"w":30,"h":24,"ms":300,"capa":"frente","v":76},{"x":422,"y":80,"w":21,"h":21,"ms":90,"capa":"frente","v":100},{"x":288,"y":227,"w":32,"h":24,"ms":420,"capa":"suelo","v":121}],"ventanas":[{"x":196,"y":15,"w":88,"h":29,"vista":"mar"},{"x":423,"y":15,"w":18,"h":29,"vista":"mar"}],"paisaje":"costa","dato":"Palafito de tablas frente al mar","luz":"interior","puestos":[[3,4],[9,4],[3,7],[10,7],[9,8]]},rejilla:[
+  "int-costa":{...{"id":"int-costa","nombre":"Casa de la costa","tipo":"interior","w":15,"h":11,"puertas":[{"x":7,"y":10,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":7,"y":9},"fieras":[],"cofres":[],"vida":[{"x":198,"y":24,"w":84,"h":20,"ms":700,"capa":"suelo","v":0},{"x":33,"y":24,"w":18,"h":22,"ms":240,"capa":"frente","v":20},{"x":324,"y":154,"w":119,"h":34,"ms":420,"capa":"frente","v":42},{"x":392,"y":254,"w":30,"h":24,"ms":300,"capa":"frente","v":76},{"x":422,"y":80,"w":21,"h":21,"ms":90,"capa":"frente","v":100},{"x":288,"y":227,"w":32,"h":24,"ms":420,"capa":"suelo","v":121}],"muebles":[["ventanaInterior",6,1,3],["ventanaInterior",13,1,1],["cocina",1,2,1],["nevera",2,2,1],["tinaja",5,2,1],["saco",13,2,1],["chinchorro",10,5,4],["mecedora",13,7,1],["radio",12,9,1],["cofre",13,9,1],["ventilador",13,3,1],["cofre",1,6,1],["tinaja",1,8,1],["gato",9,7,1],["cesta",5,9,1],["tinaja",11,9,1],["mesa",5,5,3],["silla",4,5,1],["silla",8,5,1],["silla",6,6,1]],"ventanas":[{"x":196,"y":15,"w":88,"h":29,"vista":"mar"},{"x":423,"y":15,"w":18,"h":29,"vista":"mar"}],"paisaje":"costa","dato":"Palafito de tablas frente al mar","luz":"interior","puestos":[[3,4],[9,4],[3,7],[10,7],[9,8]]},rejilla:[
    "###############",
    "###############",
    "#hhh.h...hh..h#",
@@ -1867,7 +3447,7 @@ const DATOS={
    "#hh.hh....hhhh#",
    "#######d#######"
   ]},
-  "int-dulceria-andes":{...{"id":"int-dulceria-andes","nombre":"Dulcería del páramo","tipo":"interior","w":14,"h":10,"puertas":[{"x":6,"y":9,"a":"salir","rotulo":"Salir"}],"gente":[{"x":6,"y":3,"id":"cocinera","nombre":"Señora Belkis","dice":"1:Dulces abrillantados: fruta por dentro y escarcha por fuera.|0:Se hacen a mano, sin apuro, como me enseñó mi mamá.","lejos":2}],"carteles":[],"parada":null,"entrada":{"x":6,"y":8},"fieras":[],"cofres":[],"vida":[{"x":103,"y":27,"w":48,"h":34,"ms":240,"capa":"frente","v":0},{"x":113,"y":81,"w":28,"h":12,"ms":130,"capa":"suelo","v":34},{"x":392,"y":126,"w":30,"h":24,"ms":300,"capa":"frente","v":46}],"ventanas":[{"x":328,"y":18,"w":48,"h":28,"vista":"montana"}],"paisaje":"andes","dato":"Abrillantados, aliados e higos en almíbar","luz":"interior","puestos":[[3,6],[8,5],[11,4],[7,7],[4,8]],"base":"int-dulceria"},rejilla:[
+  "int-dulceria-andes":{...{"id":"int-dulceria-andes","nombre":"Dulcería del páramo","tipo":"interior","w":14,"h":10,"puertas":[{"x":6,"y":9,"a":"salir","rotulo":"Salir"}],"gente":[{"x":6,"y":3,"id":"cocinera","nombre":"Señora Belkis","dice":"1:Dulces abrillantados: fruta por dentro y escarcha por fuera.|0:Se hacen a mano, sin apuro, como me enseñó mi mamá.","lejos":2}],"carteles":[],"parada":null,"entrada":{"x":6,"y":8},"fieras":[],"cofres":[],"vida":[{"x":103,"y":27,"w":48,"h":34,"ms":240,"capa":"frente","v":0},{"x":113,"y":81,"w":28,"h":12,"ms":130,"capa":"suelo","v":34},{"x":392,"y":126,"w":30,"h":24,"ms":300,"capa":"frente","v":46}],"muebles":[["saco",1,2,1],["tinaja",8,2,1],["cajaRegistradora",8,4,1],["radio",12,5,1],["mostrador",1,4,8],["taburete",3,5,1],["taburete",5,5,1],["taburete",7,5,1],["mesa",10,7,2],["silla",9,7,1],["silla",12,7,1]],"ventanas":[{"x":328,"y":18,"w":48,"h":28,"vista":"montana"}],"paisaje":"andes","dato":"Abrillantados, aliados e higos en almíbar","luz":"interior","puestos":[[3,6],[8,5],[11,4],[7,7],[4,8]],"base":"int-dulceria"},rejilla:[
    "##############",
    "##############",
    "#hhhhhhhhhhhh#",
@@ -1879,7 +3459,7 @@ const DATOS={
    "#h..........h#",
    "######d#######"
   ]},
-  "int-dulceria-coro":{...{"id":"int-dulceria-coro","nombre":"Dulcería coriana","tipo":"interior","w":14,"h":10,"puertas":[{"x":6,"y":9,"a":"salir","rotulo":"Salir"}],"gente":[{"x":6,"y":3,"id":"cocinera","nombre":"Señora Nieves","dice":"1:Dulce de leche coriano, de leche de cabra. ¡Pruebe sin miedo!|0:Se revuelve con paleta de madera hasta que el brazo pida cacao.","lejos":2}],"carteles":[],"parada":null,"entrada":{"x":6,"y":8},"fieras":[],"cofres":[],"vida":[{"x":103,"y":27,"w":48,"h":34,"ms":240,"capa":"frente","v":0},{"x":113,"y":81,"w":28,"h":12,"ms":130,"capa":"suelo","v":34},{"x":392,"y":126,"w":30,"h":24,"ms":300,"capa":"frente","v":46}],"ventanas":[{"x":328,"y":18,"w":48,"h":28,"vista":"campo"}],"paisaje":"coro","dato":"Dulce de leche de cabra, recién batido","luz":"interior","puestos":[[3,6],[8,5],[11,4],[7,7],[4,8]],"base":"int-dulceria"},rejilla:[
+  "int-dulceria-coro":{...{"id":"int-dulceria-coro","nombre":"Dulcería coriana","tipo":"interior","w":14,"h":10,"puertas":[{"x":6,"y":9,"a":"salir","rotulo":"Salir"}],"gente":[{"x":6,"y":3,"id":"cocinera","nombre":"Señora Nieves","dice":"1:Dulce de leche coriano, de leche de cabra. ¡Pruebe sin miedo!|0:Se revuelve con paleta de madera hasta que el brazo pida cacao.","lejos":2}],"carteles":[],"parada":null,"entrada":{"x":6,"y":8},"fieras":[],"cofres":[],"vida":[{"x":103,"y":27,"w":48,"h":34,"ms":240,"capa":"frente","v":0},{"x":113,"y":81,"w":28,"h":12,"ms":130,"capa":"suelo","v":34},{"x":392,"y":126,"w":30,"h":24,"ms":300,"capa":"frente","v":46}],"muebles":[["saco",1,2,1],["tinaja",8,2,1],["cajaRegistradora",8,4,1],["radio",12,5,1],["mostrador",1,4,8],["taburete",3,5,1],["taburete",5,5,1],["taburete",7,5,1],["mesa",10,7,2],["silla",9,7,1],["silla",12,7,1]],"ventanas":[{"x":328,"y":18,"w":48,"h":28,"vista":"campo"}],"paisaje":"coro","dato":"Dulce de leche de cabra, recién batido","luz":"interior","puestos":[[3,6],[8,5],[11,4],[7,7],[4,8]],"base":"int-dulceria"},rejilla:[
    "##############",
    "##############",
    "#hhhhhhhhhhhh#",
@@ -1891,7 +3471,7 @@ const DATOS={
    "#h..........h#",
    "######d#######"
   ]},
-  "int-dulceria-isla":{...{"id":"int-dulceria-isla","nombre":"Dulcería de la isla","tipo":"interior","w":14,"h":10,"puertas":[{"x":6,"y":9,"a":"salir","rotulo":"Salir"}],"gente":[{"x":6,"y":3,"id":"cocinera","nombre":"Doña Nieves","dice":"1:Dulce de ciruela de huesito, piñonate y jalea de mango. ¡Pruebe!|0:La fruta es del patio; el papelón, de tierra firme.","lejos":2}],"carteles":[],"parada":null,"entrada":{"x":6,"y":8},"fieras":[],"cofres":[],"vida":[{"x":103,"y":27,"w":48,"h":34,"ms":240,"capa":"frente","v":0},{"x":113,"y":81,"w":28,"h":12,"ms":130,"capa":"suelo","v":34},{"x":392,"y":126,"w":30,"h":24,"ms":300,"capa":"frente","v":46}],"ventanas":[{"x":328,"y":18,"w":48,"h":28,"vista":"mar"}],"paisaje":"costa","dato":"Piñonate, jalea de mango y ciruela de huesito","luz":"interior","puestos":[[3,6],[8,5],[11,4],[7,7],[4,8]],"base":"int-dulceria"},rejilla:[
+  "int-dulceria-isla":{...{"id":"int-dulceria-isla","nombre":"Dulcería de la isla","tipo":"interior","w":14,"h":10,"puertas":[{"x":6,"y":9,"a":"salir","rotulo":"Salir"}],"gente":[{"x":6,"y":3,"id":"cocinera","nombre":"Doña Nieves","dice":"1:Dulce de ciruela de huesito, piñonate y jalea de mango. ¡Pruebe!|0:La fruta es del patio; el papelón, de tierra firme.","lejos":2}],"carteles":[],"parada":null,"entrada":{"x":6,"y":8},"fieras":[],"cofres":[],"vida":[{"x":103,"y":27,"w":48,"h":34,"ms":240,"capa":"frente","v":0},{"x":113,"y":81,"w":28,"h":12,"ms":130,"capa":"suelo","v":34},{"x":392,"y":126,"w":30,"h":24,"ms":300,"capa":"frente","v":46}],"muebles":[["saco",1,2,1],["tinaja",8,2,1],["cajaRegistradora",8,4,1],["radio",12,5,1],["mostrador",1,4,8],["taburete",3,5,1],["taburete",5,5,1],["taburete",7,5,1],["mesa",10,7,2],["silla",9,7,1],["silla",12,7,1]],"ventanas":[{"x":328,"y":18,"w":48,"h":28,"vista":"mar"}],"paisaje":"costa","dato":"Piñonate, jalea de mango y ciruela de huesito","luz":"interior","puestos":[[3,6],[8,5],[11,4],[7,7],[4,8]],"base":"int-dulceria"},rejilla:[
    "##############",
    "##############",
    "#hhhhhhhhhhhh#",
@@ -1903,7 +3483,7 @@ const DATOS={
    "#h..........h#",
    "######d#######"
   ]},
-  "int-dulceria-maracaibo":{...{"id":"int-dulceria-maracaibo","nombre":"Dulcería zuliana","tipo":"interior","w":14,"h":10,"puertas":[{"x":6,"y":9,"a":"salir","rotulo":"Salir"}],"gente":[{"x":6,"y":3,"id":"cocinera","nombre":"Señora Iraida","dice":"1:¡Qué molleja, llegaste a tiempo! Los huevos chimbos están en su almíbar.|0:El limonsón lleva coco adentro. Probalo y me decís.","lejos":2}],"carteles":[],"parada":null,"entrada":{"x":6,"y":8},"fieras":[],"cofres":[],"vida":[{"x":103,"y":27,"w":48,"h":34,"ms":240,"capa":"frente","v":0},{"x":113,"y":81,"w":28,"h":12,"ms":130,"capa":"suelo","v":34},{"x":392,"y":126,"w":30,"h":24,"ms":300,"capa":"frente","v":46}],"ventanas":[{"x":328,"y":19,"w":48,"h":27,"vista":"mar"}],"paisaje":"maracaibo","dato":"Huevos chimbos, limonsón y calabazate","luz":"interior","puestos":[[3,6],[8,5],[11,4],[7,7],[4,8]],"base":"int-dulceria"},rejilla:[
+  "int-dulceria-maracaibo":{...{"id":"int-dulceria-maracaibo","nombre":"Dulcería zuliana","tipo":"interior","w":14,"h":10,"puertas":[{"x":6,"y":9,"a":"salir","rotulo":"Salir"}],"gente":[{"x":6,"y":3,"id":"cocinera","nombre":"Señora Iraida","dice":"1:¡Qué molleja, llegaste a tiempo! Los huevos chimbos están en su almíbar.|0:El limonsón lleva coco adentro. Probalo y me decís.","lejos":2}],"carteles":[],"parada":null,"entrada":{"x":6,"y":8},"fieras":[],"cofres":[],"vida":[{"x":103,"y":27,"w":48,"h":34,"ms":240,"capa":"frente","v":0},{"x":113,"y":81,"w":28,"h":12,"ms":130,"capa":"suelo","v":34},{"x":392,"y":126,"w":30,"h":24,"ms":300,"capa":"frente","v":46}],"muebles":[["saco",1,2,1],["tinaja",8,2,1],["cajaRegistradora",8,4,1],["radio",12,5,1],["mostrador",1,4,8],["taburete",3,5,1],["taburete",5,5,1],["taburete",7,5,1],["mesa",10,7,2],["silla",9,7,1],["silla",12,7,1]],"ventanas":[{"x":328,"y":19,"w":48,"h":27,"vista":"mar"}],"paisaje":"maracaibo","dato":"Huevos chimbos, limonsón y calabazate","luz":"interior","puestos":[[3,6],[8,5],[11,4],[7,7],[4,8]],"base":"int-dulceria"},rejilla:[
    "##############",
    "##############",
    "#hhhhhhhhhhhh#",
@@ -1915,7 +3495,7 @@ const DATOS={
    "#h..........h#",
    "######d#######"
   ]},
-  "int-dulceria":{...{"id":"int-dulceria","nombre":"Dulcería criolla","tipo":"interior","w":14,"h":10,"puertas":[{"x":6,"y":9,"a":"salir","rotulo":"Salir"}],"gente":[{"x":6,"y":3,"id":"cocinera","nombre":"Señora Carmen","dice":"1:Conserva de coco recién cortada. ¡Agarre una, mi cielo!|0:El bienmesabe es para los domingos, pero hoy hago la excepción.","lejos":2}],"carteles":[],"parada":null,"entrada":{"x":6,"y":8},"fieras":[],"cofres":[],"vida":[{"x":103,"y":27,"w":48,"h":34,"ms":240,"capa":"frente","v":0},{"x":113,"y":81,"w":28,"h":12,"ms":130,"capa":"suelo","v":34},{"x":392,"y":126,"w":30,"h":24,"ms":300,"capa":"frente","v":46}],"ventanas":[{"x":324,"y":15,"w":56,"h":29,"vista":"montana"}],"paisaje":"costa","dato":"Conserva de coco, bienmesabe y besitos","luz":"interior","puestos":[[3,6],[8,5],[11,4],[7,7],[4,8]]},rejilla:[
+  "int-dulceria":{...{"id":"int-dulceria","nombre":"Dulcería criolla","tipo":"interior","w":14,"h":10,"puertas":[{"x":6,"y":9,"a":"salir","rotulo":"Salir"}],"gente":[{"x":6,"y":3,"id":"cocinera","nombre":"Señora Carmen","dice":"1:Conserva de coco recién cortada. ¡Agarre una, mi cielo!|0:El bienmesabe es para los domingos, pero hoy hago la excepción.","lejos":2}],"carteles":[],"parada":null,"entrada":{"x":6,"y":8},"fieras":[],"cofres":[],"vida":[{"x":103,"y":27,"w":48,"h":34,"ms":240,"capa":"frente","v":0},{"x":113,"y":81,"w":28,"h":12,"ms":130,"capa":"suelo","v":34},{"x":392,"y":126,"w":30,"h":24,"ms":300,"capa":"frente","v":46}],"muebles":[["ventanaInterior",10,1,2],["saco",1,2,1],["tinaja",8,2,1],["cajaRegistradora",8,4,1],["radio",12,5,1],["mostrador",1,4,8],["taburete",3,5,1],["taburete",5,5,1],["taburete",7,5,1],["mesa",10,7,2],["silla",9,7,1],["silla",12,7,1]],"ventanas":[{"x":324,"y":15,"w":56,"h":29,"vista":"montana"}],"paisaje":"costa","dato":"Conserva de coco, bienmesabe y besitos","luz":"interior","puestos":[[3,6],[8,5],[11,4],[7,7],[4,8]]},rejilla:[
    "##############",
    "##############",
    "#hhhhhhhhhhhh#",
@@ -2051,7 +3631,7 @@ const DATOS={
    "#hh.....#.....hh#....hh#",
    "###########dd###########"
   ]},
-  "int-faro":{...{"id":"int-faro","nombre":"El faro por dentro","tipo":"interior","w":14,"h":13,"puertas":[{"x":6,"y":12,"a":"salir","rotulo":"Salir"},{"x":7,"y":12,"a":"salir","rotulo":"Salir"}],"gente":[{"x":4,"y":7,"id":"pescador","nombre":"Farero","dice":"0:Las rodillas tienen contado cada escalón, de subida y de bajada.|1:De noche la luz avisa: aquí hay piedra, pase por allá.|1:También pesco. Llévese algo, que la luz no paga sola.","vende":"pesca"},{"x":9,"y":5,"id":"nina","nombre":"Nieta del farero","dice":"1:Desde arriba se ven los cayos. Y mi casa, si uno tiene fe.","pasea":true},{"x":4,"y":9,"id":"estudiante","nombre":"Dibujante","dice":"0:Por cada ventana el mar se ve distinto. Ya llevo tres dibujos del mismo."},{"x":10,"y":8,"id":"turista","nombre":"Visitante mareado","dice":"3:Subí dando vueltas. Bajé dando vueltas. Sigo dando vueltas.","pasea":true}],"carteles":[{"x":4,"y":6,"dice":"0:Cuaderno del farero. «Noche clara. Tres peñeros. Un pelícano sin permiso»."}],"parada":null,"entrada":{"x":6,"y":11},"fieras":[],"cofres":[],"vida":[{"x":63,"y":96,"w":38,"h":23,"ms":340,"capa":"suelo","v":0},{"x":126,"y":66,"w":44,"h":25,"ms":340,"capa":"suelo","v":23},{"x":336,"y":94,"w":40,"h":23,"ms":340,"capa":"suelo","v":48},{"x":74,"y":0,"w":300,"h":74,"ms":300,"capa":"frente","v":71},{"x":334,"y":74,"w":44,"h":24,"ms":420,"capa":"suelo","v":145},{"x":288,"y":291,"w":32,"h":24,"ms":420,"capa":"suelo","v":169}],"secretos":[{"x":8,"y":7,"id":"faro-botella","dice":"0:Una botella con un papel: «Quien suba hasta arriba, que salude al sol».|1:En el fondo suenan unas monedas de un marino con buena puntería.","cacao":30}],"ventanas":[{"x":63,"y":71,"w":39,"h":50,"vista":"mar"},{"x":126,"y":38,"w":45,"h":55,"vista":"mar"},{"x":336,"y":68,"w":41,"h":51,"vista":"mar"}],"paisaje":"costa","dato":"Cada faro parpadea a su manera: así el barco sabe cuál está mirando","luz":"interior","puestos":[[3,8],[10,8],[7,9]]},rejilla:[
+  "int-faro":{...{"id":"int-faro","nombre":"El faro por dentro","tipo":"interior","w":14,"h":13,"puertas":[{"x":6,"y":12,"a":"salir","rotulo":"Salir"},{"x":7,"y":12,"a":"salir","rotulo":"Salir"}],"gente":[{"x":4,"y":7,"id":"pescador","nombre":"Farero","dice":"0:Las rodillas tienen contado cada escalón, de subida y de bajada.|1:De noche la luz avisa: aquí hay piedra, pase por allá.|1:También pesco. Llévese algo, que la luz no paga sola.","vende":"pesca"},{"x":9,"y":5,"id":"nina","nombre":"Nieta del farero","dice":"1:Desde arriba se ven los cayos. Y mi casa, si uno tiene fe.","pasea":true},{"x":4,"y":9,"id":"estudiante","nombre":"Dibujante","dice":"0:Por cada ventana el mar se ve distinto. Ya llevo tres dibujos del mismo."},{"x":10,"y":8,"id":"turista","nombre":"Visitante mareado","dice":"3:Subí dando vueltas. Bajé dando vueltas. Sigo dando vueltas.","pasea":true}],"carteles":[{"x":4,"y":6,"dice":"0:Cuaderno del farero. «Noche clara. Tres peñeros. Un pelícano sin permiso»."}],"parada":null,"entrada":{"x":6,"y":11},"fieras":[],"cofres":[],"vida":[{"x":63,"y":96,"w":38,"h":23,"ms":340,"capa":"suelo","v":0},{"x":126,"y":66,"w":44,"h":25,"ms":340,"capa":"suelo","v":23},{"x":336,"y":94,"w":40,"h":23,"ms":340,"capa":"suelo","v":48},{"x":74,"y":0,"w":300,"h":74,"ms":300,"capa":"frente","v":71},{"x":334,"y":74,"w":44,"h":24,"ms":420,"capa":"suelo","v":145},{"x":288,"y":291,"w":32,"h":24,"ms":420,"capa":"suelo","v":169}],"muebles":[["gato",9,9,1],["silla",3,7,1]],"secretos":[{"x":8,"y":7,"id":"faro-botella","dice":"0:Una botella con un papel: «Quien suba hasta arriba, que salude al sol».|1:En el fondo suenan unas monedas de un marino con buena puntería.","cacao":30}],"ventanas":[{"x":63,"y":71,"w":39,"h":50,"vista":"mar"},{"x":126,"y":38,"w":45,"h":55,"vista":"mar"},{"x":336,"y":68,"w":41,"h":51,"vista":"mar"}],"paisaje":"costa","dato":"Cada faro parpadea a su manera: así el barco sabe cuál está mirando","luz":"interior","puestos":[[3,8],[10,8],[7,9]]},rejilla:[
    "##############",
    "##############",
    "##############",
@@ -2066,7 +3646,7 @@ const DATOS={
    "####......####",
    "######dd######"
   ]},
-  "int-hospital-amazonas":{...{"id":"int-hospital-amazonas","nombre":"Hospital del río","tipo":"interior","w":20,"h":13,"puertas":[{"x":10,"y":12,"a":"salir","rotulo":"Salir"}],"gente":[{"x":15,"y":4,"id":"enfermera","nombre":"Enfermera","dice":"1:Respire hondo… ¡Listo! Todos como nuevos.","hace":"cura","lejos":2},{"x":8,"y":5,"id":"doctor","nombre":"Doctor","dice":"0:Descansar también es avanzar. Y coma algo, por favor."}],"carteles":[],"parada":null,"entrada":{"x":10,"y":11},"fieras":[],"cofres":[],"vida":[{"x":66,"y":16,"w":216,"h":16,"ms":300,"capa":"suelo","v":0},{"x":432,"y":143,"w":21,"h":14,"ms":500,"capa":"frente","v":16},{"x":528,"y":143,"w":21,"h":14,"ms":500,"capa":"frente","v":30},{"x":68,"y":250,"w":119,"h":34,"ms":420,"capa":"frente","v":44},{"x":68,"y":346,"w":119,"h":34,"ms":420,"capa":"frente","v":78},{"x":420,"y":250,"w":119,"h":34,"ms":420,"capa":"frente","v":112}],"ventanas":[{"x":548,"y":18,"w":56,"h":28,"vista":"campo"}],"paisaje":"amazonas","dato":"Chinchorros en la espera y curiara en la puerta","luz":"interior","puestos":[[6,6],[12,4],[18,7],[8,10],[13,9]],"base":"int-hospital"},rejilla:[
+  "int-hospital-amazonas":{...{"id":"int-hospital-amazonas","nombre":"Hospital del río","tipo":"interior","w":20,"h":13,"puertas":[{"x":10,"y":12,"a":"salir","rotulo":"Salir"}],"gente":[{"x":15,"y":4,"id":"enfermera","nombre":"Enfermera","dice":"1:Respire hondo… ¡Listo! Todos como nuevos.","hace":"cura","lejos":2},{"x":8,"y":5,"id":"doctor","nombre":"Doctor","dice":"0:Descansar también es avanzar. Y coma algo, por favor."}],"carteles":[],"parada":null,"entrada":{"x":10,"y":11},"fieras":[],"cofres":[],"vida":[{"x":66,"y":16,"w":216,"h":16,"ms":300,"capa":"suelo","v":0},{"x":432,"y":143,"w":21,"h":14,"ms":500,"capa":"frente","v":16},{"x":528,"y":143,"w":21,"h":14,"ms":500,"capa":"frente","v":30},{"x":68,"y":250,"w":119,"h":34,"ms":420,"capa":"frente","v":44},{"x":68,"y":346,"w":119,"h":34,"ms":420,"capa":"frente","v":78},{"x":420,"y":250,"w":119,"h":34,"ms":420,"capa":"frente","v":112}],"muebles":[["camaHospital",1,3,1],["suero",2,2,1],["camaHospital",4,3,1],["suero",5,2,1],["camaHospital",7,3,1],["suero",8,2,1],["computadora",16,5,1],["chinchorro",2,8,4],["chinchorro",2,11,4],["chinchorro",13,8,4],["carroCuras",1,5,1],["camilla",1,6,1],["suero",3,6,1],["botiquin",18,5,1],["mesa",2,3,1],["mesa",5,3,1],["mesa",8,3,1],["mostrador",13,5,5],["mesa",7,11,1]],"ventanas":[{"x":548,"y":18,"w":56,"h":28,"vista":"campo"}],"paisaje":"amazonas","dato":"Chinchorros en la espera y curiara en la puerta","luz":"interior","puestos":[[6,6],[12,4],[18,7],[8,10],[13,9]],"base":"int-hospital"},rejilla:[
    "####################",
    "####################",
    "#hhhhhhhhh...hhhhhh#",
@@ -2081,7 +3661,7 @@ const DATOS={
    "#hhhhhhhh...h.hhh.h#",
    "##########d#########"
   ]},
-  "int-hospital-andes":{...{"id":"int-hospital-andes","nombre":"Hospital del páramo","tipo":"interior","w":20,"h":13,"puertas":[{"x":10,"y":12,"a":"salir","rotulo":"Salir"}],"gente":[{"x":15,"y":4,"id":"enfermera","nombre":"Enfermera","dice":"1:Respire hondo… ¡Listo! Todos como nuevos.","hace":"cura","lejos":2},{"x":8,"y":5,"id":"doctor","nombre":"Doctor","dice":"0:Descansar también es avanzar. Y coma algo, por favor."}],"carteles":[],"parada":null,"entrada":{"x":10,"y":11},"fieras":[],"cofres":[],"vida":[{"x":66,"y":16,"w":216,"h":16,"ms":300,"capa":"suelo","v":0},{"x":167,"y":79,"w":18,"h":22,"ms":240,"capa":"frente","v":16},{"x":432,"y":143,"w":21,"h":14,"ms":500,"capa":"frente","v":38},{"x":528,"y":143,"w":21,"h":14,"ms":500,"capa":"frente","v":52},{"x":555,"y":361,"w":22,"h":20,"ms":130,"capa":"suelo","v":66},{"x":558,"y":314,"w":18,"h":22,"ms":240,"capa":"frente","v":86},{"x":231,"y":335,"w":18,"h":22,"ms":240,"capa":"frente","v":108}],"ventanas":[{"x":552,"y":18,"w":48,"h":28,"vista":"montana"}],"paisaje":"andes","dato":"Cobijas, leña y ventanas a la sierra","luz":"interior","puestos":[[6,6],[12,4],[18,7],[8,10],[13,9]],"base":"int-hospital"},rejilla:[
+  "int-hospital-andes":{...{"id":"int-hospital-andes","nombre":"Hospital del páramo","tipo":"interior","w":20,"h":13,"puertas":[{"x":10,"y":12,"a":"salir","rotulo":"Salir"}],"gente":[{"x":15,"y":4,"id":"enfermera","nombre":"Enfermera","dice":"1:Respire hondo… ¡Listo! Todos como nuevos.","hace":"cura","lejos":2},{"x":8,"y":5,"id":"doctor","nombre":"Doctor","dice":"0:Descansar también es avanzar. Y coma algo, por favor."}],"carteles":[],"parada":null,"entrada":{"x":10,"y":11},"fieras":[],"cofres":[],"vida":[{"x":66,"y":16,"w":216,"h":16,"ms":300,"capa":"suelo","v":0},{"x":167,"y":79,"w":18,"h":22,"ms":240,"capa":"frente","v":16},{"x":432,"y":143,"w":21,"h":14,"ms":500,"capa":"frente","v":38},{"x":528,"y":143,"w":21,"h":14,"ms":500,"capa":"frente","v":52},{"x":555,"y":361,"w":22,"h":20,"ms":130,"capa":"suelo","v":66},{"x":558,"y":314,"w":18,"h":22,"ms":240,"capa":"frente","v":86},{"x":231,"y":335,"w":18,"h":22,"ms":240,"capa":"frente","v":108}],"muebles":[["camaHospital",1,3,1],["suero",2,2,1],["camaHospital",4,3,1],["suero",5,2,1],["camaHospital",7,3,1],["suero",8,2,1],["computadora",16,5,1],["fogon",17,11,1],["carroCuras",1,5,1],["camilla",1,6,1],["suero",3,6,1],["botiquin",18,5,1],["mesa",2,3,1],["mesa",5,3,1],["mesa",8,3,1],["mostrador",13,5,5],["espera",2,8,5],["espera",2,11,5],["espera",13,8,5],["mesa",7,11,1]],"ventanas":[{"x":552,"y":18,"w":48,"h":28,"vista":"montana"}],"paisaje":"andes","dato":"Cobijas, leña y ventanas a la sierra","luz":"interior","puestos":[[6,6],[12,4],[18,7],[8,10],[13,9]],"base":"int-hospital"},rejilla:[
    "####################",
    "####################",
    "#hhhhhhhhh...hhhhhh#",
@@ -2096,7 +3676,7 @@ const DATOS={
    "#hhhhhhhh...hhhhhhh#",
    "##########d#########"
   ]},
-  "int-hospital-coro":{...{"id":"int-hospital-coro","nombre":"Hospital falconiano","tipo":"interior","w":20,"h":13,"puertas":[{"x":10,"y":12,"a":"salir","rotulo":"Salir"}],"gente":[{"x":15,"y":4,"id":"enfermera","nombre":"Enfermera","dice":"1:Respire hondo… ¡Listo! Todos como nuevos.","hace":"cura","lejos":2},{"x":8,"y":5,"id":"doctor","nombre":"Doctor","dice":"0:Descansar también es avanzar. Y coma algo, por favor."}],"carteles":[],"parada":null,"entrada":{"x":10,"y":11},"fieras":[],"cofres":[],"vida":[{"x":66,"y":16,"w":216,"h":16,"ms":300,"capa":"suelo","v":0},{"x":432,"y":143,"w":21,"h":14,"ms":500,"capa":"frente","v":16},{"x":528,"y":143,"w":21,"h":14,"ms":500,"capa":"frente","v":30}],"ventanas":[{"x":552,"y":18,"w":48,"h":28,"vista":"campo"}],"paisaje":"coro","dato":"Adobe fresco y loza de la región","luz":"interior","puestos":[[6,6],[12,4],[18,7],[8,10],[13,9]],"base":"int-hospital"},rejilla:[
+  "int-hospital-coro":{...{"id":"int-hospital-coro","nombre":"Hospital falconiano","tipo":"interior","w":20,"h":13,"puertas":[{"x":10,"y":12,"a":"salir","rotulo":"Salir"}],"gente":[{"x":15,"y":4,"id":"enfermera","nombre":"Enfermera","dice":"1:Respire hondo… ¡Listo! Todos como nuevos.","hace":"cura","lejos":2},{"x":8,"y":5,"id":"doctor","nombre":"Doctor","dice":"0:Descansar también es avanzar. Y coma algo, por favor."}],"carteles":[],"parada":null,"entrada":{"x":10,"y":11},"fieras":[],"cofres":[],"vida":[{"x":66,"y":16,"w":216,"h":16,"ms":300,"capa":"suelo","v":0},{"x":432,"y":143,"w":21,"h":14,"ms":500,"capa":"frente","v":16},{"x":528,"y":143,"w":21,"h":14,"ms":500,"capa":"frente","v":30}],"muebles":[["camaHospital",1,3,1],["suero",2,2,1],["camaHospital",4,3,1],["suero",5,2,1],["camaHospital",7,3,1],["suero",8,2,1],["computadora",16,5,1],["mecedora",2,8,1],["mecedora",3,8,1],["mecedora",4,8,1],["mecedora",5,8,1],["mecedora",6,8,1],["carroCuras",1,5,1],["camilla",1,6,1],["suero",3,6,1],["botiquin",18,5,1],["mesa",2,3,1],["mesa",5,3,1],["mesa",8,3,1],["mostrador",13,5,5],["espera",2,11,5],["espera",13,8,5],["mesa",7,11,1]],"ventanas":[{"x":552,"y":18,"w":48,"h":28,"vista":"campo"}],"paisaje":"coro","dato":"Adobe fresco y loza de la región","luz":"interior","puestos":[[6,6],[12,4],[18,7],[8,10],[13,9]],"base":"int-hospital"},rejilla:[
    "####################",
    "####################",
    "#hhhhhhhhh...hhhhhh#",
@@ -2111,7 +3691,7 @@ const DATOS={
    "#hhhhhhhh...h.hhhhh#",
    "##########d#########"
   ]},
-  "int-hospital-costa":{...{"id":"int-hospital-costa","nombre":"Hospital de la costa","tipo":"interior","w":20,"h":13,"puertas":[{"x":10,"y":12,"a":"salir","rotulo":"Salir"}],"gente":[{"x":15,"y":4,"id":"enfermera","nombre":"Enfermera","dice":"1:Respire hondo… ¡Listo! Todos como nuevos.","hace":"cura","lejos":2},{"x":8,"y":5,"id":"doctor","nombre":"Doctor","dice":"0:Descansar también es avanzar. Y coma algo, por favor."}],"carteles":[],"parada":null,"entrada":{"x":10,"y":11},"fieras":[],"cofres":[],"vida":[{"x":66,"y":16,"w":216,"h":16,"ms":300,"capa":"suelo","v":0},{"x":432,"y":143,"w":21,"h":14,"ms":500,"capa":"frente","v":16},{"x":528,"y":143,"w":21,"h":14,"ms":500,"capa":"frente","v":30},{"x":553,"y":335,"w":46,"h":25,"ms":260,"capa":"frente","v":44}],"ventanas":[{"x":552,"y":18,"w":48,"h":28,"vista":"mar"}],"paisaje":"costa","dato":"Blanco, azul y una pecera en recepción","luz":"interior","puestos":[[6,6],[12,4],[18,7],[8,10],[13,9]],"base":"int-hospital"},rejilla:[
+  "int-hospital-costa":{...{"id":"int-hospital-costa","nombre":"Hospital de la costa","tipo":"interior","w":20,"h":13,"puertas":[{"x":10,"y":12,"a":"salir","rotulo":"Salir"}],"gente":[{"x":15,"y":4,"id":"enfermera","nombre":"Enfermera","dice":"1:Respire hondo… ¡Listo! Todos como nuevos.","hace":"cura","lejos":2},{"x":8,"y":5,"id":"doctor","nombre":"Doctor","dice":"0:Descansar también es avanzar. Y coma algo, por favor."}],"carteles":[],"parada":null,"entrada":{"x":10,"y":11},"fieras":[],"cofres":[],"vida":[{"x":66,"y":16,"w":216,"h":16,"ms":300,"capa":"suelo","v":0},{"x":432,"y":143,"w":21,"h":14,"ms":500,"capa":"frente","v":16},{"x":528,"y":143,"w":21,"h":14,"ms":500,"capa":"frente","v":30},{"x":553,"y":335,"w":46,"h":25,"ms":260,"capa":"frente","v":44}],"muebles":[["camaHospital",1,3,1],["suero",2,2,1],["camaHospital",4,3,1],["suero",5,2,1],["camaHospital",7,3,1],["suero",8,2,1],["computadora",16,5,1],["pecera",17,11,1],["carroCuras",1,5,1],["camilla",1,6,1],["suero",3,6,1],["botiquin",18,5,1],["mesa",2,3,1],["mesa",5,3,1],["mesa",8,3,1],["mostrador",13,5,5],["espera",2,8,5],["espera",2,11,5],["espera",13,8,5],["mesa",7,11,1]],"ventanas":[{"x":552,"y":18,"w":48,"h":28,"vista":"mar"}],"paisaje":"costa","dato":"Blanco, azul y una pecera en recepción","luz":"interior","puestos":[[6,6],[12,4],[18,7],[8,10],[13,9]],"base":"int-hospital"},rejilla:[
    "####################",
    "####################",
    "#hhhhhhhhh...hhhhhh#",
@@ -2126,7 +3706,7 @@ const DATOS={
    "#hhhhhhhh...hhhhhhh#",
    "##########d#########"
   ]},
-  "int-hospital-llanos":{...{"id":"int-hospital-llanos","nombre":"Hospital llanero","tipo":"interior","w":20,"h":13,"puertas":[{"x":10,"y":12,"a":"salir","rotulo":"Salir"}],"gente":[{"x":15,"y":4,"id":"enfermera","nombre":"Enfermera","dice":"1:Respire hondo… ¡Listo! Todos como nuevos.","hace":"cura","lejos":2},{"x":8,"y":5,"id":"doctor","nombre":"Doctor","dice":"0:Descansar también es avanzar. Y coma algo, por favor."}],"carteles":[],"parada":null,"entrada":{"x":10,"y":11},"fieras":[],"cofres":[],"vida":[{"x":66,"y":16,"w":216,"h":16,"ms":300,"capa":"suelo","v":0},{"x":432,"y":143,"w":21,"h":14,"ms":500,"capa":"frente","v":16},{"x":528,"y":143,"w":21,"h":14,"ms":500,"capa":"frente","v":30},{"x":420,"y":250,"w":119,"h":34,"ms":420,"capa":"frente","v":44}],"ventanas":[{"x":552,"y":18,"w":48,"h":28,"vista":"campo"}],"paisaje":"llanos","dato":"Aire de sabana y mecedoras para esperar","luz":"interior","puestos":[[6,6],[12,4],[18,7],[8,10],[13,9]],"base":"int-hospital"},rejilla:[
+  "int-hospital-llanos":{...{"id":"int-hospital-llanos","nombre":"Hospital llanero","tipo":"interior","w":20,"h":13,"puertas":[{"x":10,"y":12,"a":"salir","rotulo":"Salir"}],"gente":[{"x":15,"y":4,"id":"enfermera","nombre":"Enfermera","dice":"1:Respire hondo… ¡Listo! Todos como nuevos.","hace":"cura","lejos":2},{"x":8,"y":5,"id":"doctor","nombre":"Doctor","dice":"0:Descansar también es avanzar. Y coma algo, por favor."}],"carteles":[],"parada":null,"entrada":{"x":10,"y":11},"fieras":[],"cofres":[],"vida":[{"x":66,"y":16,"w":216,"h":16,"ms":300,"capa":"suelo","v":0},{"x":432,"y":143,"w":21,"h":14,"ms":500,"capa":"frente","v":16},{"x":528,"y":143,"w":21,"h":14,"ms":500,"capa":"frente","v":30},{"x":420,"y":250,"w":119,"h":34,"ms":420,"capa":"frente","v":44}],"muebles":[["camaHospital",1,3,1],["suero",2,2,1],["camaHospital",4,3,1],["suero",5,2,1],["camaHospital",7,3,1],["suero",8,2,1],["computadora",16,5,1],["mecedora",2,11,1],["mecedora",4,11,1],["mecedora",6,11,1],["chinchorro",13,8,4],["arpa",14,11,1],["carroCuras",1,5,1],["camilla",1,6,1],["suero",3,6,1],["botiquin",18,5,1],["mesa",2,3,1],["mesa",5,3,1],["mesa",8,3,1],["mostrador",13,5,5],["espera",2,8,5],["mesa",7,11,1]],"ventanas":[{"x":552,"y":18,"w":48,"h":28,"vista":"campo"}],"paisaje":"llanos","dato":"Aire de sabana y mecedoras para esperar","luz":"interior","puestos":[[6,6],[12,4],[18,7],[8,10],[13,9]],"base":"int-hospital"},rejilla:[
    "####################",
    "####################",
    "#hhhhhhhhh...hhhhhh#",
@@ -2141,7 +3721,7 @@ const DATOS={
    "#hh.h.hhh...h.hhhhh#",
    "##########d#########"
   ]},
-  "int-hospital":{...{"id":"int-hospital","nombre":"Hospital","tipo":"interior","w":20,"h":13,"puertas":[{"x":10,"y":12,"a":"salir","rotulo":"Salir"}],"gente":[{"x":15,"y":4,"id":"enfermera","nombre":"Enfermera","dice":"1:Respire hondo… ¡Listo! Todos como nuevos.","hace":"cura","lejos":2},{"x":8,"y":5,"id":"doctor","nombre":"Doctor","dice":"0:Descansar también es avanzar. Y coma algo, por favor."}],"carteles":[],"parada":null,"entrada":{"x":10,"y":11},"fieras":[],"cofres":[],"vida":[{"x":66,"y":16,"w":216,"h":16,"ms":190,"capa":"suelo","v":0},{"x":432,"y":143,"w":21,"h":14,"ms":500,"capa":"frente","v":16},{"x":528,"y":143,"w":21,"h":14,"ms":500,"capa":"frente","v":30}],"ventanas":[{"x":548,"y":15,"w":56,"h":29,"vista":"ciudad"}],"paisaje":"maracaibo","dato":"Hospital de la ciudad","luz":"interior","puestos":[[6,6],[12,4],[18,7],[8,10],[13,9]]},rejilla:[
+  "int-hospital":{...{"id":"int-hospital","nombre":"Hospital","tipo":"interior","w":20,"h":13,"puertas":[{"x":10,"y":12,"a":"salir","rotulo":"Salir"}],"gente":[{"x":15,"y":4,"id":"enfermera","nombre":"Enfermera","dice":"1:Respire hondo… ¡Listo! Todos como nuevos.","hace":"cura","lejos":2},{"x":8,"y":5,"id":"doctor","nombre":"Doctor","dice":"0:Descansar también es avanzar. Y coma algo, por favor."}],"carteles":[],"parada":null,"entrada":{"x":10,"y":11},"fieras":[],"cofres":[],"vida":[{"x":66,"y":16,"w":216,"h":16,"ms":190,"capa":"suelo","v":0},{"x":432,"y":143,"w":21,"h":14,"ms":500,"capa":"frente","v":16},{"x":528,"y":143,"w":21,"h":14,"ms":500,"capa":"frente","v":30}],"muebles":[["ventanaInterior",17,1,2],["camaHospital",1,3,1],["suero",2,2,1],["camaHospital",4,3,1],["suero",5,2,1],["camaHospital",7,3,1],["suero",8,2,1],["computadora",16,5,1],["carroCuras",1,5,1],["camilla",1,6,1],["suero",3,6,1],["botiquin",18,5,1],["mesa",2,3,1],["mesa",5,3,1],["mesa",8,3,1],["mostrador",13,5,5],["espera",2,8,5],["espera",2,11,5],["espera",13,8,5],["espera",13,11,5],["mesa",7,11,1]],"ventanas":[{"x":548,"y":15,"w":56,"h":29,"vista":"ciudad"}],"paisaje":"maracaibo","dato":"Hospital de la ciudad","luz":"interior","puestos":[[6,6],[12,4],[18,7],[8,10],[13,9]]},rejilla:[
    "####################",
    "####################",
    "#hhhhhhhhh...hhhhhh#",
@@ -2177,7 +3757,7 @@ const DATOS={
    "#h....................h#",
    "###########dd###########"
   ]},
-  "int-humilde-amazonas":{...{"id":"int-humilde-amazonas","nombre":"Casa de tablas y palma","tipo":"interior","w":15,"h":11,"puertas":[{"x":7,"y":10,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":7,"y":9},"fieras":[],"cofres":[],"vida":[{"x":132,"y":122,"w":87,"h":34,"ms":420,"capa":"frente","v":0},{"x":292,"y":154,"w":119,"h":34,"ms":420,"capa":"frente","v":34},{"x":288,"y":227,"w":32,"h":24,"ms":420,"capa":"suelo","v":68}],"ventanas":[{"x":132,"y":18,"w":88,"h":28,"vista":"campo"},{"x":388,"y":18,"w":56,"h":28,"vista":"campo"}],"paisaje":"amazonas","dato":"Techo de palma, cestería tejida y casabe recién hecho","luz":"interior","puestos":[[3,4],[9,4],[3,7],[11,7],[9,8]],"base":"int-humilde"},rejilla:[
+  "int-humilde-amazonas":{...{"id":"int-humilde-amazonas","nombre":"Casa de tablas y palma","tipo":"interior","w":15,"h":11,"puertas":[{"x":7,"y":10,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":7,"y":9},"fieras":[],"cofres":[],"vida":[{"x":132,"y":122,"w":87,"h":34,"ms":420,"capa":"frente","v":0},{"x":292,"y":154,"w":119,"h":34,"ms":420,"capa":"frente","v":34},{"x":288,"y":227,"w":32,"h":24,"ms":420,"capa":"suelo","v":68}],"muebles":[["chinchorro",4,4,3],["chinchorro",9,5,4],["gato",9,7,1],["mesa",5,7,3]],"ventanas":[{"x":132,"y":18,"w":88,"h":28,"vista":"campo"},{"x":388,"y":18,"w":56,"h":28,"vista":"campo"}],"paisaje":"amazonas","dato":"Techo de palma, cestería tejida y casabe recién hecho","luz":"interior","puestos":[[3,4],[9,4],[3,7],[11,7],[9,8]],"base":"int-humilde"},rejilla:[
    "###############",
    "###############",
    "#h.h.h...h..hh#",
@@ -2190,7 +3770,7 @@ const DATOS={
    "#hh.h.....hhhh#",
    "#######d#######"
   ]},
-  "int-humilde-coro":{...{"id":"int-humilde-coro","nombre":"Casa de adobe","tipo":"interior","w":15,"h":11,"puertas":[{"x":7,"y":10,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":7,"y":9},"fieras":[],"cofres":[],"vida":[{"x":43,"y":73,"w":22,"h":20,"ms":130,"capa":"suelo","v":0},{"x":46,"y":26,"w":18,"h":22,"ms":240,"capa":"frente","v":20},{"x":173,"y":50,"w":7,"h":13,"ms":220,"capa":"frente","v":42},{"x":324,"y":154,"w":119,"h":34,"ms":420,"capa":"frente","v":55},{"x":104,"y":246,"w":72,"h":34,"ms":280,"capa":"suelo","v":89},{"x":288,"y":227,"w":32,"h":24,"ms":420,"capa":"suelo","v":123}],"ventanas":[{"x":136,"y":18,"w":48,"h":28,"vista":"campo"},{"x":392,"y":18,"w":48,"h":28,"vista":"campo"}],"paisaje":"coro","dato":"Adobe fresco, cardones y loza de barro","luz":"interior","puestos":[[3,4],[9,4],[3,7],[11,7],[9,8]],"base":"int-humilde"},rejilla:[
+  "int-humilde-coro":{...{"id":"int-humilde-coro","nombre":"Casa de adobe","tipo":"interior","w":15,"h":11,"puertas":[{"x":7,"y":10,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":7,"y":9},"fieras":[],"cofres":[],"vida":[{"x":43,"y":73,"w":22,"h":20,"ms":130,"capa":"suelo","v":0},{"x":46,"y":26,"w":18,"h":22,"ms":240,"capa":"frente","v":20},{"x":173,"y":50,"w":7,"h":13,"ms":220,"capa":"frente","v":42},{"x":324,"y":154,"w":119,"h":34,"ms":420,"capa":"frente","v":55},{"x":104,"y":246,"w":72,"h":34,"ms":280,"capa":"suelo","v":89},{"x":288,"y":227,"w":32,"h":24,"ms":420,"capa":"suelo","v":123}],"muebles":[["fogon",1,2,1],["tinajero",5,2,1],["chinchorro",10,5,4],["saco",2,9,1],["mecedora",13,7,1],["gato",9,7,1],["mesa",5,5,3],["silla",4,5,1],["silla",8,5,1],["silla",6,6,1]],"ventanas":[{"x":136,"y":18,"w":48,"h":28,"vista":"campo"},{"x":392,"y":18,"w":48,"h":28,"vista":"campo"}],"paisaje":"coro","dato":"Adobe fresco, cardones y loza de barro","luz":"interior","puestos":[[3,4],[9,4],[3,7],[11,7],[9,8]],"base":"int-humilde"},rejilla:[
    "###############",
    "###############",
    "#hhh.h...h..hh#",
@@ -2203,7 +3783,7 @@ const DATOS={
    "#hh.h.....hhhh#",
    "#######d#######"
   ]},
-  "int-humilde-costa":{...{"id":"int-humilde-costa","nombre":"Casa de pescadores","tipo":"interior","w":15,"h":11,"puertas":[{"x":7,"y":10,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":7,"y":9},"fieras":[],"cofres":[],"vida":[{"x":33,"y":24,"w":18,"h":22,"ms":240,"capa":"frente","v":0},{"x":324,"y":154,"w":119,"h":34,"ms":420,"capa":"frente","v":22},{"x":288,"y":227,"w":32,"h":24,"ms":420,"capa":"suelo","v":56}],"ventanas":[{"x":136,"y":18,"w":80,"h":28,"vista":"mar"},{"x":392,"y":18,"w":48,"h":28,"vista":"mar"}],"paisaje":"costa","dato":"Cal blanca, redes al sol y olor a mar","luz":"interior","puestos":[[3,4],[9,4],[3,7],[11,7],[9,8]],"base":"int-humilde"},rejilla:[
+  "int-humilde-costa":{...{"id":"int-humilde-costa","nombre":"Casa de pescadores","tipo":"interior","w":15,"h":11,"puertas":[{"x":7,"y":10,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":7,"y":9},"fieras":[],"cofres":[],"vida":[{"x":33,"y":24,"w":18,"h":22,"ms":240,"capa":"frente","v":0},{"x":324,"y":154,"w":119,"h":34,"ms":420,"capa":"frente","v":22},{"x":288,"y":227,"w":32,"h":24,"ms":420,"capa":"suelo","v":56}],"muebles":[["cocina",1,2,1],["nevera",3,2,1],["tinaja",5,2,1],["chinchorro",10,5,4],["mecedora",13,7,1],["gato",9,7,1],["cofre",13,3,1],["mesa",5,5,3],["silla",4,5,1],["silla",8,5,1],["silla",6,6,1]],"ventanas":[{"x":136,"y":18,"w":80,"h":28,"vista":"mar"},{"x":392,"y":18,"w":48,"h":28,"vista":"mar"}],"paisaje":"costa","dato":"Cal blanca, redes al sol y olor a mar","luz":"interior","puestos":[[3,4],[9,4],[3,7],[11,7],[9,8]],"base":"int-humilde"},rejilla:[
    "###############",
    "###############",
    "#hhh.h...h..hh#",
@@ -2216,7 +3796,7 @@ const DATOS={
    "#hh.h.....hhhh#",
    "#######d#######"
   ]},
-  "int-humilde-maracaibo":{...{"id":"int-humilde-maracaibo","nombre":"Casita de Santa Lucía","tipo":"interior","w":15,"h":11,"puertas":[{"x":7,"y":10,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":7,"y":9},"fieras":[],"cofres":[],"vida":[{"x":33,"y":24,"w":18,"h":22,"ms":240,"capa":"frente","v":0},{"x":170,"y":44,"w":42,"h":25,"ms":600,"capa":"frente","v":22},{"x":390,"y":48,"w":21,"h":21,"ms":90,"capa":"frente","v":47},{"x":324,"y":154,"w":119,"h":34,"ms":420,"capa":"frente","v":68},{"x":424,"y":158,"w":30,"h":24,"ms":300,"capa":"frente","v":102},{"x":288,"y":227,"w":32,"h":24,"ms":420,"capa":"suelo","v":126}],"ventanas":[{"x":40,"y":19,"w":48,"h":27,"vista":"mar"},{"x":392,"y":19,"w":48,"h":27,"vista":"mar"}],"paisaje":"maracaibo","dato":"Fachadas de colores y gaita en la sala","luz":"interior","puestos":[[3,4],[9,4],[3,7],[11,7],[9,8]],"base":"int-humilde"},rejilla:[
+  "int-humilde-maracaibo":{...{"id":"int-humilde-maracaibo","nombre":"Casita de Santa Lucía","tipo":"interior","w":15,"h":11,"puertas":[{"x":7,"y":10,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":7,"y":9},"fieras":[],"cofres":[],"vida":[{"x":33,"y":24,"w":18,"h":22,"ms":240,"capa":"frente","v":0},{"x":170,"y":44,"w":42,"h":25,"ms":600,"capa":"frente","v":22},{"x":390,"y":48,"w":21,"h":21,"ms":90,"capa":"frente","v":47},{"x":324,"y":154,"w":119,"h":34,"ms":420,"capa":"frente","v":68},{"x":424,"y":158,"w":30,"h":24,"ms":300,"capa":"frente","v":102},{"x":288,"y":227,"w":32,"h":24,"ms":420,"capa":"suelo","v":126}],"muebles":[["cocina",1,2,1],["nevera",2,2,1],["televisor",5,2,1],["ventilador",12,2,1],["chinchorro",10,5,4],["sofa",11,9,3],["mecedora",13,7,1],["mecedora",4,9,1],["radio",13,6,1],["gato",9,7,1],["mesa",5,5,3],["silla",4,5,1],["silla",8,5,1],["silla",6,6,1]],"ventanas":[{"x":40,"y":19,"w":48,"h":27,"vista":"mar"},{"x":392,"y":19,"w":48,"h":27,"vista":"mar"}],"paisaje":"maracaibo","dato":"Fachadas de colores y gaita en la sala","luz":"interior","puestos":[[3,4],[9,4],[3,7],[11,7],[9,8]],"base":"int-humilde"},rejilla:[
    "###############",
    "###############",
    "#hhh.hh..h..hh#",
@@ -2229,7 +3809,7 @@ const DATOS={
    "#hh.h.....hhhh#",
    "#######d#######"
   ]},
-  "int-humilde":{...{"id":"int-humilde","nombre":"Casa de barro","tipo":"interior","w":15,"h":11,"puertas":[{"x":7,"y":10,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":7,"y":9},"fieras":[],"cofres":[],"vida":[{"x":43,"y":73,"w":22,"h":20,"ms":130,"capa":"suelo","v":0},{"x":46,"y":26,"w":18,"h":22,"ms":240,"capa":"frente","v":20},{"x":173,"y":50,"w":7,"h":13,"ms":220,"capa":"frente","v":42},{"x":324,"y":154,"w":119,"h":34,"ms":420,"capa":"frente","v":55},{"x":104,"y":246,"w":72,"h":34,"ms":280,"capa":"suelo","v":89},{"x":288,"y":227,"w":32,"h":24,"ms":420,"capa":"suelo","v":123},{"x":424,"y":158,"w":30,"h":24,"ms":300,"capa":"frente","v":147}],"ventanas":[{"x":227,"y":12,"w":26,"h":26,"vista":"campo"},{"x":327,"y":15,"w":50,"h":29,"vista":"campo"}],"paisaje":"llanos","dato":"Casa llanera de bahareque","luz":"interior","puestos":[[3,4],[9,4],[3,7],[11,7],[9,8]]},rejilla:[
+  "int-humilde":{...{"id":"int-humilde","nombre":"Casa de barro","tipo":"interior","w":15,"h":11,"puertas":[{"x":7,"y":10,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":7,"y":9},"fieras":[],"cofres":[],"vida":[{"x":43,"y":73,"w":22,"h":20,"ms":130,"capa":"suelo","v":0},{"x":46,"y":26,"w":18,"h":22,"ms":240,"capa":"frente","v":20},{"x":173,"y":50,"w":7,"h":13,"ms":220,"capa":"frente","v":42},{"x":324,"y":154,"w":119,"h":34,"ms":420,"capa":"frente","v":55},{"x":104,"y":246,"w":72,"h":34,"ms":280,"capa":"suelo","v":89},{"x":288,"y":227,"w":32,"h":24,"ms":420,"capa":"suelo","v":123},{"x":424,"y":158,"w":30,"h":24,"ms":300,"capa":"frente","v":147}],"muebles":[["cuadro",6,1,1],["ventanaInterior",10,1,2],["fogon",1,2,1],["tinajero",5,2,1],["saco",12,2,1],["saco",13,2,1],["chinchorro",10,5,4],["mecedora",13,7,1],["cofre",12,9,2],["saco",1,9,1],["cesta",4,9,1],["gato",9,7,1],["radio",13,6,1],["lamparaPie",1,4,1],["cesta",11,9,1],["mesa",5,5,3],["silla",4,5,1],["silla",8,5,1],["mesa",11,3,1]],"ventanas":[{"x":227,"y":12,"w":26,"h":26,"vista":"campo"},{"x":327,"y":15,"w":50,"h":29,"vista":"campo"}],"paisaje":"llanos","dato":"Casa llanera de bahareque","luz":"interior","puestos":[[3,4],[9,4],[3,7],[11,7],[9,8]]},rejilla:[
    "###############",
    "###############",
    "#hhh.h...h..hh#",
@@ -2242,7 +3822,7 @@ const DATOS={
    "#hh.h.....hhhh#",
    "#######d#######"
   ]},
-  "int-iglesia-amazonas":{...{"id":"int-iglesia-amazonas","nombre":"Capilla del río","tipo":"interior","w":14,"h":13,"puertas":[{"x":6,"y":12,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":6,"y":11},"fieras":[],"cofres":[],"vida":[{"x":199,"y":80,"w":9,"h":10,"ms":170,"capa":"frente","v":0},{"x":237,"y":80,"w":9,"h":10,"ms":170,"capa":"frente","v":10},{"x":163,"y":38,"w":27,"h":16,"ms":190,"capa":"frente","v":20},{"x":259,"y":38,"w":27,"h":16,"ms":190,"capa":"frente","v":36}],"ventanas":[{"x":36,"y":18,"w":88,"h":28,"vista":"campo"},{"x":324,"y":18,"w":88,"h":28,"vista":"campo"}],"paisaje":"amazonas","dato":"Tablas, palma y flores de la selva","luz":"interior","puestos":[[1,7],[12,7],[4,4],[9,4],[4,11]],"base":"int-iglesia"},rejilla:[
+  "int-iglesia-amazonas":{...{"id":"int-iglesia-amazonas","nombre":"Capilla del río","tipo":"interior","w":14,"h":13,"puertas":[{"x":6,"y":12,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":6,"y":11},"fieras":[],"cofres":[],"vida":[{"x":199,"y":80,"w":9,"h":10,"ms":170,"capa":"frente","v":0},{"x":237,"y":80,"w":9,"h":10,"ms":170,"capa":"frente","v":10},{"x":163,"y":38,"w":27,"h":16,"ms":190,"capa":"frente","v":20},{"x":259,"y":38,"w":27,"h":16,"ms":190,"capa":"frente","v":36}],"muebles":[["altar",6,3,2],["taburete",1,6,1],["taburete",2,6,1],["taburete",3,6,1],["taburete",4,6,1],["taburete",9,6,1],["taburete",10,6,1],["taburete",11,6,1],["taburete",12,6,1],["taburete",1,9,1],["taburete",2,9,1],["taburete",3,9,1],["taburete",4,9,1],["taburete",9,9,1],["taburete",10,9,1],["taburete",11,9,1],["taburete",12,9,1]],"ventanas":[{"x":36,"y":18,"w":88,"h":28,"vista":"campo"},{"x":324,"y":18,"w":88,"h":28,"vista":"campo"}],"paisaje":"amazonas","dato":"Tablas, palma y flores de la selva","luz":"interior","puestos":[[1,7],[12,7],[4,4],[9,4],[4,11]],"base":"int-iglesia"},rejilla:[
    "##############",
    "##############",
    "#hhh.hhhhhhhh#",
@@ -2257,7 +3837,7 @@ const DATOS={
    "#hh.....h.hhh#",
    "######d#######"
   ]},
-  "int-iglesia-coro":{...{"id":"int-iglesia-coro","nombre":"Iglesia de adobe","tipo":"interior","w":14,"h":13,"puertas":[{"x":6,"y":12,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":6,"y":11},"fieras":[],"cofres":[],"vida":[{"x":199,"y":80,"w":9,"h":10,"ms":170,"capa":"frente","v":0},{"x":237,"y":80,"w":9,"h":10,"ms":170,"capa":"frente","v":10},{"x":163,"y":38,"w":27,"h":16,"ms":190,"capa":"frente","v":20},{"x":259,"y":38,"w":27,"h":16,"ms":190,"capa":"frente","v":36}],"ventanas":[{"x":40,"y":18,"w":16,"h":28,"vista":"campo"},{"x":392,"y":18,"w":16,"h":28,"vista":"campo"}],"paisaje":"coro","dato":"Muros gruesos de barro que guardan el fresco","luz":"interior","puestos":[[1,7],[12,7],[4,4],[9,4],[4,11]],"base":"int-iglesia"},rejilla:[
+  "int-iglesia-coro":{...{"id":"int-iglesia-coro","nombre":"Iglesia de adobe","tipo":"interior","w":14,"h":13,"puertas":[{"x":6,"y":12,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":6,"y":11},"fieras":[],"cofres":[],"vida":[{"x":199,"y":80,"w":9,"h":10,"ms":170,"capa":"frente","v":0},{"x":237,"y":80,"w":9,"h":10,"ms":170,"capa":"frente","v":10},{"x":163,"y":38,"w":27,"h":16,"ms":190,"capa":"frente","v":20},{"x":259,"y":38,"w":27,"h":16,"ms":190,"capa":"frente","v":36}],"muebles":[["altar",6,3,2]],"ventanas":[{"x":40,"y":18,"w":16,"h":28,"vista":"campo"},{"x":392,"y":18,"w":16,"h":28,"vista":"campo"}],"paisaje":"coro","dato":"Muros gruesos de barro que guardan el fresco","luz":"interior","puestos":[[1,7],[12,7],[4,4],[9,4],[4,11]],"base":"int-iglesia"},rejilla:[
    "##############",
    "##############",
    "#hhhhhhhhhhhh#",
@@ -2272,7 +3852,7 @@ const DATOS={
    "#hh.....h.hhh#",
    "######d#######"
   ]},
-  "int-iglesia-costa":{...{"id":"int-iglesia-costa","nombre":"Iglesia de los pescadores","tipo":"interior","w":14,"h":13,"puertas":[{"x":6,"y":12,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":6,"y":11},"fieras":[],"cofres":[],"vida":[{"x":199,"y":80,"w":9,"h":10,"ms":170,"capa":"frente","v":0},{"x":237,"y":80,"w":9,"h":10,"ms":170,"capa":"frente","v":10},{"x":163,"y":38,"w":27,"h":16,"ms":190,"capa":"frente","v":20},{"x":259,"y":38,"w":27,"h":16,"ms":190,"capa":"frente","v":36}],"ventanas":[{"x":40,"y":18,"w":48,"h":28,"vista":"mar"},{"x":360,"y":18,"w":48,"h":28,"vista":"mar"}],"paisaje":"costa","dato":"Redes, remos y un peñero a escala","luz":"interior","puestos":[[1,7],[12,7],[4,4],[9,4],[4,11]],"base":"int-iglesia"},rejilla:[
+  "int-iglesia-costa":{...{"id":"int-iglesia-costa","nombre":"Iglesia de los pescadores","tipo":"interior","w":14,"h":13,"puertas":[{"x":6,"y":12,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":6,"y":11},"fieras":[],"cofres":[],"vida":[{"x":199,"y":80,"w":9,"h":10,"ms":170,"capa":"frente","v":0},{"x":237,"y":80,"w":9,"h":10,"ms":170,"capa":"frente","v":10},{"x":163,"y":38,"w":27,"h":16,"ms":190,"capa":"frente","v":20},{"x":259,"y":38,"w":27,"h":16,"ms":190,"capa":"frente","v":36}],"muebles":[["altar",6,3,2]],"ventanas":[{"x":40,"y":18,"w":48,"h":28,"vista":"mar"},{"x":360,"y":18,"w":48,"h":28,"vista":"mar"}],"paisaje":"costa","dato":"Redes, remos y un peñero a escala","luz":"interior","puestos":[[1,7],[12,7],[4,4],[9,4],[4,11]],"base":"int-iglesia"},rejilla:[
    "##############",
    "##############",
    "#hhhhhhhhhhhh#",
@@ -2287,7 +3867,7 @@ const DATOS={
    "#hh.....h.hhh#",
    "######d#######"
   ]},
-  "int-iglesia-llanos":{...{"id":"int-iglesia-llanos","nombre":"Iglesia del llano","tipo":"interior","w":14,"h":13,"puertas":[{"x":6,"y":12,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":6,"y":11},"fieras":[],"cofres":[],"vida":[{"x":199,"y":80,"w":9,"h":10,"ms":170,"capa":"frente","v":0},{"x":237,"y":80,"w":9,"h":10,"ms":170,"capa":"frente","v":10},{"x":163,"y":38,"w":27,"h":16,"ms":190,"capa":"frente","v":20},{"x":259,"y":38,"w":27,"h":16,"ms":190,"capa":"frente","v":36}],"ventanas":[{"x":40,"y":18,"w":48,"h":28,"vista":"campo"},{"x":360,"y":18,"w":48,"h":28,"vista":"campo"}],"paisaje":"llanos","dato":"Bahareque y un arpa para la misa","luz":"interior","puestos":[[1,7],[12,7],[4,4],[9,4],[4,11]],"base":"int-iglesia"},rejilla:[
+  "int-iglesia-llanos":{...{"id":"int-iglesia-llanos","nombre":"Iglesia del llano","tipo":"interior","w":14,"h":13,"puertas":[{"x":6,"y":12,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":6,"y":11},"fieras":[],"cofres":[],"vida":[{"x":199,"y":80,"w":9,"h":10,"ms":170,"capa":"frente","v":0},{"x":237,"y":80,"w":9,"h":10,"ms":170,"capa":"frente","v":10},{"x":163,"y":38,"w":27,"h":16,"ms":190,"capa":"frente","v":20},{"x":259,"y":38,"w":27,"h":16,"ms":190,"capa":"frente","v":36}],"muebles":[["altar",6,3,2],["arpa",4,2,1],["silla",1,6,1],["silla",2,6,1],["silla",3,6,1],["silla",4,6,1],["silla",9,6,1],["silla",10,6,1],["silla",11,6,1],["silla",12,6,1],["silla",1,9,1],["silla",2,9,1],["silla",3,9,1],["silla",4,9,1],["silla",9,9,1],["silla",10,9,1],["silla",11,9,1],["silla",12,9,1]],"ventanas":[{"x":40,"y":18,"w":48,"h":28,"vista":"campo"},{"x":360,"y":18,"w":48,"h":28,"vista":"campo"}],"paisaje":"llanos","dato":"Bahareque y un arpa para la misa","luz":"interior","puestos":[[1,7],[12,7],[4,4],[9,4],[4,11]],"base":"int-iglesia"},rejilla:[
    "##############",
    "##############",
    "#hhhhhhhhhhhh#",
@@ -2302,7 +3882,7 @@ const DATOS={
    "#hh.....h.hhh#",
    "######d#######"
   ]},
-  "int-iglesia-maracaibo":{...{"id":"int-iglesia-maracaibo","nombre":"Iglesia de colores","tipo":"interior","w":14,"h":13,"puertas":[{"x":6,"y":12,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":6,"y":11},"fieras":[],"cofres":[],"vida":[{"x":199,"y":80,"w":9,"h":10,"ms":170,"capa":"frente","v":0},{"x":237,"y":80,"w":9,"h":10,"ms":170,"capa":"frente","v":10},{"x":163,"y":38,"w":27,"h":16,"ms":190,"capa":"frente","v":20},{"x":259,"y":38,"w":27,"h":16,"ms":190,"capa":"frente","v":36}],"ventanas":[{"x":40,"y":19,"w":48,"h":27,"vista":"mar"},{"x":104,"y":19,"w":48,"h":27,"vista":"mar"},{"x":208,"y":15,"w":33,"h":33},{"x":296,"y":19,"w":48,"h":27,"vista":"mar"},{"x":360,"y":19,"w":48,"h":27,"vista":"mar"}],"paisaje":"maracaibo","dato":"La feligresía canta gaitas a la Chinita","luz":"interior","puestos":[[1,7],[12,7],[4,4],[9,4],[4,11]],"base":"int-iglesia"},rejilla:[
+  "int-iglesia-maracaibo":{...{"id":"int-iglesia-maracaibo","nombre":"Iglesia de colores","tipo":"interior","w":14,"h":13,"puertas":[{"x":6,"y":12,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":6,"y":11},"fieras":[],"cofres":[],"vida":[{"x":199,"y":80,"w":9,"h":10,"ms":170,"capa":"frente","v":0},{"x":237,"y":80,"w":9,"h":10,"ms":170,"capa":"frente","v":10},{"x":163,"y":38,"w":27,"h":16,"ms":190,"capa":"frente","v":20},{"x":259,"y":38,"w":27,"h":16,"ms":190,"capa":"frente","v":36}],"muebles":[["altar",6,3,2]],"ventanas":[{"x":40,"y":19,"w":48,"h":27,"vista":"mar"},{"x":104,"y":19,"w":48,"h":27,"vista":"mar"},{"x":208,"y":15,"w":33,"h":33},{"x":296,"y":19,"w":48,"h":27,"vista":"mar"},{"x":360,"y":19,"w":48,"h":27,"vista":"mar"}],"paisaje":"maracaibo","dato":"La feligresía canta gaitas a la Chinita","luz":"interior","puestos":[[1,7],[12,7],[4,4],[9,4],[4,11]],"base":"int-iglesia"},rejilla:[
    "##############",
    "##############",
    "#hhhhhhhhhhhh#",
@@ -2317,7 +3897,7 @@ const DATOS={
    "#hh.....h.hhh#",
    "######d#######"
   ]},
-  "int-iglesia":{...{"id":"int-iglesia","nombre":"Iglesia","tipo":"interior","w":14,"h":13,"puertas":[{"x":6,"y":12,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":6,"y":11},"fieras":[],"cofres":[],"vida":[{"x":199,"y":80,"w":9,"h":10,"ms":170,"capa":"frente","v":0},{"x":237,"y":80,"w":9,"h":10,"ms":170,"capa":"frente","v":10},{"x":163,"y":38,"w":27,"h":16,"ms":190,"capa":"frente","v":20},{"x":259,"y":38,"w":27,"h":16,"ms":190,"capa":"frente","v":36},{"x":80,"y":140,"w":56,"h":90,"ms":420,"capa":"frente","v":52},{"x":304,"y":156,"w":56,"h":90,"ms":420,"capa":"frente","v":142}],"ventanas":[{"x":208,"y":15,"w":33,"h":33},{"x":69,"y":11,"w":23,"h":35},{"x":125,"y":11,"w":23,"h":35},{"x":301,"y":11,"w":23,"h":35},{"x":357,"y":11,"w":23,"h":35}],"paisaje":"andes","dato":"Nave con vitrales y velas","luz":"interior","puestos":[[1,7],[12,7],[4,4],[9,4],[4,11]]},rejilla:[
+  "int-iglesia":{...{"id":"int-iglesia","nombre":"Iglesia","tipo":"interior","w":14,"h":13,"puertas":[{"x":6,"y":12,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":6,"y":11},"fieras":[],"cofres":[],"vida":[{"x":199,"y":80,"w":9,"h":10,"ms":170,"capa":"frente","v":0},{"x":237,"y":80,"w":9,"h":10,"ms":170,"capa":"frente","v":10},{"x":163,"y":38,"w":27,"h":16,"ms":190,"capa":"frente","v":20},{"x":259,"y":38,"w":27,"h":16,"ms":190,"capa":"frente","v":36},{"x":80,"y":140,"w":56,"h":90,"ms":420,"capa":"frente","v":52},{"x":304,"y":156,"w":56,"h":90,"ms":420,"capa":"frente","v":142}],"muebles":[["altar",6,3,2]],"ventanas":[{"x":208,"y":15,"w":33,"h":33},{"x":69,"y":11,"w":23,"h":35},{"x":125,"y":11,"w":23,"h":35},{"x":301,"y":11,"w":23,"h":35},{"x":357,"y":11,"w":23,"h":35}],"paisaje":"andes","dato":"Nave con vitrales y velas","luz":"interior","puestos":[[1,7],[12,7],[4,4],[9,4],[4,11]]},rejilla:[
    "##############",
    "##############",
    "#hhhhhhhhhhhh#",
@@ -2332,7 +3912,7 @@ const DATOS={
    "#hh.....h.hhh#",
    "######d#######"
   ]},
-  "int-janoko":{...{"id":"int-janoko","nombre":"Janoko","tipo":"interior","w":16,"h":11,"puertas":[{"x":7,"y":10,"a":"salir","rotulo":"Salir"}],"gente":[{"x":8,"y":3,"id":"tejedora","nombre":"Sra. Milagros","dice":"1:Este chinchorro es de moriche: se saca la fibra, se tuerce y se teje.|0:Del moriche sale también la yuruma, una harina para comer."},{"x":3,"y":5,"id":"nina","nombre":"Anayelis","dice":"1:Janoko es casa. ¡Y jojo, mi chinchorro, el mejor sitio!|0:Aquí los niños aprendemos a remar casi antes que a correr."}],"carteles":[],"parada":null,"entrada":{"x":7,"y":9},"fieras":[],"cofres":[],"vida":[{"x":1,"y":130,"w":22,"h":8,"ms":420,"capa":"suelo","v":0},{"x":488,"y":184,"w":22,"h":8,"ms":420,"capa":"suelo","v":8},{"x":1,"y":290,"w":22,"h":8,"ms":420,"capa":"suelo","v":16},{"x":488,"y":310,"w":22,"h":8,"ms":420,"capa":"suelo","v":24},{"x":43,"y":105,"w":22,"h":20,"ms":130,"capa":"suelo","v":32},{"x":46,"y":58,"w":18,"h":22,"ms":240,"capa":"frente","v":52},{"x":356,"y":122,"w":87,"h":34,"ms":420,"capa":"frente","v":74},{"x":36,"y":186,"w":87,"h":34,"ms":420,"capa":"frente","v":108},{"x":388,"y":218,"w":87,"h":34,"ms":420,"capa":"frente","v":142},{"x":288,"y":259,"w":32,"h":24,"ms":420,"capa":"suelo","v":176},{"x":40,"y":12,"w":40,"h":52,"ms":260,"capa":"frente","v":200}],"paisaje":"amazonas","dato":"Casa warao sobre el agua del caño","luz":"interior","puestos":[[5,4],[10,4],[8,6],[4,7],[11,8]]},rejilla:[
+  "int-janoko":{...{"id":"int-janoko","nombre":"Janoko","tipo":"interior","w":16,"h":11,"puertas":[{"x":7,"y":10,"a":"salir","rotulo":"Salir"}],"gente":[{"x":8,"y":3,"id":"tejedora","nombre":"Sra. Milagros","dice":"1:Este chinchorro es de moriche: se saca la fibra, se tuerce y se teje.|0:Del moriche sale también la yuruma, una harina para comer."},{"x":3,"y":5,"id":"nina","nombre":"Anayelis","dice":"1:Janoko es casa. ¡Y jojo, mi chinchorro, el mejor sitio!|0:Aquí los niños aprendemos a remar casi antes que a correr."}],"carteles":[],"parada":null,"entrada":{"x":7,"y":9},"fieras":[],"cofres":[],"vida":[{"x":1,"y":130,"w":22,"h":8,"ms":420,"capa":"suelo","v":0},{"x":488,"y":184,"w":22,"h":8,"ms":420,"capa":"suelo","v":8},{"x":1,"y":290,"w":22,"h":8,"ms":420,"capa":"suelo","v":16},{"x":488,"y":310,"w":22,"h":8,"ms":420,"capa":"suelo","v":24},{"x":43,"y":105,"w":22,"h":20,"ms":130,"capa":"suelo","v":32},{"x":46,"y":58,"w":18,"h":22,"ms":240,"capa":"frente","v":52},{"x":356,"y":122,"w":87,"h":34,"ms":420,"capa":"frente","v":74},{"x":36,"y":186,"w":87,"h":34,"ms":420,"capa":"frente","v":108},{"x":388,"y":218,"w":87,"h":34,"ms":420,"capa":"frente","v":142},{"x":288,"y":259,"w":32,"h":24,"ms":420,"capa":"suelo","v":176},{"x":40,"y":12,"w":40,"h":52,"ms":260,"capa":"frente","v":200}],"muebles":[["fogon",1,3,1],["tinaja",3,3,1],["cesta",4,3,1],["chinchorro",11,4,3],["chinchorro",1,6,3],["chinchorro",12,7,3],["cesta",10,5,1],["cesta",1,9,1],["cesta",14,9,1],["tinaja",14,3,1],["tinaja",10,9,1],["gato",9,8,1]],"paisaje":"amazonas","dato":"Casa warao sobre el agua del caño","luz":"interior","puestos":[[5,4],[10,4],[8,6],[4,7],[11,8]]},rejilla:[
    "################",
    "################",
    "################",
@@ -2365,7 +3945,7 @@ const DATOS={
    "###hhhhhhh..hhhhhhh###",
    "##########dd##########"
   ]},
-  "int-lobby-coro":{...{"id":"int-lobby-coro","nombre":"Hotel colonial de Coro","tipo":"interior","w":16,"h":12,"puertas":[{"x":7,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":7,"y":10},"fieras":[],"cofres":[],"vida":[{"x":170,"y":13,"w":44,"h":51,"ms":950,"capa":"suelo","v":0},{"x":298,"y":13,"w":44,"h":51,"ms":950,"capa":"suelo","v":51},{"x":80,"y":143,"w":21,"h":14,"ms":500,"capa":"frente","v":102}],"ventanas":[{"x":40,"y":18,"w":48,"h":28,"vista":"campo"},{"x":424,"y":18,"w":48,"h":28,"vista":"campo"}],"paisaje":"coro","dato":"Adobe, loza y mecedoras","luz":"interior","puestos":[[3,3],[5,7],[10,4],[9,8],[6,4]],"base":"int-lobby","ascensor":[{"x":5,"y":1},{"x":6,"y":1},{"x":9,"y":1},{"x":10,"y":1}]},rejilla:[
+  "int-lobby-coro":{...{"id":"int-lobby-coro","nombre":"Hotel colonial de Coro","tipo":"interior","w":16,"h":12,"puertas":[{"x":7,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":7,"y":10},"fieras":[],"cofres":[],"vida":[{"x":170,"y":13,"w":44,"h":51,"ms":950,"capa":"suelo","v":0},{"x":298,"y":13,"w":44,"h":51,"ms":950,"capa":"suelo","v":51},{"x":80,"y":143,"w":21,"h":14,"ms":500,"capa":"frente","v":102}],"muebles":[["lamparaPie",1,5,1],["mecedora",11,4,1],["mecedora",13,4,1],["sofa",11,8,3],["lamparaPie",14,4,1],["mostrador",2,5,4],["silla",3,4,1],["mesa",11,6,2]],"ventanas":[{"x":40,"y":18,"w":48,"h":28,"vista":"campo"},{"x":424,"y":18,"w":48,"h":28,"vista":"campo"}],"paisaje":"coro","dato":"Adobe, loza y mecedoras","luz":"interior","puestos":[[3,3],[5,7],[10,4],[9,8],[6,4]],"base":"int-lobby","ascensor":[{"x":5,"y":1},{"x":6,"y":1},{"x":9,"y":1},{"x":10,"y":1}]},rejilla:[
    "################",
    "################",
    "#h..h..hh..h..h#",
@@ -2379,7 +3959,7 @@ const DATOS={
    "#hhhhh....hhhhh#",
    "#######d########"
   ]},
-  "int-lobby-llanos":{...{"id":"int-lobby-llanos","nombre":"Hotel llanero","tipo":"interior","w":16,"h":12,"puertas":[{"x":7,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":7,"y":10},"fieras":[],"cofres":[],"vida":[{"x":170,"y":13,"w":44,"h":51,"ms":950,"capa":"suelo","v":0},{"x":298,"y":13,"w":44,"h":51,"ms":950,"capa":"suelo","v":51},{"x":80,"y":143,"w":21,"h":14,"ms":500,"capa":"frente","v":102},{"x":356,"y":122,"w":119,"h":34,"ms":420,"capa":"frente","v":116}],"ventanas":[{"x":40,"y":18,"w":48,"h":28,"vista":"campo"},{"x":424,"y":18,"w":48,"h":28,"vista":"campo"}],"paisaje":"llanos","dato":"Chinchorros en el recibo y estrella de la sabana","luz":"interior","puestos":[[3,3],[5,7],[10,4],[9,8],[6,4]],"base":"int-lobby","ascensor":[{"x":5,"y":1},{"x":6,"y":1},{"x":9,"y":1},{"x":10,"y":1}]},rejilla:[
+  "int-lobby-llanos":{...{"id":"int-lobby-llanos","nombre":"Hotel llanero","tipo":"interior","w":16,"h":12,"puertas":[{"x":7,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":7,"y":10},"fieras":[],"cofres":[],"vida":[{"x":170,"y":13,"w":44,"h":51,"ms":950,"capa":"suelo","v":0},{"x":298,"y":13,"w":44,"h":51,"ms":950,"capa":"suelo","v":51},{"x":80,"y":143,"w":21,"h":14,"ms":500,"capa":"frente","v":102},{"x":356,"y":122,"w":119,"h":34,"ms":420,"capa":"frente","v":116}],"muebles":[["lamparaPie",1,5,1],["chinchorro",11,4,4],["mecedora",11,8,1],["mecedora",13,8,1],["arpa",11,10,1],["lamparaPie",14,4,1],["mostrador",2,5,4],["silla",3,4,1],["mesa",11,6,2]],"ventanas":[{"x":40,"y":18,"w":48,"h":28,"vista":"campo"},{"x":424,"y":18,"w":48,"h":28,"vista":"campo"}],"paisaje":"llanos","dato":"Chinchorros en el recibo y estrella de la sabana","luz":"interior","puestos":[[3,3],[5,7],[10,4],[9,8],[6,4]],"base":"int-lobby","ascensor":[{"x":5,"y":1},{"x":6,"y":1},{"x":9,"y":1},{"x":10,"y":1}]},rejilla:[
    "################",
    "################",
    "#h..h..hh..h..h#",
@@ -2393,7 +3973,7 @@ const DATOS={
    "#hhhhh....hhhhh#",
    "#######d########"
   ]},
-  "int-lobby-maracaibo":{...{"id":"int-lobby-maracaibo","nombre":"Hotel del lago","tipo":"interior","w":16,"h":12,"puertas":[{"x":7,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":7,"y":10},"fieras":[],"cofres":[],"vida":[{"x":170,"y":13,"w":44,"h":51,"ms":950,"capa":"suelo","v":0},{"x":298,"y":13,"w":44,"h":51,"ms":950,"capa":"suelo","v":51},{"x":80,"y":143,"w":21,"h":14,"ms":500,"capa":"frente","v":102},{"x":454,"y":48,"w":21,"h":21,"ms":90,"capa":"frente","v":116}],"ventanas":[{"x":40,"y":19,"w":48,"h":27,"vista":"mar"},{"x":424,"y":19,"w":48,"h":27,"vista":"mar"}],"paisaje":"maracaibo","dato":"Mosaico, ventiladores y colores maracuchos","luz":"interior","puestos":[[3,3],[5,7],[10,4],[9,8],[6,4]],"base":"int-lobby","ascensor":[{"x":5,"y":1},{"x":6,"y":1},{"x":9,"y":1},{"x":10,"y":1}]},rejilla:[
+  "int-lobby-maracaibo":{...{"id":"int-lobby-maracaibo","nombre":"Hotel del lago","tipo":"interior","w":16,"h":12,"puertas":[{"x":7,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":7,"y":10},"fieras":[],"cofres":[],"vida":[{"x":170,"y":13,"w":44,"h":51,"ms":950,"capa":"suelo","v":0},{"x":298,"y":13,"w":44,"h":51,"ms":950,"capa":"suelo","v":51},{"x":80,"y":143,"w":21,"h":14,"ms":500,"capa":"frente","v":102},{"x":454,"y":48,"w":21,"h":21,"ms":90,"capa":"frente","v":116}],"muebles":[["lamparaPie",1,5,1],["sofa",11,4,3],["sofa",11,8,3],["ventilador",14,2,1],["lamparaPie",14,4,1],["mostrador",2,5,4],["silla",3,4,1],["mesa",11,6,2]],"ventanas":[{"x":40,"y":19,"w":48,"h":27,"vista":"mar"},{"x":424,"y":19,"w":48,"h":27,"vista":"mar"}],"paisaje":"maracaibo","dato":"Mosaico, ventiladores y colores maracuchos","luz":"interior","puestos":[[3,3],[5,7],[10,4],[9,8],[6,4]],"base":"int-lobby","ascensor":[{"x":5,"y":1},{"x":6,"y":1},{"x":9,"y":1},{"x":10,"y":1}]},rejilla:[
    "################",
    "################",
    "#h..h..hh..h..h#",
@@ -2407,7 +3987,7 @@ const DATOS={
    "#hhhhh....hhhhh#",
    "#######d########"
   ]},
-  "int-lobby":{...{"id":"int-lobby","nombre":"Vestíbulo","tipo":"interior","w":16,"h":12,"puertas":[{"x":7,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":7,"y":10},"fieras":[],"cofres":[],"vida":[{"x":146,"y":33,"w":9,"h":12,"ms":450,"capa":"suelo","v":0},{"x":170,"y":13,"w":44,"h":51,"ms":950,"capa":"suelo","v":12},{"x":298,"y":13,"w":44,"h":51,"ms":950,"capa":"suelo","v":63},{"x":80,"y":143,"w":21,"h":14,"ms":500,"capa":"frente","v":114},{"x":425,"y":303,"w":46,"h":25,"ms":260,"capa":"frente","v":128},{"x":77,"y":300,"w":37,"h":40,"ms":170,"capa":"frente","v":153}],"ventanas":[{"x":36,"y":15,"w":56,"h":29,"vista":"ciudad"},{"x":420,"y":15,"w":56,"h":29,"vista":"ciudad"}],"paisaje":"costa","dato":"Mármol y ascensores","luz":"interior","puestos":[[3,3],[5,7],[10,4],[9,8],[6,4]],"ascensor":[{"x":5,"y":1},{"x":6,"y":1},{"x":9,"y":1},{"x":10,"y":1}]},rejilla:[
+  "int-lobby":{...{"id":"int-lobby","nombre":"Vestíbulo","tipo":"interior","w":16,"h":12,"puertas":[{"x":7,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":7,"y":10},"fieras":[],"cofres":[],"vida":[{"x":146,"y":33,"w":9,"h":12,"ms":450,"capa":"suelo","v":0},{"x":170,"y":13,"w":44,"h":51,"ms":950,"capa":"suelo","v":12},{"x":298,"y":13,"w":44,"h":51,"ms":950,"capa":"suelo","v":63},{"x":80,"y":143,"w":21,"h":14,"ms":500,"capa":"frente","v":114},{"x":425,"y":303,"w":46,"h":25,"ms":260,"capa":"frente","v":128},{"x":77,"y":300,"w":37,"h":40,"ms":170,"capa":"frente","v":153}],"muebles":[["ventanaInterior",1,1,2],["ventanaInterior",13,1,2],["cuadro",3,1,1],["reloj",4,1,1],["cuadro",11,1,1],["cuadro",12,1,1],["computadora",2,5,1],["lamparaPie",1,5,1],["sofa",11,4,3],["sofa",11,8,3],["lamparaPie",14,4,1],["pecera",13,10,1],["silla",3,4,1],["mesa",11,6,2]],"ventanas":[{"x":36,"y":15,"w":56,"h":29,"vista":"ciudad"},{"x":420,"y":15,"w":56,"h":29,"vista":"ciudad"}],"paisaje":"costa","dato":"Mármol y ascensores","luz":"interior","puestos":[[3,3],[5,7],[10,4],[9,8],[6,4]],"ascensor":[{"x":5,"y":1},{"x":6,"y":1},{"x":9,"y":1},{"x":10,"y":1}]},rejilla:[
    "################",
    "################",
    "#h..h..hh..h..h#",
@@ -2436,7 +4016,7 @@ const DATOS={
    "#hhhh.......hh..hhh#",
    "#########d##########"
   ]},
-  "int-metro-llanos":{...{"id":"int-metro-llanos","nombre":"Metro de Valencia","tipo":"interior","w":20,"h":13,"puertas":[{"x":9,"y":12,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[{"x":1,"y":9,"dice":"Metro de Valencia: boleto en mano y sin correr, que el tren no se va solo."}],"parada":null,"entrada":{"x":9,"y":11},"fieras":[],"cofres":[],"vida":[{"x":84,"y":36,"w":55,"h":28,"ms":220,"capa":"suelo","v":0},{"x":500,"y":36,"w":55,"h":28,"ms":220,"capa":"suelo","v":28},{"x":316,"y":33,"w":9,"h":12,"ms":450,"capa":"suelo","v":56}],"paisaje":"llanos","dato":"El vestíbulo, camino a los andenes","luz":"interior","puestos":[[4,5],[15,5],[7,8],[12,7],[14,11]],"base":"int-metro"},rejilla:[
+  "int-metro-llanos":{...{"id":"int-metro-llanos","nombre":"Metro de Valencia","tipo":"interior","w":20,"h":13,"puertas":[{"x":9,"y":12,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[{"x":1,"y":9,"dice":"Metro de Valencia: boleto en mano y sin correr, que el tren no se va solo."}],"parada":null,"entrada":{"x":9,"y":11},"fieras":[],"cofres":[],"vida":[{"x":84,"y":36,"w":55,"h":28,"ms":220,"capa":"suelo","v":0},{"x":500,"y":36,"w":55,"h":28,"ms":220,"capa":"suelo","v":28},{"x":316,"y":33,"w":9,"h":12,"ms":450,"capa":"suelo","v":56}],"muebles":[["reloj",9,1,1]],"paisaje":"llanos","dato":"El vestíbulo, camino a los andenes","luz":"interior","puestos":[[4,5],[15,5],[7,8],[12,7],[14,11]],"base":"int-metro"},rejilla:[
    "####################",
    "####################",
    "#..................#",
@@ -2451,7 +4031,7 @@ const DATOS={
    "#hhhh.......hh..hhh#",
    "#########d##########"
   ]},
-  "int-metro":{...{"id":"int-metro","nombre":"Estación de metro","tipo":"interior","w":20,"h":13,"puertas":[{"x":9,"y":12,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[{"x":1,"y":9,"dice":"Línea 1: de Propatria a Palo Verde. El metro de Caracas abrió en 1983."}],"parada":null,"entrada":{"x":9,"y":11},"fieras":[],"cofres":[],"vida":[{"x":84,"y":36,"w":55,"h":28,"ms":220,"capa":"suelo","v":0},{"x":500,"y":36,"w":55,"h":28,"ms":220,"capa":"suelo","v":28},{"x":316,"y":33,"w":9,"h":12,"ms":450,"capa":"suelo","v":56}],"paisaje":"costa","dato":"Vestíbulo de estación con mural de cerámica","luz":"interior","puestos":[[4,5],[15,5],[7,8],[12,7],[14,11]]},rejilla:[
+  "int-metro":{...{"id":"int-metro","nombre":"Estación de metro","tipo":"interior","w":20,"h":13,"puertas":[{"x":9,"y":12,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[{"x":1,"y":9,"dice":"Línea 1: de Propatria a Palo Verde. El metro de Caracas abrió en 1983."}],"parada":null,"entrada":{"x":9,"y":11},"fieras":[],"cofres":[],"vida":[{"x":84,"y":36,"w":55,"h":28,"ms":220,"capa":"suelo","v":0},{"x":500,"y":36,"w":55,"h":28,"ms":220,"capa":"suelo","v":28},{"x":316,"y":33,"w":9,"h":12,"ms":450,"capa":"suelo","v":56}],"muebles":[["reloj",9,1,1]],"paisaje":"costa","dato":"Vestíbulo de estación con mural de cerámica","luz":"interior","puestos":[[4,5],[15,5],[7,8],[12,7],[14,11]]},rejilla:[
    "####################",
    "####################",
    "#..................#",
@@ -2466,7 +4046,7 @@ const DATOS={
    "#hhhh.......hh..hhh#",
    "#########d##########"
   ]},
-  "int-museo-amazonas":{...{"id":"int-museo-amazonas","nombre":"Museo del Orinoco","tipo":"interior","w":18,"h":12,"puertas":[{"x":8,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":8,"y":10},"fieras":[],"cofres":[],"vida":[],"paisaje":"amazonas","dato":"El Orinoco nace en Amazonas, en el cerro Delgado Chalbaud","luz":"interior","puestos":[[3,4],[14,4],[4,7],[13,7],[10,10]],"base":"int-museo"},rejilla:[
+  "int-museo-amazonas":{...{"id":"int-museo-amazonas","nombre":"Museo del Orinoco","tipo":"interior","w":18,"h":12,"puertas":[{"x":8,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":8,"y":10},"fieras":[],"cofres":[],"vida":[],"muebles":[["vitrina",1,8,3],["vitrina",14,5,3],["taburete",5,7,1],["taburete",6,7,1],["taburete",7,7,1],["taburete",10,7,1],["taburete",11,7,1],["taburete",12,7,1],["taburete",5,10,1],["taburete",6,10,1],["taburete",7,10,1],["taburete",11,10,1],["taburete",12,10,1]],"paisaje":"amazonas","dato":"El Orinoco nace en Amazonas, en el cerro Delgado Chalbaud","luz":"interior","puestos":[[3,4],[14,4],[4,7],[13,7],[10,10]],"base":"int-museo"},rejilla:[
    "##################",
    "##################",
    "#h.hhhhhhhhhh..hh#",
@@ -2480,7 +4060,7 @@ const DATOS={
    "#h..hhhh...hhh..h#",
    "########d#########"
   ]},
-  "int-museo-andes":{...{"id":"int-museo-andes","nombre":"Museo del Páramo","tipo":"interior","w":18,"h":12,"puertas":[{"x":8,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":8,"y":10},"fieras":[],"cofres":[],"vida":[],"paisaje":"andes","dato":"El frailejón crece apenas un centímetro al año","luz":"interior","puestos":[[3,4],[14,4],[4,7],[13,7],[10,10]],"base":"int-museo"},rejilla:[
+  "int-museo-andes":{...{"id":"int-museo-andes","nombre":"Museo del Páramo","tipo":"interior","w":18,"h":12,"puertas":[{"x":8,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":8,"y":10},"fieras":[],"cofres":[],"vida":[],"muebles":[["vitrina",1,8,3],["vitrina",14,5,3],["silla",5,7,1],["silla",6,7,1],["silla",7,7,1],["silla",10,7,1],["silla",11,7,1],["silla",12,7,1],["silla",5,10,1],["silla",6,10,1],["silla",7,10,1],["silla",11,10,1],["silla",12,10,1]],"paisaje":"andes","dato":"El frailejón crece apenas un centímetro al año","luz":"interior","puestos":[[3,4],[14,4],[4,7],[13,7],[10,10]],"base":"int-museo"},rejilla:[
    "##################",
    "##################",
    "#h.hhhhhhhhhh..hh#",
@@ -2494,7 +4074,7 @@ const DATOS={
    "#h..hhhh...hhh..h#",
    "########d#########"
   ]},
-  "int-museo-costa":{...{"id":"int-museo-costa","nombre":"Museo del Mar","tipo":"interior","w":18,"h":12,"puertas":[{"x":8,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":8,"y":10},"fieras":[],"cofres":[],"vida":[],"paisaje":"costa","dato":"En Cubagua y Margarita se pescaron perlas hace siglos","luz":"interior","puestos":[[3,4],[14,4],[4,7],[13,7],[10,10]],"base":"int-museo"},rejilla:[
+  "int-museo-costa":{...{"id":"int-museo-costa","nombre":"Museo del Mar","tipo":"interior","w":18,"h":12,"puertas":[{"x":8,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":8,"y":10},"fieras":[],"cofres":[],"vida":[],"muebles":[["vitrina",1,5,3],["vitrina",14,8,3],["silla",5,7,1],["silla",6,7,1],["silla",7,7,1],["silla",10,7,1],["silla",11,7,1],["silla",12,7,1],["silla",5,10,1],["silla",6,10,1],["silla",7,10,1],["silla",11,10,1],["silla",12,10,1]],"paisaje":"costa","dato":"En Cubagua y Margarita se pescaron perlas hace siglos","luz":"interior","puestos":[[3,4],[14,4],[4,7],[13,7],[10,10]],"base":"int-museo"},rejilla:[
    "##################",
    "##################",
    "#h.hhhhhhhhhh..hh#",
@@ -2508,7 +4088,7 @@ const DATOS={
    "#h..hhhh...hhh..h#",
    "########d#########"
   ]},
-  "int-museo-llanos":{...{"id":"int-museo-llanos","nombre":"Museo del Joropo","tipo":"interior","w":18,"h":12,"puertas":[{"x":8,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":8,"y":10},"fieras":[],"cofres":[],"vida":[],"paisaje":"llanos","dato":"El joropo llanero se toca con arpa, cuatro y maracas","luz":"interior","puestos":[[3,4],[14,4],[4,7],[13,7],[10,10]],"base":"int-museo"},rejilla:[
+  "int-museo-llanos":{...{"id":"int-museo-llanos","nombre":"Museo del Joropo","tipo":"interior","w":18,"h":12,"puertas":[{"x":8,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":8,"y":10},"fieras":[],"cofres":[],"vida":[],"muebles":[["arpa",7,3,1],["arpa",1,5,1],["vitrina",1,8,3],["vitrina",14,5,3],["arpa",14,8,1],["taburete",5,7,1],["taburete",6,7,1],["taburete",7,7,1],["taburete",10,7,1],["taburete",11,7,1],["taburete",12,7,1],["taburete",5,10,1],["taburete",6,10,1],["taburete",7,10,1],["taburete",11,10,1],["taburete",12,10,1]],"paisaje":"llanos","dato":"El joropo llanero se toca con arpa, cuatro y maracas","luz":"interior","puestos":[[3,4],[14,4],[4,7],[13,7],[10,10]],"base":"int-museo"},rejilla:[
    "##################",
    "##################",
    "#h.hhhhhhhhhh..hh#",
@@ -2522,7 +4102,7 @@ const DATOS={
    "#h..hhhh...hhh..h#",
    "########d#########"
   ]},
-  "int-museo-maracaibo":{...{"id":"int-museo-maracaibo","nombre":"Museo del Lago","tipo":"interior","w":18,"h":12,"puertas":[{"x":8,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":8,"y":10},"fieras":[],"cofres":[],"vida":[],"paisaje":"maracaibo","dato":"El puente Rafael Urdaneta cruza el lago desde 1962","luz":"interior","puestos":[[3,4],[14,4],[4,7],[13,7],[10,10]],"base":"int-museo"},rejilla:[
+  "int-museo-maracaibo":{...{"id":"int-museo-maracaibo","nombre":"Museo del Lago","tipo":"interior","w":18,"h":12,"puertas":[{"x":8,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":8,"y":10},"fieras":[],"cofres":[],"vida":[],"muebles":[["vitrina",1,5,3],["vitrina",14,8,3],["silla",5,7,1],["silla",6,7,1],["silla",7,7,1],["silla",10,7,1],["silla",11,7,1],["silla",12,7,1],["silla",5,10,1],["silla",6,10,1],["silla",7,10,1],["silla",11,10,1],["silla",12,10,1]],"paisaje":"maracaibo","dato":"El puente Rafael Urdaneta cruza el lago desde 1962","luz":"interior","puestos":[[3,4],[14,4],[4,7],[13,7],[10,10]],"base":"int-museo"},rejilla:[
    "##################",
    "##################",
    "#h.hhhhhhhhhh..hh#",
@@ -2536,7 +4116,7 @@ const DATOS={
    "#h..hhhh...hhh..h#",
    "########d#########"
   ]},
-  "int-museo":{...{"id":"int-museo","nombre":"Museo y teatro","tipo":"interior","w":18,"h":12,"puertas":[{"x":8,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":8,"y":10},"fieras":[],"cofres":[],"vida":[{"x":262,"y":62,"w":52,"h":56,"ms":300,"capa":"frente","v":0},{"x":70,"y":154,"w":9,"h":9,"ms":380,"capa":"suelo","v":56},{"x":494,"y":250,"w":9,"h":9,"ms":380,"capa":"suelo","v":65}],"paisaje":"coro","dato":"Vasijas, piedras y escenario","luz":"interior","puestos":[[3,4],[14,4],[4,7],[13,7],[10,10]]},rejilla:[
+  "int-museo":{...{"id":"int-museo","nombre":"Museo y teatro","tipo":"interior","w":18,"h":12,"puertas":[{"x":8,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":8,"y":10},"fieras":[],"cofres":[],"vida":[{"x":262,"y":62,"w":52,"h":56,"ms":300,"capa":"frente","v":0},{"x":70,"y":154,"w":9,"h":9,"ms":380,"capa":"suelo","v":56},{"x":494,"y":250,"w":9,"h":9,"ms":380,"capa":"suelo","v":65}],"muebles":[["vitrina",1,5,3],["vitrina",1,8,3],["vitrina",14,5,3],["vitrina",14,8,3]],"paisaje":"coro","dato":"Vasijas, piedras y escenario","luz":"interior","puestos":[[3,4],[14,4],[4,7],[13,7],[10,10]]},rejilla:[
    "##################",
    "##################",
    "#h.hhhhhhhhhh..hh#",
@@ -2550,7 +4130,7 @@ const DATOS={
    "#h..hhhh...hhh..h#",
    "########d#########"
   ]},
-  "int-musica-amazonas":{...{"id":"int-musica-amazonas","nombre":"Casa de música del río","tipo":"interior","w":18,"h":12,"puertas":[{"x":8,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":8,"y":10},"fieras":[],"cofres":[],"vida":[{"x":190,"y":30,"w":46,"h":54,"ms":260,"capa":"frente","v":0},{"x":334,"y":44,"w":46,"h":54,"ms":260,"capa":"frente","v":54},{"x":164,"y":218,"w":87,"h":34,"ms":420,"capa":"frente","v":108},{"x":324,"y":218,"w":87,"h":34,"ms":420,"capa":"frente","v":142},{"x":96,"y":323,"w":32,"h":24,"ms":420,"capa":"suelo","v":176}],"ventanas":[{"x":36,"y":18,"w":56,"h":28,"vista":"campo"},{"x":484,"y":14,"w":56,"h":33,"vista":"campo"}],"paisaje":"amazonas","dato":"Aquí se ensaya en chinchorro y con las puertas abiertas","luz":"interior","puestos":[[4,4],[13,4],[8,4],[3,7],[13,8]],"base":"int-musica"},rejilla:[
+  "int-musica-amazonas":{...{"id":"int-musica-amazonas","nombre":"Casa de música del río","tipo":"interior","w":18,"h":12,"puertas":[{"x":8,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":8,"y":10},"fieras":[],"cofres":[],"vida":[{"x":190,"y":30,"w":46,"h":54,"ms":260,"capa":"frente","v":0},{"x":334,"y":44,"w":46,"h":54,"ms":260,"capa":"frente","v":54},{"x":164,"y":218,"w":87,"h":34,"ms":420,"capa":"frente","v":108},{"x":324,"y":218,"w":87,"h":34,"ms":420,"capa":"frente","v":142},{"x":96,"y":323,"w":32,"h":24,"ms":420,"capa":"suelo","v":176}],"muebles":[["lamparaPie",4,2,1],["chinchorro",5,7,3],["chinchorro",10,7,3],["gato",3,10,1],["silla",9,2,1],["taburete",5,9,1],["taburete",7,9,1],["taburete",10,9,1],["taburete",12,9,1]],"ventanas":[{"x":36,"y":18,"w":56,"h":28,"vista":"campo"},{"x":484,"y":14,"w":56,"h":33,"vista":"campo"}],"paisaje":"amazonas","dato":"Aquí se ensaya en chinchorro y con las puertas abiertas","luz":"interior","puestos":[[4,4],[13,4],[8,4],[3,7],[13,8]],"base":"int-musica"},rejilla:[
    "##################",
    "##################",
    "#hhhhhhhhhhhhhh..#",
@@ -2564,7 +4144,7 @@ const DATOS={
    "#h.h............h#",
    "########d#########"
   ]},
-  "int-musica-andes":{...{"id":"int-musica-andes","nombre":"Casa de música andina","tipo":"interior","w":18,"h":12,"puertas":[{"x":8,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":8,"y":10},"fieras":[],"cofres":[],"vida":[{"x":190,"y":30,"w":46,"h":54,"ms":260,"capa":"frente","v":0},{"x":334,"y":44,"w":46,"h":54,"ms":260,"capa":"frente","v":54},{"x":96,"y":323,"w":32,"h":24,"ms":420,"capa":"suelo","v":108}],"ventanas":[{"x":40,"y":18,"w":48,"h":28,"vista":"montana"},{"x":484,"y":14,"w":56,"h":33,"vista":"campo"}],"paisaje":"andes","dato":"En los Andes el violín acompaña valses y paraduras","luz":"interior","puestos":[[4,4],[13,4],[8,4],[3,7],[13,8]],"base":"int-musica"},rejilla:[
+  "int-musica-andes":{...{"id":"int-musica-andes","nombre":"Casa de música andina","tipo":"interior","w":18,"h":12,"puertas":[{"x":8,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":8,"y":10},"fieras":[],"cofres":[],"vida":[{"x":190,"y":30,"w":46,"h":54,"ms":260,"capa":"frente","v":0},{"x":334,"y":44,"w":46,"h":54,"ms":260,"capa":"frente","v":54},{"x":96,"y":323,"w":32,"h":24,"ms":420,"capa":"suelo","v":108}],"muebles":[["piano",6,3,1],["piano",1,3,1],["lamparaPie",4,2,1],["librero",14,4,3],["gato",3,10,1],["silla",9,2,1],["silla",2,4,1],["silla",5,8,1],["silla",7,7,1],["silla",10,7,1],["silla",12,8,1]],"ventanas":[{"x":40,"y":18,"w":48,"h":28,"vista":"montana"},{"x":484,"y":14,"w":56,"h":33,"vista":"campo"}],"paisaje":"andes","dato":"En los Andes el violín acompaña valses y paraduras","luz":"interior","puestos":[[4,4],[13,4],[8,4],[3,7],[13,8]],"base":"int-musica"},rejilla:[
    "##################",
    "##################",
    "#hhhhhhhhhhh.hhhh#",
@@ -2578,7 +4158,7 @@ const DATOS={
    "#h.h............h#",
    "########d#########"
   ]},
-  "int-musica-coro":{...{"id":"int-musica-coro","nombre":"Casa del tambor coriano","tipo":"interior","w":18,"h":12,"puertas":[{"x":8,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":8,"y":10},"fieras":[],"cofres":[],"vida":[{"x":190,"y":30,"w":46,"h":54,"ms":260,"capa":"frente","v":0},{"x":334,"y":44,"w":46,"h":54,"ms":260,"capa":"frente","v":54},{"x":96,"y":323,"w":32,"h":24,"ms":420,"capa":"suelo","v":108}],"ventanas":[{"x":40,"y":18,"w":48,"h":28,"vista":"campo"},{"x":484,"y":14,"w":56,"h":33,"vista":"campo"}],"paisaje":"coro","dato":"En Falcón el tambor suena fuerte en diciembre","luz":"interior","puestos":[[4,4],[13,4],[8,4],[3,7],[13,8]],"base":"int-musica"},rejilla:[
+  "int-musica-coro":{...{"id":"int-musica-coro","nombre":"Casa del tambor coriano","tipo":"interior","w":18,"h":12,"puertas":[{"x":8,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":8,"y":10},"fieras":[],"cofres":[],"vida":[{"x":190,"y":30,"w":46,"h":54,"ms":260,"capa":"frente","v":0},{"x":334,"y":44,"w":46,"h":54,"ms":260,"capa":"frente","v":54},{"x":96,"y":323,"w":32,"h":24,"ms":420,"capa":"suelo","v":108}],"muebles":[["piano",1,3,1],["lamparaPie",4,2,1],["librero",14,4,3],["mecedora",5,7,1],["mecedora",6,7,1],["mecedora",11,7,1],["mecedora",12,7,1],["gato",3,10,1],["silla",9,2,1],["silla",2,4,1],["taburete",5,10,1],["taburete",7,10,1],["taburete",10,10,1],["taburete",12,10,1]],"ventanas":[{"x":40,"y":18,"w":48,"h":28,"vista":"campo"},{"x":484,"y":14,"w":56,"h":33,"vista":"campo"}],"paisaje":"coro","dato":"En Falcón el tambor suena fuerte en diciembre","luz":"interior","puestos":[[4,4],[13,4],[8,4],[3,7],[13,8]],"base":"int-musica"},rejilla:[
    "##################",
    "##################",
    "#hhhhhhhhhhhhhh..#",
@@ -2592,7 +4172,7 @@ const DATOS={
    "#h.h.h.h..h.h...h#",
    "########d#########"
   ]},
-  "int-musica-costa":{...{"id":"int-musica-costa","nombre":"Casa del tambor","tipo":"interior","w":18,"h":12,"puertas":[{"x":8,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":8,"y":10},"fieras":[],"cofres":[],"vida":[{"x":190,"y":30,"w":46,"h":54,"ms":260,"capa":"frente","v":0},{"x":334,"y":44,"w":46,"h":54,"ms":260,"capa":"frente","v":54},{"x":96,"y":323,"w":32,"h":24,"ms":420,"capa":"suelo","v":108}],"ventanas":[{"x":40,"y":18,"w":48,"h":28,"vista":"mar"},{"x":484,"y":14,"w":56,"h":33,"vista":"campo"}],"paisaje":"costa","dato":"El culo e puya es tambor de Barlovento","luz":"interior","puestos":[[4,4],[13,4],[8,4],[3,7],[13,8]],"base":"int-musica"},rejilla:[
+  "int-musica-costa":{...{"id":"int-musica-costa","nombre":"Casa del tambor","tipo":"interior","w":18,"h":12,"puertas":[{"x":8,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":8,"y":10},"fieras":[],"cofres":[],"vida":[{"x":190,"y":30,"w":46,"h":54,"ms":260,"capa":"frente","v":0},{"x":334,"y":44,"w":46,"h":54,"ms":260,"capa":"frente","v":54},{"x":96,"y":323,"w":32,"h":24,"ms":420,"capa":"suelo","v":108}],"muebles":[["lamparaPie",4,2,1],["librero",14,4,3],["gato",3,10,1],["silla",9,2,1],["taburete",5,9,1],["taburete",7,10,1],["taburete",10,10,1],["taburete",12,9,1]],"ventanas":[{"x":40,"y":18,"w":48,"h":28,"vista":"mar"},{"x":484,"y":14,"w":56,"h":33,"vista":"campo"}],"paisaje":"costa","dato":"El culo e puya es tambor de Barlovento","luz":"interior","puestos":[[4,4],[13,4],[8,4],[3,7],[13,8]],"base":"int-musica"},rejilla:[
    "##################",
    "##################",
    "#hhhhhhhhhhhhhh..#",
@@ -2606,7 +4186,7 @@ const DATOS={
    "#h.h...h..h.....h#",
    "########d#########"
   ]},
-  "int-musica-maracaibo":{...{"id":"int-musica-maracaibo","nombre":"Casa de la gaita","tipo":"interior","w":18,"h":12,"puertas":[{"x":8,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":8,"y":10},"fieras":[],"cofres":[],"vida":[{"x":190,"y":30,"w":46,"h":54,"ms":260,"capa":"frente","v":0},{"x":334,"y":44,"w":46,"h":54,"ms":260,"capa":"frente","v":54},{"x":134,"y":176,"w":21,"h":21,"ms":90,"capa":"frente","v":108},{"x":96,"y":323,"w":32,"h":24,"ms":420,"capa":"suelo","v":129}],"ventanas":[{"x":40,"y":19,"w":48,"h":27,"vista":"mar"},{"x":484,"y":14,"w":56,"h":33,"vista":"campo"}],"paisaje":"maracaibo","dato":"Furro, tambora, charrasca y cuatro","luz":"interior","puestos":[[4,4],[13,4],[8,4],[3,7],[13,8]],"base":"int-musica"},rejilla:[
+  "int-musica-maracaibo":{...{"id":"int-musica-maracaibo","nombre":"Casa de la gaita","tipo":"interior","w":18,"h":12,"puertas":[{"x":8,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":8,"y":10},"fieras":[],"cofres":[],"vida":[{"x":190,"y":30,"w":46,"h":54,"ms":260,"capa":"frente","v":0},{"x":334,"y":44,"w":46,"h":54,"ms":260,"capa":"frente","v":54},{"x":134,"y":176,"w":21,"h":21,"ms":90,"capa":"frente","v":108},{"x":96,"y":323,"w":32,"h":24,"ms":420,"capa":"suelo","v":129}],"muebles":[["lamparaPie",4,2,1],["librero",14,4,3],["ventilador",4,6,1],["gato",3,10,1],["silla",9,2,1],["silla",5,9,1],["silla",6,9,1],["silla",11,9,1],["silla",12,9,1]],"ventanas":[{"x":40,"y":19,"w":48,"h":27,"vista":"mar"},{"x":484,"y":14,"w":56,"h":33,"vista":"campo"}],"paisaje":"maracaibo","dato":"Furro, tambora, charrasca y cuatro","luz":"interior","puestos":[[4,4],[13,4],[8,4],[3,7],[13,8]],"base":"int-musica"},rejilla:[
    "##################",
    "##################",
    "#hhhhhhhhhhhhhh..#",
@@ -2620,7 +4200,7 @@ const DATOS={
    "#h.h............h#",
    "########d#########"
   ]},
-  "int-musica":{...{"id":"int-musica","nombre":"Casa de la música","tipo":"interior","w":18,"h":12,"puertas":[{"x":8,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":8,"y":10},"fieras":[],"cofres":[],"vida":[{"x":190,"y":30,"w":46,"h":54,"ms":260,"capa":"frente","v":0},{"x":334,"y":44,"w":46,"h":54,"ms":260,"capa":"frente","v":54},{"x":58,"y":22,"w":46,"h":54,"ms":260,"capa":"frente","v":108},{"x":424,"y":30,"w":30,"h":24,"ms":300,"capa":"frente","v":162},{"x":96,"y":323,"w":32,"h":24,"ms":420,"capa":"suelo","v":186}],"ventanas":[{"x":36,"y":15,"w":56,"h":29,"vista":"campo"},{"x":484,"y":14,"w":56,"h":33,"vista":"campo"}],"paisaje":"llanos","dato":"Arpa, cuatro y maracas","luz":"interior","puestos":[[4,4],[13,4],[8,4],[3,7],[13,8]]},rejilla:[
+  "int-musica":{...{"id":"int-musica","nombre":"Casa de la música","tipo":"interior","w":18,"h":12,"puertas":[{"x":8,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":8,"y":10},"fieras":[],"cofres":[],"vida":[{"x":190,"y":30,"w":46,"h":54,"ms":260,"capa":"frente","v":0},{"x":334,"y":44,"w":46,"h":54,"ms":260,"capa":"frente","v":54},{"x":58,"y":22,"w":46,"h":54,"ms":260,"capa":"frente","v":108},{"x":424,"y":30,"w":30,"h":24,"ms":300,"capa":"frente","v":162},{"x":96,"y":323,"w":32,"h":24,"ms":420,"capa":"suelo","v":186}],"muebles":[["ventanaInterior",1,1,2],["arpa",6,3,1],["piano",1,3,1],["lamparaPie",4,2,1],["librero",14,4,3],["radio",13,2,1],["piano",15,9,1],["gato",3,10,1],["silla",9,2,1],["silla",2,4,1],["silla",5,8,1],["silla",7,7,1],["silla",10,7,1],["silla",12,8,1]],"ventanas":[{"x":36,"y":15,"w":56,"h":29,"vista":"campo"},{"x":484,"y":14,"w":56,"h":33,"vista":"campo"}],"paisaje":"llanos","dato":"Arpa, cuatro y maracas","luz":"interior","puestos":[[4,4],[13,4],[8,4],[3,7],[13,8]]},rejilla:[
    "##################",
    "##################",
    "#hhhhhhhhhhhhh.hh#",
@@ -2634,7 +4214,7 @@ const DATOS={
    "#h.h............h#",
    "########d#########"
   ]},
-  "int-oficina":{...{"id":"int-oficina","nombre":"Oficina","tipo":"interior","w":16,"h":11,"puertas":[],"gente":[{"x":6,"y":5,"id":"ejecutiva","nombre":"Licenciada Mariana","dice":"1:Desde el piso seis se ve hasta el cerro. ¡Así da gusto trabajar!|0:El café está al fondo, sírvase sin pena."},{"x":11,"y":6,"id":"estudiante","nombre":"Pasante Luis","dice":"3:Hago pasantías y me toca presentar el informe en la junta.|1:Si sale bien, invito las empanadas."},{"x":4,"y":8,"id":"motorizado","nombre":"Mensajero Yorman","dice":"0:Traje un sobre del piso once. Por las escaleras ni loco.|1:¡Bendito sea el ascensor!"}],"carteles":[],"parada":null,"entrada":{"x":2,"y":2},"fieras":[],"cofres":[],"vida":[{"x":176,"y":111,"w":21,"h":14,"ms":500,"capa":"frente","v":0},{"x":272,"y":111,"w":21,"h":14,"ms":500,"capa":"frente","v":14},{"x":176,"y":271,"w":21,"h":14,"ms":500,"capa":"frente","v":28},{"x":272,"y":271,"w":21,"h":14,"ms":500,"capa":"frente","v":42},{"x":407,"y":167,"w":18,"h":22,"ms":240,"capa":"frente","v":56},{"x":454,"y":240,"w":21,"h":21,"ms":90,"capa":"frente","v":78},{"x":38,"y":258,"w":20,"h":18,"ms":260,"capa":"frente","v":99}],"ventanas":[{"x":132,"y":9,"w":344,"h":51,"vista":"ciudad"}],"paisaje":"costa","dato":"La ciudad entera tras el ventanal","luz":"interior","puestos":[],"ascensor":[{"x":2,"y":1}]},rejilla:[
+  "int-oficina":{...{"id":"int-oficina","nombre":"Oficina","tipo":"interior","w":16,"h":11,"puertas":[],"gente":[{"x":6,"y":5,"id":"ejecutiva","nombre":"Licenciada Mariana","dice":"1:Desde el piso seis se ve hasta el cerro. ¡Así da gusto trabajar!|0:El café está al fondo, sírvase sin pena."},{"x":11,"y":6,"id":"estudiante","nombre":"Pasante Luis","dice":"3:Hago pasantías y me toca presentar el informe en la junta.|1:Si sale bien, invito las empanadas."},{"x":4,"y":8,"id":"motorizado","nombre":"Mensajero Yorman","dice":"0:Traje un sobre del piso once. Por las escaleras ni loco.|1:¡Bendito sea el ascensor!"}],"carteles":[],"parada":null,"entrada":{"x":2,"y":2},"fieras":[],"cofres":[],"vida":[{"x":176,"y":111,"w":21,"h":14,"ms":500,"capa":"frente","v":0},{"x":272,"y":111,"w":21,"h":14,"ms":500,"capa":"frente","v":14},{"x":176,"y":271,"w":21,"h":14,"ms":500,"capa":"frente","v":28},{"x":272,"y":271,"w":21,"h":14,"ms":500,"capa":"frente","v":42},{"x":407,"y":167,"w":18,"h":22,"ms":240,"capa":"frente","v":56},{"x":454,"y":240,"w":21,"h":21,"ms":90,"capa":"frente","v":78},{"x":38,"y":258,"w":20,"h":18,"ms":260,"capa":"frente","v":99}],"muebles":[["escritorio",5,4,1],["escritorio",8,4,1],["escritorio",5,9,1],["escritorio",8,9,1],["lamparaPie",14,2,1],["librero",1,4,1],["librero",1,5,1],["ventilador",14,8,1],["sofa",11,9,3],["silla",5,5,1],["silla",8,5,1],["silla",5,8,1],["silla",8,8,1],["mesa",12,6,2],["silla",12,5,1],["silla",12,7,1],["silla",13,5,1],["silla",13,7,1]],"ventanas":[{"x":132,"y":9,"w":344,"h":51,"vista":"ciudad"}],"paisaje":"costa","dato":"La ciudad entera tras el ventanal","luz":"interior","puestos":[],"ascensor":[{"x":2,"y":1}]},rejilla:[
    "################",
    "##h#############",
    "#h..h.........h#",
@@ -2669,7 +4249,7 @@ const DATOS={
    "#....................#",
    "##########dd##########"
   ]},
-  "int-posada-amazonas":{...{"id":"int-posada-amazonas","nombre":"Posada del río","tipo":"interior","w":20,"h":13,"puertas":[{"x":6,"y":12,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":6,"y":11},"fieras":[],"cofres":[],"vida":[{"x":356,"y":90,"w":55,"h":34,"ms":420,"capa":"frente","v":0},{"x":516,"y":90,"w":87,"h":34,"ms":420,"capa":"frente","v":34},{"x":68,"y":250,"w":87,"h":34,"ms":420,"capa":"frente","v":68},{"x":288,"y":131,"w":32,"h":24,"ms":420,"capa":"suelo","v":102},{"x":484,"y":282,"w":87,"h":34,"ms":420,"capa":"frente","v":126}],"ventanas":[{"x":420,"y":18,"w":56,"h":28,"vista":"campo"},{"x":548,"y":18,"w":56,"h":28,"vista":"campo"}],"paisaje":"amazonas","dato":"Chinchorro con mosquitero y una curiara en el patio","luz":"interior","puestos":[[4,6],[8,3],[13,5],[14,8],[4,11]],"base":"int-posada"},rejilla:[
+  "int-posada-amazonas":{...{"id":"int-posada-amazonas","nombre":"Posada del río","tipo":"interior","w":20,"h":13,"puertas":[{"x":6,"y":12,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":6,"y":11},"fieras":[],"cofres":[],"vida":[{"x":356,"y":90,"w":55,"h":34,"ms":420,"capa":"frente","v":0},{"x":516,"y":90,"w":87,"h":34,"ms":420,"capa":"frente","v":34},{"x":68,"y":250,"w":87,"h":34,"ms":420,"capa":"frente","v":68},{"x":288,"y":131,"w":32,"h":24,"ms":420,"capa":"suelo","v":102},{"x":484,"y":282,"w":87,"h":34,"ms":420,"capa":"frente","v":126}],"muebles":[["cofre",13,2,1],["chinchorro",11,3,2],["chinchorro",16,3,3],["lamparaPie",14,3,1],["chinchorro",2,8,3],["tinaja",8,2,1],["gato",9,4,1],["chinchorro",15,9,3],["silla",15,3,1],["mesa",15,2,1],["mostrador",2,4,3],["mesa",2,11,2],["taburete",1,9,1],["taburete",5,11,1],["mesa",7,7,2],["silla",6,7,1],["silla",9,7,1],["silla",7,8,1]],"ventanas":[{"x":420,"y":18,"w":56,"h":28,"vista":"campo"},{"x":548,"y":18,"w":56,"h":28,"vista":"campo"}],"paisaje":"amazonas","dato":"Chinchorro con mosquitero y una curiara en el patio","luz":"interior","puestos":[[4,6],[8,3],[13,5],[14,8],[4,11]],"base":"int-posada"},rejilla:[
    "####################",
    "####################",
    "#hhhh...h.#hhhhhhhh#",
@@ -2684,7 +4264,7 @@ const DATOS={
    "#hhh.h..hh#..hhhhhh#",
    "######d#############"
   ]},
-  "int-posada-coro":{...{"id":"int-posada-coro","nombre":"Posada de adobe","tipo":"interior","w":20,"h":13,"puertas":[{"x":6,"y":12,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":6,"y":11},"fieras":[],"cofres":[],"vida":[{"x":390,"y":48,"w":21,"h":21,"ms":90,"capa":"frente","v":0},{"x":288,"y":131,"w":32,"h":24,"ms":420,"capa":"suelo","v":21},{"x":484,"y":282,"w":87,"h":34,"ms":420,"capa":"frente","v":45}],"ventanas":[{"x":424,"y":18,"w":48,"h":28,"vista":"campo"},{"x":552,"y":18,"w":48,"h":28,"vista":"campo"}],"paisaje":"coro","dato":"Patio de barro con cardones","luz":"interior","puestos":[[4,6],[8,3],[13,5],[14,8],[4,11]],"base":"int-posada"},rejilla:[
+  "int-posada-coro":{...{"id":"int-posada-coro","nombre":"Posada de adobe","tipo":"interior","w":20,"h":13,"puertas":[{"x":6,"y":12,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":6,"y":11},"fieras":[],"cofres":[],"vida":[{"x":390,"y":48,"w":21,"h":21,"ms":90,"capa":"frente","v":0},{"x":288,"y":131,"w":32,"h":24,"ms":420,"capa":"suelo","v":21},{"x":484,"y":282,"w":87,"h":34,"ms":420,"capa":"frente","v":45}],"muebles":[["cofre",13,2,1],["cama",11,3,2],["cama",16,3,2],["ventilador",12,2,1],["lamparaPie",14,3,1],["sofa",2,8,3],["mecedora",1,9,1],["mecedora",5,11,1],["tinaja",8,2,1],["gato",9,4,1],["chinchorro",15,9,3],["tinaja",12,9,1],["silla",15,3,1],["mesa",15,2,1],["mostrador",2,4,3],["mesa",2,11,2],["mesa",7,7,2],["silla",6,7,1],["silla",9,7,1],["silla",7,8,1]],"ventanas":[{"x":424,"y":18,"w":48,"h":28,"vista":"campo"},{"x":552,"y":18,"w":48,"h":28,"vista":"campo"}],"paisaje":"coro","dato":"Patio de barro con cardones","luz":"interior","puestos":[[4,6],[8,3],[13,5],[14,8],[4,11]],"base":"int-posada"},rejilla:[
    "####################",
    "####################",
    "#hhhh...h.#hhhhhhh.#",
@@ -2699,7 +4279,7 @@ const DATOS={
    "#hhh.h..hh#..hhhhhh#",
    "######d#############"
   ]},
-  "int-posada-costa":{...{"id":"int-posada-costa","nombre":"Posada de playa","tipo":"interior","w":20,"h":13,"puertas":[{"x":6,"y":12,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":6,"y":11},"fieras":[],"cofres":[],"vida":[{"x":288,"y":131,"w":32,"h":24,"ms":420,"capa":"suelo","v":0},{"x":484,"y":282,"w":87,"h":34,"ms":420,"capa":"frente","v":24}],"ventanas":[{"x":424,"y":18,"w":48,"h":28,"vista":"mar"},{"x":552,"y":18,"w":48,"h":28,"vista":"mar"}],"paisaje":"costa","dato":"Blanco, azul y arena en las sandalias","luz":"interior","puestos":[[4,6],[8,3],[13,5],[14,8],[4,11]],"base":"int-posada"},rejilla:[
+  "int-posada-costa":{...{"id":"int-posada-costa","nombre":"Posada de playa","tipo":"interior","w":20,"h":13,"puertas":[{"x":6,"y":12,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":6,"y":11},"fieras":[],"cofres":[],"vida":[{"x":288,"y":131,"w":32,"h":24,"ms":420,"capa":"suelo","v":0},{"x":484,"y":282,"w":87,"h":34,"ms":420,"capa":"frente","v":24}],"muebles":[["cofre",13,2,1],["cama",11,3,2],["cama",16,3,2],["lamparaPie",14,3,1],["sofa",2,8,3],["mecedora",1,9,1],["mecedora",5,11,1],["tinaja",8,2,1],["gato",9,4,1],["chinchorro",15,9,3],["silla",15,3,1],["mesa",15,2,1],["mostrador",2,4,3],["mesa",2,11,2],["mesa",7,7,2],["silla",6,7,1],["silla",9,7,1],["silla",7,8,1]],"ventanas":[{"x":424,"y":18,"w":48,"h":28,"vista":"mar"},{"x":552,"y":18,"w":48,"h":28,"vista":"mar"}],"paisaje":"costa","dato":"Blanco, azul y arena en las sandalias","luz":"interior","puestos":[[4,6],[8,3],[13,5],[14,8],[4,11]],"base":"int-posada"},rejilla:[
    "####################",
    "####################",
    "#hhhh...h.#hhhhhhh.#",
@@ -2714,7 +4294,7 @@ const DATOS={
    "#hhh.h..hh#..hhhhhh#",
    "######d#############"
   ]},
-  "int-posada-llanos":{...{"id":"int-posada-llanos","nombre":"Posada llanera","tipo":"interior","w":20,"h":13,"puertas":[{"x":6,"y":12,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":6,"y":11},"fieras":[],"cofres":[],"vida":[{"x":356,"y":90,"w":55,"h":34,"ms":420,"capa":"frente","v":0},{"x":516,"y":90,"w":87,"h":34,"ms":420,"capa":"frente","v":34},{"x":68,"y":250,"w":87,"h":34,"ms":420,"capa":"frente","v":68},{"x":288,"y":131,"w":32,"h":24,"ms":420,"capa":"suelo","v":102},{"x":484,"y":282,"w":87,"h":34,"ms":420,"capa":"frente","v":126}],"ventanas":[{"x":424,"y":18,"w":48,"h":28,"vista":"campo"},{"x":552,"y":18,"w":48,"h":28,"vista":"campo"}],"paisaje":"llanos","dato":"Chinchorros y arpa en el patio","luz":"interior","puestos":[[4,6],[8,3],[13,5],[14,8],[4,11]],"base":"int-posada"},rejilla:[
+  "int-posada-llanos":{...{"id":"int-posada-llanos","nombre":"Posada llanera","tipo":"interior","w":20,"h":13,"puertas":[{"x":6,"y":12,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":6,"y":11},"fieras":[],"cofres":[],"vida":[{"x":356,"y":90,"w":55,"h":34,"ms":420,"capa":"frente","v":0},{"x":516,"y":90,"w":87,"h":34,"ms":420,"capa":"frente","v":34},{"x":68,"y":250,"w":87,"h":34,"ms":420,"capa":"frente","v":68},{"x":288,"y":131,"w":32,"h":24,"ms":420,"capa":"suelo","v":102},{"x":484,"y":282,"w":87,"h":34,"ms":420,"capa":"frente","v":126}],"muebles":[["cofre",13,2,1],["chinchorro",11,3,2],["chinchorro",16,3,3],["lamparaPie",14,3,1],["chinchorro",2,8,3],["tinaja",8,2,1],["gato",9,4,1],["chinchorro",15,9,3],["arpa",12,9,1],["silla",15,3,1],["mesa",15,2,1],["mostrador",2,4,3],["mesa",2,11,2],["taburete",1,9,1],["taburete",5,11,1],["mesa",7,7,2],["silla",6,7,1],["silla",9,7,1],["silla",7,8,1]],"ventanas":[{"x":424,"y":18,"w":48,"h":28,"vista":"campo"},{"x":552,"y":18,"w":48,"h":28,"vista":"campo"}],"paisaje":"llanos","dato":"Chinchorros y arpa en el patio","luz":"interior","puestos":[[4,6],[8,3],[13,5],[14,8],[4,11]],"base":"int-posada"},rejilla:[
    "####################",
    "####################",
    "#hhhh...h.#hhhhhhhh#",
@@ -2729,7 +4309,7 @@ const DATOS={
    "#hhh.h..hh#..hhhhhh#",
    "######d#############"
   ]},
-  "int-posada-maracaibo":{...{"id":"int-posada-maracaibo","nombre":"Posada de Santa Lucía","tipo":"interior","w":20,"h":13,"puertas":[{"x":6,"y":12,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":6,"y":11},"fieras":[],"cofres":[],"vida":[{"x":288,"y":131,"w":32,"h":24,"ms":420,"capa":"suelo","v":0},{"x":294,"y":144,"w":21,"h":21,"ms":90,"capa":"frente","v":24},{"x":484,"y":282,"w":87,"h":34,"ms":420,"capa":"frente","v":45}],"ventanas":[{"x":424,"y":19,"w":48,"h":27,"vista":"mar"},{"x":552,"y":19,"w":48,"h":27,"vista":"mar"}],"paisaje":"maracaibo","dato":"Colores vivos y ventilador toda la noche","luz":"interior","puestos":[[4,6],[8,3],[13,5],[14,8],[4,11]],"base":"int-posada"},rejilla:[
+  "int-posada-maracaibo":{...{"id":"int-posada-maracaibo","nombre":"Posada de Santa Lucía","tipo":"interior","w":20,"h":13,"puertas":[{"x":6,"y":12,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":6,"y":11},"fieras":[],"cofres":[],"vida":[{"x":288,"y":131,"w":32,"h":24,"ms":420,"capa":"suelo","v":0},{"x":294,"y":144,"w":21,"h":21,"ms":90,"capa":"frente","v":24},{"x":484,"y":282,"w":87,"h":34,"ms":420,"capa":"frente","v":45}],"muebles":[["cofre",13,2,1],["cama",11,3,2],["cama",16,3,2],["lamparaPie",14,3,1],["sofa",2,8,3],["mecedora",1,9,1],["mecedora",5,11,1],["tinaja",8,2,1],["gato",9,4,1],["ventilador",9,5,1],["chinchorro",15,9,3],["tinaja",12,9,1],["silla",15,3,1],["mesa",15,2,1],["mostrador",2,4,3],["mesa",2,11,2],["mesa",7,7,2],["silla",6,7,1],["silla",9,7,1],["silla",7,8,1]],"ventanas":[{"x":424,"y":19,"w":48,"h":27,"vista":"mar"},{"x":552,"y":19,"w":48,"h":27,"vista":"mar"}],"paisaje":"maracaibo","dato":"Colores vivos y ventilador toda la noche","luz":"interior","puestos":[[4,6],[8,3],[13,5],[14,8],[4,11]],"base":"int-posada"},rejilla:[
    "####################",
    "####################",
    "#hhhh...h.#hhhhhhh.#",
@@ -2744,7 +4324,7 @@ const DATOS={
    "#hhh.h..hh#..hhhhhh#",
    "######d#############"
   ]},
-  "int-posada":{...{"id":"int-posada","nombre":"Posada","tipo":"interior","w":20,"h":13,"puertas":[{"x":6,"y":12,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":6,"y":11},"fieras":[],"cofres":[],"vida":[{"x":176,"y":33,"w":9,"h":12,"ms":450,"capa":"suelo","v":0},{"x":288,"y":131,"w":32,"h":24,"ms":420,"capa":"suelo","v":12},{"x":484,"y":282,"w":87,"h":34,"ms":420,"capa":"frente","v":36},{"x":396,"y":275,"w":40,"h":32,"ms":170,"capa":"frente","v":70}],"ventanas":[{"x":420,"y":15,"w":24,"h":29,"vista":"montana"},{"x":580,"y":15,"w":24,"h":29,"vista":"campo"}],"paisaje":"andes","dato":"Descanso para el viajero","luz":"interior","puestos":[[4,6],[8,3],[13,5],[14,8],[4,11]]},rejilla:[
+  "int-posada":{...{"id":"int-posada","nombre":"Posada","tipo":"interior","w":20,"h":13,"puertas":[{"x":6,"y":12,"a":"salir","rotulo":"Salir"}],"gente":[],"carteles":[],"parada":null,"entrada":{"x":6,"y":11},"fieras":[],"cofres":[],"vida":[{"x":176,"y":33,"w":9,"h":12,"ms":450,"capa":"suelo","v":0},{"x":288,"y":131,"w":32,"h":24,"ms":420,"capa":"suelo","v":12},{"x":484,"y":282,"w":87,"h":34,"ms":420,"capa":"frente","v":36},{"x":396,"y":275,"w":40,"h":32,"ms":170,"capa":"frente","v":70}],"muebles":[["cuadro",1,1,1],["reloj",5,1,1],["ventanaInterior",13,1,1],["cuadro",16,1,1],["ventanaInterior",18,1,1],["cofre",13,2,1],["cama",11,3,2],["cama",16,3,2],["cofre",14,2,1],["lamparaPie",14,3,1],["sofa",2,8,3],["mecedora",1,9,1],["mecedora",5,11,1],["tinaja",8,2,1],["tinaja",9,11,1],["gato",9,4,1],["cofre",7,11,2],["mecedora",9,5,1],["chinchorro",15,9,3],["cesta",16,11,1],["cesta",17,10,1],["tinaja",18,11,1],["silla",15,3,1],["mesa",15,2,1],["mostrador",2,4,3],["mesa",2,11,2],["mesa",7,7,2],["silla",6,7,1],["silla",9,7,1],["silla",7,8,1]],"ventanas":[{"x":420,"y":15,"w":24,"h":29,"vista":"montana"},{"x":580,"y":15,"w":24,"h":29,"vista":"campo"}],"paisaje":"andes","dato":"Descanso para el viajero","luz":"interior","puestos":[[4,6],[8,3],[13,5],[14,8],[4,11]]},rejilla:[
    "####################",
    "####################",
    "#hhhh...h.#hhhhhhh.#",
@@ -2759,7 +4339,7 @@ const DATOS={
    "#hhh.h.hhh#..hhhhhh#",
    "######d#############"
   ]},
-  "int-refugio":{...{"id":"int-refugio","nombre":"Refugio del páramo","tipo":"interior","w":16,"h":12,"puertas":[{"x":7,"y":11,"a":"salir","rotulo":"Salir"},{"x":8,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[{"x":12,"y":4,"id":"andina","nombre":"Doña Eulalia","dice":"1:¡Entre, que se hiela! Aquí hay chocolate caliente y cobija.|0:En el páramo el sol quema y la sombra congela.","vende":"comida"},{"x":4,"y":6,"id":"guia-andes","nombre":"Guía de montaña","dice":"0:El pico Bolívar es el más alto del país. Desde aquí se le saluda.|1:Suba despacio: el páramo no premia al apurado."},{"x":10,"y":8,"id":"turista","nombre":"Caminante","dice":"3:Traje una sola media de lana. Las dos piernas están discutiendo.","pasea":true},{"x":9,"y":5,"id":"abuelo","nombre":"Baquiano viejo","dice":"0:La neblina aquí no avisa. Cuando baja, uno se queda donde está.|1:Y si está cerca del chocolate, mejor todavía."},{"x":3,"y":9,"id":"estudiante","nombre":"Estudiante","dice":"0:Vengo a medir frailejones. Vuelvo en un año, a ver si crecieron un dedo.","pasea":true}],"carteles":[{"x":5,"y":3,"dice":"0:Regla del refugio: el que llega prende, el que se va deja leña."}],"parada":null,"entrada":{"x":7,"y":10},"fieras":[],"cofres":[],"vida":[{"x":40,"y":42,"w":79,"h":22,"ms":520,"capa":"suelo","v":0},{"x":392,"y":42,"w":79,"h":22,"ms":520,"capa":"suelo","v":22},{"x":220,"y":76,"w":72,"h":46,"ms":150,"capa":"suelo","v":44},{"x":403,"y":175,"w":18,"h":22,"ms":240,"capa":"frente","v":90},{"x":368,"y":158,"w":18,"h":22,"ms":240,"capa":"frente","v":112},{"x":416,"y":158,"w":18,"h":22,"ms":240,"capa":"frente","v":134},{"x":454,"y":70,"w":18,"h":22,"ms":240,"capa":"frente","v":156},{"x":192,"y":195,"w":32,"h":24,"ms":420,"capa":"suelo","v":178}],"secretos":[{"x":9,"y":3,"id":"refugio-piedra","dice":"0:Una piedra de la chimenea se mueve, tibiecita.|1:Detrás, unas monedas envueltas en papel, para el próximo caminante.","cacao":15}],"ventanas":[{"x":40,"y":18,"w":80,"h":53,"vista":"montana"},{"x":392,"y":18,"w":80,"h":53,"vista":"montana"}],"paisaje":"andes","dato":"El frailejón crece muy despacio: apenas un centímetro al año, más o menos","luz":"interior","puestos":[[5,6],[10,7]]},rejilla:[
+  "int-refugio":{...{"id":"int-refugio","nombre":"Refugio del páramo","tipo":"interior","w":16,"h":12,"puertas":[{"x":7,"y":11,"a":"salir","rotulo":"Salir"},{"x":8,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[{"x":12,"y":4,"id":"andina","nombre":"Doña Eulalia","dice":"1:¡Entre, que se hiela! Aquí hay chocolate caliente y cobija.|0:En el páramo el sol quema y la sombra congela.","vende":"comida"},{"x":4,"y":6,"id":"guia-andes","nombre":"Guía de montaña","dice":"0:El pico Bolívar es el más alto del país. Desde aquí se le saluda.|1:Suba despacio: el páramo no premia al apurado."},{"x":10,"y":8,"id":"turista","nombre":"Caminante","dice":"3:Traje una sola media de lana. Las dos piernas están discutiendo.","pasea":true},{"x":9,"y":5,"id":"abuelo","nombre":"Baquiano viejo","dice":"0:La neblina aquí no avisa. Cuando baja, uno se queda donde está.|1:Y si está cerca del chocolate, mejor todavía."},{"x":3,"y":9,"id":"estudiante","nombre":"Estudiante","dice":"0:Vengo a medir frailejones. Vuelvo en un año, a ver si crecieron un dedo.","pasea":true}],"carteles":[{"x":5,"y":3,"dice":"0:Regla del refugio: el que llega prende, el que se va deja leña."}],"parada":null,"entrada":{"x":7,"y":10},"fieras":[],"cofres":[],"vida":[{"x":40,"y":42,"w":79,"h":22,"ms":520,"capa":"suelo","v":0},{"x":392,"y":42,"w":79,"h":22,"ms":520,"capa":"suelo","v":22},{"x":220,"y":76,"w":72,"h":46,"ms":150,"capa":"suelo","v":44},{"x":403,"y":175,"w":18,"h":22,"ms":240,"capa":"frente","v":90},{"x":368,"y":158,"w":18,"h":22,"ms":240,"capa":"frente","v":112},{"x":416,"y":158,"w":18,"h":22,"ms":240,"capa":"frente","v":134},{"x":454,"y":70,"w":18,"h":22,"ms":240,"capa":"frente","v":156},{"x":192,"y":195,"w":32,"h":24,"ms":420,"capa":"suelo","v":178}],"muebles":[["mecedora",5,5,1],["mecedora",10,5,1],["gato",6,6,1],["mesa",11,6,3],["silla",10,6,1],["silla",14,6,1]],"secretos":[{"x":9,"y":3,"id":"refugio-piedra","dice":"0:Una piedra de la chimenea se mueve, tibiecita.|1:Detrás, unas monedas envueltas en papel, para el próximo caminante.","cacao":15}],"ventanas":[{"x":40,"y":18,"w":80,"h":53,"vista":"montana"},{"x":392,"y":18,"w":80,"h":53,"vista":"montana"}],"paisaje":"andes","dato":"El frailejón crece muy despacio: apenas un centímetro al año, más o menos","luz":"interior","puestos":[[5,6],[10,7]]},rejilla:[
    "################",
    "################",
    "################",
@@ -2787,7 +4367,7 @@ const DATOS={
    "#h.hh.......hh.h#",
    "########d########"
   ]},
-  "int-taller-amazonas":{...{"id":"int-taller-amazonas","nombre":"Taller de cestería","tipo":"interior","w":18,"h":12,"puertas":[{"x":8,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[{"x":13,"y":6,"id":"cestero","nombre":"Don Wata","dice":"1:Esta macana es de palo de hierro. Pesa lo que promete.","vende":"armas"}],"carteles":[],"parada":null,"entrada":{"x":8,"y":10},"fieras":[],"cofres":[],"vida":[{"x":420,"y":250,"w":87,"h":34,"ms":420,"capa":"frente","v":0}],"ventanas":[{"x":132,"y":18,"w":56,"h":28,"vista":"campo"},{"x":324,"y":18,"w":56,"h":28,"vista":"campo"}],"paisaje":"amazonas","dato":"Fibras trenzadas y curiaras de un solo tronco","luz":"interior","puestos":[[3,5],[7,4],[13,5],[5,8],[11,9]],"base":"int-taller"},rejilla:[
+  "int-taller-amazonas":{...{"id":"int-taller-amazonas","nombre":"Taller de cestería","tipo":"interior","w":18,"h":12,"puertas":[{"x":8,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[{"x":13,"y":6,"id":"cestero","nombre":"Don Wata","dice":"1:Esta macana es de palo de hierro. Pesa lo que promete.","vende":"armas"}],"carteles":[],"parada":null,"entrada":{"x":8,"y":10},"fieras":[],"cofres":[],"vida":[{"x":420,"y":250,"w":87,"h":34,"ms":420,"capa":"frente","v":0}],"muebles":[["cesta",11,3,1],["chinchorro",13,8,3],["taburete",2,6,1],["taburete",9,4,1],["taburete",8,7,1]],"ventanas":[{"x":132,"y":18,"w":56,"h":28,"vista":"campo"},{"x":324,"y":18,"w":56,"h":28,"vista":"campo"}],"paisaje":"amazonas","dato":"Fibras trenzadas y curiaras de un solo tronco","luz":"interior","puestos":[[3,5],[7,4],[13,5],[5,8],[11,9]],"base":"int-taller"},rejilla:[
    "##################",
    "##################",
    "#hhhhhh........hh#",
@@ -2801,7 +4381,7 @@ const DATOS={
    "#h..h......h...hh#",
    "########d#########"
   ]},
-  "int-taller-coro":{...{"id":"int-taller-coro","nombre":"Alfarería de Quíbor","tipo":"interior","w":18,"h":12,"puertas":[{"x":8,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[{"x":13,"y":6,"id":"locero","nombre":"Señor Chepe","dice":"1:Del barro sale todo. Hasta la piedra que uno lanza.","vende":"armas"}],"carteles":[],"parada":null,"entrada":{"x":8,"y":10},"fieras":[],"cofres":[],"vida":[{"x":145,"y":91,"w":24,"h":22,"ms":130,"capa":"suelo","v":0},{"x":164,"y":44,"w":18,"h":22,"ms":240,"capa":"frente","v":22},{"x":433,"y":123,"w":24,"h":22,"ms":130,"capa":"suelo","v":44},{"x":452,"y":76,"w":18,"h":22,"ms":240,"capa":"frente","v":66},{"x":44,"y":143,"w":41,"h":36,"ms":150,"capa":"frente","v":88},{"x":204,"y":207,"w":41,"h":36,"ms":150,"capa":"frente","v":124},{"x":237,"y":72,"w":102,"h":10,"ms":320,"capa":"frente","v":160},{"x":384,"y":323,"w":32,"h":24,"ms":420,"capa":"suelo","v":170},{"x":292,"y":218,"w":87,"h":34,"ms":420,"capa":"frente","v":194}],"ventanas":[{"x":136,"y":18,"w":48,"h":28,"vista":"campo"},{"x":360,"y":18,"w":48,"h":28,"vista":"campo"}],"paisaje":"coro","dato":"Barro, torno y grecas como las antiguas","luz":"interior","puestos":[[3,5],[7,4],[13,5],[5,8],[11,9]],"base":"int-taller"},rejilla:[
+  "int-taller-coro":{...{"id":"int-taller-coro","nombre":"Alfarería de Quíbor","tipo":"interior","w":18,"h":12,"puertas":[{"x":8,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[{"x":13,"y":6,"id":"locero","nombre":"Señor Chepe","dice":"1:Del barro sale todo. Hasta la piedra que uno lanza.","vende":"armas"}],"carteles":[],"parada":null,"entrada":{"x":8,"y":10},"fieras":[],"cofres":[],"vida":[{"x":145,"y":91,"w":24,"h":22,"ms":130,"capa":"suelo","v":0},{"x":164,"y":44,"w":18,"h":22,"ms":240,"capa":"frente","v":22},{"x":433,"y":123,"w":24,"h":22,"ms":130,"capa":"suelo","v":44},{"x":452,"y":76,"w":18,"h":22,"ms":240,"capa":"frente","v":66},{"x":44,"y":143,"w":41,"h":36,"ms":150,"capa":"frente","v":88},{"x":204,"y":207,"w":41,"h":36,"ms":150,"capa":"frente","v":124},{"x":237,"y":72,"w":102,"h":10,"ms":320,"capa":"frente","v":160},{"x":384,"y":323,"w":32,"h":24,"ms":420,"capa":"suelo","v":170},{"x":292,"y":218,"w":87,"h":34,"ms":420,"capa":"frente","v":194}],"muebles":[["cesta",11,3,1],["tinaja",15,10,1],["gato",12,10,1],["tinaja",8,7,1],["chinchorro",9,7,3],["silla",2,6,1],["silla",6,8,1],["silla",9,4,1]],"ventanas":[{"x":136,"y":18,"w":48,"h":28,"vista":"campo"},{"x":360,"y":18,"w":48,"h":28,"vista":"campo"}],"paisaje":"coro","dato":"Barro, torno y grecas como las antiguas","luz":"interior","puestos":[[3,5],[7,4],[13,5],[5,8],[11,9]],"base":"int-taller"},rejilla:[
    "##################",
    "##################",
    "#hhhhhh........hh#",
@@ -2815,7 +4395,7 @@ const DATOS={
    "#hhhh....hhhh..hh#",
    "########d#########"
   ]},
-  "int-taller-costa":{...{"id":"int-taller-costa","nombre":"Carpintería de ribera","tipo":"interior","w":18,"h":12,"puertas":[{"x":8,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[{"x":13,"y":6,"id":"pescador","nombre":"Carpintero","dice":"1:Un remo bien hecho sirve pa’ ir y pa’ que lo respeten.","vende":"armas"}],"carteles":[],"parada":null,"entrada":{"x":8,"y":10},"fieras":[],"cofres":[],"vida":[],"ventanas":[{"x":136,"y":18,"w":48,"h":28,"vista":"mar"},{"x":328,"y":18,"w":48,"h":28,"vista":"mar"}],"paisaje":"costa","dato":"Peñeros, redes y madera salada","luz":"interior","puestos":[[3,5],[7,4],[13,5],[5,8],[11,9]],"base":"int-taller"},rejilla:[
+  "int-taller-costa":{...{"id":"int-taller-costa","nombre":"Carpintería de ribera","tipo":"interior","w":18,"h":12,"puertas":[{"x":8,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[{"x":13,"y":6,"id":"pescador","nombre":"Carpintero","dice":"1:Un remo bien hecho sirve pa’ ir y pa’ que lo respeten.","vende":"armas"}],"carteles":[],"parada":null,"entrada":{"x":8,"y":10},"fieras":[],"cofres":[],"vida":[],"muebles":[["lamparaPie",16,5,1],["taburete",2,6,1],["taburete",9,4,1],["taburete",6,8,1],["taburete",8,7,1]],"ventanas":[{"x":136,"y":18,"w":48,"h":28,"vista":"mar"},{"x":328,"y":18,"w":48,"h":28,"vista":"mar"}],"paisaje":"costa","dato":"Peñeros, redes y madera salada","luz":"interior","puestos":[[3,5],[7,4],[13,5],[5,8],[11,9]],"base":"int-taller"},rejilla:[
    "##################",
    "##################",
    "#hhhhhh........hh#",
@@ -2829,7 +4409,7 @@ const DATOS={
    "#h..h......h...hh#",
    "########d#########"
   ]},
-  "int-taller-llanos":{...{"id":"int-taller-llanos","nombre":"Talabartería llanera","tipo":"interior","w":18,"h":12,"puertas":[{"x":8,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[{"x":13,"y":6,"id":"llanero","nombre":"Talabartero","dice":"1:Garrocha, lazo y silla. Con eso se cruza el llano entero.","vende":"armas"}],"carteles":[],"parada":null,"entrada":{"x":8,"y":10},"fieras":[],"cofres":[],"vida":[],"ventanas":[{"x":136,"y":18,"w":48,"h":28,"vista":"campo"},{"x":328,"y":18,"w":48,"h":28,"vista":"campo"}],"paisaje":"llanos","dato":"Sillas de montar, soga y sombreros","luz":"interior","puestos":[[3,5],[7,4],[13,5],[5,8],[11,9]],"base":"int-taller"},rejilla:[
+  "int-taller-llanos":{...{"id":"int-taller-llanos","nombre":"Talabartería llanera","tipo":"interior","w":18,"h":12,"puertas":[{"x":8,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[{"x":13,"y":6,"id":"llanero","nombre":"Talabartero","dice":"1:Garrocha, lazo y silla. Con eso se cruza el llano entero.","vende":"armas"}],"carteles":[],"parada":null,"entrada":{"x":8,"y":10},"fieras":[],"cofres":[],"vida":[],"muebles":[["saco",6,2,1],["lamparaPie",16,5,1],["saco",4,10,1],["arpa",13,8,1],["arpa",11,10,1],["taburete",2,6,1],["taburete",9,4,1],["taburete",8,7,1]],"ventanas":[{"x":136,"y":18,"w":48,"h":28,"vista":"campo"},{"x":328,"y":18,"w":48,"h":28,"vista":"campo"}],"paisaje":"llanos","dato":"Sillas de montar, soga y sombreros","luz":"interior","puestos":[[3,5],[7,4],[13,5],[5,8],[11,9]],"base":"int-taller"},rejilla:[
    "##################",
    "##################",
    "#hhhhhh........hh#",
@@ -2843,7 +4423,7 @@ const DATOS={
    "#h..h......h...hh#",
    "########d#########"
   ]},
-  "int-taller-maracaibo":{...{"id":"int-taller-maracaibo","nombre":"Taller de gaiteros","tipo":"interior","w":18,"h":12,"puertas":[{"x":8,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[{"x":13,"y":6,"id":"gaitero","nombre":"Primo Nerio","dice":"1:¡Qué molleja! Aquí un tambor también sirve pa’ defenderse.","vende":"armas"}],"carteles":[],"parada":null,"entrada":{"x":8,"y":10},"fieras":[],"cofres":[],"vida":[{"x":518,"y":144,"w":21,"h":21,"ms":90,"capa":"frente","v":0}],"ventanas":[{"x":136,"y":19,"w":48,"h":27,"vista":"mar"},{"x":328,"y":19,"w":48,"h":27,"vista":"mar"}],"paisaje":"maracaibo","dato":"Aquí se arman furros y tamboras","luz":"interior","puestos":[[3,5],[7,4],[13,5],[5,8],[11,9]],"base":"int-taller"},rejilla:[
+  "int-taller-maracaibo":{...{"id":"int-taller-maracaibo","nombre":"Taller de gaiteros","tipo":"interior","w":18,"h":12,"puertas":[{"x":8,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[{"x":13,"y":6,"id":"gaitero","nombre":"Primo Nerio","dice":"1:¡Qué molleja! Aquí un tambor también sirve pa’ defenderse.","vende":"armas"}],"carteles":[],"parada":null,"entrada":{"x":8,"y":10},"fieras":[],"cofres":[],"vida":[{"x":518,"y":144,"w":21,"h":21,"ms":90,"capa":"frente","v":0}],"muebles":[["tinaja",6,2,1],["ventilador",16,5,1],["taburete",2,6,1],["taburete",9,4,1],["taburete",6,8,1],["taburete",8,7,1]],"ventanas":[{"x":136,"y":19,"w":48,"h":27,"vista":"mar"},{"x":328,"y":19,"w":48,"h":27,"vista":"mar"}],"paisaje":"maracaibo","dato":"Aquí se arman furros y tamboras","luz":"interior","puestos":[[3,5],[7,4],[13,5],[5,8],[11,9]],"base":"int-taller"},rejilla:[
    "##################",
    "##################",
    "#hhhhhh........hh#",
@@ -2857,7 +4437,7 @@ const DATOS={
    "#h..h......h...hh#",
    "########d#########"
   ]},
-  "int-taller":{...{"id":"int-taller","nombre":"Taller artesano","tipo":"interior","w":18,"h":12,"puertas":[{"x":8,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[{"x":13,"y":6,"id":"andino","nombre":"Maestro Eloy","dice":"1:Un bastón se corta en menguante. Así no se raja.","vende":"armas"}],"carteles":[],"parada":null,"entrada":{"x":8,"y":10},"fieras":[],"cofres":[],"vida":[{"x":145,"y":91,"w":24,"h":22,"ms":130,"capa":"suelo","v":0},{"x":164,"y":44,"w":18,"h":22,"ms":240,"capa":"frente","v":22},{"x":44,"y":143,"w":41,"h":36,"ms":150,"capa":"frente","v":44},{"x":237,"y":40,"w":102,"h":10,"ms":320,"capa":"frente","v":80},{"x":448,"y":259,"w":32,"h":24,"ms":420,"capa":"suelo","v":90}],"ventanas":[{"x":423,"y":15,"w":18,"h":29,"vista":"montana"},{"x":327,"y":15,"w":18,"h":29,"vista":"campo"}],"paisaje":"andes","dato":"Barro, telar y madera","luz":"interior","puestos":[[3,5],[7,4],[13,5],[5,8],[11,9]]},rejilla:[
+  "int-taller":{...{"id":"int-taller","nombre":"Taller artesano","tipo":"interior","w":18,"h":12,"puertas":[{"x":8,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[{"x":13,"y":6,"id":"andino","nombre":"Maestro Eloy","dice":"1:Un bastón se corta en menguante. Así no se raja.","vende":"armas"}],"carteles":[],"parada":null,"entrada":{"x":8,"y":10},"fieras":[],"cofres":[],"vida":[{"x":145,"y":91,"w":24,"h":22,"ms":130,"capa":"suelo","v":0},{"x":164,"y":44,"w":18,"h":22,"ms":240,"capa":"frente","v":22},{"x":44,"y":143,"w":41,"h":36,"ms":150,"capa":"frente","v":44},{"x":237,"y":40,"w":102,"h":10,"ms":320,"capa":"frente","v":80},{"x":448,"y":259,"w":32,"h":24,"ms":420,"capa":"suelo","v":90}],"muebles":[["ventanaInterior",13,1,1],["ventanaInterior",10,1,1],["tinaja",1,8,1],["saco",6,2,1],["cesta",12,2,1],["lamparaPie",16,5,1],["saco",16,4,1],["cesta",4,10,1],["tinaja",16,8,1],["tinaja",15,10,1],["gato",14,8,1],["tinaja",4,7,1],["silla",2,6,1],["silla",9,3,1],["silla",6,8,1],["silla",8,7,1]],"ventanas":[{"x":423,"y":15,"w":18,"h":29,"vista":"montana"},{"x":327,"y":15,"w":18,"h":29,"vista":"campo"}],"paisaje":"andes","dato":"Barro, telar y madera","luz":"interior","puestos":[[3,5],[7,4],[13,5],[5,8],[11,9]]},rejilla:[
    "##################",
    "##################",
    "#hhhhhhhhhh.h..hh#",
@@ -2912,7 +4492,7 @@ const DATOS={
    "#......h....h......#",
    "#########dd#########"
   ]},
-  "int-venta":{...{"id":"int-venta","nombre":"Venta de carretera","tipo":"interior","w":18,"h":12,"puertas":[{"x":8,"y":11,"a":"salir","rotulo":"Salir"},{"x":9,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[{"x":6,"y":2,"id":"bodeguera","nombre":"Doña Yolanda","dice":"1:Siéntese, que el viaje es largo. Empanada, cachapa y papelón con limón.|0:El que come parado, llega con hambre.","vende":"comida","lejos":2},{"x":2,"y":4,"id":"cocinera","nombre":"La de la fritanga","dice":"3:¡Cuidado con el aceite! Esa empanada quema hasta mañana."},{"x":12,"y":8,"id":"chofer","nombre":"Camionero","dice":"0:Media horita de chinchorro y sigo. Llevo dos horas diciendo eso.","pasea":true},{"x":9,"y":7,"id":"motorizado","nombre":"Motorizado","dice":"1:Aquí todos saben por dónde está el hueco. Pregunte antes de arrancar.","pasea":true},{"x":6,"y":8,"id":"nino","nombre":"Chamo de la casa","dice":"1:Yo vigilo los cambures. Ya me comí dos, por seguridad.","pasea":true}],"carteles":[{"x":8,"y":2,"dice":"0:Por la ventana pasa la carretera: camiones, motos y algún chivo sin apuro."}],"parada":null,"entrada":{"x":8,"y":10},"fieras":[],"cofres":[],"vida":[{"x":228,"y":23,"w":183,"h":25,"ms":260,"capa":"suelo","v":0},{"x":43,"y":73,"w":22,"h":20,"ms":130,"capa":"suelo","v":25},{"x":46,"y":26,"w":18,"h":22,"ms":240,"capa":"frente","v":45},{"x":46,"y":34,"w":18,"h":22,"ms":240,"capa":"frente","v":67},{"x":407,"y":133,"w":18,"h":22,"ms":240,"capa":"frente","v":89},{"x":420,"y":282,"w":119,"h":34,"ms":420,"capa":"frente","v":111},{"x":40,"y":286,"w":30,"h":24,"ms":300,"capa":"frente","v":145},{"x":188,"y":70,"w":30,"h":24,"ms":110,"capa":"frente","v":169},{"x":128,"y":323,"w":32,"h":24,"ms":420,"capa":"suelo","v":193},{"x":38,"y":62,"w":30,"h":14,"ms":150,"capa":"frente","v":217}],"secretos":[{"x":10,"y":10,"id":"venta-lata","dice":"0:Lata de galletas danesas. Adentro, como en toda casa, hilos y botones.|1:Y debajo de los botones, el vuelto olvidado de medio año.","cacao":20}],"ventanas":[{"x":228,"y":9,"w":184,"h":39,"vista":"campo"}],"paisaje":"llanos","dato":"En la carretera venezolana, la venta huele antes de verse","luz":"interior","puestos":[[5,5],[11,8]]},rejilla:[
+  "int-venta":{...{"id":"int-venta","nombre":"Venta de carretera","tipo":"interior","w":18,"h":12,"puertas":[{"x":8,"y":11,"a":"salir","rotulo":"Salir"},{"x":9,"y":11,"a":"salir","rotulo":"Salir"}],"gente":[{"x":6,"y":2,"id":"bodeguera","nombre":"Doña Yolanda","dice":"1:Siéntese, que el viaje es largo. Empanada, cachapa y papelón con limón.|0:El que come parado, llega con hambre.","vende":"comida","lejos":2},{"x":2,"y":4,"id":"cocinera","nombre":"La de la fritanga","dice":"3:¡Cuidado con el aceite! Esa empanada quema hasta mañana."},{"x":12,"y":8,"id":"chofer","nombre":"Camionero","dice":"0:Media horita de chinchorro y sigo. Llevo dos horas diciendo eso.","pasea":true},{"x":9,"y":7,"id":"motorizado","nombre":"Motorizado","dice":"1:Aquí todos saben por dónde está el hueco. Pregunte antes de arrancar.","pasea":true},{"x":6,"y":8,"id":"nino","nombre":"Chamo de la casa","dice":"1:Yo vigilo los cambures. Ya me comí dos, por seguridad.","pasea":true}],"carteles":[{"x":8,"y":2,"dice":"0:Por la ventana pasa la carretera: camiones, motos y algún chivo sin apuro."}],"parada":null,"entrada":{"x":8,"y":10},"fieras":[],"cofres":[],"vida":[{"x":228,"y":23,"w":183,"h":25,"ms":260,"capa":"suelo","v":0},{"x":43,"y":73,"w":22,"h":20,"ms":130,"capa":"suelo","v":25},{"x":46,"y":26,"w":18,"h":22,"ms":240,"capa":"frente","v":45},{"x":46,"y":34,"w":18,"h":22,"ms":240,"capa":"frente","v":67},{"x":407,"y":133,"w":18,"h":22,"ms":240,"capa":"frente","v":89},{"x":420,"y":282,"w":119,"h":34,"ms":420,"capa":"frente","v":111},{"x":40,"y":286,"w":30,"h":24,"ms":300,"capa":"frente","v":145},{"x":188,"y":70,"w":30,"h":24,"ms":110,"capa":"frente","v":169},{"x":128,"y":323,"w":32,"h":24,"ms":420,"capa":"suelo","v":193},{"x":38,"y":62,"w":30,"h":14,"ms":150,"capa":"frente","v":217}],"muebles":[["fogon",1,2,1],["nevera",16,2,1],["saco",1,4,1],["tinaja",1,5,1],["chinchorro",13,9,4],["radio",1,10,1],["gato",4,10,1],["mesa",3,7,2],["taburete",2,7,1],["taburete",5,7,1],["mesa",12,5,2],["taburete",11,5,1],["taburete",14,5,1]],"secretos":[{"x":10,"y":10,"id":"venta-lata","dice":"0:Lata de galletas danesas. Adentro, como en toda casa, hilos y botones.|1:Y debajo de los botones, el vuelto olvidado de medio año.","cacao":20}],"ventanas":[{"x":228,"y":9,"w":184,"h":39,"vista":"campo"}],"paisaje":"llanos","dato":"En la carretera venezolana, la venta huele antes de verse","luz":"interior","puestos":[[5,5],[11,8]]},rejilla:[
    "##################",
    "##################",
    "#hhhhhhhh....hhhh#",
@@ -2926,7 +4506,7 @@ const DATOS={
    "#h..h.h...hh.....#",
    "########dd########"
   ]},
-  "int-ventanas-hierro":{...{"id":"int-ventanas-hierro","nombre":"Casa de las Ventanas de Hierro","tipo":"interior","w":22,"h":16,"puertas":[{"x":10,"y":15,"a":"salir","rotulo":"Salir"},{"x":11,"y":15,"a":"salir","rotulo":"Salir"}],"gente":[{"x":17,"y":6,"id":"guia-coro","nombre":"Guía de la casa","dice":"1:Abro los postigos y la casa se despierta. Mire cómo dibuja la reja en el piso.|0:Las paredes son de adobe, bien gruesas: adentro siempre está más fresco."},{"x":3,"y":10,"id":"abuela","nombre":"Doña bordadora","dice":"0:Estos manteles se bordaban a mano, sin apuro y conversando.|1:El que derramaba café, desaparecía una semana."},{"x":12,"y":8,"id":"turista","nombre":"Visitante","dice":"1:Vine a ver las ventanas y me quedé a vivir en el patio. Metafóricamente.","pasea":true},{"x":6,"y":7,"id":"nina","nombre":"Niña curiosa","dice":"3:Le pregunté a la cama si cruje. No contestó. Por algo será.","pasea":true},{"x":16,"y":12,"id":"abuelo","nombre":"Señor de la mecedora","dice":"0:En estos muebles no se corre ni se brinca.|1:Y en mi casa igual. Por eso vengo: aquí sí me hacen caso.","pasea":true}],"carteles":[{"x":9,"y":4,"dice":"0:Portal de yeso, a la manera barroca. Detrás siguen los cuartos de la casa."},{"x":12,"y":4,"dice":"0:Coro y su puerto, La Vela, son Patrimonio Mundial desde 1993."}],"parada":null,"entrada":{"x":10,"y":14},"fieras":[],"cofres":[],"vida":[{"x":340,"y":308,"w":26,"h":14,"ms":300,"capa":"suelo","v":0},{"x":45,"y":274,"w":7,"h":13,"ms":220,"capa":"frente","v":14},{"x":564,"y":264,"w":26,"h":12,"ms":180,"capa":"frente","v":27},{"x":651,"y":116,"w":11,"h":31,"ms":450,"capa":"suelo","v":39},{"x":488,"y":30,"w":48,"h":79,"ms":700,"capa":"suelo","v":70},{"x":128,"y":138,"w":60,"h":66,"ms":420,"capa":"frente","v":149},{"x":520,"y":144,"w":60,"h":66,"ms":420,"capa":"frente","v":215},{"x":294,"y":224,"w":36,"h":24,"ms":260,"capa":"frente","v":281},{"x":96,"y":451,"w":32,"h":24,"ms":420,"capa":"suelo","v":305}],"secretos":[{"x":5,"y":4,"id":"ventanas-baul","dice":"0:El baúl huele a cedro. Bajo un mantel bordado hay un doble fondo.|1:Dentro, unas monedas envueltas en un pañuelo.","cacao":25}],"ventanas":[{"x":72,"y":30,"w":48,"h":79,"vista":"ciudad"},{"x":168,"y":30,"w":48,"h":79,"vista":"ciudad"},{"x":488,"y":30,"w":48,"h":79,"vista":"ciudad"},{"x":584,"y":30,"w":48,"h":79,"vista":"ciudad"}],"paisaje":"coro","dato":"Las rejas de sus ventanas le dan nombre a esta casa de Coro","luz":"interior","puestos":[[10,6],[4,8],[17,7]]},rejilla:[
+  "int-ventanas-hierro":{...{"id":"int-ventanas-hierro","nombre":"Casa de las Ventanas de Hierro","tipo":"interior","w":22,"h":16,"puertas":[{"x":10,"y":15,"a":"salir","rotulo":"Salir"},{"x":11,"y":15,"a":"salir","rotulo":"Salir"}],"gente":[{"x":17,"y":6,"id":"guia-coro","nombre":"Guía de la casa","dice":"1:Abro los postigos y la casa se despierta. Mire cómo dibuja la reja en el piso.|0:Las paredes son de adobe, bien gruesas: adentro siempre está más fresco."},{"x":3,"y":10,"id":"abuela","nombre":"Doña bordadora","dice":"0:Estos manteles se bordaban a mano, sin apuro y conversando.|1:El que derramaba café, desaparecía una semana."},{"x":12,"y":8,"id":"turista","nombre":"Visitante","dice":"1:Vine a ver las ventanas y me quedé a vivir en el patio. Metafóricamente.","pasea":true},{"x":6,"y":7,"id":"nina","nombre":"Niña curiosa","dice":"3:Le pregunté a la cama si cruje. No contestó. Por algo será.","pasea":true},{"x":16,"y":12,"id":"abuelo","nombre":"Señor de la mecedora","dice":"0:En estos muebles no se corre ni se brinca.|1:Y en mi casa igual. Por eso vengo: aquí sí me hacen caso.","pasea":true}],"carteles":[{"x":9,"y":4,"dice":"0:Portal de yeso, a la manera barroca. Detrás siguen los cuartos de la casa."},{"x":12,"y":4,"dice":"0:Coro y su puerto, La Vela, son Patrimonio Mundial desde 1993."}],"parada":null,"entrada":{"x":10,"y":14},"fieras":[],"cofres":[],"vida":[{"x":340,"y":308,"w":26,"h":14,"ms":300,"capa":"suelo","v":0},{"x":45,"y":274,"w":7,"h":13,"ms":220,"capa":"frente","v":14},{"x":564,"y":264,"w":26,"h":12,"ms":180,"capa":"frente","v":27},{"x":651,"y":116,"w":11,"h":31,"ms":450,"capa":"suelo","v":39},{"x":488,"y":30,"w":48,"h":79,"ms":700,"capa":"suelo","v":70},{"x":128,"y":138,"w":60,"h":66,"ms":420,"capa":"frente","v":149},{"x":520,"y":144,"w":60,"h":66,"ms":420,"capa":"frente","v":215},{"x":294,"y":224,"w":36,"h":24,"ms":260,"capa":"frente","v":281},{"x":96,"y":451,"w":32,"h":24,"ms":420,"capa":"suelo","v":305}],"muebles":[["cama",1,6,2],["cofre",4,4,2],["maquinaCoser",5,12,1],["tinajero",1,9,1],["sofa",16,4,3],["mecedora",16,8,1],["mecedora",19,8,1],["gato",3,14,1],["mesa",17,9,2],["silla",15,4,1],["silla",19,4,1]],"secretos":[{"x":5,"y":4,"id":"ventanas-baul","dice":"0:El baúl huele a cedro. Bajo un mantel bordado hay un doble fondo.|1:Dentro, unas monedas envueltas en un pañuelo.","cacao":25}],"ventanas":[{"x":72,"y":30,"w":48,"h":79,"vista":"ciudad"},{"x":168,"y":30,"w":48,"h":79,"vista":"ciudad"},{"x":488,"y":30,"w":48,"h":79,"vista":"ciudad"},{"x":584,"y":30,"w":48,"h":79,"vista":"ciudad"}],"paisaje":"coro","dato":"Las rejas de sus ventanas le dan nombre a esta casa de Coro","luz":"interior","puestos":[[10,6],[4,8],[17,7]]},rejilla:[
    "######################",
    "######################",
    "######################",
@@ -3054,79 +4634,77 @@ const DATOS={
    "#h.........hh......hh........hh#",
    "###############dd###############"
   ]},
-  "mercado-barquisimeto":{...{"id":"mercado-barquisimeto","nombre":"Mercado Terepaima","tipo":"interior","w":30,"h":22,"puertas":[{"x":14,"y":21,"a":"salir","rotulo":"Salir"},{"x":15,"y":21,"a":"salir","rotulo":"Salir"}],"gente":[{"x":5,"y":5,"id":"musico","nombre":"El cuatrista","dice":"1:Este cuatro suena a crepúsculo. Pruébelo sin pena.","vende":"musica","lejos":2},{"x":15,"y":5,"id":"locero","nombre":"La locera de Quíbor","dice":"1:Barro de Quíbor, amasado a mano. Cada muñeca sale distinta.","vende":"artesania","lejos":2},{"x":24,"y":5,"id":"tejedora","nombre":"La tejedora","dice":"1:Cobija de telar, pa’ la sierra o pa’ la hamaca.","vende":"ropa","lejos":2},{"x":5,"y":11,"id":"cestero","nombre":"El de las alpargatas","dice":"1:Con alpargata nueva se baila golpe larense hasta el amanecer.","vende":"ropa","lejos":2},{"x":24,"y":11,"id":"bodeguera","nombre":"La de los dulces","dice":"1:Dulce de leche de cabra. Dos cucharadas y uno canta solo.","vende":"dulces","lejos":2},{"x":6,"y":17,"id":"abuelo","nombre":"El del café","dice":"0:Café de la sierra de Lara.|1:Se toma sin apuro, mirando el cielo.","vende":"comida","lejos":2},{"x":24,"y":17,"id":"llanera","nombre":"La del suero","dice":"1:Suero, queso y natilla. La arepa la pone usted.","lejos":2},{"x":10,"y":9,"id":"ejecutiva","nombre":"Viajera","dice":"1:Aquí todo el mundo afina algo. ¡Hasta yo estoy tarareando!","pasea":true},{"x":19,"y":10,"id":"abuela","nombre":"Doña Pastora","dice":"0:A esta hora el cielo se pone rosado. Levante la vista.|1:Eso no lo venden.","pasea":true},{"x":15,"y":16,"id":"nino","nombre":"Aprendiz de cuatro","dice":"1:Ya me sé dos acordes: cam-bur pin-tón."},{"x":11,"y":18,"id":"turista","nombre":"Visitante","dice":"1:Vine por un recuerdo y me llevo media vajilla.","pasea":true}],"carteles":[],"parada":null,"entrada":{"x":14,"y":20},"fieras":[],"cofres":[],"vida":[{"x":420,"y":254,"w":100,"h":44,"ms":300,"capa":"frente","v":0},{"x":448,"y":298,"w":70,"h":70,"ms":260,"capa":"frente","v":44},{"x":832,"y":643,"w":32,"h":24,"ms":420,"capa":"suelo","v":114},{"x":160,"y":130,"w":36,"h":36,"ms":240,"capa":"frente","v":138},{"x":296,"y":254,"w":36,"h":36,"ms":240,"capa":"frente","v":174},{"x":754,"y":350,"w":30,"h":24,"ms":110,"capa":"frente","v":210},{"x":218,"y":514,"w":20,"h":34,"ms":300,"capa":"frente","v":234},{"x":660,"y":50,"w":66,"h":30,"ms":420,"capa":"suelo","v":268},{"x":170,"y":128,"w":16,"h":26,"ms":460,"capa":"frente","v":298},{"x":774,"y":128,"w":16,"h":26,"ms":460,"capa":"frente","v":324}],"secretos":[{"x":16,"y":12,"id":"terepaima-muneca","dice":"1:Una muñequita de barro guarda cacaos al pie del cují. ¡Gracias, comadre!","cacao":20}],"ventanas":[{"x":61,"y":100,"w":43,"h":19},{"x":179,"y":100,"w":43,"h":19},{"x":297,"y":100,"w":43,"h":19},{"x":415,"y":100,"w":43,"h":19},{"x":533,"y":100,"w":43,"h":19},{"x":651,"y":100,"w":43,"h":19},{"x":769,"y":100,"w":43,"h":19},{"x":887,"y":100,"w":43,"h":19}],"paisaje":"llanos","dato":"Barquisimeto es la capital musical de Venezuela y famosa por sus crepúsculos","luz":"interior","puestos":[[2,8],[27,8],[9,14],[20,14],[5,20]]},rejilla:[
+  "mercado-barquisimeto":{...{"id":"mercado-barquisimeto","nombre":"Mercado Terepaima","tipo":"interior","w":30,"h":22,"puertas":[{"x":14,"y":21,"a":"salir","rotulo":"Salir"},{"x":15,"y":21,"a":"salir","rotulo":"Salir"}],"gente":[{"x":4,"y":3,"id":"pescador","nombre":"Pescadero Lucho","dice":"1:¡Na'guará de pescado fresco! Llegó de la costa.","lejos":2},{"x":10,"y":3,"id":"petrolero","nombre":"Pescadera Yolimar","dice":"0:Vaya pues, escoja: el hielo no miente.","lejos":2},{"x":19,"y":3,"id":"chivero","nombre":"Chivero Pastor","dice":"1:Chivo de Carora, compai. ¡Ah mundo, qué carne!","lejos":2},{"x":25,"y":3,"id":"tendero","nombre":"Carnicero Henry","dice":"0:Lo que pida se lo corto. Vaya pues.","lejos":2},{"x":4,"y":7,"id":"llanera","nombre":"La del suero","dice":"1:Suero, queso y natilla. La arepa la pone usted.","lejos":2},{"x":10,"y":7,"id":"llanero","nombre":"Salador Ramiro","dice":"0:Carne salada y chorizo de Carora. Aguantan el viaje.","lejos":2},{"x":19,"y":7,"id":"cocinera","nombre":"Frutera Zoraida","dice":"1:Semeruco, mango y aguacate. Toque con cariño.","lejos":2},{"x":25,"y":7,"id":"abuelo","nombre":"Hortelano Eloy","dice":"0:Tomate y cebolla de Quíbor. Se siembra con paciencia.","lejos":2},{"x":4,"y":11,"id":"abuela","nombre":"Especiera Ramona","dice":"1:Onoto y comino. ¡Ah mundo, qué olor!","lejos":2},{"x":10,"y":11,"id":"criandera","nombre":"Grano Josefa","dice":"0:Caraota negra y maíz pelado, pesados a la vista.","lejos":2},{"x":19,"y":11,"id":"nina","nombre":"Florista Yenni","dice":"1:¡Na'guará! Este girasol es más alto que yo.","lejos":2},{"x":25,"y":11,"id":"abuela","nombre":"Florista Cira","dice":"0:Cayena y clavel. El agua se cambia temprano.","lejos":2},{"x":4,"y":15,"id":"locero","nombre":"La locera de Quíbor","dice":"1:Barro de Quíbor, amasado a mano. Cada muñeca sale distinta.","lejos":2,"vende":"artesania"},{"x":10,"y":15,"id":"musico","nombre":"El cuatrista","dice":"1:Este cuatro suena a crepúsculo. Pruébelo sin pena.","lejos":2,"vende":"musica"},{"x":19,"y":15,"id":"tejedora","nombre":"La tejedora","dice":"1:Cobija de telar, pa’ la sierra o pa’ la hamaca.","lejos":2,"vende":"ropa"},{"x":25,"y":15,"id":"cestero","nombre":"El de las alpargatas","dice":"1:Con alpargata nueva se baila golpe larense hasta el amanecer.","lejos":2,"vende":"ropa"},{"x":4,"y":18,"id":"abuelo","nombre":"El del café","dice":"0:Café de la sierra de Lara.|1:Se toma sin apuro, mirando el cielo.","vende":"comida","lejos":2},{"x":25,"y":18,"id":"bodeguera","nombre":"La de los dulces","dice":"1:Dulce de leche de cabra. Dos cucharadas y uno canta solo.","vende":"dulces","lejos":2},{"x":10,"y":6,"id":"ejecutiva","nombre":"Viajera","dice":"1:Aquí todo el mundo afina algo. ¡Hasta yo estoy tarareando!","pasea":true},{"x":19,"y":10,"id":"abuela","nombre":"Doña Pastora","dice":"0:A esta hora el cielo se pone rosado. Levante la vista.|1:Eso no lo venden.","pasea":true},{"x":15,"y":14,"id":"nino","nombre":"Aprendiz de cuatro","dice":"1:Ya me sé dos acordes: cam-bur pin-tón."},{"x":11,"y":18,"id":"turista","nombre":"Visitante","dice":"1:Vine por un recuerdo y me llevo media vajilla.","pasea":true},{"x":13,"y":17,"id":"abuela","nombre":"La señora Tomasa","dice":"0:Vaya pues, mijo: tengo gente a comer y me falta lo principal."}],"carteles":[],"parada":null,"entrada":{"x":14,"y":20},"fieras":[],"cofres":[],"vida":[{"x":80,"y":114,"w":30,"h":24,"ms":110,"capa":"frente","v":0},{"x":272,"y":114,"w":30,"h":24,"ms":110,"capa":"frente","v":24},{"x":468,"y":158,"w":24,"h":38,"ms":420,"capa":"frente","v":48},{"x":468,"y":286,"w":24,"h":38,"ms":420,"capa":"frente","v":86},{"x":468,"y":414,"w":24,"h":38,"ms":420,"capa":"frente","v":124},{"x":212,"y":158,"w":24,"h":38,"ms":420,"capa":"frente","v":162},{"x":692,"y":286,"w":24,"h":38,"ms":420,"capa":"frente","v":200},{"x":320,"y":643,"w":32,"h":24,"ms":420,"capa":"suelo","v":238}],"muebles":[["cesta",6,3,1],["saco",21,3,1],["cesta",8,7,1],["saco",21,7,1],["saco",23,7,1],["cesta",6,11,1],["saco",8,11,1],["cesta",23,11,1],["cesta",6,15,1],["cesta",8,15,1],["saco",1,20,1],["saco",28,20,1],["cesta",2,20,1],["cesta",27,20,1],["gato",10,20,1],["tinaja",19,20,1]],"ventanas":[{"x":66,"y":14,"w":60,"h":30},{"x":194,"y":14,"w":60,"h":30},{"x":706,"y":14,"w":60,"h":30},{"x":834,"y":14,"w":60,"h":30}],"paisaje":"llanos","dato":"El Terepaima: mercado de Barquisimeto, con artesanía y sabores de Lara","luz":"interior","puestos":[[1,6],[13,6],[28,10],[13,14],[20,20]]},rejilla:[
    "##############################",
    "##############################",
-   "##############################",
-   "##############################",
+   "#h..........................h#",
+   "#.hhhhh.hhhhh....hhhhh.hhhhh.#",
+   "#.hhhhh.hhhhh....hhhhh.hhhhh.#",
    "#............................#",
+   "#...h...............h........#",
+   "#.hhhhh.hhhhh....hhhhh.hhhhh.#",
+   "#.hhhhh.hhhhh....hhhhh.hhhhh.#",
+   "#...............h............#",
+   "#.........h..............h...#",
+   "#.hhhhh.hhhhh....hhhhh.hhhhh.#",
+   "#.hhhhh.hhhhh....hhhhh.hhhhh.#",
    "#............................#",
-   "#hhhhhhh.h.hhhhhhhh.h.hhhhhhh#",
-   "#...h........h...........h...#",
+   "#....h.............h.........#",
+   "#.hhhhh.hhhhh....hhhhh.hhhhh.#",
+   "#.hhhhh.hhhhh....hhhhh.hhhhh.#",
    "#............................#",
-   "#............................#",
-   "#............tttt............#",
-   "#............tttt............#",
-   "#h.hhhhhh....tttt....hhhhhh.h#",
-   "#......h...............h.....#",
-   "#............................#",
-   "#.........hhh.....hhh........#",
-   "#............................#",
-   "#............................#",
-   "#hhhhhhhh...hhhhhh...hhhhhhh.#",
-   "#......h.....................#",
-   "#hh......hhh.......hh.....h.h#",
+   "#.hhhhh................hhhhh.#",
+   "#.hhhhh................hhhhh.#",
+   "#hh.......h........h.......hh#",
    "##############dd##############"
   ]},
-  "mercado-caracas":{...{"id":"mercado-caracas","nombre":"Mercado de Quinta Crespo","tipo":"interior","w":30,"h":22,"puertas":[{"x":14,"y":21,"a":"salir","rotulo":"Salir"},{"x":15,"y":21,"a":"salir","rotulo":"Salir"}],"gente":[{"x":4,"y":2,"id":"bodeguera","nombre":"Frutera Yolanda","dice":"1:¡Lleve su fruta, mi reina! Probar no cuesta nada.","vende":"comida","lejos":2},{"x":12,"y":2,"id":"tendero","nombre":"Charcutero","dice":"1:Chorizo, jamón y aceitunas. El que huele, compra.","vende":"comida","lejos":2},{"x":14,"y":7,"id":"pescador","nombre":"Pescadero","dice":"1:Pargo y carite bien fríos. Mírele el ojo: brillante.","vende":"pesca","lejos":2},{"x":5,"y":12,"id":"abuela","nombre":"Yerbatera","dice":"0:Toronjil para los nervios, malojillo para la gripe.|1:¿Cuál lleva?","vende":"hierbas","lejos":2},{"x":25,"y":12,"id":"cocinera","nombre":"La empanadera","dice":"1:De cazón, de queso y de carne mechada. ¡Con guasacaca!","vende":"comida","lejos":2},{"x":23,"y":7,"id":"llanera","nombre":"La de los jugos","dice":"1:Parchita, guanábana o tamarindo. Todos sin apuro.","vende":"dulces","lejos":2},{"x":10,"y":5,"id":"abuelo","nombre":"Don Cheo","dice":"0:Aquí uno no hace mercado: hace visita.|1:Y sale con las bolsas llenas.","pasea":true},{"x":19,"y":10,"id":"ejecutiva","nombre":"Compradora","dice":"3:Vine por cilantro y ya llevo tres bolsas. Otra vez.","pasea":true},{"x":25,"y":5,"id":"nino","nombre":"Chamo","dice":"1:Las gallinas me miran. Yo las miro. Vamos empatados."},{"x":18,"y":16,"id":"estudiante","nombre":"Muchacha","dice":"1:Un sancocho los domingos arregla cualquier semana.","pasea":true}],"carteles":[],"parada":null,"entrada":{"x":14,"y":20},"fieras":[],"cofres":[],"vida":[{"x":832,"y":643,"w":32,"h":24,"ms":420,"capa":"suelo","v":0},{"x":276,"y":166,"w":24,"h":38,"ms":420,"capa":"frente","v":24},{"x":612,"y":166,"w":24,"h":38,"ms":420,"capa":"frente","v":62},{"x":276,"y":326,"w":24,"h":38,"ms":420,"capa":"frente","v":100},{"x":612,"y":326,"w":24,"h":38,"ms":420,"capa":"frente","v":138},{"x":308,"y":486,"w":24,"h":38,"ms":420,"capa":"frente","v":176},{"x":628,"y":486,"w":24,"h":38,"ms":420,"capa":"frente","v":214},{"x":410,"y":64,"w":30,"h":24,"ms":110,"capa":"frente","v":252},{"x":508,"y":224,"w":30,"h":24,"ms":110,"capa":"frente","v":276},{"x":804,"y":56,"w":40,"h":30,"ms":260,"capa":"frente","v":300},{"x":416,"y":286,"w":20,"h":16,"ms":300,"capa":"suelo","v":330},{"x":836,"y":382,"w":30,"h":40,"ms":220,"capa":"frente","v":346}],"secretos":[{"x":2,"y":14,"id":"quintacrespo-moneda","dice":"1:Tras los sacos brilla una monedita… ¡de chocolate, con premio!","cacao":15}],"ventanas":[{"x":68,"y":18,"w":56,"h":24},{"x":260,"y":18,"w":56,"h":24},{"x":644,"y":18,"w":56,"h":24},{"x":836,"y":18,"w":56,"h":24}],"paisaje":"costa","dato":"Quinta Crespo es uno de los mercados tradicionales de Caracas","luz":"interior","puestos":[[2,6],[15,6],[27,12],[10,18],[20,19]]},rejilla:[
+  "mercado-caracas":{...{"id":"mercado-caracas","nombre":"Mercado de Quinta Crespo","tipo":"interior","w":30,"h":22,"puertas":[{"x":14,"y":21,"a":"salir","rotulo":"Salir"},{"x":15,"y":21,"a":"salir","rotulo":"Salir"}],"gente":[{"x":4,"y":3,"id":"pescador","nombre":"Pescadero","dice":"1:Pargo y carite bien fríos. Mírele el ojo: brillante.","lejos":2,"vende":"pesca"},{"x":10,"y":3,"id":"pescador","nombre":"Rubén el de La Guaira","dice":"1:¡Lo mío bajó de la costa de madrugada, pana!","lejos":2},{"x":19,"y":3,"id":"tendero","nombre":"Carnicero Goyito","dice":"0:Carne de res, gallina y chorizo. Se corta a la vista.","lejos":2},{"x":25,"y":3,"id":"cocinera","nombre":"Carnicera Marbella","dice":"1:¡Chamo, mi chorizo lo aliño yo misma!","lejos":2},{"x":4,"y":7,"id":"bodeguera","nombre":"Quesera Nancy","dice":"1:Queso de mano del día. Pruebe, que no muerde.","lejos":2},{"x":10,"y":7,"id":"tendero","nombre":"Charcutero","dice":"1:Chorizo, jamón y aceitunas. El que huele, compra.","lejos":2,"vende":"comida"},{"x":19,"y":7,"id":"bodeguera","nombre":"Frutera Yolanda","dice":"1:¡Lleve su fruta, mi reina! Probar no cuesta nada.","lejos":2,"vende":"comida"},{"x":25,"y":7,"id":"llanero","nombre":"Frutero Wilmer","dice":"0:Cambur, plátano y aguacate. Del conuco a la caraqueñidad.","lejos":2},{"x":4,"y":11,"id":"abuela","nombre":"Yerbatera","dice":"0:Toronjil para los nervios, malojillo para la gripe.|1:¿Cuál lleva?","lejos":2,"vende":"hierbas"},{"x":10,"y":11,"id":"criandera","nombre":"Doña Especias","dice":"1:Comino, onoto y ají dulce: sin esto no hay sazón.","lejos":2},{"x":19,"y":11,"id":"nina","nombre":"Florista Dayana","dice":"1:¡Girasoles de Galipán, que todavía huelen a neblina!","lejos":2},{"x":25,"y":11,"id":"abuela","nombre":"Florista Chabela","dice":"0:Las flores se escogen por el tallo, no por el color.","lejos":2},{"x":4,"y":15,"id":"artesana","nombre":"Artesana Milagros","dice":"1:Trompos, perinolas y maracas. Todo hecho a mano.","lejos":2},{"x":10,"y":15,"id":"tejedora","nombre":"Locera Berta","dice":"0:Barro cocido. Si suena como campana, está sano.","lejos":2},{"x":19,"y":15,"id":"ejecutiva","nombre":"Ropera Yusmary","dice":"1:¡Tres franelas y le regalo la sonrisa!","lejos":2},{"x":25,"y":15,"id":"tendero","nombre":"Ropero Kelvin","dice":"1:Alpargatas, gorras y ruanas. ¡Pregunte sin pena, vale!","lejos":2},{"x":4,"y":18,"id":"cocinera","nombre":"La empanadera","dice":"1:De cazón, de queso y de carne mechada. ¡Con guasacaca!","vende":"comida","lejos":2},{"x":25,"y":18,"id":"llanera","nombre":"La de los jugos","dice":"1:Parchita, guanábana o tamarindo. Todos sin apuro.","vende":"dulces","lejos":2},{"x":10,"y":6,"id":"abuelo","nombre":"Don Cheo","dice":"0:Aquí uno no hace mercado: hace visita.|1:Y sale con las bolsas llenas.","pasea":true},{"x":19,"y":10,"id":"ejecutiva","nombre":"Compradora","dice":"3:Vine por cilantro y ya llevo tres bolsas. Otra vez.","pasea":true},{"x":26,"y":6,"id":"nino","nombre":"Chamo","dice":"1:Las gallinas me miran. Yo las miro. Vamos empatados."},{"x":15,"y":16,"id":"estudiante","nombre":"Muchacha","dice":"1:Un sancocho los domingos arregla cualquier semana.","pasea":true},{"x":12,"y":18,"id":"abuela","nombre":"Doña Carmela","dice":"0:Estoy armando la olla del domingo y las rodillas no me dan para buscar."}],"carteles":[],"parada":null,"entrada":{"x":14,"y":20},"fieras":[],"cofres":[],"vida":[{"x":80,"y":114,"w":30,"h":24,"ms":110,"capa":"frente","v":0},{"x":272,"y":114,"w":30,"h":24,"ms":110,"capa":"frente","v":24},{"x":468,"y":158,"w":24,"h":38,"ms":420,"capa":"frente","v":48},{"x":468,"y":286,"w":24,"h":38,"ms":420,"capa":"frente","v":86},{"x":468,"y":414,"w":24,"h":38,"ms":420,"capa":"frente","v":124},{"x":212,"y":158,"w":24,"h":38,"ms":420,"capa":"frente","v":162},{"x":692,"y":286,"w":24,"h":38,"ms":420,"capa":"frente","v":200},{"x":320,"y":643,"w":32,"h":24,"ms":420,"capa":"suelo","v":238}],"muebles":[["cesta",6,3,1],["saco",21,3,1],["cesta",8,7,1],["saco",21,7,1],["saco",23,7,1],["cesta",6,11,1],["saco",8,11,1],["cesta",23,11,1],["cesta",6,15,1],["cesta",8,15,1],["saco",1,20,1],["saco",28,20,1],["cesta",2,20,1],["cesta",27,20,1],["gato",10,20,1],["tinaja",19,20,1]],"secretos":[{"x":1,"y":14,"id":"quintacrespo-moneda","dice":"1:Tras los sacos brilla una monedita… ¡de chocolate, con premio!","cacao":15}],"ventanas":[{"x":68,"y":18,"w":56,"h":24},{"x":228,"y":18,"w":56,"h":24},{"x":676,"y":18,"w":56,"h":24},{"x":836,"y":18,"w":56,"h":24}],"paisaje":"costa","dato":"Quinta Crespo es uno de los mercados tradicionales de Caracas","luz":"interior","puestos":[[1,6],[13,6],[28,10],[13,14],[20,20]]},rejilla:[
    "##############################",
    "##############################",
-   "#hhh.........................#",
-   "#hhhhhh.h.hhhhh..hhhhh.hhhhhh#",
-   "#h..h................h......h#",
+   "#h..........................h#",
+   "#.hhhhh.hhhhh....hhhhh.hhhhh.#",
+   "#.hhhhh.hhhhh....hhhhh.hhhhh.#",
    "#............................#",
+   "#...h...............h........#",
+   "#.hhhhh.hhhhh....hhhhh.hhhhh.#",
+   "#.hhhhh.hhhhh....hhhhh.hhhhh.#",
+   "#...............h............#",
+   "#.........h..............h...#",
+   "#.hhhhh.hhhhh....hhhhh.hhhhh.#",
+   "#.hhhhh.hhhhh....hhhhh.hhhhh.#",
    "#............................#",
+   "#....h.............h.........#",
+   "#.hhhhh.hhhhh....hhhhh.hhhhh.#",
+   "#.hhhhh.hhhhh....hhhhh.hhhhh.#",
    "#............................#",
-   "#..hhhhhhh..hhhhhhh..hhhhhh.h#",
-   "#h.....h................h....#",
-   "#............................#",
-   "#............................#",
-   "#...........................h#",
-   "#h.hhhhhh...hhhhhh...hhhhhhh.#",
-   "#h............h.......h......#",
-   "#............................#",
-   "#............................#",
-   "#............................#",
-   "#..hhhhhh...hhhhhh...hhhhhh..#",
-   "#h....h......................#",
-   "#hh.....hh..........hh....hhh#",
+   "#.hhhhh................hhhhh.#",
+   "#.hhhhh................hhhhh.#",
+   "#hh.......h........h.......hh#",
    "##############dd##############"
   ]},
-  "mercado-maracaibo":{...{"id":"mercado-maracaibo","nombre":"Mercado Las Pulgas","tipo":"interior","w":32,"h":24,"puertas":[{"x":15,"y":23,"a":"salir","rotulo":"Salir"},{"x":16,"y":23,"a":"salir","rotulo":"Salir"}],"gente":[{"x":5,"y":5,"id":"tejedora","nombre":"La de la ropa","dice":"1:¡A la orden, mi amor! Pruébese, que mirar no paga.","vende":"ropa","lejos":2},{"x":12,"y":5,"id":"musico","nombre":"El de los discos","dice":"1:Gaita, guaracha y boleros en acetato. ¡Puro sentimiento!","vende":"musica","lejos":2},{"x":28,"y":5,"id":"artesana","nombre":"La perfumera","dice":"0:Velas, esencias y estampitas.|1:Para la suerte hay de todo; para la flojera, nada.","lejos":2},{"x":5,"y":11,"id":"wayuu","nombre":"Señora wayúu","dice":"1:La mochila se teje sin apuro. Cada dibujo tiene su nombre.","vende":"artesania","lejos":2},{"x":12,"y":11,"id":"tendero","nombre":"Ferretero","dice":"1:Machete, mecate, lámpara y mosquitero. ¿Qué se le dañó?","vende":"ferreteria","lejos":2},{"x":6,"y":17,"id":"cocinera","nombre":"La del patacón","dice":"1:¡Patacón con carne, queso y de todo! Coma con las dos manos.","vende":"comida","lejos":2},{"x":26,"y":17,"id":"pescador","nombre":"Pescador del lago","dice":"1:Bocachico y corvina de esta madrugada, primo.","vende":"pesca","lejos":2},{"x":16,"y":8,"id":"guia-maracaibo","nombre":"Chinca","dice":"1:¡Qué molleja de gentío! No suelte la bolsa y sígame.","pasea":true},{"x":10,"y":9,"id":"gaitero","nombre":"Gaitero","dice":"1:Con este calor la gaita sale sola. ¡Ajá, pues!","pasea":true},{"x":24,"y":15,"id":"turista","nombre":"Visitante","dice":"3:Di tres vueltas y sigo sin salir. ¡Pero compré un reloj!","pasea":true},{"x":8,"y":15,"id":"abuela","nombre":"Doña Ligia","dice":"0:Aquí se regatea con cariño. El que no regatea, ofende.","pasea":true},{"x":20,"y":21,"id":"motorizado","nombre":"Carretillero","dice":"4:¡Con permiso, que llevo hielo y no espera!","pasea":true}],"carteles":[],"parada":null,"entrada":{"x":15,"y":22},"fieras":[],"cofres":[],"vida":[{"x":300,"y":350,"w":36,"h":36,"ms":240,"capa":"frente","v":0},{"x":928,"y":568,"w":36,"h":36,"ms":240,"capa":"frente","v":36},{"x":70,"y":56,"w":60,"h":30,"ms":380,"capa":"suelo","v":72},{"x":360,"y":6,"w":80,"h":30,"ms":300,"capa":"frente","v":102},{"x":626,"y":348,"w":30,"h":24,"ms":110,"capa":"frente","v":132},{"x":828,"y":540,"w":30,"h":24,"ms":110,"capa":"frente","v":156},{"x":816,"y":174,"w":14,"h":14,"ms":170,"capa":"frente","v":180},{"x":860,"y":174,"w":14,"h":14,"ms":170,"capa":"frente","v":194},{"x":948,"y":174,"w":14,"h":14,"ms":170,"capa":"frente","v":208},{"x":64,"y":156,"w":150,"h":30,"ms":320,"capa":"frente","v":222},{"x":448,"y":448,"w":90,"h":40,"ms":260,"capa":"frente","v":252}],"secretos":[{"x":30,"y":21,"id":"pulgas-disco","dice":"1:Un disco de gaitas tirado al sol. Debajo había cacaos: ¡molleja!","cacao":20}],"paisaje":"maracaibo","dato":"Las Pulgas: mercado popular del centro de Maracaibo, desde 1973","luz":"interior","puestos":[[2,9],[29,9],[2,15],[29,15],[10,21]]},rejilla:[
-   "################################",
-   "################################",
-   "################################",
-   "################################",
-   "#..............................#",
-   "#..............................#",
-   "#hhhhhhhh.hhhhh...hhhhh.hhhhhhh#",
-   "#..h...h...h.........h........h#",
-   "#..............................#",
-   "#.............hhh..............#",
-   "#..............................#",
-   "#..............................#",
-   "#hhhhhhhhhhhhhhhh.hhhhh..hhhhhh#",
-   "#.....h......h........h....h...#",
-   "#..............................#",
-   "#............hhh....hhh........#",
-   "#..............................#",
-   "#..............................#",
-   "#h.hhhhhhh...hhhhhhh...hhhhhhh.#",
-   "#...h...h........h........h....#",
-   "#..............................#",
-   "#..............................#",
-   "#hh....h................hh.....#",
-   "###############dd###############"
+  "mercado-maracaibo":{...{"id":"mercado-maracaibo","nombre":"Mercado Las Pulgas","tipo":"interior","w":30,"h":22,"puertas":[{"x":14,"y":21,"a":"salir","rotulo":"Salir"},{"x":15,"y":21,"a":"salir","rotulo":"Salir"}],"gente":[{"x":4,"y":3,"id":"pescador","nombre":"Pescador del lago","dice":"1:Bocachico y corvina de esta madrugada, primo.","lejos":2,"vende":"pesca"},{"x":10,"y":3,"id":"pescador","nombre":"La China Pescadora","dice":"1:Mirá qué ojo tiene este pescao, mijo. ¡Qué molleja!","lejos":2},{"x":19,"y":3,"id":"tendero","nombre":"Carnicero Ender","dice":"0:Vos pedís y yo corto. Aquí no se esconde el hueso.","lejos":2},{"x":25,"y":3,"id":"criandera","nombre":"Doña Chiva","dice":"1:Chivo de la Guajira, mijo. Vení a verlo.","lejos":2},{"x":4,"y":7,"id":"bodeguera","nombre":"La Negra Ofelia","dice":"1:¡En Las Pulgas se consigue hasta lo que no se ha inventado!","lejos":2},{"x":10,"y":7,"id":"llanero","nombre":"Carnicero Alexis","dice":"0:Si queréis chorizo bueno, llegá temprano.","lejos":2},{"x":19,"y":7,"id":"cocinera","nombre":"Frutera Maigualida","dice":"1:¡Mirá ese mango, vale oro y lo vendo en plata!","lejos":2},{"x":25,"y":7,"id":"abuelo","nombre":"Platanero Ciro","dice":"0:Plátano del sur del lago. El verde pa tostón, ¿oísteis?","lejos":2},{"x":4,"y":11,"id":"abuela","nombre":"Especiera Lula","dice":"1:Ají dulce y comino: sin eso la comida no habla.","lejos":2},{"x":10,"y":11,"id":"nina","nombre":"Grancito","dice":"1:Caraotas, arroz y maíz. ¡Peso completo, primo!","lejos":2},{"x":19,"y":11,"id":"guia-maracaibo","nombre":"Florista Zulay","dice":"1:Flores pa la Chinita y pa la suegra, que también cuenta.","lejos":2},{"x":25,"y":11,"id":"artesana","nombre":"Florista Ramira","dice":"0:Vení temprano: con este calor se marchitan.","lejos":2},{"x":4,"y":15,"id":"tejedora","nombre":"Tejedora Ana Uriana","dice":"1:Los chinchorros llevan semanas de trabajo. Se nota al tocarlos.","lejos":2},{"x":10,"y":15,"id":"wayuu","nombre":"Señora wayúu","dice":"1:La mochila se teje sin apuro. Cada dibujo tiene su nombre.","lejos":2,"vende":"artesania"},{"x":19,"y":15,"id":"tejedora","nombre":"La de la ropa","dice":"1:¡A la orden, mi amor! Pruébese, que mirar no paga.","lejos":2,"vende":"ropa"},{"x":25,"y":15,"id":"tendero","nombre":"Guayabero Tito","dice":"1:Una guayabera y vos parecéis gente importante.","lejos":2},{"x":4,"y":18,"id":"cocinera","nombre":"La del patacón","dice":"1:¡Patacón con carne, queso y de todo! Coma con las dos manos.","vende":"comida","lejos":2},{"x":25,"y":18,"id":"llanera","nombre":"El cepillado","dice":"1:Cepillado de colita pa este calor, primo.","vende":"dulces","lejos":2},{"x":10,"y":18,"id":"tendero","nombre":"Ferretero","dice":"1:Machete, mecate, lámpara y mosquitero. ¿Qué se le dañó?","vende":"ferreteria","lejos":2},{"x":19,"y":18,"id":"musico","nombre":"El de los discos","dice":"1:Gaita, guaracha y boleros en acetato. ¡Puro sentimiento!","vende":"musica","lejos":2},{"x":10,"y":6,"id":"guia-maracaibo","nombre":"Chinca","dice":"1:¡Qué molleja de gentío! No suelte la bolsa y sígame.","pasea":true},{"x":19,"y":10,"id":"gaitero","nombre":"Gaitero","dice":"1:Con este calor la gaita sale sola. ¡Ajá, pues!","pasea":true},{"x":24,"y":14,"id":"turista","nombre":"Visitante","dice":"3:Di tres vueltas y sigo sin salir. ¡Pero compré un reloj!","pasea":true},{"x":8,"y":14,"id":"abuela","nombre":"Doña Ligia","dice":"0:Aquí se regatea con cariño. El que no regatea, ofende.","pasea":true},{"x":22,"y":6,"id":"motorizado","nombre":"Carretillero","dice":"4:¡Con permiso, que llevo hielo y no espera!","pasea":true},{"x":15,"y":10,"id":"artesana","nombre":"La perfumera","dice":"0:Velas, esencias y estampitas.|1:Para la suerte hay de todo; para la flojera, nada."},{"x":13,"y":18,"id":"cocinera","nombre":"El fondero Pachico","dice":"0:Mirá, en la fonda me falta mercancía y no puedo dejar la olla sola."}],"carteles":[],"parada":null,"entrada":{"x":14,"y":20},"fieras":[],"cofres":[],"vida":[{"x":80,"y":114,"w":30,"h":24,"ms":110,"capa":"frente","v":0},{"x":272,"y":114,"w":30,"h":24,"ms":110,"capa":"frente","v":24},{"x":468,"y":158,"w":24,"h":38,"ms":420,"capa":"frente","v":48},{"x":468,"y":286,"w":24,"h":38,"ms":420,"capa":"frente","v":86},{"x":468,"y":414,"w":24,"h":38,"ms":420,"capa":"frente","v":124},{"x":212,"y":158,"w":24,"h":38,"ms":420,"capa":"frente","v":162},{"x":692,"y":286,"w":24,"h":38,"ms":420,"capa":"frente","v":200},{"x":320,"y":643,"w":32,"h":24,"ms":420,"capa":"suelo","v":238}],"muebles":[["cesta",6,3,1],["saco",21,3,1],["cesta",8,7,1],["saco",21,7,1],["saco",23,7,1],["cesta",6,11,1],["saco",8,11,1],["cesta",23,11,1],["cesta",6,15,1],["cesta",8,15,1],["saco",1,20,1],["saco",28,20,1],["cesta",2,20,1],["cesta",27,20,1],["gato",10,20,1],["tinaja",19,20,1]],"paisaje":"maracaibo","dato":"Las Pulgas: mercado popular del centro de Maracaibo","luz":"interior","puestos":[[1,6],[13,6],[28,10],[13,14],[20,20]]},rejilla:[
+   "##############################",
+   "##############################",
+   "#h..........................h#",
+   "#.hhhhh.hhhhh....hhhhh.hhhhh.#",
+   "#.hhhhh.hhhhh....hhhhh.hhhhh.#",
+   "#............................#",
+   "#...h...............h........#",
+   "#.hhhhh.hhhhh....hhhhh.hhhhh.#",
+   "#.hhhhh.hhhhh....hhhhh.hhhhh.#",
+   "#...............h............#",
+   "#.........h..............h...#",
+   "#.hhhhh.hhhhh....hhhhh.hhhhh.#",
+   "#.hhhhh.hhhhh....hhhhh.hhhhh.#",
+   "#............................#",
+   "#....h.............h.........#",
+   "#.hhhhh.hhhhh....hhhhh.hhhhh.#",
+   "#.hhhhh.hhhhh....hhhhh.hhhhh.#",
+   "#............................#",
+   "#.hhhhh.hhhhh....hhhhh.hhhhh.#",
+   "#.hhhhh.hhhhh....hhhhh.hhhhh.#",
+   "#hh.......h........h.......hh#",
+   "##############dd##############"
   ]},
   "mercado-porlamar":{...{"id":"mercado-porlamar","nombre":"Mercado de Conejeros","tipo":"interior","w":32,"h":24,"puertas":[{"x":15,"y":23,"a":"salir","rotulo":"Salir"},{"x":16,"y":23,"a":"salir","rotulo":"Salir"}],"gente":[{"x":4,"y":6,"id":"margarita","nombre":"Seña Carmen Rosa","dice":"1:Alpargatas, batolas y sombreros. Aquí se sale vestido de isla.","vende":"ropa","lejos":2},{"x":26,"y":6,"id":"tejedora","nombre":"Artesana Nieves","dice":"0:El sombrero de cogollo se teje con la hoja nueva de la palma.|1:El sol de la isla no perdona: llévese dos.","vende":"artesania","lejos":2},{"x":15,"y":6,"id":"abuela","nombre":"Dulcera Petra","dice":"1:Piñonate y dulce de lechosa. Pruebe, que el azúcar es por mi cuenta.","vende":"dulces","lejos":2},{"x":4,"y":14,"id":"cocinera","nombre":"La del cazón","dice":"1:¡Empanada de cazón recién salidita! Si no quema, no sirve.","vende":"comida","lejos":2},{"x":26,"y":14,"id":"pescador","nombre":"Chico el pescadero","dice":"1:Carite y pargo de esta madrugada. Todavía preguntan por el mar.","vende":"pesca","lejos":2},{"x":15,"y":19,"id":"musico","nombre":"Maestro Goyito","dice":"1:En la isla se canta galerón, polo y jota. Usted ponga las maracas.","vende":"musica","lejos":2},{"x":9,"y":7,"id":"turista","nombre":"Turista quemadito","dice":"3:Vine por unas medias y ya cargo un chinchorro.","pasea":true},{"x":22,"y":8,"id":"abuelo","nombre":"Don Chento","dice":"0:Cuatro esquinas tiene el mercado y una plaza en el medio.|1:El que se pierde, que huela: a la izquierda hay empanadas.","pasea":true},{"x":10,"y":17,"id":"motorizado","nombre":"Comensal","dice":"1:Dos empanadas y un papelón con limón. Eso es desayuno de gente seria.","pasea":true},{"x":21,"y":18,"id":"nino","nombre":"Chamo del hielo","dice":"1:¡Permiso, que se derrite! El pescado manda.","pasea":true},{"x":18,"y":16,"id":"estudiante","nombre":"Muchacha","dice":"0:Debajo del uvero hay sombra gratis. Lo único sin regateo."}],"carteles":[{"x":17,"y":3,"dice":"0:Capillita de la Virgen del Valle, patrona de Oriente y de la gente de mar.|1:El 8 de septiembre la isla entera se acuerda de ella."}],"parada":null,"entrada":{"x":15,"y":22},"fieras":[],"cofres":[],"vida":[{"x":676,"y":122,"w":87,"h":34,"ms":420,"capa":"frente","v":0},{"x":868,"y":122,"w":87,"h":34,"ms":420,"capa":"frente","v":34},{"x":868,"y":314,"w":87,"h":34,"ms":420,"capa":"frente","v":68},{"x":420,"y":596,"w":36,"h":36,"ms":240,"capa":"frente","v":102},{"x":570,"y":592,"w":36,"h":36,"ms":240,"capa":"frente","v":138},{"x":272,"y":432,"w":18,"h":22,"ms":240,"capa":"frente","v":174},{"x":163,"y":689,"w":18,"h":22,"ms":240,"capa":"frente","v":196},{"x":492,"y":96,"w":40,"h":8,"ms":260,"capa":"suelo","v":218},{"x":116,"y":52,"w":60,"h":22,"ms":420,"capa":"suelo","v":226},{"x":436,"y":52,"w":60,"h":22,"ms":420,"capa":"suelo","v":248},{"x":596,"y":52,"w":60,"h":22,"ms":420,"capa":"suelo","v":270},{"x":916,"y":52,"w":60,"h":22,"ms":420,"capa":"suelo","v":292},{"x":224,"y":66,"w":100,"h":14,"ms":500,"capa":"suelo","v":314},{"x":850,"y":440,"w":30,"h":24,"ms":110,"capa":"frente","v":328},{"x":640,"y":515,"w":32,"h":24,"ms":420,"capa":"suelo","v":352},{"x":772,"y":452,"w":24,"h":14,"ms":360,"capa":"suelo","v":376}],"secretos":[{"x":13,"y":13,"id":"conejeros-botuto","dice":"0:Se acerca el botuto al oído: se oye el mar y alguien que pregona pescado.|1:Adentro hay unas monedas envueltas en papel de piñonate.","cacao":25}],"ventanas":[{"x":48,"y":24,"w":113,"h":53,"vista":"mar"},{"x":208,"y":24,"w":113,"h":53,"vista":"mar"},{"x":368,"y":24,"w":113,"h":53,"vista":"mar"},{"x":528,"y":24,"w":113,"h":53,"vista":"mar"},{"x":688,"y":24,"w":113,"h":53,"vista":"mar"},{"x":848,"y":24,"w":113,"h":53,"vista":"mar"}],"paisaje":"costa","dato":"En Margarita, el sombrero de cogollo y la empanada de cazón son de casa","luz":"interior","puestos":[[4,8],[27,8],[16,8],[4,16],[27,16],[15,21]]},rejilla:[
    "################################",
@@ -3329,7 +4907,7 @@ const DATOS={
    "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww...wwwwwww",
    "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwdddwwwwwww"
   ]},
-  "quibor":{...{"id":"quibor","nombre":"Quíbor","tipo":"pueblo","w":42,"h":30,"puertas":[{"x":0,"y":15,"camino":true,"a":"ruta-semiarido","rotulo":"Camino a Carora"},{"x":0,"y":16,"camino":true,"a":"ruta-semiarido","rotulo":"Camino a Carora"},{"x":41,"y":15,"camino":true,"a":"ruta-cardones","rotulo":"Camino a Barquisimeto"},{"x":41,"y":16,"camino":true,"a":"ruta-cardones","rotulo":"Camino a Barquisimeto"},{"x":19,"y":29,"camino":true,"a":"ruta-cafetales","rotulo":"Camino a Boconó"},{"x":20,"y":29,"camino":true,"a":"ruta-cafetales","rotulo":"Camino a Boconó"},{"x":19,"y":8,"a":"int-iglesia","rotulo":"Iglesia","gente":[{"id":"abuela","nombre":"Doña Eladia","dice":"1:Aquí en Quíbor hasta los santos tienen manos de barro."}]},{"x":25,"y":6,"a":"int-iglesia","rotulo":"Ermita de la loma","gente":[{"id":"abuelo","nombre":"Don Eusebio","dice":"0:Desde la loma se ve todo el valle: cebolla, cují y polvo."}]},{"x":5,"y":7,"a":"int-posada","rotulo":"Posada El Cují"},{"x":11,"y":7,"a":"int-arepera","rotulo":"Arepera La Budare"},{"x":29,"y":12,"a":"int-museo","rotulo":"Museo de Quíbor","gente":[{"id":"estudiante","nombre":"Guía del museo","dice":"0:Estas vasijas las hicieron manos de hace más de mil años, en este mismo valle.|1:Fíjese en las patas: ¡parecen a punto de caminar!"}]},{"x":5,"y":12,"a":"int-taller","rotulo":"Taller de barro","gente":[{"id":"artesana","nombre":"Maestra Rosaura","dice":"1:Barro de Quíbor, agua de la quebrada y paciencia. Nada más.|0:Si la pieza se raja, no se bota: se vuelve a empezar."}]},{"x":4,"y":19,"a":"int-colonial","rotulo":"Casa de familia","gente":[{"id":"abuelo","nombre":"Don Chuy","dice":"0:¿Oyó las lomas de noche? Dicen que es el viento. Yo digo que son los antiguos."}]},{"x":10,"y":19,"a":"int-ambulatorio","rotulo":"Ambulatorio"},{"x":16,"y":19,"a":"int-colonial","rotulo":"Casa añil","gente":[{"id":"tejedora","nombre":"Misia Carmen","dice":"1:Yo tejo y mi marido amasa barro. ¡En esta casa nadie está quieto!"}]},{"x":28,"y":19,"a":"int-bodega","rotulo":"Bodega La Tinaja"},{"x":33,"y":19,"a":"int-humilde","rotulo":"Casa de barro","gente":[{"id":"nina","nombre":"Yuli","dice":"1:¡Yo hice este cochinito! Bueno, mi mamá le puso las patas."}]}],"gente":[{"x":11,"y":14,"id":"artesana","nombre":"Alfarera","dice":"1:¡Epa! Cuidado con el horno, que está a punto.|0:La arcilla de aquí se pone roja como la tarde.","pasea":true},{"x":20,"y":13,"id":"nino","nombre":"Wilmer","dice":"1:¡Tengo una pelota y ningún equipo! ¿Juega?","pasea":true},{"x":28,"y":24,"id":"bodeguera","nombre":"Marchanta","dice":"1:Lleve su tinaja, que el agua sale fresquita."},{"x":12,"y":24,"id":"llanero","nombre":"Sembrador","dice":"0:Cebolla de Quíbor: llora uno al picarla y se alegra al comerla."},{"x":36,"y":20,"id":"chivero","nombre":"Criador de chivos","dice":"1:El chivo larense come hasta espinas y no se queja.|0:De su leche sale un queso que es una gloria."},{"x":23,"y":20,"id":"abuela","nombre":"Dulcera","dice":"1:¡Dulce de leche de cabra, recién hecho! Pruebe sin pena.","pasea":true},{"x":36,"y":14,"id":"musico","nombre":"Cuatrista","dice":"1:En Lara uno nace y ya le están poniendo un cuatro en las manos.","pasea":true},{"x":24,"y":23,"id":"estudiante","nombre":"Nohelia","dice":"4:¡Mis bichos se criaron entre espinas! ¿Se atreve?","reto":{"equipo":[2,8],"cacao":45,"luego":"1:Me ganó limpio. Llévese estos cacaos, que se los merece."}},{"x":6,"y":15,"id":"locero","nombre":"Maestro Filemón","dice":"0:En Quíbor se han hallado vasijas muy antiguas, anteriores a la Colonia.|1:Yo amaso el mismo barro. ¡Las manos aprenden solitas!"}],"carteles":[{"x":20,"y":27,"dice":"Quíbor, valle de alfareros. Al sureste, monte alto: camine con cuidado."}],"parada":{"x":17,"y":24},"entrada":{"x":17,"y":25},"fieras":[],"cofres":[{"x":39,"y":27,"da":"arepa","n":2},{"x":31,"y":2,"da":"lazo","n":1},{"x":1,"y":7,"cacao":30}],"vida":[{"x":309,"y":392,"w":22,"h":20,"ms":130,"capa":"frente","v":0},{"x":322,"y":302,"w":40,"h":52,"ms":260,"capa":"frente","v":20},{"x":576,"y":398,"w":84,"h":34,"ms":300,"capa":"suelo","v":72,"cuando":"dia"},{"x":496,"y":326,"w":48,"h":40,"ms":170,"capa":"frente","v":106},{"x":1184,"y":606,"w":110,"h":88,"ms":420,"capa":"suelo","v":146},{"x":722,"y":806,"w":104,"h":68,"ms":420,"capa":"suelo","v":234},{"x":390,"y":602,"w":72,"h":34,"ms":280,"capa":"suelo","v":302,"cuando":"dia"},{"x":96,"y":768,"w":180,"h":70,"ms":260,"capa":"frente","v":336,"cuando":"noche"},{"x":478,"y":412,"w":36,"h":32,"ms":130,"capa":"frente","v":406,"cuando":"noche"},{"x":1256,"y":258,"w":16,"h":16,"ms":420,"capa":"frente","v":438}],"secretos":[{"x":39,"y":8,"id":"quibor-vasija","dice":"0:Asoma el borde de una vasija antigua. Usted la deja donde está.|1:Al lado, como premio, alguien olvidó cacao.","cacao":40},{"x":10,"y":12,"id":"quibor-horno","noche":true,"dice":"0:El horno apagado sigue tibio. Adentro hay algo envuelto.|1:¡Arepas de maíz pelado, todavía calientes!","da":"arepa","n":2}],"recursos":[{"x":40,"y":9,"tipo":"barro"},{"x":12,"y":1,"tipo":"piedra"},{"x":40,"y":22,"tipo":"madera"}],"paisaje":"coro","fauna":[2,8,6,3],"dato":"Valle de alfareros","trafico":[{"eje":"x","fila":16,"sentido":1}],"vehiculos":["bici","moto","rustico","carreta"]},rejilla:[
+  "quibor":{...{"id":"quibor","nombre":"Quíbor","tipo":"pueblo","w":42,"h":30,"puertas":[{"x":0,"y":15,"camino":true,"a":"ruta-semiarido","rotulo":"Camino a Carora"},{"x":0,"y":16,"camino":true,"a":"ruta-semiarido","rotulo":"Camino a Carora"},{"x":41,"y":15,"camino":true,"a":"ruta-cardones","rotulo":"Camino a Barquisimeto"},{"x":41,"y":16,"camino":true,"a":"ruta-cardones","rotulo":"Camino a Barquisimeto"},{"x":19,"y":29,"camino":true,"a":"ruta-cafetales","rotulo":"Camino a Boconó"},{"x":20,"y":29,"camino":true,"a":"ruta-cafetales","rotulo":"Camino a Boconó"},{"x":19,"y":8,"a":"int-iglesia","rotulo":"Iglesia","gente":[{"id":"abuela","nombre":"Doña Eladia","dice":"1:Aquí en Quíbor hasta los santos tienen manos de barro."}]},{"x":25,"y":6,"a":"int-iglesia","rotulo":"Ermita de la loma","gente":[{"id":"abuelo","nombre":"Don Anselmo","dice":"0:Desde la loma se ve todo el valle: cebolla, cují y polvo."}]},{"x":5,"y":7,"a":"int-posada","rotulo":"Posada El Cují"},{"x":11,"y":7,"a":"int-arepera","rotulo":"Arepera La Budare"},{"x":29,"y":12,"a":"int-museo","rotulo":"Museo de Quíbor","gente":[{"id":"estudiante","nombre":"Guía del museo","dice":"0:Estas vasijas las hicieron manos de hace más de mil años, en este mismo valle.|1:Fíjese en las patas: ¡parecen a punto de caminar!"}]},{"x":5,"y":12,"a":"int-taller","rotulo":"Taller de barro","gente":[{"id":"artesana","nombre":"Maestra Rosaura","dice":"1:Barro de Quíbor, agua de la quebrada y paciencia. Nada más.|0:Si la pieza se raja, no se bota: se vuelve a empezar."}]},{"x":4,"y":19,"a":"int-colonial","rotulo":"Casa de familia","gente":[{"id":"abuelo","nombre":"Don Chuy","dice":"0:¿Oyó las lomas de noche? Dicen que es el viento. Yo digo que son los antiguos."}]},{"x":10,"y":19,"a":"int-ambulatorio","rotulo":"Ambulatorio"},{"x":16,"y":19,"a":"int-colonial","rotulo":"Casa añil","gente":[{"id":"tejedora","nombre":"Misia Carmen","dice":"1:Yo tejo y mi marido amasa barro. ¡En esta casa nadie está quieto!"}]},{"x":28,"y":19,"a":"int-bodega","rotulo":"Bodega La Tinaja"},{"x":33,"y":19,"a":"int-humilde","rotulo":"Casa de barro","gente":[{"id":"nina","nombre":"Yuli","dice":"1:¡Yo hice este cochinito! Bueno, mi mamá le puso las patas."}]}],"gente":[{"x":11,"y":14,"id":"artesana","nombre":"Alfarera","dice":"1:¡Epa! Cuidado con el horno, que está a punto.|0:La arcilla de aquí se pone roja como la tarde.","pasea":true},{"x":20,"y":13,"id":"nino","nombre":"Wilmer","dice":"1:¡Tengo una pelota y ningún equipo! ¿Juega?","pasea":true},{"x":28,"y":24,"id":"bodeguera","nombre":"Marchanta","dice":"1:Lleve su tinaja, que el agua sale fresquita."},{"x":12,"y":24,"id":"llanero","nombre":"Sembrador","dice":"0:Cebolla de Quíbor: llora uno al picarla y se alegra al comerla."},{"x":36,"y":20,"id":"chivero","nombre":"Criador de chivos","dice":"1:El chivo larense come hasta espinas y no se queja.|0:De su leche sale un queso que es una gloria."},{"x":23,"y":20,"id":"abuela","nombre":"Dulcera","dice":"1:¡Dulce de leche de cabra, recién hecho! Pruebe sin pena.","pasea":true},{"x":36,"y":14,"id":"musico","nombre":"Cuatrista","dice":"1:En Lara uno nace y ya le están poniendo un cuatro en las manos.","pasea":true},{"x":24,"y":23,"id":"estudiante","nombre":"Nohelia","dice":"4:¡Mis bichos se criaron entre espinas! ¿Se atreve?","reto":{"equipo":[2,8],"cacao":45,"luego":"1:Me ganó limpio. Llévese estos cacaos, que se los merece."}},{"x":6,"y":15,"id":"locero","nombre":"Maestro Filemón","dice":"0:En Quíbor se han hallado vasijas muy antiguas, anteriores a la Colonia.|1:Yo amaso el mismo barro. ¡Las manos aprenden solitas!"}],"carteles":[{"x":20,"y":27,"dice":"Quíbor, valle de alfareros. Al sureste, monte alto: camine con cuidado."}],"parada":{"x":17,"y":24},"entrada":{"x":17,"y":25},"fieras":[],"cofres":[{"x":39,"y":27,"da":"arepa","n":2},{"x":31,"y":2,"da":"lazo","n":1},{"x":1,"y":7,"cacao":30}],"vida":[{"x":309,"y":392,"w":22,"h":20,"ms":130,"capa":"frente","v":0},{"x":322,"y":302,"w":40,"h":52,"ms":260,"capa":"frente","v":20},{"x":576,"y":398,"w":84,"h":34,"ms":300,"capa":"suelo","v":72,"cuando":"dia"},{"x":496,"y":326,"w":48,"h":40,"ms":170,"capa":"frente","v":106},{"x":1184,"y":606,"w":110,"h":88,"ms":420,"capa":"suelo","v":146},{"x":722,"y":806,"w":104,"h":68,"ms":420,"capa":"suelo","v":234},{"x":390,"y":602,"w":72,"h":34,"ms":280,"capa":"suelo","v":302,"cuando":"dia"},{"x":96,"y":768,"w":180,"h":70,"ms":260,"capa":"frente","v":336,"cuando":"noche"},{"x":478,"y":412,"w":36,"h":32,"ms":130,"capa":"frente","v":406,"cuando":"noche"},{"x":1256,"y":258,"w":16,"h":16,"ms":420,"capa":"frente","v":438}],"secretos":[{"x":39,"y":8,"id":"quibor-vasija","dice":"0:Asoma el borde de una vasija antigua. Usted la deja donde está.|1:Al lado, como premio, alguien olvidó cacao.","cacao":40},{"x":10,"y":12,"id":"quibor-horno","noche":true,"dice":"0:El horno apagado sigue tibio. Adentro hay algo envuelto.|1:¡Arepas de maíz pelado, todavía calientes!","da":"arepa","n":2}],"recursos":[{"x":40,"y":9,"tipo":"barro"},{"x":12,"y":1,"tipo":"piedra"},{"x":40,"y":22,"tipo":"madera"}],"paisaje":"coro","fauna":[2,8,6,3],"dato":"Valle de alfareros","trafico":[{"eje":"x","fila":16,"sentido":1}],"vehiculos":["bici","moto","rustico","carreta"]},rejilla:[
    "tttttttttttttttttttttttttttttttttttttttttt",
    "tt.....hh...o.hhoh....h...........oow....t",
    "t.........t....t..................tww....t",
@@ -4459,7 +6037,7 @@ const DATOS={
    "twwwwwwwwwwwwwtt.gggg.....gh.....hhttt...gg..........t...ttt",
    "tttttttttttttttttttttttdddtttttttttttttttttttttttttttttttttt"
   ]},
-  "santarosalia":{...{"id":"santarosalia","nombre":"Santa Rosalía","tipo":"pueblo","w":48,"h":40,"puertas":[{"x":4,"y":10,"a":"santarosalia","visita":0,"rotulo":"Escuela Amada Gil"},{"x":11,"y":10,"a":"int-iglesia","rotulo":"Capilla de Santa Rosalía","gente":[{"id":"abuela","nombre":"Señora Candelaria","dice":"0:Rezo bajito, mijo. Santa Rosalía oye igual.|1:Y si no oye, repito. Tiempo es lo que me sobra."}]},{"x":24,"y":10,"a":"santarosalia","visita":1,"rotulo":"Palacio Municipal"},{"x":40,"y":10,"a":"santarosalia","visita":2,"rotulo":"Las Acacias"},{"x":10,"y":16,"a":"int-humilde","rotulo":"Casa de Don Fabricio","gente":[{"id":"abuelo","nombre":"Don Fabricio","dice":"3:Aquí las paredes oyen. Yo les cuento chistes malos.|1:¡Que sufran ellas también!"}]},{"x":4,"y":17,"a":"santarosalia","visita":3,"rotulo":"Casa de Yuraima"},{"x":39,"y":18,"a":"santarosalia","visita":5,"rotulo":"La Candelita 94.7"},{"x":9,"y":29,"a":"santarosalia","visita":6,"rotulo":"Tipografía La Hormiga"},{"x":22,"y":28,"a":"santarosalia","visita":7,"rotulo":"Mercado de la quebrada"},{"x":40,"y":28,"a":"santarosalia","visita":8,"rotulo":"Quinta El Lucero"},{"x":3,"y":36,"a":"int-humilde","rotulo":"Casa de Doña Eufemia","gente":[{"id":"tejedora","nombre":"Doña Eufemia","dice":"1:Tejo de noche y destejo de día. ¡Así no se acaba el hilo!|0:Siéntese, que el café no le pregunta a nadie por quién vota."}]},{"x":10,"y":36,"a":"int-posada","rotulo":"Posada La Ceiba","gente":[{"id":"turista","nombre":"Huésped","dice":"3:Vine por dos días y llevo un mes: no sale permiso de salida.|1:Menos mal que la arepa del desayuno está incluida."}]},{"x":19,"y":36,"a":"int-ambulatorio","rotulo":"Ambulatorio"},{"x":29,"y":36,"a":"int-bodega","rotulo":"Bodega La Esquina"},{"x":37,"y":36,"a":"int-arepera","rotulo":"Arepera La Budare","gente":[{"id":"cocinera","nombre":"Doña Pastora","dice":"1:¡Arepa pelada, reina pepiada y queso de mano! Pase sin pena.|3:Fiado sí hay, pero se anota bajito."}]},{"x":43,"y":36,"a":"int-colonial","rotulo":"Casa de los Requena","gente":[{"id":"director","nombre":"Profesor Requena","dice":"0:Colecciono bombillos quemados. Por si un día vuelve la luz buena.|1:Ría, joven: eso todavía no paga impuesto."}]}],"gente":[{"x":10,"y":25,"id":"abuela","nombre":"Doña Chela","dice":"1:La arepa se voltea cuando suena hueca, ni antes ni después.|0:Mi limonada lleva papelón. Sin eso es agua triste.","pasea":true},{"x":19,"y":16,"id":"nino","nombre":"Kike","dice":"1:¡El caballo de la estatua tiene una pata en el aire!|0:Yo la conté: las otras tres sí trabajan.","pasea":true},{"x":25,"y":30,"id":"artesana","nombre":"Marbella","dice":"0:Las cestas se tejen mojadas para que la fibra no se parta.|1:Este mesón era de mi mamá. Cojea igualito que entonces."},{"x":8,"y":33,"id":"llanero","nombre":"Don Eusebio","dice":"0:El cerro avisa: si amanece con nube de sombrero, llueve.|1:La capillita de arriba se ve desde todo el llano. ¡Casi!","pasea":true},{"x":27,"y":33,"id":"motorizado","nombre":"Yorman","dice":"1:¿Carrerita? Le cobro lo mismo de ida que de susto.|0:La bodega está aquí al lado y el ambulatorio enfrente."},{"x":43,"y":24,"id":"musico","nombre":"Cuatrista Lalo","dice":"1:Ensayo un pajarillo frente a la radio por si me oyen.|0:Cuatro cuerdas nada más, y miren el escándalo que arman.","pasea":true},{"x":7,"y":30,"id":"estudiante","nombre":"Wilmer","dice":"4:¡Mis bichos se criaron en ese monte! ¿Se atreve?","reto":{"equipo":[0,2],"cacao":50,"luego":"1:Me ganó limpio. Tome su cacao, pues."}}],"carteles":[{"x":3,"y":22,"dice":"Casa de Yuraima, La Enramada. Toque pasito: el loro repite todo."}],"parada":{"x":24,"y":35},"entrada":{"x":24,"y":36},"fieras":[],"cofres":[{"x":1,"y":31,"da":"arepa","n":2},{"x":46,"y":23,"da":"lazo","n":2},{"x":31,"y":30,"cacao":30}],"vida":[{"x":785,"y":176,"w":32,"h":22,"ms":180,"capa":"frente","v":0,"cuando":"ocupado"},{"x":785,"y":176,"w":32,"h":22,"ms":180,"capa":"frente","v":22,"cuando":"libre"},{"x":264,"y":662,"w":64,"h":34,"ms":420,"capa":"frente","v":44},{"x":46,"y":608,"w":84,"h":34,"ms":300,"capa":"frente","v":78},{"x":34,"y":628,"w":40,"h":52,"ms":260,"capa":"frente","v":112},{"x":608,"y":638,"w":84,"h":34,"ms":300,"capa":"suelo","v":164,"cuando":"dia"},{"x":1196,"y":428,"w":44,"h":36,"ms":260,"capa":"frente","v":198},{"x":928,"y":864,"w":64,"h":128,"ms":320,"capa":"suelo","v":234},{"x":1382,"y":934,"w":84,"h":52,"ms":320,"capa":"suelo","v":362},{"x":1243,"y":1046,"w":40,"h":52,"ms":260,"capa":"frente","v":414},{"x":292,"y":1186,"w":72,"h":34,"ms":280,"capa":"suelo","v":466,"cuando":"dia"},{"x":512,"y":436,"w":512,"h":80,"ms":240,"capa":"frente","v":500,"cuando":"libre"},{"x":480,"y":390,"w":96,"h":56,"ms":240,"capa":"suelo","v":580,"cuando":"ocupado"},{"x":1376,"y":672,"w":130,"h":60,"ms":260,"capa":"frente","v":636,"cuando":"noche"}],"paisaje":"llanos","fauna":[0,4,2],"dato":"Pueblo inventado para el juego, al pie de un cerro llanero.","puntos":{"luz":{"x":21,"y":20},"guardias":[{"x":22,"y":11},{"x":26,"y":11}],"calle":[{"x":5,"y":13},{"x":44,"y":12},{"x":11,"y":24},{"x":34,"y":21},{"x":45,"y":33},{"x":20,"y":33}],"fiesta":[{"x":19,"y":21},{"x":24,"y":21},{"x":28,"y":20},{"x":21,"y":16},{"x":27,"y":18},{"x":26,"y":22}],"balcon":{"px":784,"py":306},"baranda":{"x":736,"y":288,"w":97,"h":23}}},rejilla:[
+  "santarosalia":{...{"id":"santarosalia","nombre":"Santa Rosalía","tipo":"pueblo","w":48,"h":40,"puertas":[{"x":4,"y":10,"a":"santarosalia","visita":0,"rotulo":"Escuela Amada Gil"},{"x":11,"y":10,"a":"int-iglesia","rotulo":"Capilla de Santa Rosalía","gente":[{"id":"abuela","nombre":"Señora Candelaria","dice":"0:Rezo bajito, mijo. Santa Rosalía oye igual.|1:Y si no oye, repito. Tiempo es lo que me sobra."}]},{"x":24,"y":10,"a":"santarosalia","visita":1,"rotulo":"Palacio Municipal"},{"x":40,"y":10,"a":"santarosalia","visita":2,"rotulo":"Las Acacias"},{"x":10,"y":16,"a":"int-humilde","rotulo":"Casa de Don Fabricio","gente":[{"id":"abuelo","nombre":"Don Fabricio","dice":"3:Aquí las paredes oyen. Yo les cuento chistes malos.|1:¡Que sufran ellas también!"}]},{"x":4,"y":17,"a":"santarosalia","visita":3,"rotulo":"Casa de Yuraima"},{"x":39,"y":18,"a":"santarosalia","visita":5,"rotulo":"La Candelita 94.7"},{"x":9,"y":29,"a":"santarosalia","visita":6,"rotulo":"Tipografía La Hormiga"},{"x":22,"y":28,"a":"santarosalia","visita":7,"rotulo":"Mercado de la quebrada"},{"x":40,"y":28,"a":"santarosalia","visita":8,"rotulo":"Quinta El Lucero"},{"x":3,"y":36,"a":"int-humilde","rotulo":"Casa de Doña Eufemia","gente":[{"id":"tejedora","nombre":"Doña Eufemia","dice":"1:Tejo de noche y destejo de día. ¡Así no se acaba el hilo!|0:Siéntese, que el café no le pregunta a nadie por quién vota."}]},{"x":10,"y":36,"a":"int-posada","rotulo":"Posada La Ceiba","gente":[{"id":"turista","nombre":"Huésped","dice":"3:Vine por dos días y llevo un mes: no sale permiso de salida.|1:Menos mal que la arepa del desayuno está incluida."}]},{"x":19,"y":36,"a":"int-ambulatorio","rotulo":"Ambulatorio"},{"x":29,"y":36,"a":"int-bodega","rotulo":"Bodega La Esquina"},{"x":37,"y":36,"a":"int-arepera","rotulo":"Arepera La Budare","gente":[{"id":"cocinera","nombre":"Doña Pastora","dice":"1:¡Arepa pelada, reina pepiada y queso de mano! Pase sin pena.|3:Fiado sí hay, pero se anota bajito."}]},{"x":43,"y":36,"a":"int-colonial","rotulo":"Casa de los Requena","gente":[{"id":"director","nombre":"Profesor Requena","dice":"0:Colecciono bombillos quemados. Por si un día vuelve la luz buena.|1:Ría, joven: eso todavía no paga impuesto."}]}],"gente":[{"x":10,"y":25,"id":"abuela","nombre":"Doña Chela","dice":"1:La arepa se voltea cuando suena hueca, ni antes ni después.|0:Mi limonada lleva papelón. Sin eso es agua triste.","pasea":true},{"x":19,"y":16,"id":"nino","nombre":"Kike","dice":"1:¡El caballo de la estatua tiene una pata en el aire!|0:Yo la conté: las otras tres sí trabajan.","pasea":true},{"x":25,"y":30,"id":"artesana","nombre":"Marbella","dice":"0:Las cestas se tejen mojadas para que la fibra no se parta.|1:Este mesón era de mi mamá. Cojea igualito que entonces."},{"x":8,"y":33,"id":"llanero","nombre":"Don Porfirio","dice":"0:El cerro avisa: si amanece con nube de sombrero, llueve.|1:La capillita de arriba se ve desde todo el llano. ¡Casi!","pasea":true},{"x":27,"y":33,"id":"motorizado","nombre":"Yorman","dice":"1:¿Carrerita? Le cobro lo mismo de ida que de susto.|0:La bodega está aquí al lado y el ambulatorio enfrente."},{"x":43,"y":24,"id":"musico","nombre":"Cuatrista Lalo","dice":"1:Ensayo un pajarillo frente a la radio por si me oyen.|0:Cuatro cuerdas nada más, y miren el escándalo que arman.","pasea":true},{"x":7,"y":30,"id":"estudiante","nombre":"Wilmer","dice":"4:¡Mis bichos se criaron en ese monte! ¿Se atreve?","reto":{"equipo":[0,2],"cacao":50,"luego":"1:Me ganó limpio. Tome su cacao, pues."}}],"carteles":[{"x":3,"y":22,"dice":"Casa de Yuraima, La Enramada. Toque pasito: el loro repite todo."}],"parada":{"x":24,"y":35},"entrada":{"x":24,"y":36},"fieras":[],"cofres":[{"x":1,"y":31,"da":"arepa","n":2},{"x":46,"y":23,"da":"lazo","n":2},{"x":31,"y":30,"cacao":30}],"vida":[{"x":785,"y":176,"w":32,"h":22,"ms":180,"capa":"frente","v":0,"cuando":"ocupado"},{"x":785,"y":176,"w":32,"h":22,"ms":180,"capa":"frente","v":22,"cuando":"libre"},{"x":264,"y":662,"w":64,"h":34,"ms":420,"capa":"frente","v":44},{"x":46,"y":608,"w":84,"h":34,"ms":300,"capa":"frente","v":78},{"x":34,"y":628,"w":40,"h":52,"ms":260,"capa":"frente","v":112},{"x":608,"y":638,"w":84,"h":34,"ms":300,"capa":"suelo","v":164,"cuando":"dia"},{"x":1196,"y":428,"w":44,"h":36,"ms":260,"capa":"frente","v":198},{"x":928,"y":864,"w":64,"h":128,"ms":320,"capa":"suelo","v":234},{"x":1382,"y":934,"w":84,"h":52,"ms":320,"capa":"suelo","v":362},{"x":1243,"y":1046,"w":40,"h":52,"ms":260,"capa":"frente","v":414},{"x":292,"y":1186,"w":72,"h":34,"ms":280,"capa":"suelo","v":466,"cuando":"dia"},{"x":512,"y":436,"w":512,"h":80,"ms":240,"capa":"frente","v":500,"cuando":"libre"},{"x":480,"y":390,"w":96,"h":56,"ms":240,"capa":"suelo","v":580,"cuando":"ocupado"},{"x":1376,"y":672,"w":130,"h":60,"ms":260,"capa":"frente","v":636,"cuando":"noche"}],"paisaje":"llanos","fauna":[0,4,2],"dato":"Pueblo inventado para el juego, al pie de un cerro llanero.","puntos":{"luz":{"x":21,"y":20},"guardias":[{"x":22,"y":11},{"x":26,"y":11}],"calle":[{"x":5,"y":13},{"x":44,"y":12},{"x":11,"y":24},{"x":34,"y":21},{"x":45,"y":33},{"x":20,"y":33}],"fiesta":[{"x":19,"y":21},{"x":24,"y":21},{"x":28,"y":20},{"x":21,"y":16},{"x":27,"y":18},{"x":26,"y":22}],"balcon":{"px":784,"py":306},"baranda":{"x":736,"y":288,"w":97,"h":23}}},rejilla:[
    "tttttttttttttttttttttttttttttttttttttttttttttttt",
    "tttttttttttttttttttttttttttttttttttttttttttttttt",
    "tttttttttttttttttttttttttttttttttttttttttttttttt",
@@ -4501,7 +6079,7 @@ const DATOS={
    "t.............++................++.............t",
    "tttttttttttttttttttttttttttttttttttttttttttttttt"
   ]},
-  "terror-candileja":{...{"id":"terror-candileja","nombre":"El palmar quemado","tipo":"mitico","w":40,"h":30,"puertas":[{"x":5,"y":28,"a":"salir","rotulo":"Salir"}],"gente":[{"x":8,"y":26,"id":"abuelo","nombre":"Don Eusebio","dice":"3:Si la luz no viene caminando, no vaya a buscarla, {mijo|mija}.|0:A la Candileja no le rece: échele una grosería gorda. ¡#@!%!|0:Y si se le viene encima, arrastre la soga o acuéstese boca abajo."}],"carteles":[{"x":7,"y":23,"dice":"Se prohíbe quemar el palmar. Debajo, a punta de cuchillo: «Ya es tarde»."}],"parada":null,"entrada":{"x":5,"y":27},"fieras":[{"x":33,"y":24,"espanto":"candileja"}],"cofres":[{"x":19,"y":27,"cacao":60}],"vida":[{"x":262,"y":808,"w":16,"h":18,"ms":190,"capa":"frente","v":0},{"x":274,"y":554,"w":60,"h":52,"ms":520,"capa":"frente","v":18},{"x":434,"y":304,"w":16,"h":18,"ms":230,"capa":"frente","v":70},{"x":420,"y":564,"w":40,"h":52,"ms":260,"capa":"frente","v":88},{"x":371,"y":716,"w":90,"h":30,"ms":560,"capa":"frente","v":140},{"x":840,"y":438,"w":16,"h":20,"ms":170,"capa":"frente","v":170},{"x":1103,"y":808,"w":16,"h":20,"ms":173,"capa":"frente","v":190},{"x":984,"y":749,"w":16,"h":20,"ms":212,"capa":"frente","v":210},{"x":976,"y":670,"w":190,"h":120,"ms":260,"capa":"frente","v":230},{"x":576,"y":400,"w":120,"h":56,"ms":640,"capa":"frente","v":350},{"x":672,"y":736,"w":130,"h":56,"ms":820,"capa":"frente","v":406}],"secretos":[{"x":14,"y":5,"id":"candileja-carta","dice":"0:Bajo el plato hay un papel: «Candelaria, hoy no la puedo llevar al baile».|3:El resto está quemado. La fecha no: es la de hoy.","cacao":45}],"paisaje":"terror-candileja","fauna":[9,11],"dato":"Palmar quemado","mito":"terror","sala":1,"terror":{"id":"candileja","sustos":[{"x":5,"y":21,"tipo":"susurro"},{"x":9,"y":19,"tipo":"silbido"},{"x":14,"y":16,"tipo":"huellas"},{"x":9,"y":11,"tipo":"sombra"},{"x":6,"y":6,"tipo":"mirada"},{"x":13,"y":7,"tipo":"portazo"},{"x":26,"y":9,"tipo":"susurro"},{"x":26,"y":12,"tipo":"apaga"},{"x":33,"y":17,"tipo":"sombra"},{"x":35,"y":20,"tipo":"silbido"}],"ojos":[[76,622],[300,486],[334,772],[626,650],[108,214],[330,46],[566,462],[692,66],[944,258],[640,372],[1090,402],[1242,616],[736,752],[956,918],[1058,340],[143,187]],"cambia":[{"x":96,"y":416,"w":192,"h":112,"v":0,"capa":"suelo"},{"x":512,"y":660,"w":64,"h":76,"v":112,"capa":"suelo"},{"x":416,"y":556,"w":64,"h":52,"v":188,"capa":"suelo"},{"x":96,"y":256,"w":160,"h":148,"v":240,"capa":"suelo"},{"x":320,"y":112,"w":96,"h":128,"v":388,"capa":"suelo"},{"x":480,"y":160,"w":96,"h":72,"v":516,"capa":"suelo"},{"x":672,"y":320,"w":368,"h":288,"v":588,"capa":"suelo"}]}},rejilla:[
+  "terror-candileja":{...{"id":"terror-candileja","nombre":"El palmar quemado","tipo":"mitico","w":40,"h":30,"puertas":[{"x":5,"y":28,"a":"salir","rotulo":"Salir"}],"gente":[{"x":8,"y":26,"id":"abuelo","nombre":"Don Abundio","dice":"3:Si la luz no viene caminando, no vaya a buscarla, {mijo|mija}.|0:A la Candileja no le rece: échele una grosería gorda. ¡#@!%!|0:Y si se le viene encima, arrastre la soga o acuéstese boca abajo."}],"carteles":[{"x":7,"y":23,"dice":"Se prohíbe quemar el palmar. Debajo, a punta de cuchillo: «Ya es tarde»."}],"parada":null,"entrada":{"x":5,"y":27},"fieras":[{"x":33,"y":24,"espanto":"candileja"}],"cofres":[{"x":19,"y":27,"cacao":60}],"vida":[{"x":262,"y":808,"w":16,"h":18,"ms":190,"capa":"frente","v":0},{"x":274,"y":554,"w":60,"h":52,"ms":520,"capa":"frente","v":18},{"x":434,"y":304,"w":16,"h":18,"ms":230,"capa":"frente","v":70},{"x":420,"y":564,"w":40,"h":52,"ms":260,"capa":"frente","v":88},{"x":371,"y":716,"w":90,"h":30,"ms":560,"capa":"frente","v":140},{"x":840,"y":438,"w":16,"h":20,"ms":170,"capa":"frente","v":170},{"x":1103,"y":808,"w":16,"h":20,"ms":173,"capa":"frente","v":190},{"x":984,"y":749,"w":16,"h":20,"ms":212,"capa":"frente","v":210},{"x":976,"y":670,"w":190,"h":120,"ms":260,"capa":"frente","v":230},{"x":576,"y":400,"w":120,"h":56,"ms":640,"capa":"frente","v":350},{"x":672,"y":736,"w":130,"h":56,"ms":820,"capa":"frente","v":406}],"secretos":[{"x":14,"y":5,"id":"candileja-carta","dice":"0:Bajo el plato hay un papel: «Candelaria, hoy no la puedo llevar al baile».|3:El resto está quemado. La fecha no: es la de hoy.","cacao":45}],"paisaje":"terror-candileja","fauna":[9,11],"dato":"Palmar quemado","mito":"terror","sala":1,"terror":{"id":"candileja","sustos":[{"x":5,"y":21,"tipo":"susurro"},{"x":9,"y":19,"tipo":"silbido"},{"x":14,"y":16,"tipo":"huellas"},{"x":9,"y":11,"tipo":"sombra"},{"x":6,"y":6,"tipo":"mirada"},{"x":13,"y":7,"tipo":"portazo"},{"x":26,"y":9,"tipo":"susurro"},{"x":26,"y":12,"tipo":"apaga"},{"x":33,"y":17,"tipo":"sombra"},{"x":35,"y":20,"tipo":"silbido"}],"ojos":[[76,622],[300,486],[334,772],[626,650],[108,214],[330,46],[566,462],[692,66],[944,258],[640,372],[1090,402],[1242,616],[736,752],[956,918],[1058,340],[143,187]],"cambia":[{"x":96,"y":416,"w":192,"h":112,"v":0,"capa":"suelo"},{"x":512,"y":660,"w":64,"h":76,"v":112,"capa":"suelo"},{"x":416,"y":556,"w":64,"h":52,"v":188,"capa":"suelo"},{"x":96,"y":256,"w":160,"h":148,"v":240,"capa":"suelo"},{"x":320,"y":112,"w":96,"h":128,"v":388,"capa":"suelo"},{"x":480,"y":160,"w":96,"h":72,"v":516,"capa":"suelo"},{"x":672,"y":320,"w":368,"h":288,"v":588,"capa":"suelo"}]}},rejilla:[
    "tttttttttttttttttttttttttttttttttttttttt",
    "tttttttttttttttttttttttttttttttttttttttt",
    "tttttttttttttttttttttttttttttttttttttttt",
@@ -4695,7 +6273,7 @@ const DATOS={
    "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
    "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
   ]},
-  "valencia":{...{"id":"valencia","nombre":"Valencia","tipo":"metropoli","w":72,"h":59,"puertas":[{"x":6,"y":10,"a":"int-teatro-valencia","rotulo":"Teatro Municipal","gente":[{"id":"musico","nombre":"Maestro Anselmo","dice":"1:Este teatro suena tan bonito que hasta los bostezos salen afinados.|0:Se hizo mirando a los de Europa, pero el aplauso es bien valenciano."}]},{"x":22,"y":10,"a":"int-iglesia","rotulo":"Catedral de Valencia","gente":[{"id":"abuela","nombre":"Doña Socorro","dice":"0:Aquí se venera a la Virgen del Socorro, patrona de Valencia.|1:En noviembre la ciudad entera le hace fiesta. ¡Venga ese día!"}]},{"x":38,"y":10,"a":"int-colonial","rotulo":"Casa de los Celis","gente":[{"id":"estudiante","nombre":"Guía Mariela","dice":"0:Esta casa es de la época colonial: zaguán, patio y corredores.|1:El patio es el aire acondicionado de antes. ¡Y sin pagar luz!"},{"id":"abuelo","nombre":"Don Eusebio","dice":"0:En Valencia se reunió el congreso de 1830. Ciudad de historia."}]},{"x":50,"y":10,"a":"int-taller","rotulo":"Fábrica de jugos","gente":[{"id":"petrolero","nombre":"Operario Wilfredo","dice":"1:Aquí exprimimos naranja todo el día. Huele a gloria.|0:Valencia fabrica de todo: jugo, cauchos, carros y hasta galletas."}]},{"x":16,"y":10,"a":"int-musica","rotulo":"Casa de la cultura","gente":[{"id":"musico","nombre":"Profe Dalia","dice":"1:Ensayamos el joropo central: arpa, maracas y buche."}]},{"x":28,"y":10,"a":"int-posada","rotulo":"Posada El Azahar","gente":[{"id":"cocinera","nombre":"Doña Nancy","dice":"0:Cuando florece el naranjal, hasta las sábanas huelen a azahar."}]},{"x":3,"y":19,"a":"int-apto","rotulo":"Residencias El Parral","gente":[{"id":"nina","nombre":"Valeria","dice":"1:¡Desde la azotea se ve la cúpula de la catedral!"}]},{"x":9,"y":19,"a":"int-lobby","rotulo":"Banco del centro","gente":[{"id":"ejecutiva","nombre":"Lic. Andreína","dice":"3:Tengo tres reuniones y una empanada pendiente.|1:Primero la empanada."}]},{"x":35,"y":18,"a":"int-metro","rotulo":"Estación del metro","gente":[{"id":"chofer","nombre":"Operador Yender","dice":"0:El metro de Valencia va bajo tierra y lleva al centro en un ratico."}]},{"x":40,"y":17,"a":"int-lobby","rotulo":"Torre Centro","gente":[{"id":"motorizado","nombre":"Jhonny","dice":"1:En moto llego de aquí a la avenida en lo que canta un gallo."}]},{"x":52,"y":18,"a":"int-lobby","rotulo":"Oficina del depósito","gente":[{"id":"tendero","nombre":"Don Gaspar","dice":"0:De aquí salen camiones para todo el centro del país."}]},{"x":3,"y":33,"a":"int-apto","rotulo":"Residencias Cabriales","gente":[{"id":"abuelo","nombre":"Don Pancho","dice":"0:Cuando yo era chamo, el Cabriales era el balneario de todos.|3:Hay que cuidarlo, muchachos. No me bote basura."}]},{"x":9,"y":33,"a":"int-aula","rotulo":"Liceo Cabriales","gente":[{"id":"estudiante","nombre":"Kelvin","dice":"0:Mañana tengo examen de historia: la batalla de Carabobo.|1:Fue en 1821, aquí cerquita. ¡Ya me la sé!"}]},{"x":18,"y":33,"a":"int-hospital","rotulo":"Hospital Central"},{"x":24,"y":33,"a":"int-abasto","rotulo":"Abasto La Naranja"},{"x":28,"y":33,"a":"int-arepera","rotulo":"Arepera La Valenciana","gente":[{"id":"criandera","nombre":"Señora Rosa","dice":"1:¡Reina pepiada, pelúa o dominó! ¿Cuál le provoca?|0:La reina pepiada lleva pollo con aguacate. Pregunte sin pena."}]},{"x":36,"y":33,"a":"int-lobby","rotulo":"Torre Verde","gente":[{"id":"ejecutiva","nombre":"Sra. Yelitza","dice":"0:Desde el piso seis se ve hasta el lago de Valencia."}]},{"x":40,"y":33,"a":"int-posada","rotulo":"Hostal del Río","gente":[{"id":"turista","nombre":"Turista Greta","dice":"1:¡Vine por las toninas y me quedé por las arepas!"}]},{"x":51,"y":33,"a":"int-museo","rotulo":"Acuario de Valencia","gente":[{"id":"doctor","nombre":"Biólogo Rafa","dice":"1:¡Nuestras toninas son de agua dulce, del Orinoco! Y rosaditas.|0:La tonina no es pez: respira aire y amamanta a sus crías."}]},{"x":2,"y":37,"a":"int-humilde","rotulo":"Casa del naranjero","gente":[{"id":"llanero","nombre":"Don Ramón","dice":"0:Naranja valencia, le dicen. Esa fama no es de gratis.|1:Llévese una: está dulcita como papelón."}]},{"x":17,"y":39,"a":"int-colonial","rotulo":"Casa de las Ventanas","gente":[{"id":"tejedora","nombre":"Doña Lucía","dice":"0:Por estas ventanas de reja se conversaba y hasta se enamoraba."}]},{"x":21,"y":39,"a":"int-taller","rotulo":"Taller mecánico","gente":[{"id":"beisbolista","nombre":"El Chivo","dice":"1:En Valencia la pelota es casi religión. ¡Se juega hasta de noche!|0:De día arreglo carros y los domingos bateo."}]},{"x":28,"y":39,"a":"int-apto","rotulo":"Casa de los Ochoa","gente":[{"id":"nino","nombre":"Santiago","dice":"1:¡Vi a la tonina saltar así de alto! En serio."}]},{"x":60,"y":10,"a":"int-lobby","rotulo":"Hotel de las Torres","gente":[{"id":"ejecutiva","nombre":"Recepcionista Dayana","dice":"1:Desde el piso alto se ve el valle entero, hasta el lago.|0:El puente de vidrio une las dos torres. Se cruza sin mojarse."}]},{"x":68,"y":10,"a":"int-lobby","rotulo":"Centro de Comercio","gente":[{"id":"turista","nombre":"Viajero Klaus","dice":"0:Me dijeron «norte de Valencia» y aquí todo es vidrio y brisa."}]},{"x":62,"y":20,"a":"mercado-valencia","rotulo":"Mercado de Valencia","gente":[{"id":"bodeguera","nombre":"Doña Eumelia","dice":"1:¡Pase, pase! Aquí la naranja se compra por saco.|0:Si busca hierbas, al fondo a la derecha. No tiene pérdida."}]},{"x":64,"y":33,"a":"int-estadio-valencia","rotulo":"Estadio de Béisbol","gente":[{"id":"beisbolista","nombre":"Coach Marlon","dice":"1:Hoy hay juego. Traiga gorra, pito y la garganta afinada.|0:Si le provoca batear, adentro le presto el bate."}]},{"x":61,"y":40,"a":"int-colonial","rotulo":"Quinta El Castillete","gente":[{"id":"abuela","nombre":"Doña Mercedes","dice":"0:Antes esta avenida se llamaba Camoruco y se venía a pasear.|1:Yo me asomaba a la torrecita a ver quién pasaba."}]},{"x":68,"y":40,"a":"int-apto","rotulo":"Quinta La Trinitaria","gente":[{"id":"estudiante","nombre":"Andrés","dice":"1:Mi quinta tiene mosaicos de cuando mi abuelo era chamo.|0:El estadio queda al lado: se oyen los batazos."}]},{"x":5,"y":55,"a":"int-humilde","rotulo":"Casa de La Cuesta","gente":[{"id":"criandera","nombre":"Señora Yajaira","dice":"1:Aquí arriba todos nos conocemos. ¡Siéntese y tome café!|0:El tanque azul es para cuando se va el agua."}]},{"x":22,"y":49,"a":"int-lobby","rotulo":"Capitolio de Carabobo","gente":[{"id":"director","nombre":"Guardián Rigoberto","dice":"0:El Capitolio es la sede legislativa de Carabobo. Pase sin correr.|1:Lo mejor está adentro: un patio con columnas y mucha sombra."}]},{"x":20,"y":55,"a":"int-casapaez","rotulo":"Casa Páez","gente":[{"id":"abuelo","nombre":"Don Antonio","dice":"0:En el corredor hay batallas pintadas: caballos, lanzas y llano.|1:Páez las mandó pintar para no olvidarlas. ¡Mire con calma!"}]},{"x":27,"y":55,"a":"int-bodega","rotulo":"Bodega La Esquina","gente":[{"id":"tendero","nombre":"Don Ubaldo","dice":"1:Tengo papelón, café y hasta pabilo. Lo que no, mañana llega."}]},{"x":65,"y":55,"a":"int-lobby","rotulo":"Taquilla de la Monumental","gente":[{"id":"musico","nombre":"Sonidista Wilmer","dice":"0:Caben más de veinticuatro mil personas. Solo México la supera.|1:Esta noche hay concierto. ¡Se va a oír hasta en el Cabriales!"}]},{"x":13,"y":0,"camino":true,"a":"ruta-pittier","rotulo":"Camino a la selva del Pittier"},{"x":14,"y":0,"camino":true,"a":"ruta-pittier","rotulo":"Camino a la selva del Pittier"},{"x":31,"y":0,"camino":true,"a":"ruta-morrocoy","rotulo":"Camino a Morrocoy"},{"x":32,"y":0,"camino":true,"a":"ruta-morrocoy","rotulo":"Camino a Morrocoy"},{"x":0,"y":22,"camino":true,"a":"ruta-yaracuy","rotulo":"Camino a Yaracuy"},{"x":0,"y":23,"camino":true,"a":"ruta-yaracuy","rotulo":"Camino a Yaracuy"},{"x":71,"y":25,"camino":true,"a":"ruta-aragua","rotulo":"Camino a Aragua"},{"x":71,"y":26,"camino":true,"a":"ruta-aragua","rotulo":"Camino a Aragua"}],"gente":[{"x":20,"y":18,"id":"abuela","nombre":"Doña Chela","dice":"0:Ese monolito recuerda a los próceres. La columna es de mármol.|1:Arriba, Bolívar señala hacia Carabobo. ¡Siga el dedo!","pasea":true},{"x":28,"y":18,"id":"turista","nombre":"Turista Hans","dice":"1:¡Qué samanes! Uno solo da sombra a media plaza.","pasea":true},{"x":17,"y":20,"id":"chofer","nombre":"Colector","dice":"1:¡Valencia, Valencia! La parada más dulce del recorrido.|0:El hospital y el abasto quedan cruzando la avenida."},{"x":10,"y":21,"id":"ejecutiva","nombre":"Oriana","dice":"3:¿Metro o a pie? Con este solazo, metro.","pasea":true},{"x":34,"y":20,"id":"bodeguera","nombre":"Naranjera Yubi","dice":"1:¡Naranja, naranja! Tres por un cacaíto, mi amor."},{"x":52,"y":20,"id":"petrolero","nombre":"Vigilante Tito","dice":"0:Zona industrial: casco puesto y ojos abiertos.","pasea":true},{"x":8,"y":27,"id":"motorizado","nombre":"Mototaxi Beto","dice":"1:Por la avenida Bolívar derechito, entre puras palmeras.","pasea":true},{"x":26,"y":34,"id":"enfermera","nombre":"Enf. Marisol","dice":"1:Si sus bichos vienen cansados, adentro los ponemos nuevos."},{"x":38,"y":34,"id":"estudiante","nombre":"Génesis","dice":"0:Del arco al sur se va hacia Carabobo, donde fue la gran batalla.","pasea":true},{"x":46,"y":36,"id":"patineta","nombre":"Camila","dice":"1:¡Con los audífonos puestos la subida se me hace cortica!|0:Perdone, ¿me decía algo? Ahora sí lo escucho.","pasea":true},{"x":8,"y":38,"id":"llanero","nombre":"Recolector","dice":"0:Se cosecha con cuidado, para no maltratar la mata.","pasea":true},{"x":24,"y":35,"id":"cocinera","nombre":"Dulcera Ana","dice":"1:Conservas de naranja, recién hechas. Huela nomás.","pasea":true},{"x":17,"y":11,"id":"director","nombre":"Cronista Luis","dice":"0:Valencia fue fundada en 1555. Aquí hay cuento para rato.|1:Empiece por la Casa de los Celis, del otro lado."},{"x":36,"y":40,"id":"abuelo","nombre":"Pescador Cheo","dice":"3:Ojo con el monte de la orilla: se mueve solo.|0:Allá abajo, pegado al río, hay alguien que busca pelea."},{"x":40,"y":38,"id":"beisbolista","nombre":"Yorman","dice":"4:¡Me escondí para entrenar y me encontró! Pues juguemos.","reto":{"equipo":[1,0,6],"cacao":90,"luego":"1:¡Jonrón suyo! Tome los cacaos, y ni una palabra a mi mamá."}},{"x":65,"y":15,"id":"ejecutiva","nombre":"Arq. Sofía","dice":"0:La escultura roja se cruza de lado a lado con la mirada.|1:Yo digo que es un saludo. Cada quien ve lo suyo.","pasea":true},{"x":69,"y":34,"id":"nino","nombre":"Josué","dice":"1:¡Si cae una pelota por aquí, es mía!","pasea":true},{"x":7,"y":50,"id":"abuela","nombre":"Doña Ligia","dice":"0:La escalera cansa, pero desde arriba se ve toda Valencia.","pasea":true},{"x":3,"y":47,"id":"abuelo","nombre":"Don Chucho","dice":"1:Bochas criollas: se arrima al mingo sin apuro.|0:El que mucho grita, casi nunca gana."},{"x":19,"y":51,"id":"artesana","nombre":"Maigualida","dice":"1:Máscaras de diablo de papel y engrudo, hechas con paciencia.","pasea":true},{"x":38,"y":47,"id":"musico","nombre":"Cuatrista Iván","dice":"0:Este parque lleva el nombre de Negra Hipólita.|1:Ella crió a Bolívar. Por eso aquí se canta bajito y bonito."},{"x":52,"y":50,"id":"tejedora","nombre":"Doña Petra","dice":"0:Cruce el puente curvo sin apuro: abajo corre el Cabriales.","pasea":true},{"x":58,"y":55,"id":"turista","nombre":"Viajera Inés","dice":"1:¡Qué redondel tan grande! Me perdí buscando la entrada.","pasea":true},{"x":28,"y":29,"id":"tamborera","nombre":"Doña Melania","dice":"0:En la costa de Carabobo el tambor se aprende mirando a las abuelas.|1:¡Póngase el pañuelo y entre a la rueda!","pasea":true}],"carteles":[{"x":21,"y":19,"dice":"Plaza Bolívar. Al norte la catedral; al sur, la avenida y el hospital."},{"x":16,"y":36,"dice":"Recuerdo de Carabobo (24 de junio de 1821). El arco grande está en el campo mismo."}],"parada":{"x":19,"y":20},"entrada":{"x":19,"y":21},"fieras":[],"cofres":[{"x":54,"y":39,"da":"arepa","n":3},{"x":1,"y":11,"cacao":60},{"x":42,"y":40,"da":"lazo","n":2},{"x":10,"y":57,"cacao":80}],"vida":[{"x":1520,"y":80,"w":40,"h":52,"ms":260,"capa":"frente","v":0},{"x":808,"y":526,"w":48,"h":40,"ms":170,"capa":"frente","v":52},{"x":640,"y":620,"w":84,"h":34,"ms":300,"capa":"suelo","v":92,"cuando":"dia"},{"x":1376,"y":928,"w":96,"h":256,"ms":340,"capa":"suelo","v":126},{"x":1056,"y":192,"w":132,"h":64,"ms":120,"capa":"frente","v":382,"cuando":"noche"},{"x":1088,"y":1504,"w":200,"h":160,"ms":260,"capa":"frente","v":446,"cuando":"noche"},{"x":1508,"y":1114,"w":215,"h":140,"ms":190,"capa":"frente","v":606},{"x":1528,"y":1174,"w":175,"h":82,"ms":320,"capa":"suelo","v":746},{"x":224,"y":1184,"w":66,"h":46,"ms":170,"capa":"frente","v":828},{"x":234,"y":1224,"w":72,"h":34,"ms":280,"capa":"suelo","v":874},{"x":744,"y":1178,"w":80,"h":64,"ms":150,"capa":"frente","v":908},{"x":64,"y":1558,"w":154,"h":34,"ms":300,"capa":"frente","v":972},{"x":721,"y":1412,"w":34,"h":24,"ms":170,"capa":"frente","v":1006},{"x":1512,"y":1562,"w":80,"h":64,"ms":150,"capa":"frente","v":1030}],"secretos":[{"x":36,"y":54,"id":"valencia-piedra","dice":"0:Una piedra con una espiral grabada, como las de Vigirima.|1:Detrás alguien dejó cacao. ¡Gracias, quien sea!","cacao":70},{"x":46,"y":30,"id":"valencia-escama","dice":"0:Algo brilla junto al Cabriales: una toninita rosada de juguete.|1:Debajo dejaron un lazo. ¡La tonina no dice nada!","da":"lazo","n":1},{"x":70,"y":55,"id":"valencia-eco","dice":"0:Pega la oreja al concreto: queda el eco de un concierto.|1:En la grieta había dos arepas envueltas. Todavía tibias.","da":"arepa","n":2,"noche":true}],"paisaje":"llanos","fauna":[1,0,6],"dato":"La ciudad de las naranjas","trafico":[{"eje":"x","fila":12,"sentido":-1},{"eje":"x","fila":13,"sentido":1},{"eje":"x","fila":22,"sentido":-1},{"eje":"x","fila":23,"sentido":-1},{"eje":"x","fila":25,"sentido":1},{"eje":"x","fila":26,"sentido":1},{"eje":"x","fila":43,"sentido":-1},{"eje":"x","fila":44,"sentido":1},{"eje":"y","fila":13,"sentido":1},{"eje":"y","fila":14,"sentido":-1},{"eje":"y","fila":31,"sentido":1},{"eje":"y","fila":32,"sentido":-1}],"vehiculos":["autobus","buseta","camioneta","taxi","carro-rojo","carro-azul","carro-verde","carro-crema","camion","moto","moto-reparto"]},rejilla:[
+  "valencia":{...{"id":"valencia","nombre":"Valencia","tipo":"metropoli","w":72,"h":59,"puertas":[{"x":6,"y":10,"a":"int-teatro-valencia","rotulo":"Teatro Municipal","gente":[{"id":"musico","nombre":"Maestro Anselmo","dice":"1:Este teatro suena tan bonito que hasta los bostezos salen afinados.|0:Se hizo mirando a los de Europa, pero el aplauso es bien valenciano."}]},{"x":22,"y":10,"a":"int-iglesia","rotulo":"Catedral de Valencia","gente":[{"id":"abuela","nombre":"Doña Socorro","dice":"0:Aquí se venera a la Virgen del Socorro, patrona de Valencia.|1:En noviembre la ciudad entera le hace fiesta. ¡Venga ese día!"}]},{"x":38,"y":10,"a":"int-colonial","rotulo":"Casa de los Celis","gente":[{"id":"estudiante","nombre":"Guía Mariela","dice":"0:Esta casa es de la época colonial: zaguán, patio y corredores.|1:El patio es el aire acondicionado de antes. ¡Y sin pagar luz!"},{"id":"abuelo","nombre":"Don Baltazar","dice":"0:En Valencia se reunió el congreso de 1830. Ciudad de historia."}]},{"x":50,"y":10,"a":"int-taller","rotulo":"Fábrica de jugos","gente":[{"id":"petrolero","nombre":"Operario Wilfredo","dice":"1:Aquí exprimimos naranja todo el día. Huele a gloria.|0:Valencia fabrica de todo: jugo, cauchos, carros y hasta galletas."}]},{"x":16,"y":10,"a":"int-musica","rotulo":"Casa de la cultura","gente":[{"id":"musico","nombre":"Profe Dalia","dice":"1:Ensayamos el joropo central: arpa, maracas y buche."}]},{"x":28,"y":10,"a":"int-posada","rotulo":"Posada El Azahar","gente":[{"id":"cocinera","nombre":"Doña Nancy","dice":"0:Cuando florece el naranjal, hasta las sábanas huelen a azahar."}]},{"x":3,"y":19,"a":"int-apto","rotulo":"Residencias El Parral","gente":[{"id":"nina","nombre":"Valeria","dice":"1:¡Desde la azotea se ve la cúpula de la catedral!"}]},{"x":9,"y":19,"a":"int-lobby","rotulo":"Banco del centro","gente":[{"id":"ejecutiva","nombre":"Lic. Andreína","dice":"3:Tengo tres reuniones y una empanada pendiente.|1:Primero la empanada."}]},{"x":35,"y":18,"a":"int-metro","rotulo":"Estación del metro","gente":[{"id":"chofer","nombre":"Operador Yender","dice":"0:El metro de Valencia va bajo tierra y lleva al centro en un ratico."}]},{"x":40,"y":17,"a":"int-lobby","rotulo":"Torre Centro","gente":[{"id":"motorizado","nombre":"Jhonny","dice":"1:En moto llego de aquí a la avenida en lo que canta un gallo."}]},{"x":52,"y":18,"a":"int-lobby","rotulo":"Oficina del depósito","gente":[{"id":"tendero","nombre":"Don Gaspar","dice":"0:De aquí salen camiones para todo el centro del país."}]},{"x":3,"y":33,"a":"int-apto","rotulo":"Residencias Cabriales","gente":[{"id":"abuelo","nombre":"Don Pancho","dice":"0:Cuando yo era chamo, el Cabriales era el balneario de todos.|3:Hay que cuidarlo, muchachos. No me bote basura."}]},{"x":9,"y":33,"a":"int-aula","rotulo":"Liceo Cabriales","gente":[{"id":"estudiante","nombre":"Kelvin","dice":"0:Mañana tengo examen de historia: la batalla de Carabobo.|1:Fue en 1821, aquí cerquita. ¡Ya me la sé!"}]},{"x":18,"y":33,"a":"int-hospital","rotulo":"Hospital Central"},{"x":24,"y":33,"a":"int-abasto","rotulo":"Abasto La Naranja"},{"x":28,"y":33,"a":"int-arepera","rotulo":"Arepera La Valenciana","gente":[{"id":"criandera","nombre":"Señora Rosa","dice":"1:¡Reina pepiada, pelúa o dominó! ¿Cuál le provoca?|0:La reina pepiada lleva pollo con aguacate. Pregunte sin pena."}]},{"x":36,"y":33,"a":"int-lobby","rotulo":"Torre Verde","gente":[{"id":"ejecutiva","nombre":"Sra. Yelitza","dice":"0:Desde el piso seis se ve hasta el lago de Valencia."}]},{"x":40,"y":33,"a":"int-posada","rotulo":"Hostal del Río","gente":[{"id":"turista","nombre":"Turista Greta","dice":"1:¡Vine por las toninas y me quedé por las arepas!"}]},{"x":51,"y":33,"a":"int-museo","rotulo":"Acuario de Valencia","gente":[{"id":"doctor","nombre":"Biólogo Rafa","dice":"1:¡Nuestras toninas son de agua dulce, del Orinoco! Y rosaditas.|0:La tonina no es pez: respira aire y amamanta a sus crías."}]},{"x":2,"y":37,"a":"int-humilde","rotulo":"Casa del naranjero","gente":[{"id":"llanero","nombre":"Don Ramón","dice":"0:Naranja valencia, le dicen. Esa fama no es de gratis.|1:Llévese una: está dulcita como papelón."}]},{"x":17,"y":39,"a":"int-colonial","rotulo":"Casa de las Ventanas","gente":[{"id":"tejedora","nombre":"Doña Lucía","dice":"0:Por estas ventanas de reja se conversaba y hasta se enamoraba."}]},{"x":21,"y":39,"a":"int-taller","rotulo":"Taller mecánico","gente":[{"id":"beisbolista","nombre":"El Chivo","dice":"1:En Valencia la pelota es casi religión. ¡Se juega hasta de noche!|0:De día arreglo carros y los domingos bateo."}]},{"x":28,"y":39,"a":"int-apto","rotulo":"Casa de los Ochoa","gente":[{"id":"nino","nombre":"Santiago","dice":"1:¡Vi a la tonina saltar así de alto! En serio."}]},{"x":60,"y":10,"a":"int-lobby","rotulo":"Hotel de las Torres","gente":[{"id":"ejecutiva","nombre":"Recepcionista Dayana","dice":"1:Desde el piso alto se ve el valle entero, hasta el lago.|0:El puente de vidrio une las dos torres. Se cruza sin mojarse."}]},{"x":68,"y":10,"a":"int-lobby","rotulo":"Centro de Comercio","gente":[{"id":"turista","nombre":"Viajero Klaus","dice":"0:Me dijeron «norte de Valencia» y aquí todo es vidrio y brisa."}]},{"x":62,"y":20,"a":"mercado-valencia","rotulo":"Mercado de Valencia","gente":[{"id":"bodeguera","nombre":"Doña Eumelia","dice":"1:¡Pase, pase! Aquí la naranja se compra por saco.|0:Si busca hierbas, al fondo a la derecha. No tiene pérdida."}]},{"x":64,"y":33,"a":"int-estadio-valencia","rotulo":"Estadio de Béisbol","gente":[{"id":"beisbolista","nombre":"Coach Marlon","dice":"1:Hoy hay juego. Traiga gorra, pito y la garganta afinada.|0:Si le provoca batear, adentro le presto el bate."}]},{"x":61,"y":40,"a":"int-colonial","rotulo":"Quinta El Castillete","gente":[{"id":"abuela","nombre":"Doña Mercedes","dice":"0:Antes esta avenida se llamaba Camoruco y se venía a pasear.|1:Yo me asomaba a la torrecita a ver quién pasaba."}]},{"x":68,"y":40,"a":"int-apto","rotulo":"Quinta La Trinitaria","gente":[{"id":"estudiante","nombre":"Andrés","dice":"1:Mi quinta tiene mosaicos de cuando mi abuelo era chamo.|0:El estadio queda al lado: se oyen los batazos."}]},{"x":5,"y":55,"a":"int-humilde","rotulo":"Casa de La Cuesta","gente":[{"id":"criandera","nombre":"Señora Yajaira","dice":"1:Aquí arriba todos nos conocemos. ¡Siéntese y tome café!|0:El tanque azul es para cuando se va el agua."}]},{"x":22,"y":49,"a":"int-lobby","rotulo":"Capitolio de Carabobo","gente":[{"id":"director","nombre":"Guardián Rigoberto","dice":"0:El Capitolio es la sede legislativa de Carabobo. Pase sin correr.|1:Lo mejor está adentro: un patio con columnas y mucha sombra."}]},{"x":20,"y":55,"a":"int-casapaez","rotulo":"Casa Páez","gente":[{"id":"abuelo","nombre":"Don Antonio","dice":"0:En el corredor hay batallas pintadas: caballos, lanzas y llano.|1:Páez las mandó pintar para no olvidarlas. ¡Mire con calma!"}]},{"x":27,"y":55,"a":"int-bodega","rotulo":"Bodega La Esquina","gente":[{"id":"tendero","nombre":"Don Ubaldo","dice":"1:Tengo papelón, café y hasta pabilo. Lo que no, mañana llega."}]},{"x":65,"y":55,"a":"int-lobby","rotulo":"Taquilla de la Monumental","gente":[{"id":"musico","nombre":"Sonidista Wilmer","dice":"0:Caben más de veinticuatro mil personas. Solo México la supera.|1:Esta noche hay concierto. ¡Se va a oír hasta en el Cabriales!"}]},{"x":13,"y":0,"camino":true,"a":"ruta-pittier","rotulo":"Camino a la selva del Pittier"},{"x":14,"y":0,"camino":true,"a":"ruta-pittier","rotulo":"Camino a la selva del Pittier"},{"x":31,"y":0,"camino":true,"a":"ruta-morrocoy","rotulo":"Camino a Morrocoy"},{"x":32,"y":0,"camino":true,"a":"ruta-morrocoy","rotulo":"Camino a Morrocoy"},{"x":0,"y":22,"camino":true,"a":"ruta-yaracuy","rotulo":"Camino a Yaracuy"},{"x":0,"y":23,"camino":true,"a":"ruta-yaracuy","rotulo":"Camino a Yaracuy"},{"x":71,"y":25,"camino":true,"a":"ruta-aragua","rotulo":"Camino a Aragua"},{"x":71,"y":26,"camino":true,"a":"ruta-aragua","rotulo":"Camino a Aragua"}],"gente":[{"x":20,"y":18,"id":"abuela","nombre":"Doña Chela","dice":"0:Ese monolito recuerda a los próceres. La columna es de mármol.|1:Arriba, Bolívar señala hacia Carabobo. ¡Siga el dedo!","pasea":true},{"x":28,"y":18,"id":"turista","nombre":"Turista Hans","dice":"1:¡Qué samanes! Uno solo da sombra a media plaza.","pasea":true},{"x":17,"y":20,"id":"chofer","nombre":"Colector","dice":"1:¡Valencia, Valencia! La parada más dulce del recorrido.|0:El hospital y el abasto quedan cruzando la avenida."},{"x":10,"y":21,"id":"ejecutiva","nombre":"Oriana","dice":"3:¿Metro o a pie? Con este solazo, metro.","pasea":true},{"x":34,"y":20,"id":"bodeguera","nombre":"Naranjera Yubi","dice":"1:¡Naranja, naranja! Tres por un cacaíto, mi amor."},{"x":52,"y":20,"id":"petrolero","nombre":"Vigilante Tito","dice":"0:Zona industrial: casco puesto y ojos abiertos.","pasea":true},{"x":8,"y":27,"id":"motorizado","nombre":"Mototaxi Beto","dice":"1:Por la avenida Bolívar derechito, entre puras palmeras.","pasea":true},{"x":26,"y":34,"id":"enfermera","nombre":"Enf. Marisol","dice":"1:Si sus bichos vienen cansados, adentro los ponemos nuevos."},{"x":38,"y":34,"id":"estudiante","nombre":"Génesis","dice":"0:Del arco al sur se va hacia Carabobo, donde fue la gran batalla.","pasea":true},{"x":46,"y":36,"id":"patineta","nombre":"Camila","dice":"1:¡Con los audífonos puestos la subida se me hace cortica!|0:Perdone, ¿me decía algo? Ahora sí lo escucho.","pasea":true},{"x":8,"y":38,"id":"llanero","nombre":"Recolector","dice":"0:Se cosecha con cuidado, para no maltratar la mata.","pasea":true},{"x":24,"y":35,"id":"cocinera","nombre":"Dulcera Ana","dice":"1:Conservas de naranja, recién hechas. Huela nomás.","pasea":true},{"x":17,"y":11,"id":"director","nombre":"Cronista Luis","dice":"0:Valencia fue fundada en 1555. Aquí hay cuento para rato.|1:Empiece por la Casa de los Celis, del otro lado."},{"x":36,"y":40,"id":"abuelo","nombre":"Pescador Cheo","dice":"3:Ojo con el monte de la orilla: se mueve solo.|0:Allá abajo, pegado al río, hay alguien que busca pelea."},{"x":40,"y":38,"id":"beisbolista","nombre":"Yorman","dice":"4:¡Me escondí para entrenar y me encontró! Pues juguemos.","reto":{"equipo":[1,0,6],"cacao":90,"luego":"1:¡Jonrón suyo! Tome los cacaos, y ni una palabra a mi mamá."}},{"x":65,"y":15,"id":"ejecutiva","nombre":"Arq. Sofía","dice":"0:La escultura roja se cruza de lado a lado con la mirada.|1:Yo digo que es un saludo. Cada quien ve lo suyo.","pasea":true},{"x":69,"y":34,"id":"nino","nombre":"Josué","dice":"1:¡Si cae una pelota por aquí, es mía!","pasea":true},{"x":7,"y":50,"id":"abuela","nombre":"Doña Ligia","dice":"0:La escalera cansa, pero desde arriba se ve toda Valencia.","pasea":true},{"x":3,"y":47,"id":"abuelo","nombre":"Don Chucho","dice":"1:Bochas criollas: se arrima al mingo sin apuro.|0:El que mucho grita, casi nunca gana."},{"x":19,"y":51,"id":"artesana","nombre":"Maigualida","dice":"1:Máscaras de diablo de papel y engrudo, hechas con paciencia.","pasea":true},{"x":38,"y":47,"id":"musico","nombre":"Cuatrista Iván","dice":"0:Este parque lleva el nombre de Negra Hipólita.|1:Ella crió a Bolívar. Por eso aquí se canta bajito y bonito."},{"x":52,"y":50,"id":"tejedora","nombre":"Doña Petra","dice":"0:Cruce el puente curvo sin apuro: abajo corre el Cabriales.","pasea":true},{"x":58,"y":55,"id":"turista","nombre":"Viajera Inés","dice":"1:¡Qué redondel tan grande! Me perdí buscando la entrada.","pasea":true},{"x":28,"y":29,"id":"tamborera","nombre":"Doña Melania","dice":"0:En la costa de Carabobo el tambor se aprende mirando a las abuelas.|1:¡Póngase el pañuelo y entre a la rueda!","pasea":true}],"carteles":[{"x":21,"y":19,"dice":"Plaza Bolívar. Al norte la catedral; al sur, la avenida y el hospital."},{"x":16,"y":36,"dice":"Recuerdo de Carabobo (24 de junio de 1821). El arco grande está en el campo mismo."}],"parada":{"x":19,"y":20},"entrada":{"x":19,"y":21},"fieras":[],"cofres":[{"x":54,"y":39,"da":"arepa","n":3},{"x":1,"y":11,"cacao":60},{"x":42,"y":40,"da":"lazo","n":2},{"x":10,"y":57,"cacao":80}],"vida":[{"x":1520,"y":80,"w":40,"h":52,"ms":260,"capa":"frente","v":0},{"x":808,"y":526,"w":48,"h":40,"ms":170,"capa":"frente","v":52},{"x":640,"y":620,"w":84,"h":34,"ms":300,"capa":"suelo","v":92,"cuando":"dia"},{"x":1376,"y":928,"w":96,"h":256,"ms":340,"capa":"suelo","v":126},{"x":1056,"y":192,"w":132,"h":64,"ms":120,"capa":"frente","v":382,"cuando":"noche"},{"x":1088,"y":1504,"w":200,"h":160,"ms":260,"capa":"frente","v":446,"cuando":"noche"},{"x":1508,"y":1114,"w":215,"h":140,"ms":190,"capa":"frente","v":606},{"x":1528,"y":1174,"w":175,"h":82,"ms":320,"capa":"suelo","v":746},{"x":224,"y":1184,"w":66,"h":46,"ms":170,"capa":"frente","v":828},{"x":234,"y":1224,"w":72,"h":34,"ms":280,"capa":"suelo","v":874},{"x":744,"y":1178,"w":80,"h":64,"ms":150,"capa":"frente","v":908},{"x":64,"y":1558,"w":154,"h":34,"ms":300,"capa":"frente","v":972},{"x":721,"y":1412,"w":34,"h":24,"ms":170,"capa":"frente","v":1006},{"x":1512,"y":1562,"w":80,"h":64,"ms":150,"capa":"frente","v":1030}],"secretos":[{"x":36,"y":54,"id":"valencia-piedra","dice":"0:Una piedra con una espiral grabada, como las de Vigirima.|1:Detrás alguien dejó cacao. ¡Gracias, quien sea!","cacao":70},{"x":46,"y":30,"id":"valencia-escama","dice":"0:Algo brilla junto al Cabriales: una toninita rosada de juguete.|1:Debajo dejaron un lazo. ¡La tonina no dice nada!","da":"lazo","n":1},{"x":70,"y":55,"id":"valencia-eco","dice":"0:Pega la oreja al concreto: queda el eco de un concierto.|1:En la grieta había dos arepas envueltas. Todavía tibias.","da":"arepa","n":2,"noche":true}],"paisaje":"llanos","fauna":[1,0,6],"dato":"La ciudad de las naranjas","trafico":[{"eje":"x","fila":12,"sentido":-1},{"eje":"x","fila":13,"sentido":1},{"eje":"x","fila":22,"sentido":-1},{"eje":"x","fila":23,"sentido":-1},{"eje":"x","fila":25,"sentido":1},{"eje":"x","fila":26,"sentido":1},{"eje":"x","fila":43,"sentido":-1},{"eje":"x","fila":44,"sentido":1},{"eje":"y","fila":13,"sentido":1},{"eje":"y","fila":14,"sentido":-1},{"eje":"y","fila":31,"sentido":1},{"eje":"y","fila":32,"sentido":-1}],"vehiculos":["autobus","buseta","camioneta","taxi","carro-rojo","carro-azul","carro-verde","carro-crema","camion","moto","moto-reparto"]},rejilla:[
    "tttttttttttttddttttttttttttttttddttttttttttwwwtttttttttttttttttttttttttt",
    "ttttttttttttt++tttttttttttttttt++ttttttttttwwwtttttttttttttttttttttttttt",
    "tt.........h.++hhh.........hhhh++hhhhhhhhhhwwwttttttttt.++.hhhh....hhhht",

@@ -547,10 +547,12 @@ function load(){
    fijarFecha();poblar()
    // El mapa pudo cambiar desde que se guardó: se busca la casilla libre más cercana.
    const l=plano(),o=solidas()
-   if(!walkable(s.x,s.y,o)){
+   // También si quedó en un rincón al que ahora no llega nadie: menos de seis casillas y ninguna puerta.
+   const cercado=(x,y)=>{const v=new Set([y*1000+x]),f=[[x,y]];for(const [a,b] of f)for(const [i,j] of dirs){const c=a+i,d=b+j,k=d*1000+c;if(v.has(k))continue;if(celda(c,d)==='d'||f.length>5)return false;if(walkable(c,d,o)){v.add(k);f.push([c,d])}}return true}
+   if(!walkable(s.x,s.y,o)||cercado(s.x,s.y)){
     const cells=[]
     for(let y=0;y<l.h;y++)for(let x=0;x<l.w;x++)if(walkable(x,y,o)&&celda(x,y)!=='d')cells.push({x,y})
-    Object.assign(s,cells.sort((a,b)=>dist(s,a)-dist(s,b))[0])
+    cells.sort((a,b)=>dist(s,a)-dist(s,b));Object.assign(s,cells.find(c=>!cercado(c.x,c.y))||cells[0])
    }
   }
  }catch{notice('No se pudo cargar la partida.');s=fresh()}
@@ -650,8 +652,8 @@ function music(){
  if(radio){RADIO.sonar(audio.context,audio.master);audio.track='radio';return}
  RADIO.callar()
  if(TERROR.activo()&&!s.fight){audio.track='terror';return}
- if(!audio.context||!audio.enabled||mode==='intro'||mode==='elegir'||victory||cine||document.hidden)return
- const l=plano(),track=s.fight?'combate':l.tipo==='mitico'?'mito':l.tipo==='interior'?'casa':s.lugar==='escuela'?'escuela':fiestaAqui()?'fiesta':night()?'noche':l.musica==='escuela'?'escuela':['pueblo','ruta'].includes(l.tipo)?'dia':'ciudad'
+ if(!audio.context||!audio.enabled||mode==='intro'||mode==='elegir'||victory||cine&&!CINES[cine.tipo].musica||document.hidden)return
+ const l=plano(),track=cine?CINES[cine.tipo].musica(cine):s.fight?'combate':l.tipo==='mitico'?'mito':l.tipo==='interior'?'casa':s.lugar==='escuela'?'escuela':fiestaAqui()?'fiesta':night()?'noche':l.musica==='escuela'?'escuela':['pueblo','ruta','paraje'].includes(l.tipo)?'dia':'ciudad'
  const time=audio.context.currentTime
  if(track!==audio.track){audio.track=track;audio.beat=0;audio.next=time}
  if(time<audio.next)return
@@ -1072,6 +1074,7 @@ document.addEventListener('keydown',e=>{
  if(mode==='intro'){if(k==='enter'&&!boton)el('actions').firstChild.click();return}
  if(mode==='timing'){if(e.code==='Space'||k==='enter'||k==='e'){e.preventDefault();if(!e.repeat)pulsar()}return}
  if(k==='r'&&!e.repeat){DIARIO.abrir();return}
+ if(mode==='world'&&!e.repeat&&FASE8.primero('tecla',k)){e.preventDefault();return}
  if(k==='m'&&!e.repeat){opciones();return}
  if(k==='i'&&!e.repeat){mochila();return}
  if(k==='p'&&!e.repeat){verPlano();return}
